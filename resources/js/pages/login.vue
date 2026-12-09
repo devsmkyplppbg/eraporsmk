@@ -1,4 +1,5 @@
 <script setup>
+import authIllustration from "@images/pages/bg_login.png";
 import { themeConfig } from "@themeConfig";
 import { toast } from 'vue3-toastify';
 import 'vue3-toastify/dist/index.css';
@@ -118,6 +119,8 @@ const onSubmit = () => {
 };
 const allowRegister = ref(false)
 const data_semester = ref([])
+const bgLogin = ref()
+const loginIllustration = computed(() => bgLogin.value || authIllustration)
 onMounted(async () => {
   await fetchData();
   if (route.query.sso) {
@@ -136,6 +139,7 @@ const fetchData = async () => {
     if (!getData.sekolah) {
       allowRegister.value = true
     }
+    bgLogin.value = getData.bg_login
   } catch (error) {
     console.error(error);
   }
@@ -144,7 +148,7 @@ const fetchData = async () => {
 
 <template>
   <main class="auth-shell">
-    <section class="auth-story">
+    <section class="auth-showcase">
       <div class="auth-brand">
         <img class="auth-brand-logo" :src="themeConfig.app.logo" alt="e-Rapor SMK" />
         <div>
@@ -153,16 +157,15 @@ const fetchData = async () => {
         </div>
       </div>
 
-      <div class="auth-story-copy">
-        <h1>Nilai dan rapor, rapi dalam satu alur.</h1>
-        <p>Masuk untuk menyiapkan nilai, mencetak rapor, dan menyinkronkan data dengan Dapodik.</p>
+      <div class="auth-showcase-media">
+        <img class="auth-illustration" :src="loginIllustration" alt="" />
       </div>
     </section>
 
     <section class="auth-panel">
       <div class="auth-form-inner">
         <header class="auth-heading">
-          <h2>Masuk ke akun</h2>
+          <h1>Masuk ke akun</h1>
           <p>Gunakan akun e-Rapor atau SSO sekolah.</p>
         </header>
 

@@ -77,15 +77,14 @@
 }
 
 // ---- login ----
-// Fixed ink surface: login is a light-only surface and does not follow app theme.
+// Soft tint separates the illustration from the form; the login stays light for line art.
 .auth-shell {
-  --auth-ink: #1a1622;
-  --auth-ink: color-mix(in srgb, rgb(var(--v-theme-primary)) 14%, #1a1622);
   --auth-accent-rgb: 79, 71, 158;
   --auth-accent: rgb(var(--auth-accent-rgb));
+  --auth-showcase-bg: color-mix(in srgb, rgb(var(--v-theme-primary)) 5%, rgb(var(--v-theme-background)));
   background: rgb(var(--v-theme-background));
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   min-height: 100dvh;
 }
 
@@ -93,13 +92,13 @@
   background: rgba(var(--v-theme-primary), 0.22);
 }
 
-.auth-story {
-  background: var(--auth-ink);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(28px, 4.5vw, 64px);
+.auth-showcase {
+  background: var(--auth-showcase-bg);
+  border-inline-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  display: grid;
+  gap: 24px;
+  grid-template-rows: auto 1fr;
+  padding: clamp(28px, 4vw, 56px);
 }
 
 .auth-brand {
@@ -109,17 +108,13 @@
 }
 
 .auth-brand-logo {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--erapor-radius-md);
-  height: 56px;
+  height: 48px;
   object-fit: contain;
-  padding: 8px;
-  width: 56px;
+  width: 48px;
 }
 
 .auth-brand-name {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -127,33 +122,27 @@
 }
 
 .auth-brand-sub {
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(var(--v-theme-on-surface), 0.7);
   font-size: 0.74rem;
   line-height: 1.4;
   margin: 4px 0 0;
 }
 
-.auth-story-copy {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  padding-top: clamp(24px, 3vw, 40px);
+.auth-showcase-media {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  padding-block: clamp(16px, 3vh, 32px) clamp(24px, 5vh, 56px);
 }
 
-.auth-story-copy h1 {
-  font-size: clamp(2.4rem, 4vw, 4rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1.03;
-  margin: 0;
-  max-width: 12ch;
-  text-wrap: balance;
-}
-
-.auth-story-copy p {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
-  line-height: 1.6;
-  margin: 20px 0 0;
-  max-width: 44ch;
+.auth-illustration {
+  display: block;
+  height: auto;
+  max-height: min(60vh, 520px);
+  max-width: 100%;
+  object-fit: contain;
+  width: min(100%, 620px);
 }
 
 .auth-panel {
@@ -172,7 +161,7 @@
   margin-block-end: 28px;
 }
 
-.auth-heading h2 {
+.auth-heading h1 {
   font-size: 1.8rem;
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -271,16 +260,20 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .auth-shell {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
-  .auth-story {
-    padding: 20px 24px;
+  .auth-showcase {
+    border-block-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+    border-inline-end: 0;
+    display: flex;
+    padding: 18px 24px;
   }
 
-  .auth-story-copy {
+  .auth-showcase-media {
     display: none;
   }
 
@@ -290,7 +283,7 @@
   }
 
   .auth-panel {
-    align-items: flex-start;
+    align-items: center;
     padding: clamp(28px, 7vw, 48px) 24px 40px;
   }
 
@@ -299,7 +292,7 @@
     width: min(100%, 420px);
   }
 
-  .auth-heading h2 {
+  .auth-heading h1 {
     font-size: 1.6rem;
   }
 }
