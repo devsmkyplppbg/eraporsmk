@@ -16,7 +16,7 @@ import { VerticalNavLayout } from '@layouts'
     <!-- 👉 navbar -->
     <template #navbar="{ toggleVerticalOverlayNavActive }">
       <div class="d-flex h-100 align-center">
-        <IconBtn id="vertical-nav-toggle-btn" aria-label="Buka menu navigasi" class="ms-n3 d-lg-none" @click="toggleVerticalOverlayNavActive(true)">
+        <IconBtn id="vertical-nav-toggle-btn" class="ms-n3 d-lg-none" @click="toggleVerticalOverlayNavActive(true)">
           <VIcon size="26" icon="tabler-menu-2" />
         </IconBtn>
         <h2 class="app-logo-title d-none d-md-block">{{ $sekolah?.nama }} | {{ $semester?.nama }}</h2>

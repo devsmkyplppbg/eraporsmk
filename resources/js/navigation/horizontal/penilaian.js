@@ -1,46 +1,46 @@
 export default [
   {
     title: 'Penilaian',
-    icon: { icon: 'ph-list-checks-duotone' },
+    icon: { icon: 'tabler-list-check' },
     children: [
       {
         title: 'Nilai Akademik',
-        icon: { icon: 'ph-list-checks-duotone' },
+        icon: { icon: 'tabler-list-check' },
         action: 'read',
         subject: 'Guru',
         children: [
           {
             title: 'Asesmen Sumatif',
             to: 'nilai-akademik-asesmen-sumatif',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Guru',
           },
           {
             title: 'Nilai Akhir',
             to: 'nilai-akademik-nilai-akhir',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Guru',
           },
           {
             title: 'Capaian Kompetensi',
             to: 'nilai-akademik-capaian-kompetensi',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Guru',
           },
           {
             title: 'Penilaian Sikap',
             to: 'nilai-akademik-nilai-sikap',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Guru',
           },
           {
             title: 'Nilai Ekstrakurikuler',
             to: 'nilai-akademik-ekstrakurikuler',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Ekskul',
           },
@@ -48,19 +48,19 @@ export default [
       },
       {
         title: 'Nilai UKK',
-        icon: { icon: 'ph-password-duotone' },
+        icon: { icon: 'tabler-password-user' },
         children: [
           {
             title: 'Perencanaan',
             to: 'ukk-perencanaan',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Kaprog',
           },
           {
             title: 'Penilaian',
             to: 'ukk-penilaian',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Internal',
           },
@@ -68,19 +68,19 @@ export default [
       },
       {
         title: 'Nilai Projek',
-        icon: { icon: 'ph-file-duotone' },
+        icon: { icon: 'tabler-file-check' },
         children: [
           {
             title: 'Perencanaan',
             to: 'projek-perencanaan',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Projek',
           },
           {
             title: 'Penilaian',
             to: 'projek-penilaian',
-            icon: { icon: 'ph-hand-pointing-duotone' },
+            icon: { icon: 'tabler-hand-finger-right' },
             action: 'read',
             subject: 'Projek',
           },

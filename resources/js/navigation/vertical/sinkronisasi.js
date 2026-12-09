@@ -1,26 +1,26 @@
 export default [
   {
     title: 'Sinkronisasi',
-    icon: { icon: 'ph-arrows-clockwise-duotone' },
+    icon: 'arrows-rotate',
     children: [
       {
         title: 'Tarik Dapodik',
         to: 'sinkronisasi-dapodik',
-        icon: { icon: 'ph-download-simple-duotone' },
+        icon: 'download',
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'Kirim Nilai ke Dapodik',
         to: 'sinkronisasi-kirim-nilai-dapodik',
-        icon: { icon: 'ph-database-duotone' },
+        icon: 'database',
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'Kirim Data e-Rapor',
         to: 'sinkronisasi-erapor',
-        icon: { icon: 'ph-upload-simple-duotone' },
+        icon: 'upload',
         action: 'read',
         subject: 'Administrator',
       },

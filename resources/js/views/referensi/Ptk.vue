@@ -210,7 +210,7 @@ const confirmDelete = async () => {
                 <div class="d-flex align-center gap-x-4">
                     <VAvatar size="34" :variant="!item.photo ? 'tonal' : undefined"
                         :color="!item.photo ? 'success' : undefined">
-                        <VImg :src="item.photo" alt="Foto pengguna" />
+                        <VImg :src="item.photo" />
                     </VAvatar>
                     <div class="d-flex flex-column">
                         <h6 class="text-base">{{ item.nama_lengkap }}</h6>
@@ -222,7 +222,7 @@ const confirmDelete = async () => {
             </template>
             <template #item.detil="{ item }">
                 <VBtn :loading="loadings[item.guru_id]" :disabled="loadings[item.guru_id]" color="warning"
-                    icon="tabler-eye" aria-label="Lihat detail pengguna" @click="detilUser(item.guru_id)" />
+                    icon="tabler-eye" @click="detilUser(item.guru_id)" />
             </template>
             <!-- pagination -->
             <template #bottom>

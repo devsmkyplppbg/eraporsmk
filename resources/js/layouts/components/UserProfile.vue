@@ -25,13 +25,36 @@ const logout = async () => {
       useCookie('userData').value = null
       useCookie('userAbilityRules').value = null
       useCookie('profilePhotoPath').value = null
+      localStorage.removeItem('adminAsal')
       ability.update([])
-      window.location.replace('/login')
+      setTimeout(() => window.location.replace('/login'), 100)
     },
     onResponseError({ response }) {
       console.log(response._data.errors)
     },
   })
+}
+
+// Sesi admin yang disimpan saat "Masuk sebagai" guru di /pengaturan/pengguna
+const adminAsal = ref(JSON.parse(localStorage.getItem('adminAsal') || 'null'))
+const loadingKembali = ref(false)
+const kembaliKeAdmin = async () => {
+  const asal = adminAsal.value
+  loadingKembali.value = true
+  try {
+    await $api('/auth/logout', { method: 'GET' }) // cabut token guru
+  } catch (e) {
+    console.error(e)
+  }
+  useCookie('accessToken').value = asal.accessToken
+  useCookie('userData').value = asal.userData
+  useCookie('userAbilityRules').value = asal.userAbilityRules
+  useCookie('sekolah').value = asal.sekolah
+  useCookie('semester').value = asal.semester
+  useCookie('roles').value = asal.roles
+  useCookie('profilePhotoPath').value = asal.profilePhotoPath
+  localStorage.removeItem('adminAsal')
+  setTimeout(() => window.location.replace('/pengaturan/pengguna'), 100)
 }
 
 const userProfileList = [
@@ -51,7 +74,7 @@ const userProfileList = [
 <template>
   <VBadge v-if="userData" dot bordered location="bottom right" offset-x="1" offset-y="2" color="success">
     <VAvatar class="cursor-pointer" color="primary" variant="tonal">
-      <VImg :src="profilePhotoPath" alt="Foto profil" />
+      <VImg :src="profilePhotoPath" />
 
       <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
@@ -61,7 +84,7 @@ const userProfileList = [
               <VListItemAction>
                 <VBadge dot location="bottom right" offset-x="3" offset-y="3" color="success" bordered>
                   <VAvatar color="primary" variant="tonal">
-                    <VImg :src="profilePhotoPath" alt="Foto profil" />
+                    <VImg :src="profilePhotoPath" />
                   </VAvatar>
                 </VBadge>
               </VListItemAction>
@@ -96,6 +119,12 @@ const userProfileList = [
               <VDivider v-else class="my-2" />
             </template>
 
+            <div class="px-4 pt-2" v-if="adminAsal">
+              <VBtn block size="small" color="primary" prepend-icon="tabler-arrow-back-up" :loading="loadingKembali"
+                @click="kembaliKeAdmin">
+                Kembali ke Admin
+              </VBtn>
+            </div>
             <div class="px-4 py-2">
               <VBtn block size="small" color="error" append-icon="tabler-logout" @click="logout">
                 Logout

@@ -21,7 +21,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <IconBtn :class="props.class" aria-label="Menu aksi">
+  <IconBtn :class="props.class">
     <VIcon
       :size="iconSize"
       icon="tabler-dots-vertical"

@@ -1,26 +1,26 @@
 export default [
   {
     title: 'Pengaturan',
-    icon: { icon: 'ph-wrench-duotone' },
+    icon: 'wrench',
     children: [
       {
         title: 'Umum',
         to: 'pengaturan-umum',
-        icon: { icon: 'ph-gear-duotone' },
+        icon: 'gear',
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'Akses Pengguna',
         to: 'pengaturan-pengguna',
-        icon: { icon: 'ph-lock-key-duotone' },
+        icon: 'user-lock',
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'Backup/Restore Database',
         to: 'pengaturan-backup-restore',
-        icon: { icon: 'ph-database-duotone' },
+        icon: 'database',
         action: 'read',
         subject: 'Administrator',
       },

@@ -1,27 +1,27 @@
 export default [
   {
-    icon: { icon: 'ph-user-duotone' },
+    icon: 'user',
     to: 'profile',
     title: 'Profil Pengguna',
     subject: 'Web',
     action: 'read',
   },
   {
-    icon: { icon: 'ph-download-simple-duotone' },
+    icon: 'download',
     to: 'unduhan',
     title: 'Pusat Unduhan',
     subject: 'Web',
     action: 'read',
   },
   {
-    icon: { icon: 'ph-laptop-duotone' },
+    icon: 'laptop-code',
     to: 'changelog',
     title: ' Daftar Perubahan',
     subject: 'Administrator',
     action: 'read',
   },
   {
-    icon: { icon: 'ph-terminal-window-duotone' },
+    icon: 'terminal',
     to: 'check-update',
     title: 'Cek Pembaharuan',
     subject: 'Administrator',

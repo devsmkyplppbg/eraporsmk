@@ -192,7 +192,7 @@ const deleteUser = async id => {
         <template #item.user="{ item }">
           <div class="d-flex align-center gap-x-4">
             <VAvatar size="34" :variant="!item.avatar ? 'tonal' : undefined" :color="!item.avatar ? 'success' : undefined">
-              <VImg v-if="item.avatar" :src="item.avatar" alt="Foto pengguna" />
+              <VImg v-if="item.avatar" :src="item.avatar" />
               <span v-else>{{ avatarText(item.name) }}</span>
             </VAvatar>
             <div class="d-flex flex-column">
@@ -220,11 +220,11 @@ const deleteUser = async id => {
         
         <!-- Actions -->
         <template #item.actions="{ item }">
-          <IconBtn aria-label="Hapus pengguna" @click="deleteUser(item.id)">
+          <IconBtn @click="deleteUser(item.id)">
             <VIcon icon="tabler-trash" />
           </IconBtn>
 
-          <IconBtn aria-label="Lihat pengguna">
+          <IconBtn>
             <VIcon icon="tabler-eye" />
           </IconBtn>
 
@@ -232,7 +232,6 @@ const deleteUser = async id => {
             icon
             variant="text"
             color="medium-emphasis"
-            aria-label="Menu aksi"
           >
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">

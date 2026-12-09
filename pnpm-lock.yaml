@@ -177,9 +177,6 @@ devDependencies:
   '@iconify-json/mdi':
     specifier: 1.2.2
     version: 1.2.2
-  '@iconify-json/ph':
-    specifier: ^1.2.2
-    version: 1.2.2
   '@iconify-json/tabler':
     specifier: 1.2.13
     version: 1.2.13
@@ -1362,12 +1359,6 @@ packages:
       '@iconify/types': 2.0.0
     dev: true
 
-  /@iconify-json/ph@1.2.2:
-    resolution: {integrity: sha512-PgkEZNtqa8hBGjHXQa4pMwZa93hmfu8FUSjs/nv4oUU6yLsgv+gh9nu28Kqi8Fz9CCVu4hj1MZs9/60J57IzFw==}
-    dependencies:
-      '@iconify/types': 2.0.0
-    dev: true
-
   /@iconify-json/tabler@1.2.13:
     resolution: {integrity: sha512-vXnl0db3Q/v1e+lMEGmdrzJeFVyR//20gbUU2HFOrJP08nbz1EGRa8urNS4zL3oEV6Wjgo11AHJLSs628I6swQ==}
     dependencies:
@@ -1478,8 +1469,8 @@ packages:
       vue-i18n:
         optional: true
     dependencies:
-      '@intlify/message-compiler': 12.0.0-alpha.18
-      '@intlify/shared': 12.0.0-alpha.18
+      '@intlify/message-compiler': 12.0.0-alpha.3
+      '@intlify/shared': 12.0.0-alpha.3
       acorn: 8.14.0
       escodegen: 2.1.0
       estree-walker: 2.0.2
@@ -1504,26 +1495,26 @@ packages:
       '@intlify/shared': 10.0.4
       source-map-js: 1.2.1
 
-  /@intlify/message-compiler@12.0.0-alpha.18:
-    resolution: {integrity: sha512-xDRnOkuk62BAnoncoOWk+6RsWeJEmqjQR706MA2ZtBFx91JCeHQeUgxCfgg+7Jecib2wtAfmipHixde4A53fRw==}
-    engines: {node: '>= 22'}
+  /@intlify/message-compiler@12.0.0-alpha.3:
+    resolution: {integrity: sha512-mDDTN3gfYOHhBnpnlby19UHyvMaOnzdlpsIrxUfs44R/vCATfn8pMOkE8PXD2t410xkocEj3FpDcC9XC/0v4Dg==}
+    engines: {node: '>= 16'}
     dependencies:
-      '@intlify/shared': 12.0.0-alpha.18
-      source-map-js: 1.3.0
+      '@intlify/shared': 12.0.0-alpha.3
+      source-map-js: 1.2.1
     dev: true
 
   /@intlify/shared@10.0.4:
     resolution: {integrity: sha512-ukFn0I01HsSgr3VYhYcvkTCLS7rGa0gw4A4AMpcy/A9xx/zRJy7PS2BElMXLwUazVFMAr5zuiTk3MQeoeGXaJg==}
     engines: {node: '>= 16'}
 
-  /@intlify/shared@11.4.27:
-    resolution: {integrity: sha512-LkE3y48/xicwZXLCOjxrARo4gvsaZWMf96WFfKpI9Uw2SujWN45kojyZjnXcuZ65t/taWc9k7dsRIVmG8/Us0Q==}
-    engines: {node: '>= 22'}
+  /@intlify/shared@11.1.8:
+    resolution: {integrity: sha512-Fpo7YgkT8jwOuSOwOQXrMwqdljEqdfSYdIFkGkpRi80xVCAXpc6MTzuP2pkuQVDXU9MPNC05TWrETzCr+zjuRA==}
+    engines: {node: '>= 16'}
     dev: true
 
-  /@intlify/shared@12.0.0-alpha.18:
-    resolution: {integrity: sha512-De3lb9pIYA1VEFOq83XI3ZX31i/vjkm/4cbf3yWhAC/lQrvwhaIO3HZwsme/FPYsbjFK+81JaSae0KI3fgcRTg==}
-    engines: {node: '>= 22'}
+  /@intlify/shared@12.0.0-alpha.3:
+    resolution: {integrity: sha512-ryaNYBvxQjyJUmVuBBg+HHUsmGnfxcEUPR0NCeG4/K9N2qtyFE35C80S15IN6iYFE2MGWLN7HfOSyg0MXZIc9w==}
+    engines: {node: '>= 16'}
     dev: true
 
   /@intlify/unplugin-vue-i18n@5.3.1(eslint@8.57.1)(typescript@5.7.2)(vue-i18n@10.0.4)(vue@3.5.13):
@@ -1541,8 +1532,8 @@ packages:
     dependencies:
       '@eslint-community/eslint-utils': 4.4.1(eslint@8.57.1)
       '@intlify/bundle-utils': 9.0.0(vue-i18n@10.0.4)
-      '@intlify/shared': 11.4.27
-      '@intlify/vue-i18n-extensions': 7.0.0(@intlify/shared@11.4.27)(vue-i18n@10.0.4)(vue@3.5.13)
+      '@intlify/shared': 11.1.8
+      '@intlify/vue-i18n-extensions': 7.0.0(@intlify/shared@11.1.8)(vue-i18n@10.0.4)(vue@3.5.13)
       '@rollup/pluginutils': 5.1.4
       '@typescript-eslint/scope-manager': 8.18.1
       '@typescript-eslint/typescript-estree': 8.18.1(typescript@5.7.2)
@@ -1564,7 +1555,7 @@ packages:
       - typescript
     dev: true
 
-  /@intlify/vue-i18n-extensions@7.0.0(@intlify/shared@11.4.27)(vue-i18n@10.0.4)(vue@3.5.13):
+  /@intlify/vue-i18n-extensions@7.0.0(@intlify/shared@11.1.8)(vue-i18n@10.0.4)(vue@3.5.13):
     resolution: {integrity: sha512-MtvfJnb4aklpCU5Q/dkWkBT/vGsp3qERiPIwtTq5lX4PCLHtUprAJZp8wQj5ZcwDaFCU7+yVMjYbeXpIf927cA==}
     engines: {node: '>= 18'}
     peerDependencies:
@@ -1583,7 +1574,7 @@ packages:
         optional: true
     dependencies:
       '@babel/parser': 7.26.3
-      '@intlify/shared': 11.4.27
+      '@intlify/shared': 11.1.8
       vue: 3.5.13(typescript@5.7.2)
       vue-i18n: 10.0.4(vue@3.5.13)
     dev: true
@@ -1980,7 +1971,7 @@ packages:
   /@tiptap/extension-blockquote@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-4JSwAM3B92YWvGzu/Vd5rovPrCGwLSaSLD5rxcLyfxLSrTDQd3n7lp78pzVgGhunVECzaGF5A0ByWWpEyS0a3w==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -1988,7 +1979,7 @@ packages:
   /@tiptap/extension-bold@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-SdO4oFQKaERCGfwOc1CLYQRtThENam2KWfWmvpsymknokt5qYzU57ft0SE1HQV9vVYEzZ9HrWIgv2xrgu0g9kg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -1996,7 +1987,7 @@ packages:
   /@tiptap/extension-bubble-menu@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-GVtZwJaQyLBptMsmDtYl5GEobd1Uu7C9sc9Z+PdXwMuxmFfg+j07bCKCj5JJj/tjgXCSLVxWdTlDHxNrgzQHjw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2007,7 +1998,7 @@ packages:
   /@tiptap/extension-bullet-list@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-JVwDPgOBYRU2ivaadOh4IaQYXQEiSw6sB36KT/bwqJF2GnEvLiMwptdRMn9Uuh6xYR3imjIZtV6uZAoneZdd6g==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2015,7 +2006,7 @@ packages:
   /@tiptap/extension-character-count@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-NoVLQI/zTEdA0EZe5+oinQ+F/WQMblZRdEWgfsUtQoLRloSAF+pFeQwDenpejdOuWqixT4vdzpboBocj4uQLsw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2025,7 +2016,7 @@ packages:
   /@tiptap/extension-code-block@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-qS4jnbJqghNMT2+B+GQ807ATgqkL9OQ//NlL+ZwVSe+DPDduNA9B6IB9SrWENDfOnzekpi7kcEcm+RenELARRQ==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2035,7 +2026,7 @@ packages:
   /@tiptap/extension-code@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-Vj/N0nbSQiV1o7X7pRySK9Fu72Dd266gm27TSlsts6IwJu5MklFvz7ezJUWoLjt2wmCV8/U/USmk/39ic9qjvg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2043,7 +2034,7 @@ packages:
   /@tiptap/extension-document@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-1Pqrl6Rr9bVEHJ3zO2dM7UUA0Qn/r70JQ9YLlestjW1sbMaMuY3Ifvu2uSyUE7SAGV3gvxwNVQCrv8f0VlVEaA==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2051,7 +2042,7 @@ packages:
   /@tiptap/extension-dropcursor@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-0XEM/yNLaMc/sZlYOau7XpHyYiHT9LwXUe7kmze/L8eowIa/iLvmRbcnUd3rtlZ7x7wooE6UO9c7OtlREg4ZBw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2061,7 +2052,7 @@ packages:
   /@tiptap/extension-floating-menu@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-K2MDiu6CwQ7+Jr6g1Lh3Tuxm1L6SefSHMpQO0UW3aRGwgEV5pjlrztnBFX4K9b7MNuQ4dJGCUK9u8Cv7Xss0qg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2072,7 +2063,7 @@ packages:
   /@tiptap/extension-gapcursor@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-KbJfoaqTZePpkWAN+klpK5j0UVtELxN7H5B0J556/UCB/rnq+OsdEFHPks2Ss9TidqWzRUqcxUE50UZ7b8h7Ug==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2082,7 +2073,7 @@ packages:
   /@tiptap/extension-hard-break@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-nW9wubW1A/CO2Ssn9wNMP08tR9Oarg9VUGzJ5qNuz38DDNyntE1SyDS+XStkeMq5nKqJ3YKhukyAJH/PiRq4Mg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2090,7 +2081,7 @@ packages:
   /@tiptap/extension-heading@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-7D0h0MIvE97Gx3Qwuo2xnPDK07WfCnyh4tpOPBOus4e1g6sgxVkwDwhbkYWiwvIrf4BUVJflnke/DEDCVp6/Eg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2098,7 +2089,7 @@ packages:
   /@tiptap/extension-highlight@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-0E/eK+eKx7I7UotELKPFsL/jiWFVtAkyXvcs1+OzcCr8ao2M6t5hGKh0McBG4WUQdxttnIwfQemGzIHU25pDog==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2106,7 +2097,7 @@ packages:
   /@tiptap/extension-history@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-fg6BNxbpMMtgKaiNI/GLcCzkxIQMwSYBhO9LA0CxLvmsWGU+My4r9W3DK6HwNoRJ9+6OleDPSLo1P73fbSTtEA==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2116,7 +2107,7 @@ packages:
   /@tiptap/extension-horizontal-rule@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-s9ycm/BOGoW3L0Epnj541vdngHbFbMM488HoODd1CmVSw1C+wBWFgsukgqKjlyE3VGfZXuSb1ur9zinW0RiLJQ==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2126,7 +2117,7 @@ packages:
   /@tiptap/extension-image@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-fPdAqP4M1zwz5jyrQNIEL4OvvGeJso45svaaBLV342yRLOpbVIgAp/RsuWSGDQTUWoGhdkHdIrbH2bUGNEbMBg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2134,7 +2125,7 @@ packages:
   /@tiptap/extension-italic@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-8MIQ+wsbyxNCZDCFTVTOXrS2AvFyOhtlBNgVU2+6r6xnJV4AcfEA3qclysqrjOlL117ped/nzDeoB0AeX0CI+Q==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2142,7 +2133,7 @@ packages:
   /@tiptap/extension-link@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-9lbtMUPc9IYCRMKV/B4k/no9J5OQQl/jJn9W2ce3NjJZSrOjuZs0CjJZgCESIaj6911s7nEJUvxKKmsbD3UC3Q==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2153,7 +2144,7 @@ packages:
   /@tiptap/extension-list-item@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-8K3WUD5fPyw2poQKnJGGm7zlfeIbpld92+SRF4M9wkp95EzvgexTlodvxlrL3i8zKXcQQVyExWA8kCcGPFb9bA==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2161,7 +2152,7 @@ packages:
   /@tiptap/extension-ordered-list@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-NaeEu+qFG2O0emc8WlwOM7DKNKOaqHWuNkuKrrmQzslgL+UQSEGlGMo6NEJ5sLLckPBDpIa0MuRm30407JE+cg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2169,7 +2160,7 @@ packages:
   /@tiptap/extension-paragraph@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-SRNVhT8OXqjpZtcyuOtofbtOpXXFrQrjqqCc/yXebda//2SfUTOvB16Lss77vQOWi6xr7TF1mZuowJgSTkcczw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2177,7 +2168,7 @@ packages:
   /@tiptap/extension-placeholder@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4):
     resolution: {integrity: sha512-leWG4xP7cvddR6alGZS7yojOh9941bxehgAeQDLlEisaJcNa2Od5Vbap2zipjc5sXMxZakQVChL27oH1wWhHkQ==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
@@ -2187,7 +2178,7 @@ packages:
   /@tiptap/extension-strike@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-OibipsomFpOJWTPVX/z4Z53HgwDA93lE/loHGa+ONJfML1dO6Zd6UTwzaVO1/g8WOwRgwkYu/6JnhxLKRlP8Lg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2195,7 +2186,7 @@ packages:
   /@tiptap/extension-subscript@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-r/4oMBnMEeXqSP4GttKrd4N5FQgzuLtWdxuVBVUIV7C7TUg5l+YXsoFqhmODSWt/I6hSLTg0ArrQcox6TOV5cA==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: true
@@ -2203,7 +2194,7 @@ packages:
   /@tiptap/extension-superscript@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-QLmzpjawefaKzL0LAy/jMSNau18/YVe43w2pQ9JaZgBYsLmhmDIi4U1YFTBrryVhjv8lQubKd38f9Q7rie6ywg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: true
@@ -2211,7 +2202,7 @@ packages:
   /@tiptap/extension-text-align@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-rt2Hz3N081QAgkKKSMpyDZTKorBmXKpeHkYIw+ArVuvBYhi8x5wVyZgZ2SIMW9A5G4rx1M0czn7xNi+/P3NopQ==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2219,7 +2210,7 @@ packages:
   /@tiptap/extension-text-style@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-ibq7avkcwHyUSG53Hf+P31rrwsKVbbiqbWZM4kXC7M2X3iUwFrtvaa+SWzyWQfE1jl2cCrD1+rfSkj/alcOKGg==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2227,7 +2218,7 @@ packages:
   /@tiptap/extension-text@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-wPdVxCHrIS9S+8n08lgyyqRZPj9FBbyLlFt74/lV5yBC3LOorq1VKdjrTskmaj4jud7ImXoKDyBddAYTHdJ1xw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: false
@@ -2235,7 +2226,7 @@ packages:
   /@tiptap/extension-underline@2.10.4(@tiptap/core@2.10.4):
     resolution: {integrity: sha512-KhlCndQFMe/Gsz+3qkVn9z1utDy8y1igvdePijMjA5B8PTu0hPs2Q1d6szfLTBdtoFNkCokknxzXhSY0OFJEyQ==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.10.4(@tiptap/pm@2.10.4)
     dev: true
@@ -2291,7 +2282,7 @@ packages:
   /@tiptap/vue-3@2.10.4(@tiptap/core@2.10.4)(@tiptap/pm@2.10.4)(vue@3.5.13):
     resolution: {integrity: sha512-kFxamhq5Nln+/tNPtNLyXWPv12bWrGh+DZlOiyheRWx7Occ8L4Z3FGMIvI2BUdUsU+CziRl14IzBax6XJRjqsw==}
     peerDependencies:
-      '@tiptap/core': ^2
+      '@tiptap/core': ^2.7.0
       '@tiptap/pm': ^2.7.0
       vue: ^3.0.0
     dependencies:
@@ -2698,7 +2689,7 @@ packages:
   /@videojs-player/vue@1.0.0(@types/video.js@7.3.58)(video.js@8.6.0)(vue@3.5.13):
     resolution: {integrity: sha512-WonTezRfKu3fYdQLt/ta+nuKH6gMZUv8l40Jke/j4Lae7IqeO/+lLAmBnh3ni88bwR+vkFXIlZ2Ci7VKInIYJg==}
     peerDependencies:
-      '@types/video.js': ^7
+      '@types/video.js': 7.x
       video.js: 7.x
       vue: 3.x
     dependencies:
@@ -4192,7 +4183,6 @@ packages:
   /eslint-plugin-i@2.28.1(@typescript-eslint/parser@6.21.0)(eslint-import-resolver-typescript@3.7.0)(eslint@8.57.1):
     resolution: {integrity: sha512-a4oVt0j3ixNhGhvV4XF6NS7OWRFK2rrJ0Q5C4S2dSRb8FxZi31J0uUd5WJLL58wnVJ/OiQ1BxiXnFA4dWQO1Cg==}
     engines: {node: '>=12'}
-    deprecated: Please migrate to the brand new `eslint-plugin-import-x` instead
     peerDependencies:
       eslint: ^7.2.0 || ^8
     dependencies:
@@ -6352,7 +6342,7 @@ packages:
     resolution: {integrity: sha512-FARHN8pwH+WiS2OPCxJI8FuRJpTVnn6ZNFiqAM2aeW2LwTHWWmWgIyKC6cUo0L8aeKiF/14MNvnpls6R2PBeMQ==}
     engines: {node: '>=12.0'}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.3.3
     dependencies:
       postcss: 8.4.49
     dev: true
@@ -6361,7 +6351,7 @@ packages:
     resolution: {integrity: sha512-0AioNCJZ2DPYz5ABT6bddIqlhgwhpHZ/l65YAYo0BCIn0xiDpsnTHz0gnoTGk0OXZW0JRs+cDwL8u/teRdz+8A==}
     engines: {node: '>=18.0'}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.4.31
     dependencies:
       postcss: 8.4.49
     dev: true
@@ -6370,7 +6360,7 @@ packages:
     resolution: {integrity: sha512-AjKOeiwAitL/MXxQW2DliT28EKukvvbEWx3LBmJIRN8KfBGZbRTxNYW0kSqi1COiTZ57nZ9NW06S6ux//N1c9A==}
     engines: {node: '>=12.0'}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.4.29
     dependencies:
       postcss: 8.4.49
     dev: true
@@ -6394,7 +6384,7 @@ packages:
   /postcss-sorting@8.0.2(postcss@8.4.49):
     resolution: {integrity: sha512-M9dkSrmU00t/jK7rF6BZSZauA5MAaBW4i5EnJXspMwt4iqTh/L9j6fgMnbElEOfyRyfLfVbIHj/R52zHzAPe1Q==}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.4.20
     dependencies:
       postcss: 8.4.49
     dev: true
@@ -7025,11 +7015,6 @@ packages:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
 
-  /source-map-js@1.3.0:
-    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
-    engines: {node: '>=6.0.0'}
-    dev: true
-
   /source-map@0.6.1:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
@@ -7194,7 +7179,7 @@ packages:
     resolution: {integrity: sha512-bhaMhh1u5dQqSsf6ri2GVWWQW5iUjBYgcHkh7SgDDn92ijoItC/cfO/W+fpXshgTQWhwFkP1rVcewcv4jaftRg==}
     engines: {node: '>=18.12.0'}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.3.3
       stylelint: ^16.6.1
     peerDependenciesMeta:
       postcss:
@@ -7220,7 +7205,7 @@ packages:
     resolution: {integrity: sha512-Eo5w7/XvwGHWkeGLtdm2FZLOMYoZl1omP2/jgFCXyl2x5yNz7/8vv4Tj6slHvMSSUNTaGoam/GAZ0ZhukvalfA==}
     engines: {node: '>=18.12.0'}
     peerDependencies:
-      postcss: ^8
+      postcss: ^8.3.3
       stylelint: ^16.3.1
     peerDependenciesMeta:
       postcss:

@@ -1,5 +1,4 @@
 <script setup>
-import { toast } from 'vue3-toastify'
 import laptopGirl from '@images/illustrations/laptop-girl.png'
 
 const props = defineProps({
@@ -145,7 +144,9 @@ watch(() => props, () => {
 })
 
 const onSubmit = () => {
-  toast.success('Aplikasi berhasil dibuat.', { position: toast.POSITION.TOP_RIGHT })
+
+  // eslint-disable-next-line no-alert
+  alert('submitted...!!')
   emit('updatedData', createAppData.value)
 }
 </script>

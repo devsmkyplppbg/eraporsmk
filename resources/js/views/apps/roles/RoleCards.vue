@@ -66,7 +66,7 @@ const editPermission = value => {
       <VCard class="h-100" :ripple="false">
         <VRow no-gutters class="h-100">
           <VCol cols="5" class="d-flex flex-column justify-end align-center mt-5">
-            <img width="85" :src="girlUsingMobile" alt="" />
+            <img width="85" :src="girlUsingMobile" />
           </VCol>
 
           <VCol cols="7">

@@ -85,7 +85,7 @@ class Version extends Command
         exec("git stash");
         exec("git config --global --add safe.directory C:/eRaporSMK/dataweb");
         exec("git pull origin main");
-        //exec("git pull https://eraporsmk:$token@github.com/devsmkyplppbg/eraporsmk.git main");
+        //exec("git pull https://eraporsmk:$token@github.com/eraporsmk/erapor8.git main");
         exec("composer update");
         $this->call('app:update');
     }

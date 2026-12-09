@@ -177,7 +177,7 @@ const confirmClose = async () => {
             <div class="d-flex align-center gap-x-4">
               <VAvatar size="34" :variant="!item.anggota_rombel.peserta_didik.photo ? 'tonal' : undefined"
                 :color="!item.anggota_rombel.peserta_didik.photo ? 'success' : undefined">
-                <VImg :src="item.anggota_rombel.peserta_didik.photo" alt="Foto peserta didik" />
+                <VImg :src="item.anggota_rombel.peserta_didik.photo" />
               </VAvatar>
               <div class="d-flex flex-column">
                 <h6 class="text-base">{{ item.anggota_rombel.peserta_didik.nama }}</h6>

@@ -78,7 +78,7 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
       <slot name="nav-header">
         <RouterLink to="/" class="app-logo app-title-wrapper">
           <!--VNodeRenderer :nodes="layoutConfig.app.logo" /-->
-          <img :src="layoutConfig.app.logo" alt="e-Rapor SMK" height="24" />
+          <img :src="layoutConfig.app.logo" height="24" />
           <Transition name="vertical-nav-app-title">
             <h1 v-show="!hideTitleAndIcon" class="app-logo-title">
               {{ layoutConfig.app.title }}

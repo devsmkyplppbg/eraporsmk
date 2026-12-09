@@ -1,40 +1,40 @@
 export default [
   {
     title: 'Nilai Akademik',
-    icon: { icon: 'ph-list-checks-duotone' },
+    icon: { icon: 'tabler-list-check' },
     children: [
       {
         title: 'Asesmen Sumatif',
         to: 'nilai-akademik-asesmen-sumatif',
-        icon: { icon: 'ph-hand-pointing-duotone' },
+        icon: { icon: 'tabler-hand-finger-right' },
         action: 'read',
         subject: 'Guru',
       },
       {
         title: 'Nilai Akhir',
         to: 'nilai-akademik-nilai-akhir',
-        icon: { icon: 'ph-hand-pointing-duotone' },
+        icon: { icon: 'tabler-hand-finger-right' },
         action: 'read',
         subject: 'Guru',
       },
       {
         title: 'Capaian Kompetensi',
         to: 'nilai-akademik-capaian-kompetensi',
-        icon: { icon: 'ph-hand-pointing-duotone' },
+        icon: { icon: 'tabler-hand-finger-right' },
         action: 'read',
         subject: 'Guru',
       },
       {
         title: 'Penilaian Sikap',
         to: 'nilai-akademik-nilai-sikap',
-        icon: { icon: 'ph-hand-pointing-duotone' },
+        icon: { icon: 'tabler-hand-finger-right' },
         action: 'read',
         subject: 'Guru',
       },
       {
         title: 'Nilai Ekstrakurikuler',
         to: 'nilai-akademik-ekstrakurikuler',
-        icon: { icon: 'ph-hand-pointing-duotone' },
+        icon: { icon: 'tabler-hand-finger-right' },
         action: 'read',
         subject: 'Ekskul',
       },

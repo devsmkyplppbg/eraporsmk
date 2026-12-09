@@ -35,7 +35,7 @@ XML PHP Extension
 - Clone Repositori ini
 
 ```bash
-git clone https://github.com/devsmkyplppbg/eraporsmk.git dataweb
+git clone https://github.com/eraporsmk/erapor8.git dataweb
 cd dataweb
 ```
 
@@ -60,28 +60,6 @@ DB_PASSWORD=db_pass
 
 ```bash
 composer install
-```
-
-- Build aset frontend (Node.js 20+, pnpm 8)
-
-```bash
-corepack pnpm@8.15.9 install
-corepack pnpm@8.15.9 build
-```
-
-- Konfigurasi SSO (opsional, isi dari penyedia SSO sekolah)
-
-```bash
-SSO_URL=https://sso.example.sch.id
-SSO_CLIENT_ID=
-SSO_CLIENT_SECRET=
-SSO_REDIRECT_URI="${APP_URL}/sso/callback"
-```
-
-- Setelah mengubah `.env` atau aset, jalankan
-
-```bash
-php artisan optimize
 ```
 
 ## Generate App Key
@@ -114,6 +92,8 @@ php artisan db:seed
 
 ## Untuk pengguna windows
 
+- **Cara update dari GitHub ini: lihat [PANDUAN-UPDATE-WINDOWS.md](PANDUAN-UPDATE-WINDOWS.md)** (lewat git) atau [Panduan-Update-eRapor-Windows.docx](Panduan-Update-eRapor-Windows.docx) (lewat ZIP, versi Word)
+
 - Untuk pengguna lama (Path Versi 8). Silahkan download [disini](https://sourceforge.net/projects/erapor8-patch/files/latest/download)
 
 - Untuk pengguna baru (Fresh Installer Versi 8). silahkan download [disini](https://sourceforge.net/projects/eraporv8/files/latest/download)
@@ -123,7 +103,7 @@ php artisan db:seed
 - Clone Repositori ini
 
 ```bash
-git clone https://github.com/devsmkyplppbg/eraporsmk.git dataweb
+git clone https://github.com/eraporsmk/erapor8.git dataweb
 cd dataweb
 ```
 
@@ -156,19 +136,15 @@ composer install
 php artisan app:update
 ```
 
-## Konfigurasi URL Aplikasi
+## Edit file .env untuk menampilkan foto profile
 
-Sesuaikan `APP_URL` dengan alamat atau domain yang dipakai agar foto profil tampil:
+```APP_URL=http://localhost:8154```
 
-```bash
-APP_URL=http://localhost:8154
-```
+Sesuaikan dengan alamat/domain yang dipakai
 
-Nonaktifkan halaman registrasi publik bila tidak diperlukan:
+Kemudian tambah kode dibawah ini agar laman register tidak tersedia
 
-```bash
-APP_REGISTRATION=false
-```
+```APP_REGISTRATION=false```
 
 ## Catatan khusus pengguna windows
 
@@ -210,7 +186,7 @@ MAIL_MAILER=smtp
 MAIL_HOST=smtp.gmail.com
 MAIL_PORT=465
 MAIL_USERNAME=eraporsmk@gmail.com
-MAIL_PASSWORD=your_app_password
+MAIL_PASSWORD=djpnstydwafqkygv
 MAIL_ENCRYPTION=ssl
 MAIL_FROM_ADDRESS=eraporsmk@gmail.com
 MAIL_FROM_NAME="${APP_NAME}"
@@ -226,7 +202,7 @@ Catatan: Tidak perlu merubah apapun, copy paste sesuai yang tertera di deskripsi
 
 ## Contributing
 
-1. Fork it (<https://github.com/devsmkyplppbg/eraporsmk/fork>)
+1. Fork it (<https://github.com/eraporsmk/erapor8/fork>)
 2. Create your feature branch (`git checkout -b feature/fooBar`)
 3. Commit your changes (`git commit -am 'Add some fooBar'`)
 4. Push to the branch (`git push origin feature/fooBar`)
