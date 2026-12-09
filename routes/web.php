@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CetakController;
 use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\SsoController;
 //http://erapor7.test/downloads/template-sumatif-lingkup-materi/eced7be6-7317-4b77-80cc-a47c76d894cd
 Route::group(['prefix' => 'downloads'], function () {
     Route::get('/template-tp/{id?}/{rombongan_belajar_id?}/{pembelajaran_id?}', [DownloadController::class, 'template_tp']);
@@ -28,6 +29,9 @@ Route::group(['prefix' => 'cetak'], function () {
     
     //Route::get('/rapor-akademik/{anggota_rombel_id}/{sekolah_id}/{semester_id}', [CetakController::class, 'rapor_akademik'])->name('rapor-akademik');
 });
+Route::get('/sso/redirect', [SsoController::class, 'redirect']);
+Route::get('/sso/callback', [SsoController::class, 'callback']);
+
 Route::get('{any?}', function() {
     return view('application');
 })->where('any', '.*');

@@ -3,6 +3,7 @@ import checkboxIndeterminate from '@images/svg/checkbox-indeterminate.svg'
 import checkboxUnchecked from '@images/svg/checkbox-unchecked.svg'
 import radioChecked from '@images/svg/radio-checked.svg'
 import radioUnchecked from '@images/svg/radio-unchecked.svg'
+import { duotoneMap } from './duotone'
 
 const customIcons = {
   'mdi-checkbox-blank-outline': checkboxUnchecked,
@@ -56,12 +57,13 @@ export const iconify = {
         return h(iconComponent)
     }
     
+    const icon = typeof props.icon === 'string' ? (duotoneMap[props.icon] ?? props.icon) : props.icon
+
     return h(props.tag, {
       ...props,
 
       // As we are using class based icons
-      class: [props.icon],
-
+      class: [icon],
       // Remove used props from DOM rendering
       tag: undefined,
       icon: undefined,

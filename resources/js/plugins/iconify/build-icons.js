@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 // Installation: npm install --save-dev @iconify/tools @iconify/utils @iconify/json @iconify/iconify
 import { cleanupSVG, importDirectory, isEmptyColor, parseColors, runSVGO } from '@iconify/tools';
 import { getIcons, getIconsCSS, stringToIcon } from '@iconify/utils';
+import { duotoneIcons } from '../vuetify/duotone.js'
 const sources = {
     svg: [
     // {
@@ -54,6 +55,10 @@ const sources = {
             icons: [
                 'circle',
             ],
+        },
+        {
+            filename: require.resolve('@iconify-json/ph/icons.json'),
+            icons: duotoneIcons.map(icon => icon.slice(3)),
         },
         // Custom file with only few icons
         // {

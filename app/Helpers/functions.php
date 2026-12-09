@@ -375,7 +375,7 @@ function get_current_git_commit( $branch='main' ) {
   }
 }
 function getLastCommit(){
-    $url = 'https://api.github.com/repos/eraporsmk/erapor8';
+    $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk';
     try {
         $response = Http::withOptions([
             'verify' => false,
@@ -388,7 +388,7 @@ function getLastCommit(){
     return $pushed_at;
 }
 function getCurrentHead(){
-    $url = 'https://api.github.com/repos/eraporsmk/erapor8/commits/'.get_current_git_commit();
+    $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk/commits/'.get_current_git_commit();
     try {
         $response = Http::withOptions([
             'verify' => false,
@@ -539,7 +539,7 @@ function simpan_ptk($data){
         $data = array_to_object($data);
         proses_wilayah($data->wilayah, TRUE);
         $random = Str::random(6);
-        $data->email = ($data->email) ? $data->email : strtolower($random).'@erapor-smk.net';
+        $data->email = ($data->email) ? $data->email : strtolower($random).'@yepelepe.web.id';
         $data->email = strtolower($data->email);
         $data->nuptk = ($data->nuptk) ? $data->nuptk : mt_rand();
         $jenis_ptk_id = 0;

@@ -669,7 +669,7 @@ class SettingController extends Controller
     private function check_email($user, $field){
         $loggedUser = auth()->user();
         $random = Str::random(8);
-		$user->email = ($user->email != $loggedUser->email) ? $user->email : strtolower($random).'@erapor-smk.net';
+		$user->email = ($user->email != $loggedUser->email) ? $user->email : strtolower($random).'@yepelepe.web.id';
 		$user->email = strtolower($user->email);
         if($field == 'guru_id'){
             $find_user_email = User::where('email', $user->email)->where($field, '<>', $user->ptk_id)->first();
@@ -678,7 +678,7 @@ class SettingController extends Controller
 		}
         $find_user_email = User::where('email', $user->email)->first();
 		if($find_user_email){
-			$user->email = strtolower($random).'@erapor-smk.net';
+			$user->email = strtolower($random).'@yepelepe.web.id';
 		}
         return $user->email;
     }
@@ -706,7 +706,7 @@ class SettingController extends Controller
     }
     public function github(){
         try {
-            $url = 'https://api.github.com/repos/eraporsmk/erapor8/commits';
+            $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk/commits';
             $response = Http::withOptions([
                 'verify' => false,
             ])->withToken(config('app.github_token'))->get($url, [

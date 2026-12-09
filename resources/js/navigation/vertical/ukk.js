@@ -1,19 +1,19 @@
 export default [
   {
     title: 'Nilai UKK',
-    icon: { icon: 'tabler-password-user' },
+    icon: { icon: 'ph-password-duotone' },
     children: [
       {
         title: 'Perencanaan',
         to: 'ukk-perencanaan',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'ph-hand-pointing-duotone' },
         action: 'read',
         subject: 'Kaprog',
       },
       {
         title: 'Penilaian',
         to: 'ukk-penilaian',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'ph-hand-pointing-duotone' },
         action: 'read',
         subject: 'Internal',
       },

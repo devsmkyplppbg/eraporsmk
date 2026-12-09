@@ -687,8 +687,8 @@ class Dapodik extends Command
         if($data){
             $this->proses_wilayah($data->wilayah, TRUE);
             $random = Str::random(6);
-            $data->email = ($data->email) ? $data->email : strtolower($random).'@erapor-smk.net';
-            $data->email = ($data->email != $user->email) ? $data->email : strtolower($random).'@erapor-smk.net';
+            $data->email = ($data->email) ? $data->email : strtolower($random).'@yepelepe.web.id';
+            $data->email = ($data->email != $user->email) ? $data->email : strtolower($random).'@yepelepe.web.id';
             $data->email = strtolower($data->email);
             $data->nuptk = ($data->nuptk) ? $data->nuptk : mt_rand();
             $jenis_ptk_id = 0;

@@ -254,7 +254,7 @@
     <ol>
         <li><b class="text-success">[Pembaharuan]</b> Aktifasi pengiriman data e-Rapor ke server Direktorat SMK</li>
         <li><b class="text-error">[Perbaikan]</b> Beberapa laporan bug. Selengkapnya bisa dilihat di <a
-                href="https://github.com/eraporsmk/erapor6/commits/main" target="_blank">disini</a></li>
+                href="https://github.com/devsmkyplppbg/eraporsmk/commits/main" target="_blank">disini</a></li>
     </ol>
     <legend>
         <h3>Versi 6.0.1</h3>

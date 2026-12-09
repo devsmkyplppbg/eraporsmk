@@ -70,6 +70,13 @@ const confirmDialog = async (val) => {
     },
   })
 }
+
+const iconMap = {
+  'user-graduate': 'ph-graduation-cap-duotone',
+  children: 'ph-users-three-duotone',
+  'list-check': 'ph-list-checks-duotone',
+  'spell-check': 'ph-checks-duotone',
+}
 const confirmClose = () => {
   isNotifVisible.value = false
   setTimeout(() => {
@@ -86,7 +93,7 @@ const confirmClose = () => {
   <VRow>
     <VCol cols="12">
       <VRow class="match-height">
-        <VCol v-for="index in 6" :key="index" cols="6" sm="2" v-if="loadingBody">
+        <VCol v-for="index in 6" :key="index" cols="6" sm="4" md="2" v-if="loadingBody">
           <div>
             <VCard class="text-center">
               <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
@@ -94,7 +101,7 @@ const confirmClose = () => {
           </div>
         </VCol>
         <template v-else>
-          <VCol v-for="(data, index) in rekap" :key="index" cols="6" sm="2">
+          <VCol v-for="(data, index) in rekap" :key="index" cols="6" sm="4" md="2">
             <div>
               <VCard class="logistics-card-statistics cursor-pointer"
                 :style="data.isHover ? `border-block-end-color: rgb(var(--v-theme-${data.color}))` : `border-block-end-color: rgba(var(--v-theme-${data.variant}),0.38)`"
@@ -102,7 +109,7 @@ const confirmClose = () => {
                 <VCardText>
                   <div class="d-flex align-center gap-x-4 mb-1">
                     <VAvatar variant="tonal" :color="data.variant" rounded>
-                      <font-awesome-icon :icon="['fas', data.icon]" size="lg" />
+                      <VIcon :icon="iconMap[data.icon] || 'ph-list-duotone'" size="22" />
                     </VAvatar>
                     <h4 class="text-h4">
                       {{ data.jml }}
@@ -120,15 +127,15 @@ const confirmClose = () => {
     </VCol>
     <VCol cols="12">
       <VRow>
-        <VCol cols="7" md="7" sm="12">
+        <VCol cols="12" sm="7">
           <VCard title="Data Sekolah" v-if="loadingBody">
             <VCardText class="text-center">
               <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
             </VCardText>
           </VCard>
-          <VCard title="Data Sekolah" class="mb-10" v-else>
+          <VCard title="Data Sekolah" class="mb-6" v-else>
             <VDivider />
-            <VTable class="text-no-wrap">
+            <VTable class="text-body-2">
               <tbody>
                 <tr>
                   <td>Nama Sekolah</td>
@@ -178,7 +185,7 @@ const confirmClose = () => {
             </VTable>
           </VCard>
         </VCol>
-        <VCol cols="5" md="5" sm="12">
+        <VCol cols="12" sm="5">
           <VCard title="Informasi Aplikasi" v-if="loadingBody">
             <VCardText class="text-center">
               <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
@@ -186,7 +193,7 @@ const confirmClose = () => {
           </VCard>
           <VCard title="Informasi Aplikasi" class="pb-2" v-else>
             <VDivider />
-            <VTable class="text-no-wrap">
+            <VTable class="text-body-2">
               <tbody>
                 <tr>
                   <td>Nama Aplikasi</td>

@@ -2,7 +2,7 @@ export default [
   {
     title: 'Beranda',
     to: { name: 'root' },
-    icon: 'house',
+    icon: { icon: 'ph-house-duotone' },
     action: 'read',
     subject: 'Web',
   },

@@ -1,19 +1,19 @@
 export default [
   {
     title: 'Nilai Projek',
-    icon: { icon: 'tabler-file-check' },
+    icon: { icon: 'ph-file-duotone' },
     children: [
       {
         title: 'Perencanaan',
         to: 'projek-perencanaan',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'ph-hand-pointing-duotone' },
         action: 'read',
         subject: 'Projek',
       },
       {
         title: 'Penilaian',
         to: 'projek-penilaian',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'ph-hand-pointing-duotone' },
         action: 'read',
         subject: 'Projek',
       },

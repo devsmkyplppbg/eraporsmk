@@ -4,6 +4,7 @@ import {
   useFileDialog,
   useObjectUrl,
 } from '@vueuse/core'
+import { toast } from 'vue3-toastify'
 
 const dropZoneRef = ref()
 const fileData = ref([])
@@ -12,8 +13,7 @@ function onDrop(DroppedFiles) {
   DroppedFiles?.forEach(file => {
     if (file.type.slice(0, 6) !== 'image/') {
 
-      // eslint-disable-next-line no-alert
-      alert('Only image files are allowed')
+      toast.error('Hanya file gambar yang diizinkan.', { position: toast.POSITION.TOP_RIGHT })
       
       return
     }
