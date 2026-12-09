@@ -220,11 +220,11 @@ const deleteUser = async id => {
         
         <!-- Actions -->
         <template #item.actions="{ item }">
-          <IconBtn @click="deleteUser(item.id)">
+          <IconBtn aria-label="Hapus pengguna" @click="deleteUser(item.id)">
             <VIcon icon="tabler-trash" />
           </IconBtn>
 
-          <IconBtn>
+          <IconBtn aria-label="Lihat pengguna">
             <VIcon icon="tabler-eye" />
           </IconBtn>
 
@@ -232,6 +232,7 @@ const deleteUser = async id => {
             icon
             variant="text"
             color="medium-emphasis"
+            aria-label="Menu aksi"
           >
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">

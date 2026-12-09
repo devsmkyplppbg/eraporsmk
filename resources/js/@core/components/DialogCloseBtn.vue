@@ -15,6 +15,7 @@ const props = defineProps({
 
 <template>
   <IconBtn
+    aria-label="Tutup dialog"
     variant="elevated"
     size="30"
     :ripple="false"

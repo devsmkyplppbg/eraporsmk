@@ -232,7 +232,7 @@ const savePembelajaran = async () => {
                 {{ item.kurikulum?.nama_kurikulum }}
             </template>
             <template #item.aksi="{ item }">
-                <VBtn icon variant="text" color="medium-emphasis">
+                <VBtn icon variant="text" color="medium-emphasis" aria-label="Menu aksi">
                     <VIcon icon="tabler-dots-vertical" />
                     <VMenu activator="parent">
                         <VList>

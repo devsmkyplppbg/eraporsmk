@@ -50,7 +50,7 @@ const toggleReadUnread = (isSeen, Id) => {
 </script>
 
 <template>
-  <IconBtn id="notification-btn">
+  <IconBtn id="notification-btn" aria-label="Notifikasi">
     <VBadge
       v-bind="props.badgeProps"
       :model-value="props.notifications.some(n => !n.isSeen)"

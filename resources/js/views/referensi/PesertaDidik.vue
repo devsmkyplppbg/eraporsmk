@@ -328,7 +328,7 @@ const cekPass = (pass, defaultPassword) => {
             </template>
             <template #item.detil="{ item }">
                 <VBtn :loading="loadings[item.peserta_didik_id]" :disabled="loadings[item.peserta_didik_id]"
-                    color="warning" icon="tabler-eye" @click="detilUser(item.peserta_didik_id)" />
+                    color="warning" icon="tabler-eye" aria-label="Lihat detail peserta didik" @click="detilUser(item.peserta_didik_id)" />
             </template>
             <!-- pagination -->
             <template #bottom>

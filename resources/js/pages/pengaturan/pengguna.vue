@@ -363,7 +363,7 @@ const confirmClose = async () => {
         <!-- Actions -->
         <template #item.actions="{ item }">
           <VBtn :loading="loadings[item.user_id]" :disabled="loadings[item.user_id]" color="warning" icon="tabler-eye"
-            @click="detilUser(item.user_id)" />
+            aria-label="Lihat detail pengguna" @click="detilUser(item.user_id)" />
         </template>
 
         <!-- pagination -->

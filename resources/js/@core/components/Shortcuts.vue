@@ -19,7 +19,7 @@ const setupLayouts = (layout) => {
 </script>
 
 <template>
-  <IconBtn>
+  <IconBtn aria-label="Pintasan">
     <VIcon :icon="props.togglerIcon" />
 
     <VMenu activator="parent" offset="12px" location="bottom end">
