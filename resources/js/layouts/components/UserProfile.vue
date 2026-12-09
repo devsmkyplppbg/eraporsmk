@@ -51,7 +51,7 @@ const userProfileList = [
 <template>
   <VBadge v-if="userData" dot bordered location="bottom right" offset-x="1" offset-y="2" color="success">
     <VAvatar class="cursor-pointer" color="primary" variant="tonal">
-      <VImg :src="profilePhotoPath" />
+      <VImg :src="profilePhotoPath" alt="Foto profil" />
 
       <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
@@ -61,7 +61,7 @@ const userProfileList = [
               <VListItemAction>
                 <VBadge dot location="bottom right" offset-x="3" offset-y="3" color="success" bordered>
                   <VAvatar color="primary" variant="tonal">
-                    <VImg :src="profilePhotoPath" />
+                    <VImg :src="profilePhotoPath" alt="Foto profil" />
                   </VAvatar>
                 </VBadge>
               </VListItemAction>

@@ -295,7 +295,7 @@ const cekPass = (pass, defaultPassword) => {
                 <div class="d-flex align-center gap-x-4">
                     <VAvatar size="34" :variant="!item.photo ? 'tonal' : undefined"
                         :color="!item.photo ? 'success' : undefined">
-                        <VImg :src="item.photo" />
+                        <VImg :src="item.photo" alt="Foto peserta didik" />
                     </VAvatar>
                     <div class="d-flex flex-column">
                         <h6 class="text-base">{{ item.nama }}</h6>
@@ -348,7 +348,7 @@ const cekPass = (pass, defaultPassword) => {
                         <VRow>
                             <VCol cols="12" class="text-center">
                                 <VAvatar rounded :size="150" color="primary" variant="tonal">
-                                    <VImg :src="detilData?.photo" />
+                                    <VImg :src="detilData?.photo" alt="Foto peserta didik" />
                                 </VAvatar>
                             </VCol>
                         </VRow>

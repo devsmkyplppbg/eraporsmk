@@ -337,7 +337,7 @@ const confirmClose = async () => {
           <div class="d-flex align-center gap-x-4">
             <VAvatar size="34" :variant="!item.profile_photo_path ? 'tonal' : undefined"
               :color="!item.profile_photo_path ? 'success' : undefined">
-              <VImg :src="item.profile_photo_path" />
+              <VImg :src="item.profile_photo_path" alt="Foto pengguna" />
             </VAvatar>
             <div class="d-flex flex-column">
               <h6 class="text-base">{{ item.name }}</h6>

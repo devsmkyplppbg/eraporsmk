@@ -109,7 +109,7 @@ const onSubmit = () => {
 <template>
   <RouterLink to="/">
     <div class="auth-logo d-flex align-center gap-x-3">
-      <img :src="themeConfig.app.logo" height="24" />
+      <img :src="themeConfig.app.logo" alt="e-Rapor SMK" height="24" />
       <h1 class="auth-title">
         {{ themeConfig.app.title }}
       </h1>
@@ -124,7 +124,7 @@ const onSubmit = () => {
     <VCol md="8" class="d-none d-md-flex">
       <div class="position-relative bg-background w-100 me-0">
         <div class="d-flex align-center justify-center w-100 h-100" style="padding-inline: 100px;">
-          <VImg max-width="500" :src="imageVariant" class="auth-illustration mt-16 mb-2" />
+          <VImg max-width="500" :src="imageVariant" class="auth-illustration mt-16 mb-2" alt="" />
         </div>
 
         <img class="auth-footer-mask" :src="authThemeMask" alt="auth-footer-mask" height="280" width="100">
@@ -136,7 +136,7 @@ const onSubmit = () => {
       <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4">
         <VCardText class="text-center">
           <h1 class="text-h2 mb-1">
-            <img :src="themeConfig.app.logo" height="28" /> {{ themeConfig.app.title }}
+            <img :src="themeConfig.app.logo" alt="e-Rapor SMK" height="28" /> {{ themeConfig.app.title }}
           </h1>
           <p>Versi {{ themeConfig.app.version }}</p>
           <p class="mb-0">Silahkan register untuk dapat mengakses Aplikasi</p>

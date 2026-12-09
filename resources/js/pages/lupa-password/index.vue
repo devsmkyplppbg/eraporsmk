@@ -90,7 +90,7 @@ const notify = () => {
                     <VCardTitle>
                         <RouterLink to="/">
                             <div class="app-logo">
-                                <img :src="themeConfig.app.logo" height="28" />
+                                <img :src="themeConfig.app.logo" alt="e-Rapor SMK" height="28" />
                                 <h1 class="app-logo-title">
                                     {{ themeConfig.app.title }}
                                 </h1>

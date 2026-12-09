@@ -215,7 +215,7 @@ const savePembelajaran = async () => {
                 <div class="d-flex align-center gap-x-4">
                     <VAvatar size="34" :variant="!item.wali_kelas.photo ? 'tonal' : undefined"
                         :color="!item.wali_kelas.photo ? 'success' : undefined">
-                        <VImg :src="item.wali_kelas.photo" />
+                        <VImg :src="item.wali_kelas.photo" alt="Foto wali kelas" />
                     </VAvatar>
                     <div class="d-flex flex-column">
                         <h6 class="text-base">{{ item.wali_kelas.nama_lengkap }}</h6>
