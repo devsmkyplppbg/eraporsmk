@@ -156,21 +156,33 @@ onMounted(async () => {
                                     disabled />
                             </VCol>
                             <VCol cols="12">
-                                <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
-                                    placeholder="············" :type="isPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="password"
-                                    :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                                    @click:append-inner="isPasswordVisible = !isPasswordVisible"
-                                    :rules="[requiredValidator]" />
+                            <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
+                                placeholder="············" :type="isPasswordVisible ? 'text' : 'password'"
+                                autocomplete="new-password"
+                                :rules="[requiredValidator]">
+                                <template #append-inner>
+                                    <VBtn icon variant="text" size="small"
+                                        :aria-label="isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'"
+                                        @click="isPasswordVisible = !isPasswordVisible">
+                                        <VIcon :icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
+                                    </VBtn>
+                                </template>
+                            </AppTextField>
                             </VCol>
                             <VCol cols="12">
                                 <AppTextField v-model="form.password_confirmation"
-                                    :error-messages="errors.password_confirmation" label="Konfirmasi Password"
-                                    placeholder="············" :type="isConfirmPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="password"
-                                    :append-inner-icon="isConfirmPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                                    @click:append-inner="isConfirmPasswordVisible = !isConfirmPasswordVisible"
-                                    :rules="[requiredValidator, confirmedValidator(form.password_confirmation, form.password)]" />
+                                :error-messages="errors.password_confirmation" label="Konfirmasi Password"
+                                placeholder="············" :type="isConfirmPasswordVisible ? 'text' : 'password'"
+                                autocomplete="new-password"
+                                :rules="[requiredValidator, confirmedValidator(form.password_confirmation, form.password)]">
+                                <template #append-inner>
+                                    <VBtn icon variant="text" size="small"
+                                        :aria-label="isConfirmPasswordVisible ? 'Sembunyikan konfirmasi password' : 'Tampilkan konfirmasi password'"
+                                        @click="isConfirmPasswordVisible = !isConfirmPasswordVisible">
+                                        <VIcon :icon="isConfirmPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
+                                    </VBtn>
+                                </template>
+                            </AppTextField>
                             </VCol>
                             <!-- reset password -->
                             <VCol cols="12">
