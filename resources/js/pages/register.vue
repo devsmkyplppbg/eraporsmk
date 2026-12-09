@@ -159,17 +159,11 @@ const onSubmit = () => {
 
               <!-- password >
               <VCol cols="12">
-                  <AppTextField v-model="form.password" :rules="[requiredValidator]" label="Password"
-                    placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="new-password"
-                    :rules="[requiredValidator]">
-                    <template #append-inner>
-                      <VBtn icon variant="text" size="small"
-                        :aria-label="isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'"
-                        @click="isPasswordVisible = !isPasswordVisible">
-                        <VIcon :icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
-                      </VBtn>
-                    </template>
-                  </AppTextField>
+                <AppTextField v-model="form.password" :rules="[requiredValidator]" label="Password"
+                  placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="password"
+                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
+                  @click:append-inner="isPasswordVisible = !isPasswordVisible" :error-messages="failed.password"
+                  required />
 
 
                 <VBtn block type="submit" class="mt-6" :loading="loadingButton" :disabled="loadingButton">

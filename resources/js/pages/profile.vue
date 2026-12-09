@@ -22,8 +22,6 @@ const form = ref({
   password_confirmation: null,
   photo: null,
 })
-const showPassword = ref(false)
-const showPasswordConfirmation = ref(false)
 onMounted(async () => {
   await fetchData();
 });
@@ -149,38 +147,23 @@ const submitForm = async () => {
                           <label class="v-label text-body-2 text-high-emphasis" for="password">Kata Sandi Baru</label>
                         </VCol>
                         <VCol cols="12" md="9">
-                          <AppTextField id="password" :type="showPassword ? 'text' : 'password'" v-model="form.password"
+                          <AppTextField id="password" type="password" v-model="form.password"
                             placeholder="Kosongkan jika tidak ingin mengganti kata sandi" persistent-placeholder
-                            :error-messages="errors.password">
-                            <template #append-inner>
-                              <VBtn icon variant="text" size="small"
-                                :aria-label="showPassword ? 'Sembunyikan kata sandi baru' : 'Tampilkan kata sandi baru'"
-                                @click="showPassword = !showPassword">
-                                <VIcon :icon="showPassword ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
-                              </VBtn>
-                            </template>
-                          </AppTextField>
+                            :error-messages="errors.password" />
                         </VCol>
                       </VRow>
                     </VCol>
                     <VCol cols="12">
                       <VRow no-gutters>
                         <VCol cols="12" md="3" class="d-flex align-items-center">
-                          <label class="v-label text-body-2 text-high-emphasis" for="password_confirmation">Konfirmasi Kata Sandi</label>
+                          <label class="v-label text-body-2 text-high-emphasis" for="password_confirmation">Konfirmasi
+                            Kata
+                            Sandi</label>
                         </VCol>
                         <VCol cols="12" md="9">
-                          <AppTextField id="password_confirmation"
-                            :type="showPasswordConfirmation ? 'text' : 'password'" v-model="form.password_confirmation"
+                          <AppTextField id="password_confirmation" type="password" v-model="form.password_confirmation"
                             placeholder="Kosongkan jika tidak ingin mengganti kata sandi" persistent-placeholder
-                            :error-messages="errors.password_confirmation">
-                            <template #append-inner>
-                              <VBtn icon variant="text" size="small"
-                                :aria-label="showPasswordConfirmation ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'"
-                                @click="showPasswordConfirmation = !showPasswordConfirmation">
-                                <VIcon :icon="showPasswordConfirmation ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
-                              </VBtn>
-                            </template>
-                          </AppTextField>
+                            :error-messages="errors.password_confirmation" />
                         </VCol>
                       </VRow>
                     </VCol>

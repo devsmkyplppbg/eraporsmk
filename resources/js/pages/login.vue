@@ -1,5 +1,4 @@
 <script setup>
-import authIllustration from "@images/pages/bg_login.png";
 import { themeConfig } from "@themeConfig";
 import { toast } from 'vue3-toastify';
 import 'vue3-toastify/dist/index.css';
@@ -15,6 +14,7 @@ const form = ref({
   email: "",
   password: "",
   semester_id: "",
+  remember: false,
 });
 const route = useRoute();
 const router = useRouter();
@@ -41,7 +41,6 @@ const notify = () => {
 const loadingButton = ref(false)
 const login = async () => {
   loadingButton.value = true
-  let authFailed = false
   try {
     const res = await $api("/auth/login", {
       method: "POST",
@@ -51,10 +50,8 @@ const login = async () => {
         semester_id: form.value.semester_id,
       },
       onResponseError({ response }) {
-        authFailed = true;
         errors.value = response._data.errors || {};
-        const message = errors.value.password?.[0] || errors.value.email?.[0] || errors.value.username?.[0] || 'Email atau password salah.';
-        toast.error(message, { position: toast.POSITION.TOP_RIGHT });
+        toast.error(response._data.message || 'Email atau password salah.', { position: toast.POSITION.TOP_RIGHT });
         loadingButton.value = false
       },
     });
@@ -77,9 +74,7 @@ const login = async () => {
       });
     });
   } catch (err) {
-    if (!authFailed) {
-      toast.error('Tidak dapat terhubung ke server. Coba lagi.', { position: toast.POSITION.TOP_RIGHT });
-    }
+    toast.error('Tidak dapat terhubung ke server. Coba lagi.', { position: toast.POSITION.TOP_RIGHT });
     loadingButton.value = false;
   }
 };
@@ -118,9 +113,9 @@ const onSubmit = () => {
   });
 };
 const allowRegister = ref(false)
+const sekolah = ref(0)
 const data_semester = ref([])
 const bgLogin = ref()
-const loginIllustration = computed(() => bgLogin.value || authIllustration)
 onMounted(async () => {
   await fetchData();
   if (route.query.sso) {
@@ -148,61 +143,62 @@ const fetchData = async () => {
 
 <template>
   <main class="auth-shell">
-    <section class="auth-showcase">
-      <div class="auth-brand">
-        <img class="auth-brand-logo" :src="themeConfig.app.logo" alt="e-Rapor SMK" />
-        <div>
-          <p class="auth-brand-name">{{ themeConfig.app.title }}</p>
-          <p class="auth-brand-sub">SMK YPLP Perwira Purbalingga · Versi {{ themeConfig.app.version }}</p>
+    <div class="auth-orb auth-orb-one" aria-hidden="true"></div>
+    <div class="auth-orb auth-orb-two" aria-hidden="true"></div>
+
+    <VCard flat class="auth-panel">
+      <VCardText class="text-center pb-2">
+        <div class="brand-line">
+          <div class="brand-mark">
+            <img :src="themeConfig.app.logo" alt="e-Rapor SMK" />
+          </div>
+          <h1 class="brand-title">{{ themeConfig.app.title }}</h1>
+          <span class="brand-version">Versi {{ themeConfig.app.version }}</span>
         </div>
-      </div>
+      </VCardText>
 
-      <div class="auth-showcase-media">
-        <img class="auth-illustration" :src="loginIllustration" alt="" />
-      </div>
-    </section>
-
-    <section class="auth-panel">
-      <div class="auth-form-inner">
-        <header class="auth-heading">
-          <h1>Masuk ke akun</h1>
+      <VCardText class="pt-4">
+        <div class="auth-heading">
+          <h2>Masuk ke akun Anda</h2>
           <p>Gunakan akun e-Rapor atau SSO sekolah.</p>
-        </header>
+        </div>
+
 
         <VForm ref="refVForm" @submit.prevent="onSubmit">
-          <AppTextField id="login-email" v-model="form.email" :error-messages="errors.email || errors.username"
-            autofocus autocomplete="username" density="comfortable" label="Email / NUPTK / NISN"
-            placeholder="nama@sekolah.sch.id" :rules="[requiredValidator]" class="mb-4" />
+          <AppTextField v-model="form.email" :error-messages="errors.email || errors.username" autofocus
+            autocomplete="username" density="comfortable" label="Email / NUPTK / NISN"
+            placeholder="nama@sekolah.sch.id" :rules="[requiredValidator]" class="mb-3" />
 
-          <AppTextField id="login-password" v-model="form.password" :error-messages="errors.password" label="Password"
-            placeholder="Masukkan password" density="comfortable" :type="isPasswordVisible ? 'text' : 'password'"
-            autocomplete="current-password" :rules="[requiredValidator]" class="mb-4">
+          <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
+            placeholder="Masukkan password" density="comfortable"
+            :type="isPasswordVisible ? 'text' : 'password'" autocomplete="current-password"
+            :rules="[requiredValidator]" class="mb-3">
             <template #append-inner>
-              <VBtn icon variant="text" size="small" :aria-label="isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'"
+              <VBtn icon variant="text" size="small"
+                :aria-label="isPasswordVisible ? 'Sembunyikan password' : 'Tampilkan password'"
                 @click="isPasswordVisible = !isPasswordVisible">
                 <VIcon :icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" size="20" />
               </VBtn>
             </template>
           </AppTextField>
 
-          <AppSelect id="login-semester" :items="data_semester" item-title="nama" item-value="semester_id"
-            label="Tahun Pelajaran" aria-label="Tahun Pelajaran" density="comfortable" v-model="form.semester_id"
-            placeholder="Pilih tahun pelajaran" class="mb-3" />
+          <AppSelect :items="data_semester" item-title="nama" item-value="semester_id" label="Tahun Pelajaran"
+            density="comfortable" v-model="form.semester_id" placeholder="Pilih tahun pelajaran" class="mb-1" />
 
           <div class="login-options">
-            <RouterLink class="auth-link" :to="{ name: 'lupa-password' }">
+            <VCheckbox v-model="form.remember" label="Ingat saya" density="compact" hide-details />
+            <RouterLink class="text-primary text-body-2" :to="{ name: 'lupa-password' }">
               Lupa password?
             </RouterLink>
           </div>
 
-          <VBtn block type="submit" size="large" color="accent" class="auth-submit" :loading="loadingButton"
-            :disabled="loadingButton">
+          <VBtn block type="submit" size="large" :loading="loadingButton" :disabled="loadingButton">
             Masuk
           </VBtn>
 
           <div class="auth-divider"><span>atau</span></div>
 
-          <VBtn block type="button" variant="outlined" size="large" color="accent" class="sso-btn" :disabled="loadingButton"
+          <VBtn block type="button" variant="outlined" size="large" class="sso-btn" :disabled="loadingButton"
             @click.prevent="ssoLogin">
             <VIcon icon="ph-lock-key-duotone" class="me-2" size="20" />
             Masuk dengan SSO
@@ -210,13 +206,13 @@ const fetchData = async () => {
 
           <div v-if="allowRegister" class="auth-register">
             Belum punya akun?
-            <RouterLink class="auth-link ms-1" :to="{ name: 'register' }">Daftar di sini</RouterLink>
+            <RouterLink class="text-primary ms-1" :to="{ name: 'register' }">Daftar di sini</RouterLink>
           </div>
-
-          <p class="auth-help">Kendala masuk? Hubungi operator sekolah.</p>
         </VForm>
-      </div>
-    </section>
+      </VCardText>
+    </VCard>
+
+    <p class="auth-copyright">SMK YPLP Perwira Purbalingga</p>
   </main>
 </template>
 
