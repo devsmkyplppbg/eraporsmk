@@ -1,39 +1,39 @@
 export default [
   {
     title: 'Referensi',
-    icon: 'list',
+    icon: { icon: 'tabler-list' },
     children: [
       {
         title: 'Referensi GTK',
-        icon: 'graduation-cap',
+        icon: { icon: 'tabler-school' },
         action: 'read',
         subject: 'Ref_Guru',
         children: [
           {
             title: 'Guru',
             to: 'referensi-gtk-guru',
-            icon: 'graduation-cap',
+            icon: { icon: 'tabler-school' },
             action: 'read',
             subject: 'Ref_Guru',
           },
           {
             title: 'Tendik',
             to: 'referensi-gtk-tendik',
-            icon: 'graduation-cap',
+            icon: { icon: 'tabler-school' },
             action: 'read',
             subject: 'Ref_Guru',
           },
           {
             title: 'Instruktur',
             to: 'referensi-gtk-instruktur',
-            icon: 'graduation-cap',
+            icon: { icon: 'tabler-school' },
             action: 'read',
             subject: 'Ref_Guru',
           },
           {
             title: 'Asesor',
             to: 'referensi-gtk-asesor',
-            icon: 'graduation-cap',
+            icon: { icon: 'tabler-school' },
             action: 'read',
             subject: 'Ref_Guru',
           },
@@ -41,21 +41,21 @@ export default [
       },
       {
         title: 'Rombongan Belajar',
-        icon: 'building',
+        icon: { icon: 'tabler-building' },
         action: 'read',
         subject: 'Ref_Rombel',
         children: [
           {
             title: 'Reguler',
             to: 'referensi-rombongan-belajar-reguler',
-            icon: 'building',
+            icon: { icon: 'tabler-building' },
             action: 'read',
             subject: 'Ref_Rombel',
           },
           {
             title: 'Matpel Pilihan',
             to: 'referensi-rombongan-belajar-matpel-pilihan',
-            icon: 'building',
+            icon: { icon: 'tabler-building' },
             action: 'read',
             subject: 'Ref_Rombel',
           },
@@ -63,19 +63,19 @@ export default [
       },
       {
         title: 'Peserta Didik',
-        icon: 'children',
+        icon: { icon: 'tabler-users' },
         children: [
           {
             title: 'PD Aktif',
             to: 'referensi-peserta-didik-aktif',
-            icon: 'children',
+            icon: { icon: 'tabler-users' },
             action: 'read',
             subject: 'Ref_Siswa',
           },
           {
             title: 'PD Keluar',
             to: 'referensi-peserta-didik-keluar',
-            icon: 'children',
+            icon: { icon: 'tabler-users' },
             action: 'read',
             subject: 'Ref_Siswa_Keluar',
             color: 'error',
@@ -83,7 +83,7 @@ export default [
           {
             title: 'Password PD',
             to: 'referensi-peserta-didik-password',
-            icon: 'hands-holding-child',
+            icon: { icon: 'tabler-heart-handshake' },
             action: 'read',
             subject: 'Password_pd',
             color: 'error',
@@ -93,21 +93,21 @@ export default [
       {
         title: 'Mata Pelajaran',
         to: 'referensi-mata-pelajaran',
-        icon: 'list-check',
+        icon: { icon: 'tabler-list-check' },
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'Ekstrakurikuler',
         to: 'referensi-ekstrakurikuler',
-        icon: 'person-running',
+        icon: { icon: 'tabler-run' },
         action: 'read',
         subject: 'Administrator',
       },
       {
         title: 'DUDI',
         to: 'referensi-dudi',
-        icon: 'briefcase',
+        icon: { icon: 'tabler-briefcase' },
         action: 'read',
         subject: 'Administrator',
       },

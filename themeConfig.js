@@ -50,7 +50,7 @@ export const { themeConfig, layoutConfig } = defineThemeConfig({
   verticalNav: {
     isVerticalNavCollapsed: false,
     defaultNavItemIconProps: { icon: 'tabler-circle' },
-    defaultNavItemAwesomeIconProps: 'hand-point-right',
+    defaultNavItemAwesomeIconProps: '',
     isVerticalNavSemiDark: false,
   },
   horizontalNav: {

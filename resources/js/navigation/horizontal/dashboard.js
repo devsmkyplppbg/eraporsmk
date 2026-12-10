@@ -2,7 +2,7 @@ export default [
   {
     title: 'Beranda',
     to: { name: 'root' },
-    icon: 'house',
+    icon: { icon: 'tabler-home' },
     action: 'read',
     subject: 'Web',
   },

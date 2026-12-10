@@ -1,27 +1,27 @@
 export default [
   {
-    icon: 'user',
+    icon: { icon: 'tabler-user' },
     to: 'profile',
     title: 'Profil Pengguna',
     subject: 'Web',
     action: 'read',
   },
   {
-    icon: 'download',
+    icon: { icon: 'tabler-download' },
     to: 'unduhan',
     title: 'Pusat Unduhan',
     subject: 'Web',
     action: 'read',
   },
   {
-    icon: 'laptop-code',
+    icon: { icon: 'tabler-device-laptop' },
     to: 'changelog',
     title: ' Daftar Perubahan',
     subject: 'Administrator',
     action: 'read',
   },
   {
-    icon: 'terminal',
+    icon: { icon: 'tabler-terminal' },
     to: 'check-update',
     title: 'Cek Pembaharuan',
     subject: 'Administrator',
