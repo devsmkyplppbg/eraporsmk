@@ -71,8 +71,7 @@ const dialogModelValueUpdate = val => {
             >
               Cancel
             </VBtn>
-            <VBtn prepend-icon="tabler-arrow-right"
-              type="submit"
+            <VBtn type="submit"
               @click="formSubmit"
             >
               continue

@@ -163,12 +163,10 @@ const confirmClose = async () => {
                 <td>{{ item.fileSize }} MB</td>
                 <td class="text-center">
                   <VBtn prepend-icon="tabler-download" size="small" color="success" :href="`/downloads/backup/${item.fileName}`" class="me-2">
-                    <VIcon start icon="tabler-download" />
                     Unduh
                   </VBtn>
                   <VBtn prepend-icon="tabler-trash" size="small" color="error" @click="hapusFile(item.fileName)" :loading="loadings[item.fileName]"
                     :disabled="loadings[item.fileName]">
-                    <VIcon start icon="tabler-trash" />
                     Hapus
                   </VBtn>
                 </td>

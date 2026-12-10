@@ -87,8 +87,7 @@ const resetAuthCode = () => {
               Cancel
             </VBtn>
 
-            <VBtn prepend-icon="tabler-arrow-right"
-              type="submit"
+            <VBtn type="submit"
               @click="formSubmit"
             >
               Continue

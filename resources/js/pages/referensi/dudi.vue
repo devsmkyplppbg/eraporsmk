@@ -169,7 +169,7 @@ const reFectDetil = async () => [
         <template #item.aksi="{ item }">
           <VBtn prepend-icon="tabler-eye" color="error" @click="detil(item.dudi_id)" size="x-small" :loading="loadingDetil[item.dudi_id]"
             :disabled="loadingDetil[item.dudi_id]">
-            <VIcon start icon="tabler-eye" />Detil
+            Detil
           </VBtn>
         </template>
         <!-- pagination -->
@@ -271,7 +271,7 @@ const reFectDetil = async () => [
                     <td class="text-center">{{ akt_pd.anggota_akt_pd_count }}</td>
                     <td class="text-center">
                       <VBtn prepend-icon="tabler-eye" color="error" @click="getAnggota(akt_pd.akt_pd_id)" size="x-small">
-                        <VIcon start icon="tabler-eye" />Detil
+                        Detil
                       </VBtn>
                     </td>
                   </tr>

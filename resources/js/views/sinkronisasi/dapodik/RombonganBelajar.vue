@@ -196,7 +196,7 @@ watch(props, async () => {
       <template #item.generate_matev="{ item }">
         <template v-if="item.pembelajaran_count">
           <VBtn prepend-icon="tabler-file-export" color="warning" size="small" @click="handleMatev(item.rombongan_belajar_id, item.nama)">
-            <VIcon start icon="tabler-bolt" />Generate
+            Generate
           </VBtn>
         </template>
         <template v-else>
@@ -211,7 +211,7 @@ watch(props, async () => {
       <template #item.nilai="{ item }">
         <template v-if="item.matev">
           <VBtn prepend-icon="tabler-send" color="primary" size="small" @click="handleKirim(item.rombongan_belajar_id, item.nama)">
-            <VIcon start icon="tabler-database" />Kirim Data
+            Kirim Data
           </VBtn>
         </template>
         <template v-else>

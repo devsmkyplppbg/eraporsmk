@@ -414,8 +414,7 @@ const onSubmit = () => {
             </VWindow>
 
             <div class="d-flex justify-space-between mt-6">
-              <VBtn prepend-icon="tabler-arrow-left"
-                variant="tonal"
+              <VBtn variant="tonal"
                 color="secondary"
                 :disabled="currentStep === 0"
                 @click="currentStep--"
@@ -436,8 +435,7 @@ const onSubmit = () => {
                 submit
               </VBtn>
 
-              <VBtn prepend-icon="tabler-arrow-right"
-                v-else
+              <VBtn v-else
                 @click="currentStep++"
               >
                 Next

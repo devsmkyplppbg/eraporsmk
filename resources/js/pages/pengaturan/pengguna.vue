@@ -33,7 +33,7 @@ const headers = [
     sortable: false,
   },
   {
-    title: 'password',
+    title: 'Password',
     key: 'password',
     sortable: false,
   },
@@ -466,7 +466,7 @@ const masukSebagai = async () => {
       </VDataTableServer>
       <!-- SECTION -->
     </VCard>
-    <VDialog v-model="isDialogVisible" width="800">
+    <VDialog v-model="isDialogVisible" width="800" scrollable>
       <DialogCloseBtn @click="isDialogVisible = !isDialogVisible" />
       <VCard style="position: relative;">
         <VCardItem class="pb-5">
@@ -585,7 +585,7 @@ const masukSebagai = async () => {
             :append-inner-icon="lihatPasswordPtk ? 'tabler-eye-off' : 'tabler-eye'"
             @click:append-inner="lihatPasswordPtk = !lihatPasswordPtk" @keyup.enter="simpanPasswordPtk" />
         </VCardText>
-        <VCardText class="d-flex justify-end gap-2">
+        <VCardText class="d-flex flex-wrap justify-end gap-2">
           <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false">
             Batal
           </VBtn>
@@ -610,7 +610,7 @@ const masukSebagai = async () => {
           <p>Silahkan Pilih Jenis Akun</p>
         </VCardText>
 
-        <VCardText class="d-flex align-center justify-center gap-2">
+        <VCardText class="d-flex flex-wrap align-center justify-center gap-2 px-0">
           <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk')" :loading="loading"
             :disabled="loading">
             Akun PTK

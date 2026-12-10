@@ -68,7 +68,7 @@ const hapus = async (pembelajaran_id) => {
         <VSpacer />
         <VToolbarItems>
           <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">
-            <VIcon icon="tabler-device-floppy" class="me-2"></VIcon> Simpan
+            Simpan
           </VBtn>
         </VToolbarItems>
       </VToolbar>
