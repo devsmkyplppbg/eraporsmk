@@ -124,7 +124,7 @@ const fetchData = async () => {
 
 <template>
   <a href="javascript:void(0)">
-    <div class="auth-logo d-flex align-center gap-x-3">
+    <div class="auth-logo d-none d-md-flex align-center gap-x-3">
       <img :src="themeConfig.app.logo" height="24" />
       <h1 class="auth-title">
         {{ themeConfig.app.title }}
