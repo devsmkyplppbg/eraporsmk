@@ -34,9 +34,17 @@ const fetchData = async () => {
       <VCardText class="text-center" v-if="loadingBody">
         <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
       </VCardText>
-      <VCardText v-else>
+      <VCardText v-else class="unduhan-content">
         <span v-html="data"></span>
       </VCardText>
     </VCard>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.unduhan-content :deep(svg) {
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+}
+</style>
