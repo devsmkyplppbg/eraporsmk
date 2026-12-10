@@ -14,7 +14,10 @@ const props = defineProps({
   },
 })
 const setupLayouts = (layout) => {
+  // ℹ️ The layout reads `appContentLayoutNav` on load; keep both refs in sync so the
+  // choice survives a reload.
   configStore.appContentLayoutNav = layout
+  configStore.contentLayoutNav = layout
 }
 </script>
 
