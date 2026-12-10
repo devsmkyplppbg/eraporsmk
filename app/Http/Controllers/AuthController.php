@@ -31,6 +31,7 @@ class AuthController extends Controller
             'allowRegister' => config('app.registration'),
             'sekolah' => Sekolah::count(),
             'bg_login' => get_setting('bg_login'),
+            'sso' => SsoController::publicConfig(),
         ];
         return response()->json($data);
     }

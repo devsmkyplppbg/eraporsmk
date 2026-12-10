@@ -111,6 +111,61 @@ class SettingController extends Controller
         }
         return response()->json($data);
     }
+    public function sso(){
+        // Rahasia tidak pernah dikirim balik; form cukup tahu apakah sudah tersimpan.
+        $sso = SsoController::settings();
+        $sso['has_secret'] = $sso['client_secret'] !== '';
+        $sso['client_secret'] = '';
+        return response()->json($sso);
+    }
+    public function sso_update(Request $request){
+        $request->validate(
+            [
+                'enabled' => 'boolean',
+                'issuer' => 'nullable|url',
+                'client_id' => 'nullable|string',
+                'client_secret' => 'nullable|string',
+                'scopes' => 'nullable|string',
+                'label' => 'nullable|string|max:100',
+            ],
+            [
+                'issuer.url' => 'Issuer URL harus berupa alamat http/https yang valid.',
+            ]
+        );
+        $sso = SsoController::settings();
+        $issuer = $request->has('issuer') ? rtrim((string) $request->issuer, '/') : $sso['issuer'];
+        $client_id = $request->has('client_id') ? (string) $request->client_id : $sso['client_id'];
+        $client_secret = $request->filled('client_secret') ? (string) $request->client_secret : $sso['client_secret'];
+        $enabled = $request->boolean('enabled');
+        if ($enabled && (!$issuer || !$client_id || !$client_secret)) {
+            return response()->json([
+                'errors' => [
+                    'issuer' => ['Issuer URL, Client ID, dan Client Secret wajib diisi sebelum SSO diaktifkan.'],
+                ],
+            ], 422);
+        }
+        $simpan = [
+            'sso_enabled' => $enabled ? '1' : '0',
+            'sso_issuer' => $issuer,
+            'sso_client_id' => $client_id,
+            'sso_scopes' => (string) ($request->scopes ?: $sso['scopes']),
+            'sso_label' => (string) ($request->label ?: 'Masuk dengan SSO'),
+        ];
+        if ($request->filled('client_secret')) {
+            $simpan['sso_client_secret'] = $request->client_secret;
+        }
+        foreach ($simpan as $key => $value) {
+            Setting::updateOrCreate(
+                ['key' => $key, 'sekolah_id' => NULL, 'semester_id' => NULL],
+                ['value' => $value]
+            );
+        }
+        return response()->json([
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => 'Pengaturan SSO berhasil disimpan',
+        ]);
+    }
     private function bytesToMB($bytes) {
         return number_format($bytes / (1024 * 1024), 2);
     }

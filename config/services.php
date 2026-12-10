@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'sso' => [
+        'issuer' => env('SSO_URL'),
+        'client_id' => env('SSO_CLIENT_ID'),
+        'client_secret' => env('SSO_CLIENT_SECRET'),
+        'redirect' => env('SSO_REDIRECT_URI'),
+        'scopes' => env('SSO_SCOPES', 'openid profile email'),
+    ],
+
 ];

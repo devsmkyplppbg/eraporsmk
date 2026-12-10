@@ -17,6 +17,7 @@ use App\Http\Controllers\WalasController;
 use App\Http\Controllers\PklController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\TranskripController;
+use App\Http\Controllers\SsoController;
 
 Route::group(['prefix' => 'auth'], function () {
     Route::get('semester', [AuthController::class, 'semester']);
@@ -25,6 +26,7 @@ Route::group(['prefix' => 'auth'], function () {
     Route::post('login', [AuthController::class, 'login']);
     Route::post('reset-password', [AuthController::class, 'reset_password']);
     Route::post('get-email', [AuthController::class, 'get_email']); 
+    Route::post('sso/exchange', [SsoController::class, 'exchange']);
     Route::group(['middleware' => 'auth:sanctum'], function() {
         Route::get('logout', [AuthController::class, 'logout']);
         Route::get('user', [AuthController::class, 'user']);
@@ -60,6 +62,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     });
     Route::group(['prefix' => 'setting'], function () {
         Route::get('/', [SettingController::class, 'index']);
+        Route::get('sso', [SettingController::class, 'sso']);
+        Route::post('sso', [SettingController::class, 'sso_update']);
         Route::post('/update', [SettingController::class, 'update']);
         Route::get('users', [SettingController::class, 'users']);
         Route::post('detil-user', [SettingController::class, 'detil_user']);

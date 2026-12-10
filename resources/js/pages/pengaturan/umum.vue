@@ -28,8 +28,20 @@ const form = ref({
   ttd_top: undefined,
   ttd_left: undefined,
 })
+const sso = ref({
+  enabled: false,
+  issuer: '',
+  client_id: '',
+  client_secret: '',
+  has_secret: false,
+  scopes: 'openid profile email',
+  label: 'Masuk dengan SSO',
+  redirect_uri: '',
+})
+const savingSso = ref(false)
 onMounted(async () => {
   await fetchData();
+  await fetchSso();
 });
 const data_semester = ref([])
 const data_guru = ref([])
@@ -181,6 +193,31 @@ const resetSetting = async (data, perSekolah = false) => {
     }
   })
 }
+const fetchSso = async () => {
+  try {
+    const response = await useApi(createUrl('/setting/sso'))
+    sso.value = { ...sso.value, ...response.data.value, client_secret: '' }
+  } catch (error) {
+    console.error(error);
+  }
+}
+const saveSso = async () => {
+  savingSso.value = true
+  try {
+    const res = await $api('/setting/sso', {
+      method: 'POST',
+      body: { ...sso.value },
+    })
+    notif.value = { color: res.color, title: res.title, text: res.text }
+    isAlertDialogVisible.value = true
+  } catch (err) {
+    const daftar = Object.values(err?.data?.errors ?? {}).flat().filter(Boolean)
+    notif.value = { color: 'error', title: 'Gagal!', text: daftar[0] || 'Pengaturan SSO gagal disimpan.' }
+    isAlertDialogVisible.value = true
+  } finally {
+    savingSso.value = false
+  }
+}
 </script>
 <template>
   <section>
@@ -313,6 +350,49 @@ const resetSetting = async (data, perSekolah = false) => {
             </VCol>
           </VRow>
         </VForm>
+      </VCardText>
+    </VCard>
+    <VCard title="Login SSO (OpenID Connect)" class="mt-6">
+      <VDivider />
+      <VCardText>
+        <VRow>
+          <VCol cols="12">
+            <VSwitch v-model="sso.enabled" label="Aktifkan tombol login SSO di halaman login" color="primary"
+              inset />
+            <p class="text-body-2 text-medium-emphasis mb-0">
+              Endpoint otorisasi, token, dan userinfo dibaca otomatis dari
+              <code>{{ sso.issuer || 'issuer' }}/.well-known/openid-configuration</code>. Pengguna dicocokkan
+              berdasarkan alamat email yang dikembalikan penyedia SSO.
+            </p>
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField v-model="sso.issuer" label="Issuer URL"
+              placeholder="https://sso.contoh.id" />
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField v-model="sso.scopes" label="Scope"
+              placeholder="openid profile email" />
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField v-model="sso.client_id" label="Client ID" placeholder="Client ID dari penyedia SSO" />
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField v-model="sso.client_secret" label="Client Secret"
+              :placeholder="sso.has_secret ? 'Sudah tersimpan. Kosongkan bila tidak diubah.' : 'Client Secret dari penyedia SSO'" />
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField v-model="sso.label" label="Teks tombol login" placeholder="Masuk dengan SSO" />
+          </VCol>
+          <VCol cols="12" md="6">
+            <AppTextField :model-value="sso.redirect_uri" label="Redirect URI (didaftarkan di penyedia SSO)"
+              readonly />
+          </VCol>
+          <VCol cols="12">
+            <VBtn prepend-icon="tabler-device-floppy" :loading="savingSso" :disabled="savingSso" @click="saveSso">
+              Simpan Pengaturan SSO
+            </VBtn>
+          </VCol>
+        </VRow>
       </VCardText>
     </VCard>
     <AlertDialog v-model:isDialogVisible="isAlertDialogVisible" :confirm-color="notif.color"

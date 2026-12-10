@@ -32,6 +32,7 @@ const form = ref({
   semester_id: "",
   remember: false,
 });
+const sso = ref({ enabled: false, label: 'Masuk dengan SSO' })
 const route = useRoute();
 const ability = useAbility();
 
@@ -82,12 +83,31 @@ const onSubmit = () => {
     if (isValid) login();
   });
 };
+const loginSso = () => {
+  const to = route.query.to ? String(route.query.to) : '/'
+  window.location.href = '/sso/redirect?to=' + encodeURIComponent(to)
+}
+const pesanSso = {
+  sso_disabled: 'Login SSO belum diaktifkan.',
+  sso_config: 'Konfigurasi SSO belum lengkap atau penyedia tidak dapat dihubungi.',
+  sso_state: 'Sesi login SSO kedaluwarsa. Silakan ulangi.',
+  sso_token: 'Penyedia SSO menolak login. Silakan ulangi.',
+  sso_email: 'Akun SSO tidak mengirim alamat email.',
+  sso_user: 'Email akun SSO belum terdaftar atau tidak aktif di e-Rapor.',
+  sso_batal: 'Login SSO dibatalkan.',
+}
 const allowRegister = ref(false)
 const sekolah = ref(0)
 const data_semester = ref([])
 const bgLogin = ref()
 onMounted(async () => {
   await fetchData();
+  if (route.query.sso_error) {
+    const pesan = route.query.sso_message
+      ? String(route.query.sso_message)
+      : (pesanSso[String(route.query.sso_error)] || 'Gagal masuk dengan SSO.')
+    toast.error(pesan, { position: toast.POSITION.TOP_RIGHT })
+  }
 });
 const fetchData = async () => {
   try {
@@ -100,6 +120,7 @@ const fetchData = async () => {
       allowRegister.value = true
     }
     bgLogin.value = getData.bg_login
+    sso.value = getData.sso ?? sso.value
   } catch (error) {
     console.error(error);
   }
@@ -165,6 +186,16 @@ const fetchData = async () => {
                 </div>
 
                 <VBtn prepend-icon="tabler-login" block type="submit" :loading="loadingButton" :disabled="loadingButton"> Login </VBtn>
+                <template v-if="sso.enabled">
+                  <div class="d-flex align-center my-6">
+                    <VDivider class="flex-grow-1" />
+                    <span class="text-body-2 text-medium-emphasis mx-4">atau</span>
+                    <VDivider class="flex-grow-1" />
+                  </div>
+                  <VBtn block variant="outlined" prepend-icon="tabler-login-2" @click="loginSso">
+                    {{ sso.label }}
+                  </VBtn>
+                </template>
               </VCol>
               <VCol cols="12" class="text-center" v-if="allowRegister">
                 <span>Pengguna Baru?</span>

@@ -73,6 +73,7 @@ declare module 'vue-router/auto-routes' {
     'sinkronisasi-dapodik': RouteRecordInfo<'sinkronisasi-dapodik', '/sinkronisasi/dapodik', Record<never, never>, Record<never, never>>,
     'sinkronisasi-erapor': RouteRecordInfo<'sinkronisasi-erapor', '/sinkronisasi/erapor', Record<never, never>, Record<never, never>>,
     'sinkronisasi-kirim-nilai-dapodik': RouteRecordInfo<'sinkronisasi-kirim-nilai-dapodik', '/sinkronisasi/kirim-nilai-dapodik', Record<never, never>, Record<never, never>>,
+    'sso-callback': RouteRecordInfo<'sso-callback', '/sso-callback', Record<never, never>, Record<never, never>>,
     'transkrip-nilai': RouteRecordInfo<'transkrip-nilai', '/transkrip-nilai', Record<never, never>, Record<never, never>>,
     'transkrip-nilai-kelas-xii': RouteRecordInfo<'transkrip-nilai-kelas-xii', '/transkrip-nilai/kelas-xii', Record<never, never>, Record<never, never>>,
     'ukk-penilaian': RouteRecordInfo<'ukk-penilaian', '/ukk/penilaian', Record<never, never>, Record<never, never>>,
