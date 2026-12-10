@@ -3,6 +3,12 @@ onMounted(async () => {
   await fetchData();
 });
 const status_penilaian = ref(false)
+const iconTabler = {
+  'user-graduate': 'tabler-school',
+  'children': 'tabler-users',
+  'list-check': 'tabler-list-check',
+  'spell-check': 'tabler-spell-check',
+}
 const rekap = ref([])
 const sekolah = ref()
 const app = ref()
@@ -102,7 +108,7 @@ const confirmClose = () => {
                 <VCardText>
                   <div class="d-flex align-center gap-x-4 mb-1">
                     <VAvatar variant="tonal" :color="data.variant" rounded>
-                      <font-awesome-icon :icon="['fas', data.icon]" size="lg" />
+                      <VIcon :icon="iconTabler[data.icon] || 'tabler-circle'" :size="24" />
                     </VAvatar>
                     <h4 class="text-h4">
                       {{ data.jml }}
