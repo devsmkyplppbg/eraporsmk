@@ -306,10 +306,7 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
             loading-text="Loading..." @update:sortBy="updateSortBy">
             <template #item.nama="{ item }">
                 <div class="d-flex align-center gap-x-4">
-                    <VAvatar size="34" :variant="!item.photo ? 'tonal' : undefined"
-                        :color="!item.photo ? 'success' : undefined">
-                        <VImg :src="item.photo" />
-                    </VAvatar>
+                    <AppAvatar :photo="item.photo" :name="item.nama" :sex="item.jenis_kelamin" />
                     <div class="d-flex flex-column">
                         <h6 class="text-base">{{ item.nama }}</h6>
                         <div class="text-sm">
@@ -360,9 +357,8 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
                     <VCardText>
                         <VRow>
                             <VCol cols="12" class="text-center">
-                                <VAvatar rounded :size="150" color="primary" variant="tonal">
-                                    <VImg :src="detilData?.photo" />
-                                </VAvatar>
+                                <AppAvatar rounded :size="150" :photo="detilData?.photo"
+                                    :name="detilData?.nama" :sex="detilData?.jenis_kelamin" />
                             </VCol>
                         </VRow>
                         <VRow>

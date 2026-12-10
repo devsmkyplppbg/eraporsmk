@@ -108,7 +108,8 @@ const hapus = async (pembelajaran_id) => {
                   <template #selection="{ item }">
                     <VChip>
                       <template #prepend>
-                        <VAvatar start :image="item.raw.photo" />
+                        <AppAvatar :photo="item.raw.photo" :name="item.raw.nama_lengkap"
+                          :sex="item.raw.jenis_kelamin" />
                       </template>
 
                       <span>{{ item.raw.nama_lengkap }}</span>

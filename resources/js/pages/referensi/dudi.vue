@@ -260,7 +260,8 @@ const reFectDetil = async () => [
                         <template v-for="ptk of akt_pd.bimbing_pd">
                           <VListItem>
                             <template #prepend>
-                              <VAvatar :image="ptk.guru.photo" />
+                              <AppAvatar :photo="ptk.guru.photo" :name="ptk.guru.nama_lengkap"
+                                :sex="ptk.guru.jenis_kelamin" />
                             </template>
                             <VListItemTitle>{{ ptk.guru.nama_lengkap }}</VListItemTitle>
                             <VListItemSubtitle class="mt-1">{{ ptk.guru.email }}</VListItemSubtitle>

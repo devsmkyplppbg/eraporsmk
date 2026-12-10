@@ -303,10 +303,8 @@ const savePembelajaran = async () => {
             @update:sortBy="updateSortBy" :header-props="{ class: 'text-no-wrap' }">
             <template #item.wali_kelas="{ item }">
                 <div class="d-flex align-center gap-x-4">
-                    <VAvatar size="34" :variant="!item.wali_kelas.photo ? 'tonal' : undefined"
-                        :color="!item.wali_kelas.photo ? 'success' : undefined">
-                        <VImg :src="item.wali_kelas.photo" />
-                    </VAvatar>
+                    <AppAvatar :photo="item.wali_kelas.photo" :name="item.wali_kelas.nama_lengkap"
+                        :sex="item.wali_kelas.jenis_kelamin" />
                     <div class="d-flex flex-column">
                         <h6 class="text-base">{{ item.wali_kelas.nama_lengkap }}</h6>
                         <div class="text-sm">

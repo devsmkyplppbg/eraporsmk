@@ -73,8 +73,8 @@ const userProfileList = [
 
 <template>
   <VBadge v-if="userData" dot bordered location="bottom right" offset-x="1" offset-y="2" color="success">
-    <VAvatar class="cursor-pointer" color="primary" variant="tonal">
-      <VImg :src="profilePhotoPath" />
+    <AppAvatar class="cursor-pointer" :photo="profilePhotoPath" :name="userData.name"
+      :sex="userData.jenis_kelamin" :size="40">
 
       <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
@@ -83,9 +83,7 @@ const userProfileList = [
             <div class="d-flex gap-2 align-center">
               <VListItemAction>
                 <VBadge dot location="bottom right" offset-x="3" offset-y="3" color="success" bordered>
-                  <VAvatar color="primary" variant="tonal">
-                    <VImg :src="profilePhotoPath" />
-                  </VAvatar>
+                  <AppAvatar :photo="profilePhotoPath" :name="userData.name" :sex="userData.jenis_kelamin" :size="40" />
                 </VBadge>
               </VListItemAction>
 
@@ -134,6 +132,6 @@ const userProfileList = [
         </VList>
       </VMenu>
       <!-- !SECTION -->
-    </VAvatar>
+    </AppAvatar>
   </VBadge>
 </template>

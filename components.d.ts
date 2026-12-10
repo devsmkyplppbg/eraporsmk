@@ -16,6 +16,7 @@ declare module 'vue' {
     AlertDialog: typeof import('./resources/js/components/dialogs/AlertDialog.vue')['default']
     AnggotaRombelDialog: typeof import('./resources/js/components/dialogs/AnggotaRombelDialog.vue')['default']
     AppAutocomplete: typeof import('./resources/js/@core/components/app-form-elements/AppAutocomplete.vue')['default']
+    AppAvatar: typeof import('./resources/js/components/AppAvatar.vue')['default']
     AppBarSearch: typeof import('./resources/js/@core/components/AppBarSearch.vue')['default']
     AppCardActions: typeof import('./resources/js/@core/components/cards/AppCardActions.vue')['default']
     AppCardCode: typeof import('./resources/js/@core/components/cards/AppCardCode.vue')['default']

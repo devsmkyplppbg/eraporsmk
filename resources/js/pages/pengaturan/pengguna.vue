@@ -420,10 +420,7 @@ const masukSebagai = async () => {
         :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
         <template #item.name="{ item }">
           <div class="d-flex align-center gap-x-4">
-            <VAvatar size="34" :variant="!item.profile_photo_path ? 'tonal' : undefined"
-              :color="!item.profile_photo_path ? 'success' : undefined">
-              <VImg :src="item.profile_photo_path" />
-            </VAvatar>
+            <AppAvatar :photo="item.profile_photo_path" :name="item.name" :sex="item.jenis_kelamin" />
             <div class="d-flex flex-column">
               <h6 class="text-base">{{ item.name }}</h6>
               <div class="text-sm">

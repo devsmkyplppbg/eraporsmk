@@ -340,6 +340,12 @@ class AuthController extends Controller
         $userAbility = array_filter(array_merge($general, $admin, $tu, $guru, $waka, $wali, $pilihan, $kaprog, $projek, $internal, $pembina_ekskul, $pembimbing, $siswa));
         $roles = $user->roles()->wherePivot('team_id', $team->id)->get()->pluck('display_name')->toArray();
         //$roles = $user->roles->unique()->pluck('display_name')->toArray();
+        // Jenis kelamin untuk avatar; akun murni admin tanpa PTK/PD tetap NULL.
+        if($user->guru_id){
+            $user->jenis_kelamin = Ptk::where('guru_id', $user->guru_id)->value('jenis_kelamin');
+        } elseif($user->peserta_didik_id){
+            $user->jenis_kelamin = PesertaDidik::where('peserta_didik_id', $user->peserta_didik_id)->value('jenis_kelamin');
+        }
         $sekolah = $user->sekolah;
         unset($user->sekolah, $user->roles);
         $tokenResult = $user->createToken('Personal Access Token');

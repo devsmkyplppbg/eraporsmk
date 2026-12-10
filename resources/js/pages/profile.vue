@@ -175,7 +175,8 @@ const submitForm = async () => {
                   </VRow>
                 </VCol>
                 <VCol cols="4" class="text-center">
-                  <VImg :alt="form.name" :src="profilePhotoPath" cover class="mx-auto mb-10" width="250px" />
+                  <AppAvatar :photo="profilePhotoPath" :name="form.name" :sex="$user.jenis_kelamin" :size="250"
+                    class="mx-auto mb-10" />
                   <VFileInput v-model="form.photo" :error-messages="errors.photo" accept="image/*"
                     label="Unggah Foto Profil" />
                 </VCol>

@@ -208,10 +208,7 @@ const confirmDelete = async () => {
             loading-text="Loading..." @update:sortBy="updateSortBy">
             <template #item.nama="{ item }">
                 <div class="d-flex align-center gap-x-4">
-                    <VAvatar size="34" :variant="!item.photo ? 'tonal' : undefined"
-                        :color="!item.photo ? 'success' : undefined">
-                        <VImg :src="item.photo" />
-                    </VAvatar>
+                    <AppAvatar :photo="item.photo" :name="item.nama_lengkap" :sex="item.jenis_kelamin" />
                     <div class="d-flex flex-column">
                         <h6 class="text-base">
                         {{ item.nama_lengkap }}

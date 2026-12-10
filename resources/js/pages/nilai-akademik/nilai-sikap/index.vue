@@ -175,10 +175,9 @@ const confirmClose = async () => {
           :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
           <template #item.nama_pd="{ item }">
             <div class="d-flex align-center gap-x-4">
-              <VAvatar size="34" :variant="!item.anggota_rombel.peserta_didik.photo ? 'tonal' : undefined"
-                :color="!item.anggota_rombel.peserta_didik.photo ? 'success' : undefined">
-                <VImg :src="item.anggota_rombel.peserta_didik.photo" />
-              </VAvatar>
+              <AppAvatar :photo="item.anggota_rombel.peserta_didik.photo"
+                :name="item.anggota_rombel.peserta_didik.nama"
+                :sex="item.anggota_rombel.peserta_didik.jenis_kelamin" />
               <div class="d-flex flex-column">
                 <h6 class="text-base">{{ item.anggota_rombel.peserta_didik.nama }}</h6>
                 <div class="text-sm">

@@ -504,7 +504,13 @@ class SettingController extends Controller
             $query->where(fn ($q) => $q->where('name', 'ILIKE', $pola)->orWhere('nuptk', 'ILIKE', $pola)
                 ->orWhere('nisn', 'ILIKE', $pola)->orWhere('email', 'ILIKE', $pola));
         })->orderBy($urut, $arah)->paginate(request()->per_page);
-        $data->getCollection()->each(function ($user) {
+        $koleksi = $data->getCollection();
+        $jenisGuru = Ptk::whereIn('guru_id', $koleksi->pluck('guru_id')->filter())
+            ->pluck('jenis_kelamin', 'guru_id');
+        $jenisPd = PesertaDidik::whereIn('peserta_didik_id', $koleksi->pluck('peserta_didik_id')->filter())
+            ->pluck('jenis_kelamin', 'peserta_didik_id');
+        $koleksi->each(function ($user) use ($jenisGuru, $jenisPd) {
+            $user->jenis_kelamin = $jenisGuru[$user->guru_id] ?? $jenisPd[$user->peserta_didik_id] ?? NULL;
             $user->password_bawaan = $this->passwordBawaan($user->password, $user->default_password);
             $user->makeHidden('password');
         });

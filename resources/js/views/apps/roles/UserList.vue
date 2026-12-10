@@ -191,10 +191,7 @@ const deleteUser = async id => {
         <!-- User -->
         <template #item.user="{ item }">
           <div class="d-flex align-center gap-x-4">
-            <VAvatar size="34" :variant="!item.avatar ? 'tonal' : undefined" :color="!item.avatar ? 'success' : undefined">
-              <VImg v-if="item.avatar" :src="item.avatar" />
-              <span v-else>{{ avatarText(item.name) }}</span>
-            </VAvatar>
+            <AppAvatar :photo="item.avatar" :name="item.name" :sex="item.jenis_kelamin" />
             <div class="d-flex flex-column">
               <h6 class="text-base">
                 {{item.name}}
