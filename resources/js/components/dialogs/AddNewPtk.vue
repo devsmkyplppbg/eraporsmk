@@ -213,12 +213,10 @@ const onConfirmation = () => {
                 <VToolbarTitle>{{ cardTitle }}</VToolbarTitle>
                 <VSpacer />
                 <VToolbarItems>
-                    <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">
-                        <VIcon icon="tabler-device-floppy" class="me-2"></VIcon> Simpan
-                    </VBtn>
+                    <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">Simpan</VBtn>
                 </VToolbarItems>
             </VToolbar>
-            <VTable class="permission-table mb-6">
+            <VTable v-if="$vuetify.display.smAndUp" class="permission-table mb-6">
                 <thead>
                     <tr>
                         <th class="text-center">No</th>
@@ -304,6 +302,71 @@ const onConfirmation = () => {
                     </tr>
                 </tbody>
             </VTable>
+            <VCardText v-else>
+                <VCard v-for="item in importedData" :key="item.no" variant="outlined" class="mb-4">
+                    <VCardItem class="pb-2">
+                        <VCardTitle class="text-body-2">Data {{ item.no }}</VCardTitle>
+                    </VCardItem>
+                    <VDivider />
+                    <VCardText>
+                        <VRow>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.nama" label="Nama" :error-messages="errors.nama[item.no]" />
+                            </VCol>
+                            <VCol cols="6">
+                                <AppTextField v-model="item.nuptk" label="NUPTK" />
+                            </VCol>
+                            <VCol cols="6">
+                                <AppTextField v-model="item.nip" label="NIP" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.nik" label="NIK (16 digit, opsional)"
+                                    :error-messages="errors.nik[item.no]" />
+                            </VCol>
+                            <VCol cols="4">
+                                <AppTextField v-model="item.jenis_kelamin" label="L/P"
+                                    :error-messages="errors.jenis_kelamin[item.no]" />
+                            </VCol>
+                            <VCol cols="8">
+                                <AppTextField v-model="item.tempat_lahir" label="Tempat Lahir"
+                                    :error-messages="errors.tempat_lahir[item.no]" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.tanggal_lahir" label="Tanggal Lahir (YYYY-MM-DD)"
+                                    :error-messages="errors.tanggal_lahir[item.no]" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.agama" label="Agama" :error-messages="errors.agama[item.no]" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.alamat_jalan" label="Alamat Jalan" />
+                            </VCol>
+                            <VCol cols="4">
+                                <AppTextField v-model="item.rt" label="RT" />
+                            </VCol>
+                            <VCol cols="4">
+                                <AppTextField v-model="item.rw" label="RW" />
+                            </VCol>
+                            <VCol cols="4">
+                                <AppTextField v-model="item.kodepos" label="Kodepos" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.desa_kelurahan" label="Desa/Kelurahan" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.kecamatan" label="Kecamatan" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.telp_hp" label="Telp/HP" />
+                            </VCol>
+                            <VCol cols="12">
+                                <AppTextField v-model="item.email" label="Email (opsional)"
+                                    :error-messages="errors.email[item.no]" />
+                            </VCol>
+                        </VRow>
+                    </VCardText>
+                </VCard>
+            </VCardText>
         </VCard>
     </VDialog>
     <VDialog v-model="isNotifVisible" max-width="500">

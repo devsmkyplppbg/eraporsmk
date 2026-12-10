@@ -48,10 +48,23 @@ watch(() => route.path, (path) => {
 
 <template>
   <VCard v-if="tampil" class="mb-4">
-    <VCardText class="d-flex flex-wrap align-center gap-4">
+    <VCardText class="d-flex flex-column flex-sm-row align-start align-sm-center gap-4">
       <span class="text-body-2 text-high-emphasis">Kelas yang diwalikan</span>
-      <AppSelect :model-value="terpilih" :items="daftar" item-title="title" item-value="rombongan_belajar_id"
-        style="inline-size: 22rem;" :loading="menyimpan" hide-details @update:model-value="pilih" />
+      <AppSelect class="pemilih-kelas" :model-value="terpilih" :items="daftar" item-title="title"
+        item-value="rombongan_belajar_id" :loading="menyimpan" hide-details @update:model-value="pilih" />
     </VCardText>
   </VCard>
 </template>
+
+<style scoped>
+.pemilih-kelas {
+  inline-size: 100%;
+  max-inline-size: 22rem;
+}
+
+@media (min-width: 600px) {
+  .pemilih-kelas {
+    inline-size: 22rem;
+  }
+}
+</style>
