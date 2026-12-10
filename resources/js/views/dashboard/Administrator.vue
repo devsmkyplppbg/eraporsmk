@@ -2,7 +2,6 @@
 onMounted(async () => {
   await fetchData();
 });
-const status_penilaian = ref(false)
 const iconTabler = {
   'user-graduate': 'tabler-school',
   'children': 'tabler-users',
@@ -11,18 +10,7 @@ const iconTabler = {
 }
 const rekap = ref([])
 const sekolah = ref()
-const app = ref()
-const helpdesk = ref([])
-const text_wa = ref()
 const loadingBody = ref(true)
-const textDialog = ref('')
-const isConfirmDialogVisible = ref(false)
-const isNotifVisible = ref(false)
-const notif = ref({
-  color: '',
-  title: '',
-  text: '',
-})
 const fetchData = async () => {
   try {
     await $api('/dashboard', {
@@ -34,13 +22,9 @@ const fetchData = async () => {
       },
       onResponse({ request, response, options }) {
         let getData = response._data
-        if(getData && getData.app){
-          status_penilaian.value = getData.app.status_penilaian
+        if(getData){
           rekap.value = getData.rekap
           sekolah.value = getData.sekolah
-          app.value = getData.app
-          helpdesk.value = getData.helpdesk
-          text_wa.value = getData.text_wa
         }
       },
     })
@@ -49,43 +33,6 @@ const fetchData = async () => {
   } finally {
     loadingBody.value = false;
   }
-}
-const changeStatus = (val) => {
-  if (val) {
-    textDialog.value = 'Penilaian akan di aktifkan'
-  } else {
-    textDialog.value = 'Penilaian akan di nonaktifkan'
-  }
-  isConfirmDialogVisible.value = true
-}
-const confirmDialog = async (val) => {
-  if (!val) {
-    status_penilaian.value = !status_penilaian.value
-  }
-  await $api('/dashboard/status-penilaian', {
-    method: 'POST',
-    body: {
-      status: status_penilaian.value,
-      sekolah_id: $user.sekolah_id,
-      semester_id: $semester.semester_id,
-    },
-    onResponse({ request, response, options }) {
-      let getData = response._data
-      isNotifVisible.value = true
-      notif.value = getData
-    },
-  })
-}
-const confirmClose = () => {
-  isNotifVisible.value = false
-  setTimeout(() => {
-    notif.value = {
-      color: '',
-      title: '',
-      text: '',
-    }
-  }, 300)
-  fetchData()
 }
 </script>
 <template>
@@ -126,7 +73,7 @@ const confirmClose = () => {
     </VCol>
     <VCol cols="12">
       <VRow>
-        <VCol cols="7" md="7" sm="12">
+        <VCol cols="12">
           <VCard title="Data Sekolah" v-if="loadingBody">
             <VCardText class="text-center">
               <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
@@ -184,87 +131,8 @@ const confirmClose = () => {
             </VTable>
           </VCard>
         </VCol>
-        <VCol cols="5" md="5" sm="12">
-          <VCard title="Informasi Aplikasi" v-if="loadingBody">
-            <VCardText class="text-center">
-              <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
-            </VCardText>
-          </VCard>
-          <VCard title="Informasi Aplikasi" class="pb-2" v-else>
-            <VDivider />
-            <VTable class="text-no-wrap">
-              <tbody>
-                <tr>
-                  <td>Nama Aplikasi</td>
-                  <td>{{ app.app_name }}</td>
-                </tr>
-                <tr>
-                  <td>Versi Aplikasi</td>
-                  <td>{{ app.app_version }}</td>
-                </tr>
-                <tr>
-                  <td>Versi Database</td>
-                  <td>{{ app.db_version }}</td>
-                </tr>
-                <tr>
-                  <td>Status Penilaian</td>
-                  <td>
-                    <VSwitch v-model="status_penilaian" :label="`${status_penilaian ? 'Aktif' : 'Non Aktif'}`"
-                      @update:model-value="changeStatus" />
-                  </td>
-                </tr>
-                <tr>
-                  <td>Link Group Diskusi</td>
-                  <td>
-                    <a href="https://chat.whatsapp.com/DASJrtiDNF5LI45QoKEB8Z" target="_blank"
-                      rel="noopener noreferrer">
-                      Group WA 1</a><br>
-                    <a href="https://chat.whatsapp.com/FkkPKImP5ZI0kRqPOrSL1M" target="_blank"
-                      rel="noopener noreferrer">Group WA 2</a><br>
-                    <a href="https://t.me/eRaporSMK" target="_blank" rel="noopener noreferrer">Group Telegram</a> <br>
-                  </td>
-                </tr>
-              </tbody>
-            </VTable>
-            <VDivider />
-            <VCardText>
-              <p></p>
-              <p>Aplikasi ini dibuat dan dikembangkan oleh SMK, dari SMK, untuk SMK</p>
-            </VCardText>
-          </VCard>
-          <!--VCard class="mt-4" title="Helpdesk e-Rapor SMK" v-if="loadingBody">
-            <VCardText class="text-center">
-              <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
-            </VCardText>
-          </VCard>
-          <VCard title="Helpdesk e-Rapor SMK" class="mt-4 pb-2" v-else>
-            <VDivider />
-            <VTable density="compact" class="text-no-wrap">
-              <thead>
-                <tr>
-                  <th>Nama</th>
-                  <th>Instansi</th>
-                  <th><font-awesome-icon :icon="['fab', 'whatsapp']" /></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="hd in helpdesk" :key="hd.hp">
-                  <td>{{ hd.nama }}</td>
-                  <td>{{ hd.instansi }}</td>
-                  <td>
-                    <a target="_blank" :href="`https://wa.me/${hd.hp}/?text=${text_wa}`"><font-awesome-icon
-                        :icon="['fab', 'whatsapp']" /></a>
-                  </td>
-                </tr>
-              </tbody>
-            </VTable>
-          </VCard-->
-        </VCol>
       </VRow>
     </VCol>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" :confirmation-text="textDialog" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" @close="confirmClose" />
   </VRow>
 </template>
 <style lang="scss" scoped>
