@@ -99,12 +99,12 @@ const notify = () => {
                     </VCardTitle>
                 </VCardItem>
 
-                <VCardText>
-                    <h4 class="text-h4 mb-1">
-                        Lupa Password? 🔒
+                <VCardText class="pb-2">
+                    <h4 class="text-h4 mb-2">
+                        Lupa Password?
                     </h4>
-                    <p class="mb-0">
-                        Masukkan email Anda dan kami akan mengirimkan instruksi untuk mengatur ulang password Anda
+                    <p class="text-body-2 text-medium-emphasis mb-0">
+                        Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang password.
                     </p>
                 </VCardText>
 
@@ -117,10 +117,10 @@ const notify = () => {
                                     :rules="[requiredValidator, emailValidator]" :error-messages="errors.email" />
                             </VCol>
 
-                            <!-- reset password -->
-                            <VCol cols="12">
+                            <!-- kirim tautan -->
+                            <VCol cols="12" class="pt-2">
                                 <VBtn prepend-icon="tabler-send" block type="submit" :loading="loadingButton" :disabled="loadingButton">
-                                    Kirim Link Reset
+                                    Kirim Tautan Reset
                                 </VBtn>
                             </VCol>
 

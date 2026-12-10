@@ -9,7 +9,7 @@ const iconTabler = {
   'spell-check': 'tabler-text-spellcheck',
 }
 const rekap = ref([])
-const sekolah = ref()
+const sekolah = ref({})
 const loadingBody = ref(true)
 const fetchData = async () => {
   try {

@@ -137,12 +137,12 @@ onMounted(async () => {
                     </VCardTitle>
                 </VCardItem>
 
-                <VCardText>
-                    <h4 class="text-h4 mb-1">
-                        Lupa Password? 🔒
+                <VCardText class="pb-2">
+                    <h4 class="text-h4 mb-2">
+                        Buat Password Baru
                     </h4>
-                    <p class="mb-0">
-                        Masukkan email Anda dan kami akan mengirimkan instruksi untuk mengatur ulang password Anda
+                    <p class="text-body-2 text-medium-emphasis mb-0">
+                        Tentukan password baru untuk akun Anda.
                     </p>
                 </VCardText>
 
@@ -156,26 +156,26 @@ onMounted(async () => {
                                     disabled />
                             </VCol>
                             <VCol cols="12">
-                                <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
+                                <AppTextField v-model="form.password" :error-messages="errors.password" label="Password Baru"
                                     placeholder="············" :type="isPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="password"
+                                    autocomplete="new-password"
                                     :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                                     @click:append-inner="isPasswordVisible = !isPasswordVisible"
                                     :rules="[requiredValidator]" />
                             </VCol>
                             <VCol cols="12">
                                 <AppTextField v-model="form.password_confirmation"
-                                    :error-messages="errors.password_confirmation" label="Konfirmasi Password"
+                                    :error-messages="errors.password_confirmation" label="Konfirmasi Password Baru"
                                     placeholder="············" :type="isConfirmPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="password"
+                                    autocomplete="new-password"
                                     :append-inner-icon="isConfirmPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                                     @click:append-inner="isConfirmPasswordVisible = !isConfirmPasswordVisible"
                                     :rules="[requiredValidator, confirmedValidator(form.password_confirmation, form.password)]" />
                             </VCol>
                             <!-- reset password -->
-                            <VCol cols="12">
+                            <VCol cols="12" class="pt-2">
                                 <VBtn prepend-icon="tabler-device-floppy" block type="submit" :loading="loadingButton" :disabled="loadingButton">
-                                    Simpan
+                                    Simpan Password
                                 </VBtn>
                             </VCol>
 

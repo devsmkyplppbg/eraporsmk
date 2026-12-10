@@ -9,7 +9,14 @@ const CookieDefaults = {
   encode: val => encodeURIComponent(typeof val === 'string' ? val : JSON.stringify(val)),
 }
 
+// Satu ref per cookie: login menulis lewat useCookie("accessToken") di halaman login,
+// sementara modul lain (mixins, useApi) sudah memegang ref yang sama sejak awal.
+const cookieRefs = new Map()
+
 export const useCookie = (name, _opts) => {
+  if (cookieRefs.has(name))
+    return cookieRefs.get(name)
+
   const opts = { ...CookieDefaults, ..._opts || {} }
   const cookies = parse(document.cookie, opts)
   const cookie = ref(cookies[name] ?? opts.default?.())
@@ -17,7 +24,9 @@ export const useCookie = (name, _opts) => {
   watch(cookie, () => {
     document.cookie = serializeCookie(name, cookie.value, opts)
   })
-  
+
+  cookieRefs.set(name, cookie)
+
   return cookie
 }
 function serializeCookie(name, value, opts = {}) {

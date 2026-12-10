@@ -3,11 +3,41 @@ const sekolah = useCookie("sekolah");
 const semester = useCookie("semester");
 const roles = useCookie("roles");
 const profilePhotoPath = useCookie("profilePhotoPath");
-export const $user = userData.value
-export const $sekolah = sekolah.value
-export const $semester = semester.value
-export const $roles = roles.value
-export const $profilePhotoPath = profilePhotoPath.value
+
+// Login mengisi cookie lalu pindah halaman lewat router (tanpa muat ulang), sedangkan modul ini
+// sudah dievaluasi lebih dulu. Proxy membuat pembacaan $user/$sekolah/$semester/$roles selalu
+// mengambil nilai cookie terbaru tanpa perlu mengubah seluruh pemanggil.
+const liveCookie = cookie => new Proxy({}, {
+    get(_, key) {
+        const value = cookie.value
+
+        if (value == null)
+            return undefined
+        const prop = value[key]
+
+        return typeof prop === 'function' ? prop.bind(value) : prop
+    },
+    has(_, key) {
+        const value = cookie.value
+
+        return value != null && typeof value === 'object' && key in value
+    },
+    ownKeys() {
+        return cookie.value && typeof cookie.value === 'object' ? Object.keys(cookie.value) : []
+    },
+    getOwnPropertyDescriptor(_, key) {
+        const value = cookie.value
+
+        if (value != null && typeof value === 'object' && key in value)
+            return { enumerable: true, configurable: true, value: value[key] }
+    },
+})
+
+export const $user = liveCookie(userData)
+export const $sekolah = liveCookie(sekolah)
+export const $semester = liveCookie(semester)
+export const $roles = liveCookie(roles)
+export const $profilePhotoPath = liveCookie(profilePhotoPath)
 export const tingkatKelas = [
     {
         title: 'Kelas 10',

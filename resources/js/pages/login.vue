@@ -199,4 +199,9 @@ const fetchData = async () => {
 
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth";
+
+// Kotak centang digeser 6px ke kiri agar sejajar dengan tepi kiri kolom password.
+.auth-card-v2 .v-checkbox .v-selection-control {
+  margin-inline-start: -6px;
+}
 </style>
