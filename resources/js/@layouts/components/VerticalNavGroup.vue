@@ -186,6 +186,10 @@ watch(configStore.isVerticalNavMini(isVerticalNavHovered), val => {
       align-items: center;
       cursor: pointer;
     }
+
+    &-children {
+      padding-inline-start: 1rem;
+    }
   }
 }
 </style>
