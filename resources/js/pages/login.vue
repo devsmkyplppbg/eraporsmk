@@ -33,22 +33,9 @@ const form = ref({
   remember: false,
 });
 const route = useRoute();
-const router = useRouter();
 const ability = useAbility();
 
 const isPasswordVisible = ref(false);
-const role = ref([])
-const namaUser = ref('')
-const notify = () => {
-  toast(
-    `<strong>Selamat Datang ${namaUser.value}</strong>
-    <br>Anda telah berhasil masuk sebagai <strong>${role.value}</strong>. Sekarang Anda dapat mulai berselancar di Aplikasi e-Rapor SMK!`, {
-    closeOnClick: false,
-    autoClose: 5000,
-    position: toast.POSITION.TOP_RIGHT,
-    dangerouslyHTMLString: true,
-  });
-}
 const loadingButton = ref(false)
 const login = async () => {
   loadingButton.value = true
@@ -68,7 +55,6 @@ const login = async () => {
     });
 
     const { accessToken, userData, sekolah, semester, userAbility, roles } = res;
-    namaUser.value = userData.name
     useCookie("userAbilityRules").value = userAbility;
     ability.update(userAbility);
     useCookie("userData").value = userData;
@@ -78,13 +64,11 @@ const login = async () => {
     useCookie("roles").value = roles;
     useCookie("profilePhotoPath").value = userData.profile_photo_path;
     localStorage.removeItem('adminAsal'); // login biasa = buang sisa sesi "Masuk sebagai" yang basi
-    role.value = roles.join(', ')
+    sessionStorage.setItem('loginWelcome', JSON.stringify({ nama: userData.name, role: roles.join(', ') }))
     loadingButton.value = false
-    await nextTick(() => {
-      router.replace(route.query.to ? String(route.query.to) : "/").then(() => {
-        notify()
-      });
-    });
+    // Muat ulang penuh: modul yang sudah dievaluasi sebelum login tidak boleh membawa state lama.
+    await nextTick()
+    window.location.replace(route.query.to ? String(route.query.to) : "/")
   } catch (err) {
     console.error(err);
   }

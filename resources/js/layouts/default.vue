@@ -2,6 +2,8 @@
 import { useConfigStore } from '@core/stores/config'
 import { AppContentLayoutNav } from '@layouts/enums'
 import PemilihRombelWalas from '@/components/PemilihRombelWalas.vue'
+import { toast } from 'vue3-toastify'
+import 'vue3-toastify/dist/index.css'
 
 const DefaultLayoutWithHorizontalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithHorizontalNav.vue'))
 const DefaultLayoutWithVerticalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithVerticalNav.vue'))
@@ -13,6 +15,23 @@ const configStore = useConfigStore()
 const { layoutAttrs, injectSkinClasses } = useSkins()
 
 injectSkinClasses()
+
+// Pesan selamat datang disimpan sebelum login memuat ulang halaman.
+onMounted(() => {
+  const welcome = sessionStorage.getItem('loginWelcome')
+
+  if (!welcome)
+    return
+  sessionStorage.removeItem('loginWelcome')
+  const { nama, role } = JSON.parse(welcome)
+  toast(
+    `<strong>Selamat Datang ${nama}</strong><br>Anda telah berhasil masuk sebagai <strong>${role}</strong>. Sekarang Anda dapat mulai berselancar di Aplikasi e-Rapor SMK!`, {
+    closeOnClick: false,
+    autoClose: 5000,
+    position: toast.POSITION.TOP_RIGHT,
+    dangerouslyHTMLString: true,
+  })
+})
 
 // SECTION: Loading Indicator
 const isFallbackStateActive = ref(false)
