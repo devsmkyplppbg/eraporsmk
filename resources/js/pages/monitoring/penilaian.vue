@@ -204,7 +204,7 @@ const refreshNilai = () => {
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
       :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
       <template #item.actions="{ item }">
-        <VBtn size="x-small" color="success" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
+        <VBtn prepend-icon="tabler-eye" size="x-small" color="success" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
           :disabled="loadingBtn[item.pembelajaran_id]">
           Detil
         </VBtn>

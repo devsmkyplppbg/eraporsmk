@@ -141,7 +141,7 @@ const reFecthAnggota = async () => {
         </template>
         <template #item.anggota="{ item }">
           <VBadge :content="item.rombongan_belajar.anggota_rombel_count" color="success">
-            <VBtn :loading="loadingAnggota[item.rombongan_belajar_id]"
+            <VBtn prepend-icon="tabler-eye" :loading="loadingAnggota[item.rombongan_belajar_id]"
               :disabled="loadingAnggota[item.rombongan_belajar_id]" @click="anggota(item.rombongan_belajar_id)"
               size="x-small">
               Detil

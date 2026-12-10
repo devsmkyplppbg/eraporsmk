@@ -232,7 +232,7 @@ const pricingPlans = [
               <template #prepend>
                 <VIcon
                   size="8"
-                  icon="tabler-circle-filled"
+                  icon="tabler-circle"
                   color="rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity))"
                 />
               </template>

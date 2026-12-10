@@ -174,7 +174,7 @@ onMounted(async () => {
                             </VCol>
                             <!-- reset password -->
                             <VCol cols="12">
-                                <VBtn block type="submit" :loading="loadingButton" :disabled="loadingButton">
+                                <VBtn prepend-icon="tabler-device-floppy" block type="submit" :loading="loadingButton" :disabled="loadingButton">
                                     Simpan
                                 </VBtn>
                             </VCol>

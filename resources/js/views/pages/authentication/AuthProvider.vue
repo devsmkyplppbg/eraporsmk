@@ -5,22 +5,22 @@ const { global } = useTheme()
 
 const authProviders = [
   {
-    icon: 'tabler-brand-facebook-filled',
+    icon: 'tabler-brand-facebook',
     color: '#4267b2',
     colorInDark: '#497CE2',
   },
   {
-    icon: 'tabler-brand-twitter-filled',
+    icon: 'tabler-brand-twitter',
     color: '#1da1f2',
     colorInDark: '#1da1f2',
   },
   {
-    icon: 'tabler-brand-github-filled',
+    icon: 'tabler-brand-github',
     color: '#272727',
     colorInDark: '#fff',
   },
   {
-    icon: 'tabler-brand-google-filled',
+    icon: 'tabler-brand-google',
     color: '#dd4b39',
     colorInDark: '#db4437',
   },

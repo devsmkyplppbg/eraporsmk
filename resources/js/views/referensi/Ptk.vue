@@ -467,15 +467,15 @@ const confirmDelete = async () => {
                     </VCardText>
                     <VDivider />
                     <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-                        <VBtn color="error" @click="hapus(detilData?.guru_id)"
+                        <VBtn prepend-icon="tabler-trash" color="error" @click="hapus(detilData?.guru_id)"
                             v-if="detilData?.jenis_ptk_id === 97 || detilData?.jenis_ptk_id === 98">
                             Hapus
                         </VBtn>
                         <v-spacer />
-                        <VBtn color="secondary" variant="tonal" @click="isDialogVisible = false">
+                        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="isDialogVisible = false">
                             Tutup
                         </VBtn>
-                        <VBtn type="submit">
+                        <VBtn prepend-icon="tabler-refresh" type="submit">
                             Perbaharui
                         </VBtn>
                     </VCardText>

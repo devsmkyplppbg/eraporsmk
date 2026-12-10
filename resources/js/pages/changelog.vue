@@ -145,10 +145,10 @@ const aksi = async (aksi) => {
           <VDivider />
           <VCardText class="text-center" v-if="githubData.length">
             <v-btn-toggle v-model="navigasi" divided class="navigasi">
-              <v-btn value="prev" :disabled="isPrev" @click="aksi('prev')">
+              <v-btn prepend-icon="tabler-arrow-left" value="prev" :disabled="isPrev" @click="aksi('prev')">
                 &laquo; prev
               </v-btn>
-              <v-btn value="next" :disabled="isNext" @click="aksi('next')">
+              <v-btn prepend-icon="tabler-arrow-right" value="next" :disabled="isNext" @click="aksi('next')">
                 next &raquo;
               </v-btn>
             </v-btn-toggle>

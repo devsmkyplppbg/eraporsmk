@@ -708,7 +708,7 @@ const getRombel = (tp_mapel) => {
                           label="Unggah Template Excel" />
                       </VCol>
                       <VCol cols="6">
-                        <VBtn color="primary" class="ms-3" block :href="linkTemplateTp" target="_blank">
+                        <VBtn prepend-icon="tabler-download" color="primary" class="ms-3" block :href="linkTemplateTp" target="_blank">
                           Unduh Template TP
                         </VBtn>
                       </VCol>

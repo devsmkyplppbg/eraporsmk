@@ -169,7 +169,7 @@ const jumlahAspek = (array) => {
         {{ jumlahAspek(item.projek.rencana_projek_count) }}
       </template>
       <template #item.actions="{ item }">
-        <VBtn size="x-small" color="success" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
+        <VBtn prepend-icon="tabler-eye" size="x-small" color="success" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
           :disabled="loadingBtn[item.pembelajaran_id]">
           Detil
         </VBtn>

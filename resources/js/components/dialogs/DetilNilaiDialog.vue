@@ -149,9 +149,9 @@ const confirmAlert = () => {
             </VTable>
             <VDivider />
             <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-                <VBtn @click="$emit('update:isDialogVisible', false)" size="small" color="secondary"
+                <VBtn prepend-icon="tabler-x" @click="$emit('update:isDialogVisible', false)" size="small" color="secondary"
                     :loading="loadingBtn" :disabled="loadingBtn">Tutup</VBtn>
-                <VBtn @click="generateNilai" size="small" :loading="loadingBtn" :disabled="loadingBtn" v-if="subMapel">
+                <VBtn prepend-icon="tabler-file-export" @click="generateNilai" size="small" :loading="loadingBtn" :disabled="loadingBtn" v-if="subMapel">
                     Generate Nilai</VBtn>
             </VCardText>
         </VCard>

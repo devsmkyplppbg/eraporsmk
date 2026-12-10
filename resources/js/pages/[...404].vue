@@ -21,7 +21,7 @@ definePage({
     <ErrorHeader status-code="404" title="Laman tidak ditemukan ⚠️"
       description="Kami tidak dapat menemukan halaman yang Anda cari." />
 
-    <VBtn to="/" class="mb-11">
+    <VBtn prepend-icon="tabler-arrow-left" to="/" class="mb-11">
       Kembali ke Beranda
     </VBtn>
 

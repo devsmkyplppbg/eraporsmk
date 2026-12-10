@@ -71,7 +71,7 @@ const editPermission = value => {
 
           <VCol cols="7">
             <VCardText class="d-flex flex-column align-end justify-end gap-4">
-              <VBtn size="small" @click="isAddRoleDialogVisible = true">
+              <VBtn prepend-icon="tabler-plus" size="small" @click="isAddRoleDialogVisible = true">
                 Add New Role
               </VBtn>
               <div class="text-end">

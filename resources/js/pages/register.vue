@@ -166,7 +166,7 @@ const onSubmit = () => {
                   required />
 
 
-                <VBtn block type="submit" class="mt-6" :loading="loadingButton" :disabled="loadingButton">
+                <VBtn prepend-icon="tabler-user-plus" block type="submit" class="mt-6" :loading="loadingButton" :disabled="loadingButton">
                   Register
                 </VBtn>
               </VCol-->

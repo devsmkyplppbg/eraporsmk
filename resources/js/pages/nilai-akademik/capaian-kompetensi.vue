@@ -285,7 +285,7 @@ const confirmDialog = async () => {
                   <label class="v-label text-body-2 text-high-emphasis">Reset Capaian Kompetensi</label>
                 </VCol>
                 <VCol cols="12" md="9">
-                  <VBtn variant="tonal" color="error" @click="resetData">
+                  <VBtn prepend-icon="tabler-restore" variant="tonal" color="error" @click="resetData">
                     Reset Capaian Kompetensi
                   </VBtn>
                 </VCol>
@@ -334,7 +334,7 @@ const confirmDialog = async () => {
         </template>
         <VDivider />
         <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="showBtn">
-          <VBtn variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+          <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
             Simpan
           </VBtn>
         </VCardText>

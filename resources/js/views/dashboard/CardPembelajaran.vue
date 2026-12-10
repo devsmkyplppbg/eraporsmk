@@ -211,7 +211,7 @@ const refreshNilai = () => {
                     <td class="text-center">{{ item.pd_dinilai }}</td>
                   </template>
                   <td class="text-center">
-                    <VBtn size="x-small" color="success" @click="detil(item)"
+                    <VBtn prepend-icon="tabler-eye" size="x-small" color="success" @click="detil(item)"
                       :loading="loadingBtn[item.pembelajaran_id]" :disabled="loadingBtn[item.pembelajaran_id]">
                       Detil
                     </VBtn>

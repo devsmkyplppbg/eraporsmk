@@ -242,11 +242,11 @@ const onReset = () => {
 
           <!-- 👉 Actions button -->
           <div class="d-flex align-center justify-center gap-4">
-            <VBtn @click="onSubmit">
+            <VBtn prepend-icon="tabler-device-floppy" @click="onSubmit">
               Submit
             </VBtn>
 
-            <VBtn
+            <VBtn prepend-icon="tabler-x"
               color="secondary"
               variant="tonal"
               @click="onReset"

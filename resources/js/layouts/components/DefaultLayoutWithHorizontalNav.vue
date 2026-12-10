@@ -16,7 +16,7 @@ import { HorizontalNavLayout } from '@layouts';
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-3">
         <img :src="themeConfig.app.logo" height="24" />
         <h1 class="app-title text-truncate">
-          {{ themeConfig.app.title }}<span class="d-none d-md-inline"> &raquo; {{ $sekolah?.nama }} | {{ $semester?.nama }}</span>
+          {{ themeConfig.app.title }}
         </h1>
       </RouterLink>
       <VSpacer />

@@ -157,7 +157,7 @@ const onConfirmation = () => {
                                 <label class="v-label text-body-2 text-high-emphasis">Unduh Template</label>
                             </VCol>
                             <VCol cols="12" md="9">
-                                <VBtn block color="warning" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
+                                <VBtn prepend-icon="tabler-download" block color="warning" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
                                     target="_blank">
                                     Unduh Template</VBtn>
                             </VCol>
@@ -194,7 +194,7 @@ const onConfirmation = () => {
                 <VToolbarTitle>{{ cardTitle }}</VToolbarTitle>
                 <VSpacer />
                 <VToolbarItems>
-                    <VBtn variant="text" @click="onSubmit">
+                    <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">
                         <VIcon icon="tabler-device-floppy" class="me-2"></VIcon> Simpan
                     </VBtn>
                 </VToolbarItems>
@@ -298,7 +298,7 @@ const onConfirmation = () => {
                     {{ notif.title }}
                 </h1>
                 <p>{{ notif.text }}</p>
-                <VBtn color="success" @click="onConfirmation">
+                <VBtn prepend-icon="tabler-check" color="success" @click="onConfirmation">
                     Ok
                 </VBtn>
             </VCardText>

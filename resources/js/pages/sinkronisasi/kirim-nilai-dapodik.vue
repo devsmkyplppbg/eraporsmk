@@ -148,7 +148,7 @@ const confirmDialog = () => {
                 </VRow>
               </VCol>
               <VCol offset-md="3" cols="12" md="9" class="d-flex gap-4">
-                <VBtn type="submit">
+                <VBtn prepend-icon="tabler-plug" type="submit">
                   Cek Koneksi
                 </VBtn>
               </VCol>

@@ -137,7 +137,7 @@ const unduhZip = async doc => {
       </VCardText>
       <VCardActions>
         <VSpacer />
-        <VBtn color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
+        <VBtn prepend-icon="tabler-x" color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
       </VCardActions>
     </VCard>
   </VDialog>

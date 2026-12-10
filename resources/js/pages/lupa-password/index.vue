@@ -119,7 +119,7 @@ const notify = () => {
 
                             <!-- reset password -->
                             <VCol cols="12">
-                                <VBtn block type="submit" :loading="loadingButton" :disabled="loadingButton">
+                                <VBtn prepend-icon="tabler-send" block type="submit" :loading="loadingButton" :disabled="loadingButton">
                                     Kirim Link Reset
                                 </VBtn>
                             </VCol>

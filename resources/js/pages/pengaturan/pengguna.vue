@@ -536,11 +536,11 @@ const masukSebagai = async () => {
         </template>
         <VDivider />
         <VCardText class="d-flex justify-end flex-wrap gap-3">
-          <VBtn color="error" @click="resetPassword" v-if="!dialogBody.passwordBawaan">
+          <VBtn prepend-icon="tabler-restore" color="error" @click="resetPassword" v-if="!dialogBody.passwordBawaan">
             Reset Password
           </VBtn>
           <VSpacer />
-          <VBtn @click="onsubmit">
+          <VBtn prepend-icon="tabler-device-floppy" @click="onsubmit">
             Simpan
           </VBtn>
         </VCardText>
@@ -564,8 +564,8 @@ const masukSebagai = async () => {
             lalu klik <strong>Kembali ke Admin</strong>.</p>
         </VCardText>
         <VCardText class="d-flex align-center justify-center gap-2">
-          <VBtn variant="elevated" color="primary" @click="masukSebagai">Masuk</VBtn>
-          <VBtn color="secondary" variant="tonal" @click="dialogMasuk = false">Batal</VBtn>
+          <VBtn prepend-icon="tabler-login" variant="elevated" color="primary" @click="masukSebagai">Masuk</VBtn>
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="dialogMasuk = false">Batal</VBtn>
         </VCardText>
       </VCard>
     </VDialog>
@@ -586,10 +586,10 @@ const masukSebagai = async () => {
             @click:append-inner="lihatPasswordPtk = !lihatPasswordPtk" @keyup.enter="simpanPasswordPtk" />
         </VCardText>
         <VCardText class="d-flex justify-end gap-2">
-          <VBtn color="secondary" variant="tonal" :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false">
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false">
             Batal
           </VBtn>
-          <VBtn color="warning" :loading="loadingPasswordPtk"
+          <VBtn prepend-icon="tabler-device-floppy" color="warning" :loading="loadingPasswordPtk"
             :disabled="loadingPasswordPtk || passwordPtk.length < 6 || /\s/.test(passwordPtk)" @click="simpanPasswordPtk">
             Simpan &amp; Terapkan
           </VBtn>
@@ -611,14 +611,14 @@ const masukSebagai = async () => {
         </VCardText>
 
         <VCardText class="d-flex align-center justify-center gap-2">
-          <VBtn variant="elevated" color="primary" @click="confirmGenerate('ptk')" :loading="loading"
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk')" :loading="loading"
             :disabled="loading">
             Akun PTK
           </VBtn>
-          <VBtn variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
             Akun PD
           </VBtn>
-          <VBtn color="secondary" variant="tonal" @click="generateUserDialog = false" :loading="loading"
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="generateUserDialog = false" :loading="loading"
             :disabled="loading">
             Batal
           </VBtn>

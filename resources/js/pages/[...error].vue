@@ -23,7 +23,7 @@ definePage({
       description="We couldn't find the page you are looking for."
     />
 
-    <VBtn
+    <VBtn prepend-icon="tabler-arrow-left"
       to="/"
       class="mb-11"
     >

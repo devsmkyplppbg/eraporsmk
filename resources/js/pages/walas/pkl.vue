@@ -189,7 +189,7 @@ const changeDudi = async (val) => {
             </tbody>
           </VTable>
           <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="arrayData.siswa.length">
-            <VBtn variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+            <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
               Simpan
             </VBtn>
           </VCardText>

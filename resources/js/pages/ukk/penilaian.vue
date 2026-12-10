@@ -191,7 +191,7 @@ const confirmClose = async () => {
           <VDivider />
         </template>
         <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="showBtn">
-          <VBtn variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+          <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
             Simpan
           </VBtn>
         </VCardText>

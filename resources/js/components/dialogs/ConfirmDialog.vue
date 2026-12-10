@@ -89,10 +89,10 @@ watch(props, () => {
       </VCardText>
 
       <VCardText class="d-flex align-center justify-center gap-2">
-        <VBtn color="secondary" variant="tonal" @click="onCancel">
+        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="onCancel">
           Batal
         </VBtn>
-        <VBtn variant="elevated" @click="onConfirmation" color="error">
+        <VBtn prepend-icon="tabler-check" variant="elevated" @click="onConfirmation" color="error">
           Yakin!
         </VBtn>
       </VCardText>
@@ -119,7 +119,7 @@ watch(props, () => {
           {{ props.confirmTitle }}
         </h1>
         <p>{{ props.confirmMsg }}</p>
-        <VBtn color="success" @click="closeConfirm">
+        <VBtn prepend-icon="tabler-check" color="success" @click="closeConfirm">
           Ok
         </VBtn>
       </VCardText>

@@ -383,7 +383,7 @@ const onFileChange = async (val) => {
                         label="Unggah Template Excel" />
                     </VCol>
                     <VCol cols="6">
-                      <VBtn color="primary" class="ms-3" :href="linkTemplateTp" target="_blank">
+                      <VBtn prepend-icon="tabler-download" color="primary" class="ms-3" :href="linkTemplateTp" target="_blank">
                         Unduh Template {{ namaTemplate }}
                       </VBtn>
                     </VCol>
@@ -470,7 +470,7 @@ const onFileChange = async (val) => {
         </template>
         <VDivider />
         <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="showBtn">
-          <VBtn variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+          <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
             Simpan
           </VBtn>
         </VCardText>

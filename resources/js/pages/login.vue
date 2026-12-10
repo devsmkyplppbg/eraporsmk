@@ -180,7 +180,7 @@ const fetchData = async () => {
                   </RouterLink>
                 </div>
 
-                <VBtn block type="submit" :loading="loadingButton" :disabled="loadingButton"> Login </VBtn>
+                <VBtn prepend-icon="tabler-login" block type="submit" :loading="loadingButton" :disabled="loadingButton"> Login </VBtn>
               </VCol>
               <VCol cols="12" class="text-center" v-if="allowRegister">
                 <span>Pengguna Baru?</span>

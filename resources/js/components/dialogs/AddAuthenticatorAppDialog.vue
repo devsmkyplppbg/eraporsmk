@@ -79,7 +79,7 @@ const resetAuthCode = () => {
           />
 
           <div class="d-flex justify-end flex-wrap gap-4">
-            <VBtn
+            <VBtn prepend-icon="tabler-x"
               color="secondary"
               variant="tonal"
               @click="resetAuthCode"
@@ -87,7 +87,7 @@ const resetAuthCode = () => {
               Cancel
             </VBtn>
 
-            <VBtn
+            <VBtn prepend-icon="tabler-arrow-right"
               type="submit"
               @click="formSubmit"
             >

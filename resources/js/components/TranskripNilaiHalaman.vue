@@ -330,7 +330,7 @@ const unggahImpor = async () => {
                   <AppSelect v-model="setelan.kertas" :items="pilihanKertas" label="Ukuran Kertas" />
                 </VCol>
                 <VCol cols="12" class="d-flex align-center gap-4 flex-wrap">
-                  <VBtn :loading="loading.setelan" :disabled="loading.setelan" @click="simpanSetelan">Simpan Pengaturan</VBtn>
+                  <VBtn prepend-icon="tabler-device-floppy" :loading="loading.setelan" :disabled="loading.setelan" @click="simpanSetelan">Simpan Pengaturan</VBtn>
                   <span class="text-body-2">Logo Dinas &amp; Gambar Kop diatur di <RouterLink :to="{ name: 'pengaturan-umum' }">Pengaturan Umum</RouterLink>.</span>
                 </VCol>
               </VRow>
@@ -430,7 +430,7 @@ const unggahImpor = async () => {
         </VCardText>
         <VCardActions>
           <VSpacer />
-          <VBtn color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
+          <VBtn prepend-icon="tabler-x" color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
         </VCardActions>
       </VCard>
     </VDialog>
@@ -489,8 +489,8 @@ const unggahImpor = async () => {
         <VDivider />
         <VCardActions>
           <VSpacer />
-          <VBtn color="secondary" :disabled="edit.menyimpan" @click="edit.tampil = false">Batal</VBtn>
-          <VBtn color="primary" variant="elevated" :loading="edit.menyimpan" :disabled="edit.memuat || edit.menyimpan"
+          <VBtn prepend-icon="tabler-x" color="secondary" :disabled="edit.menyimpan" @click="edit.tampil = false">Batal</VBtn>
+          <VBtn prepend-icon="tabler-device-floppy" color="primary" variant="elevated" :loading="edit.menyimpan" :disabled="edit.memuat || edit.menyimpan"
             @click="simpanEdit">Simpan</VBtn>
         </VCardActions>
       </VCard>
@@ -521,8 +521,8 @@ const unggahImpor = async () => {
         </VCardText>
         <VCardActions>
           <VSpacer />
-          <VBtn color="secondary" :disabled="impor.memuat" @click="impor.tampil = false">Tutup</VBtn>
-          <VBtn color="primary" variant="elevated" :loading="impor.memuat" :disabled="!impor.berkas || impor.memuat"
+          <VBtn prepend-icon="tabler-x" color="secondary" :disabled="impor.memuat" @click="impor.tampil = false">Tutup</VBtn>
+          <VBtn prepend-icon="tabler-upload" color="primary" variant="elevated" :loading="impor.memuat" :disabled="!impor.berkas || impor.memuat"
             @click="unggahImpor">Impor</VBtn>
         </VCardActions>
       </VCard>

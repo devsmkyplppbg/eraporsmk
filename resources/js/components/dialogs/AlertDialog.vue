@@ -43,7 +43,7 @@ const emit = defineEmits([
           {{ props.confirmTitle }}
         </h1>
         <p>{{ props.confirmMsg }}</p>
-        <VBtn color="success" @click="onConfirmation">
+        <VBtn prepend-icon="tabler-check" color="success" @click="onConfirmation">
           Ok
         </VBtn>
       </VCardText>

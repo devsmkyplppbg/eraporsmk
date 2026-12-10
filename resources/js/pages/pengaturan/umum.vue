@@ -261,7 +261,7 @@ const resetSetting = async (data, perSekolah = false) => {
                     placeholder="Minus Margin Kiri Scan TTD Kepala Sekolah" :error-messages="errors.ttd_left" />
                 </VCol>
                 <VCol cols="12" class="d-flex gap-4">
-                  <VBtn type="submit">
+                  <VBtn prepend-icon="tabler-device-floppy" type="submit">
                     Simpan
                   </VBtn>
                 </VCol>

@@ -117,7 +117,7 @@ const confirmAlert = () => {
             <p>Pengiriman data terakhir dilakukan pada <br>
               <strong>{{ last_sync }}</strong>
             </p>
-            <VBtn :loading="loading" :disabled="loading || error || !jumlah" size="large" color="success"
+            <VBtn prepend-icon="tabler-send" :loading="loading" :disabled="loading || error || !jumlah" size="large" color="success"
               @click="kirimData">
               <font-awesome-icon icon="fa-solid fa-cloud-arrow-up" />&nbsp;&nbsp;&nbsp;<strong>KIRIM DATA</strong>
             </VBtn>

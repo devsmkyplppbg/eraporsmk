@@ -95,7 +95,7 @@ const referAndEarnSteps = [
             label="Enter your friend's email address and invite them to join Vuexy 😍"
           />
 
-          <VBtn
+          <VBtn prepend-icon="tabler-send"
             class="align-self-end"
             type="submit"
           >
@@ -117,7 +117,7 @@ const referAndEarnSteps = [
             class="refer-link-input"
           >
             <template #append-inner>
-              <VBtn variant="text">
+              <VBtn prepend-icon="tabler-copy" variant="text">
                 Copy link
               </VBtn>
             </template>

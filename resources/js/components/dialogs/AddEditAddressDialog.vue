@@ -210,14 +210,14 @@ const addressTypes = [
               cols="12"
               class="text-center"
             >
-              <VBtn
+              <VBtn prepend-icon="tabler-device-floppy"
                 type="submit"
                 class="me-3"
               >
                 submit
               </VBtn>
 
-              <VBtn
+              <VBtn prepend-icon="tabler-x"
                 variant="tonal"
                 color="secondary"
                 @click="resetForm"

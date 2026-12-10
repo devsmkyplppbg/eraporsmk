@@ -167,7 +167,7 @@ const reFectDetil = async () => [
           {{ item.akt_pd_count }}
         </template>
         <template #item.aksi="{ item }">
-          <VBtn color="error" @click="detil(item.dudi_id)" size="x-small" :loading="loadingDetil[item.dudi_id]"
+          <VBtn prepend-icon="tabler-eye" color="error" @click="detil(item.dudi_id)" size="x-small" :loading="loadingDetil[item.dudi_id]"
             :disabled="loadingDetil[item.dudi_id]">
             <VIcon start icon="tabler-eye" />Detil
           </VBtn>
@@ -270,7 +270,7 @@ const reFectDetil = async () => [
                     </td>
                     <td class="text-center">{{ akt_pd.anggota_akt_pd_count }}</td>
                     <td class="text-center">
-                      <VBtn color="error" @click="getAnggota(akt_pd.akt_pd_id)" size="x-small">
+                      <VBtn prepend-icon="tabler-eye" color="error" @click="getAnggota(akt_pd.akt_pd_id)" size="x-small">
                         <VIcon start icon="tabler-eye" />Detil
                       </VBtn>
                     </td>
@@ -287,7 +287,7 @@ const reFectDetil = async () => [
         </VCardText>
         <VDivider />
         <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-          <VBtn color="secondary" variant="tonal" @click="detilDialog = false">
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="detilDialog = false">
             Tutup
           </VBtn>
         </VCardText>

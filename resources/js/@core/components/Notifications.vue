@@ -166,7 +166,7 @@ const toggleReadUnread = (isSeen, Id) => {
                   <div class="d-flex flex-column align-end">
                     <VIcon
                       size="10"
-                      icon="tabler-circle-filled"
+                      icon="tabler-circle"
                       :color="!notification.isSeen ? 'primary' : '#a8aaae'"
                       :class="`${notification.isSeen ? 'visible-in-hover' : ''}`"
                       class="mb-2"
@@ -201,7 +201,7 @@ const toggleReadUnread = (isSeen, Id) => {
           v-show="props.notifications.length"
           class="pa-4"
         >
-          <VBtn
+          <VBtn prepend-icon="tabler-bell"
             block
             size="small"
           >

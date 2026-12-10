@@ -98,7 +98,7 @@ const onSubmit = async () => {
           </tbody>
         </VTable>
         <VCardText class="d-flex justify-end gap-3 flex-wrap">
-          <VBtn @click="onSubmit" :loading="loadingBtn" :disabled="loadingBtn">Simpan</VBtn>
+          <VBtn prepend-icon="tabler-device-floppy" @click="onSubmit" :loading="loadingBtn" :disabled="loadingBtn">Simpan</VBtn>
         </VCardText>
       </template>
     </VCard>

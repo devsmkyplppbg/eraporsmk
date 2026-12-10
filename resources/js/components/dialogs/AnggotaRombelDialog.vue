@@ -125,10 +125,10 @@ const confirmClose = async () => {
         <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
         <VSpacer />
         <VToolbarItems>
-          <VBtn v-if="terpilih.length" variant="text" @click="hapusTerpilih">
+          <VBtn prepend-icon="tabler-user-minus" v-if="terpilih.length" variant="text" @click="hapusTerpilih">
             <VIcon icon="tabler-trash" class="me-2"></VIcon> Keluarkan Terpilih ({{ terpilih.length }})
           </VBtn>
-          <VBtn variant="text" @click="updateModelValue(false)">
+          <VBtn prepend-icon="tabler-x" variant="text" @click="updateModelValue(false)">
             <VIcon icon="tabler-x" class="me-2"></VIcon> Tutup
           </VBtn>
         </VToolbarItems>

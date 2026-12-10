@@ -158,7 +158,7 @@ const confirmAlert = () => {
                 </td>
                 <td class="text-center">
                   <template v-if="item.dapodik">
-                    <VBtn :loading="loading" :disabled="loading" size="small" color="success"
+                    <VBtn prepend-icon="tabler-refresh" :loading="loading" :disabled="loading" size="small" color="success"
                       @click="syncSatuan(item.server, item.aksi)">
                       Sinkronisasi
                     </VBtn>
