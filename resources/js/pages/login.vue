@@ -192,7 +192,7 @@ const fetchData = async () => {
                     <span class="text-body-2 text-medium-emphasis mx-4">atau</span>
                     <VDivider class="flex-grow-1" />
                   </div>
-                  <VBtn block variant="outlined" prepend-icon="tabler-login-2" @click="loginSso">
+                  <VBtn block variant="outlined" prepend-icon="tabler-fingerprint" @click="loginSso">
                     {{ sso.label }}
                   </VBtn>
                 </template>
