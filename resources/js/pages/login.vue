@@ -36,10 +36,6 @@ const route = useRoute();
 const router = useRouter();
 const ability = useAbility();
 
-const errors = ref({
-  email: undefined,
-  password: undefined,
-});
 const isPasswordVisible = ref(false);
 const role = ref([])
 const namaUser = ref('')
@@ -65,7 +61,8 @@ const login = async () => {
         semester_id: form.value.semester_id,
       },
       onResponseError({ response }) {
-        errors.value = response._data.errors;
+        const daftar = Object.values(response._data?.errors ?? {}).flat().filter(Boolean)
+        toast.error(daftar[0] || 'Email atau password salah.', { position: toast.POSITION.TOP_RIGHT })
         loadingButton.value = false
       },
     });
@@ -162,13 +159,13 @@ const fetchData = async () => {
             <VRow>
               <!-- email -->
               <VCol cols="12">
-                <AppTextField v-model="form.email" :error-messages="errors.email || errors.username" autofocus
+                <AppTextField v-model="form.email" autofocus
                   label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" />
               </VCol>
 
               <!-- password -->
               <VCol cols="12">
-                <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
+                <AppTextField v-model="form.password" label="Password"
                   placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="password"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
