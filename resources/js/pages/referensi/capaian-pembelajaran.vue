@@ -359,8 +359,8 @@ const changeFormRombel = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <VBtn :icon="item.aktif ? 'tabler-x' : 'tabler-check'" :color="item.aktif ? 'error' : 'success'"
-            @click="changeStatus(item.cp_id, item.aktif)">
+          <VBtn icon :color="item.aktif ? 'error' : 'success'" @click="changeStatus(item.cp_id, item.aktif)">
+            <VIcon :icon="item.aktif ? 'tabler-x' : 'tabler-check'" />
             <VTooltip location="top" activator="parent" transition="scale-transition">
               <span v-if="item.aktif">Non Aktifkan</span>
               <span v-else>Aktifkan</span>

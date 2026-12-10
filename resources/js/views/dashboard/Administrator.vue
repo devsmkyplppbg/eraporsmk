@@ -7,7 +7,7 @@ const iconTabler = {
   'user-graduate': 'tabler-school',
   'children': 'tabler-users',
   'list-check': 'tabler-list-check',
-  'spell-check': 'tabler-spell-check',
+  'spell-check': 'tabler-text-spellcheck',
 }
 const rekap = ref([])
 const sekolah = ref()
