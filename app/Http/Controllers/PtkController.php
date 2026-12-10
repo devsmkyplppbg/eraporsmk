@@ -120,48 +120,53 @@ class PtkController extends Controller
         }
         return $result;
     }
+    /**
+     * Simpan guru/instruktur/asesor yang ditambahkan manual atau lewat Excel. Data ini lokal
+     * (is_dapodik = 0): tidak dihapus sinkron Dapodik dan bisa dipakai jadi wali kelas.
+     */
     public function simpan(){
         request()->validate(
             [
                 'nama.*' => 'required',
-                'nik.*' => 'required|numeric|digits:16|unique:guru,nik,NULL,guru_id,deleted_at,NULL',
-                'jenis_kelamin.*' => 'required',
+                'nik.*' => 'nullable|numeric|digits:16|unique:guru,nik,NULL,guru_id,deleted_at,NULL',
+                'jenis_kelamin.*' => 'required|in:L,P',
                 'tempat_lahir.*' => 'required',
                 'tanggal_lahir.*' => 'required|date|date_format:Y-m-d',
                 'agama.*' => 'required|exists:pgsql.ref.agama,nama',
-                'email.*' => 'required|unique:guru,email,NULL,guru_id,deleted_at,NULL',
+                'email.*' => 'nullable|email|unique:guru,email,NULL,guru_id,deleted_at,NULL',
             ],
             [
                 'nama.*.required' => 'Nama tidak boleh kosong!',
-                'nik.*.required' => 'NIK tidak boleh kosong!',
                 'nik.*.numeric' => 'NIK harus berupa angka!',
                 'nik.*.digits' => 'NIK harus 16 digit!',
+                'nik.*.unique' => 'NIK sudah terdaftar!',
                 'jenis_kelamin.*.required' => 'Jenis Kelamin tidak boleh kosong!',
-                'tempat_lahir.*.required' => 'Tanggal Lahir tidak boleh kosong!',
+                'jenis_kelamin.*.in' => 'Jenis Kelamin harus L atau P!',
+                'tempat_lahir.*.required' => 'Tempat Lahir tidak boleh kosong!',
                 'tanggal_lahir.*.required' => 'Tanggal Lahir tidak boleh kosong!',
                 'tanggal_lahir.*.date' => 'Tanggal Lahir format tanggal salah!',
-                'tanggal_lahir.*.date_format' => 'Tanggal Lahir format tanggal salah!',
+                'tanggal_lahir.*.date_format' => 'Tanggal Lahir format harus YYYY-MM-DD!',
                 'agama.*.required' => 'Agama tidak boleh kosong!',
                 'agama.*.exists' => 'Agama tidak ditemukan!',
-                'email.*.required' => 'Email tidak boleh kosong!',
+                'email.*.email' => 'Email tidak valid!',
                 'email.*.unique' => 'Email sudah terdaftar!',
-                'nik.*.unique' => 'NIK sudah terdaftar!',
             ]
         );
+        $jenis_ptk_id = ['instruktur' => 97, 'asesor' => 98][request()->jenis_gtk] ?? 4;
         foreach(request()->nama as $urut => $nama){
             $agama = Agama::where('nama', request()->agama[$urut])->first();
-            Ptk::updateOrcreate(
+            $nik = request()->nik[$urut] ?: NULL;
+            $ptk = $nik ? Ptk::withTrashed()->where('nik', $nik)->first() : NULL;
+            Ptk::withTrashed()->updateOrCreate(
+                ['guru_id' => $ptk?->guru_id ?? Str::uuid()],
                 [
-                    'nik' => request()->nik[$urut],
-                ],
-                [
-                    'guru_id' => Str::uuid(),
                     'sekolah_id' => request()->sekolah_id,
                     'status_kepegawaian_id' => 0,
                     'kode_wilayah' => '016001AA',
                     'nama' => $nama,
-                    'nuptk' => request()->nuptk[$urut],
-                    'nip' => request()->nip[$urut],
+                    'nuptk' => request()->nuptk[$urut] ?? '',
+                    'nip' => request()->nip[$urut] ?: NULL,
+                    'nik' => $nik,
                     'jenis_kelamin' => request()->jenis_kelamin[$urut],
                     'tempat_lahir' => request()->tempat_lahir[$urut],
                     'tanggal_lahir' => request()->tanggal_lahir[$urut],
@@ -173,8 +178,10 @@ class PtkController extends Controller
                     'kecamatan' => request()->kecamatan[$urut],
                     'kode_pos' => request()->kodepos[$urut],
                     'no_hp' => request()->telp_hp[$urut],
-                    'email' => request()->email[$urut],
-                    'jenis_ptk_id' => (request()->jenis_gtk == 'asesor') ? 98 : 97,
+                    'email' => request()->email[$urut] ?: NULL,
+                    'jenis_ptk_id' => $jenis_ptk_id,
+                    'is_dapodik' => 0,
+                    'deleted_at' => NULL,
                     'last_sync' => now(),
                 ]
             );
@@ -183,7 +190,6 @@ class PtkController extends Controller
             'color' => 'success',
             'title' => 'Berhasil!',
             'text' => 'Data '.ucfirst(request()->jenis_gtk).' berhasil disimpan',
-            'request' => request()->all(),
         ];
         return response()->json($data);
     }

@@ -29,17 +29,60 @@ class WalasController extends Controller
         $data = $this->{$function}();
         return response()->json($data);
     }
+    /**
+     * Kelas (rombel) yang dipakai halaman wali kelas. Wali bisa mengampu lebih dari satu kelas;
+     * kelas terakhir yang dipilih disimpan di users.walas_rombel_id (lihat pilih_rombel()).
+     */
     private function getRombel(){
-        return RombonganBelajar::with(['kurikulum', 'rombel_empat_tahun'])->where(function($query){
-            if(request()->pilihan){
-                $query->where('jenis_rombel', 16);
-            } else {
-                $query->where('jenis_rombel', 1);
-            }
+        $jenis = request()->pilihan ? 16 : 1;
+        $kondisi = function($query) use ($jenis){
+            $query->where('jenis_rombel', $jenis);
             $query->where('guru_id', request()->guru_id);
             $query->where('semester_id', request()->semester_id);
             $query->where('sekolah_id', request()->sekolah_id);
-        })->first();
+        };
+        if($pilih = request()->user()?->walas_rombel_id){
+            $rombel = RombonganBelajar::with(['kurikulum', 'rombel_empat_tahun'])
+                ->where($kondisi)
+                ->where('rombongan_belajar_id', $pilih)
+                ->first();
+            if($rombel){
+                return $rombel;
+            }
+        }
+        return RombonganBelajar::with(['kurikulum', 'rombel_empat_tahun'])
+            ->where($kondisi)
+            ->orderBy('jenis_rombel')
+            ->orderBy('nama')
+            ->first();
+    }
+    public function daftar_rombel(){
+        $user = request()->user();
+        $data = RombonganBelajar::where('guru_id', $user->guru_id)
+            ->where('semester_id', request()->semester_id)
+            ->where('sekolah_id', $user->sekolah_id)
+            ->whereIn('jenis_rombel', [1, 16])
+            ->orderBy('jenis_rombel')
+            ->orderBy('nama')
+            ->get(['rombongan_belajar_id', 'nama', 'jenis_rombel']);
+        $terpilih = $data->firstWhere('rombongan_belajar_id', $user->walas_rombel_id)?->rombongan_belajar_id
+            ?? $data->first()?->rombongan_belajar_id;
+        return response()->json(['data' => $data, 'terpilih' => $terpilih]);
+    }
+    public function pilih_rombel(){
+        $user = request()->user();
+        $ada = RombonganBelajar::where('rombongan_belajar_id', request()->rombongan_belajar_id)
+            ->where('guru_id', $user->guru_id)
+            ->where('semester_id', request()->semester_id)
+            ->where('sekolah_id', $user->sekolah_id)
+            ->whereIn('jenis_rombel', [1, 16])
+            ->exists();
+        if(!$ada){
+            return response()->json(['status' => 'error', 'text' => 'Rombel tidak ditemukan.'], 422);
+        }
+        $user->walas_rombel_id = request()->rombongan_belajar_id;
+        $user->save();
+        return response()->json(['status' => 'success']);
     }
     private function catatan_sikap(){
         $budaya_kerja = BudayaKerja::with(['elemen_budaya_kerja'])->get();
@@ -109,8 +152,12 @@ class WalasController extends Controller
                 $query->whereHas('rombongan_belajar', function($query){
                     $query->where('semester_id', request()->semester_id);
                     $query->where('sekolah_id', request()->sekolah_id);
-                    $query->where('guru_id', request()->guru_id);
                     $query->where('jenis_rombel', 1);
+                    if($pilih = request()->user()?->walas_rombel_id){
+                        $query->where('rombongan_belajar_id', $pilih);
+                    } else {
+                        $query->where('guru_id', request()->guru_id);
+                    }
                 });
             }
             $query->with(['single_prakerin' => function($query) use ($nama_dudi){
@@ -264,7 +311,11 @@ class WalasController extends Controller
                 $query->where('jenis_rombel', 1);
                 $query->where('semester_id', request()->semester_id);
                 $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('guru_id', request()->guru_id);
+                if($pilih = request()->user()?->walas_rombel_id){
+                    $query->where('rombongan_belajar_id', $pilih);
+                } else {
+                    $query->where('guru_id', request()->guru_id);
+                }
             });
             $query->with(['absensi']);
         })->orderByRaw('LOWER(nama) ASC')->get();
@@ -337,7 +388,11 @@ class WalasController extends Controller
                 $query->where('jenis_rombel', 1);
                 $query->where('semester_id', request()->semester_id);
                 $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('guru_id', request()->guru_id);
+                if($pilih = request()->user()?->walas_rombel_id){
+                    $query->where('rombongan_belajar_id', $pilih);
+                } else {
+                    $query->where('guru_id', request()->guru_id);
+                }
             });
             $query->withWhereHas('anggota_ekskul', function($query){
                 $query->whereHas('rombongan_belajar', function($query){
@@ -409,12 +464,12 @@ class WalasController extends Controller
         if($rombel->tingkat == 12 && in_array($rombel->jurusan_sp_id, $jurusan_sp_id)){
             $options = $this->opsi_naik();
         }
-        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query){
-            $query->whereHas('rombongan_belajar', function($query){
+        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query) use ($rombel){
+            $query->whereHas('rombongan_belajar', function($query) use ($rombel){
                 $query->where('jenis_rombel', 1);
                 $query->where('semester_id', request()->semester_id);
                 $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('guru_id', request()->guru_id);
+                $query->where('rombongan_belajar_id', $rombel->rombongan_belajar_id);
             });
             $query->with(['single_kenaikan_kelas']);
         })->orderByRaw('LOWER(nama) ASC')->get();
@@ -461,12 +516,12 @@ class WalasController extends Controller
     }
     public function cetak_rapor(){
         $rombel = $this->getRombel();
-        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query){
-            $query->whereHas('rombongan_belajar', function($query){
+        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query) use ($rombel){
+            $query->whereHas('rombongan_belajar', function($query) use ($rombel){
                 $query->where('jenis_rombel', 1);
                 $query->where('semester_id', request()->semester_id);
                 $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('guru_id', request()->guru_id);
+                $query->where('rombongan_belajar_id', $rombel->rombongan_belajar_id);
             });
         })->orderByRaw('LOWER(nama) ASC')->get();
         $data = [
@@ -483,7 +538,7 @@ class WalasController extends Controller
         $rombel = $this->getRombel();
         $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query){
             $query->with(['absensi']);
-            $query->whereHas('rombongan_belajar', function($query){
+            $query->whereHas('rombongan_belajar', function($query) use ($rombel){
                 if(request()->pilihan){
                     $query->where('jenis_rombel', 16);
                 } else {
@@ -491,7 +546,7 @@ class WalasController extends Controller
                 }
                 $query->where('semester_id', request()->semester_id);
                 $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('guru_id', request()->guru_id);
+                $query->where('rombongan_belajar_id', $rombel->rombongan_belajar_id);
             });
         })->with(['anggota_pilihan' => function($query) use ($rombel){
             $query->where('semester_id', request()->semester_id);
@@ -500,10 +555,10 @@ class WalasController extends Controller
                 $query->where('jurusan_id', $rombel->jurusan_id);
             });
         }])->orderByRaw('LOWER(nama) ASC')->get();
-        $pembelajaran = Pembelajaran::withWhereHas('rombongan_belajar', function($query){
+        $pembelajaran = Pembelajaran::withWhereHas('rombongan_belajar', function($query) use ($rombel){
             $query->where('semester_id', request()->semester_id);
             $query->where('sekolah_id', request()->sekolah_id);
-            $query->where('guru_id', request()->guru_id);
+            $query->where('rombongan_belajar_id', $rombel->rombongan_belajar_id);
             if(request()->pilihan){
                 $query->where('jenis_rombel', 16);
             } else {

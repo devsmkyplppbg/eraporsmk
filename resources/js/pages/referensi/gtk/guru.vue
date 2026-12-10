@@ -9,5 +9,5 @@ definePage({
 })
 </script>
 <template>
-  <Ptk :data="'guru'" :titleCard="'Data Guru'"></Ptk>
+  <Ptk :data="'guru'" :titleCard="'Data Guru'" :addBtn="true"></Ptk>
 </template>

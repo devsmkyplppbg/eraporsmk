@@ -1,6 +1,7 @@
 <script setup>
 import { useConfigStore } from '@core/stores/config'
 import { AppContentLayoutNav } from '@layouts/enums'
+import PemilihRombelWalas from '@/components/PemilihRombelWalas.vue'
 
 const DefaultLayoutWithHorizontalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithHorizontalNav.vue'))
 const DefaultLayoutWithVerticalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithVerticalNav.vue'))
@@ -33,6 +34,8 @@ watch([
   <Component v-bind="layoutAttrs"
     :is="configStore.appContentLayoutNav === AppContentLayoutNav.Vertical ? DefaultLayoutWithVerticalNav : DefaultLayoutWithHorizontalNav">
     <AppLoadingIndicator ref="refLoadingIndicator" />
+
+    <PemilihRombelWalas />
 
     <RouterView v-slot="{ Component }">
       <transition name="zoom-fade">

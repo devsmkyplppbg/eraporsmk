@@ -691,7 +691,8 @@ function insert_rombel($data){
             'jurusan_sp_id' => ($jurusan_sp) ? $data->jurusan_sp_id : NULL,
             'kurikulum_id' => $data->kurikulum_id,
             'nama' => $data->nama,
-            'guru_id' => $data->ptk_id,
+            // Wali kelas yang diatur admin disimpan di rombel_wali; sinkron Dapodik tidak menimpanya.
+            'guru_id' => \Illuminate\Support\Facades\DB::table('rombel_wali')->where('rombongan_belajar_id', $data->rombongan_belajar_id)->value('guru_id') ?? $data->ptk_id,
             'ptk_id' => $data->ptk_id,
             'tingkat' => $data->tingkat_pendidikan_id,
             'jenis_rombel' => $data->jenis_rombel,

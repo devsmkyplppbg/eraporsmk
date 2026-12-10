@@ -15,6 +15,9 @@ use App\Models\AnggotaAktPd;
 use App\Models\NilaiAkhir;
 use App\Models\NilaiSumatif;
 use App\Models\Semester;
+use App\Models\User;
+use App\Models\Role;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RombelController extends Controller
@@ -274,5 +277,96 @@ class RombelController extends Controller
             }
         }
         return response()->json($data);
+    }
+    /** Daftar guru sekolah, termasuk guru lokal (bukan dari Dapodik), untuk pemilihan wali kelas. */
+    public function daftar_guru(){
+        $data = Ptk::where('sekolah_id', request()->sekolah_id)
+            ->whereDoesntHave('ptk_keluar', function($query){
+                $query->where('semester_id', request()->semester_id);
+            })
+            ->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'is_dapodik')
+            ->orderBy('nama')
+            ->get();
+        return response()->json(['data' => $data]);
+    }
+    /**
+     * Tetapkan wali kelas sebuah rombel. Boleh guru mana pun di sekolah (termasuk guru lokal), dan guru
+     * yang sama boleh menjadi wali di banyak rombel. Pilihan disimpan di rombel_wali supaya sinkron
+     * Dapodik berikutnya tidak mengembalikannya ke wali Dapodik.
+     */
+    public function simpan_wali(){
+        $semester = Semester::find(request()->semester_id);
+        $user = request()->user();
+        if(!$semester || !$user->hasRole('admin', $semester->nama)){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Hanya Administrator yang boleh mengatur wali kelas.',
+            ], 403);
+        }
+        $rombel = RombonganBelajar::where('rombongan_belajar_id', request()->rombongan_belajar_id)
+            ->where('sekolah_id', $user->sekolah_id)
+            ->first();
+        $guru = Ptk::where('guru_id', request()->guru_id)
+            ->where('sekolah_id', $user->sekolah_id)
+            ->first();
+        if(!$rombel || !$guru){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Rombel atau guru tidak ditemukan.',
+            ], 422);
+        }
+        DB::table('rombel_wali')->updateOrInsert(
+            ['rombongan_belajar_id' => $rombel->rombongan_belajar_id],
+            ['guru_id' => $guru->guru_id, 'updated_at' => now(), 'created_at' => now()]
+        );
+        $rombel->guru_id = $guru->guru_id;
+        $rombel->save();
+        $akun = User::where('guru_id', $guru->guru_id)->first();
+        $wali = Role::where('name', 'wali')->first();
+        if($akun && $wali && !$akun->hasRole($wali, $semester->nama)){
+            $akun->addRole($wali, $semester->nama);
+        }
+        Log::info('Wali kelas diatur', [
+            'admin' => $user->email,
+            'rombel' => $rombel->nama,
+            'guru' => $guru->nama,
+        ]);
+        return response()->json([
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => 'Wali kelas '.$rombel->nama.' disimpan.',
+        ]);
+    }
+    /** Kembalikan wali kelas ke guru dari Dapodik (hapus penetapan admin). */
+    public function hapus_wali(){
+        $semester = Semester::find(request()->semester_id);
+        $user = request()->user();
+        if(!$semester || !$user->hasRole('admin', $semester->nama)){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Hanya Administrator yang boleh mengatur wali kelas.',
+            ], 403);
+        }
+        $rombel = RombonganBelajar::where('rombongan_belajar_id', request()->rombongan_belajar_id)
+            ->where('sekolah_id', $user->sekolah_id)
+            ->first();
+        if(!$rombel || !$rombel->ptk_id){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Rombel ini tidak punya wali dari Dapodik.',
+            ], 422);
+        }
+        DB::table('rombel_wali')->where('rombongan_belajar_id', $rombel->rombongan_belajar_id)->delete();
+        $rombel->guru_id = $rombel->ptk_id;
+        $rombel->save();
+        return response()->json([
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => 'Wali kelas '.$rombel->nama.' dikembalikan ke data Dapodik.',
+        ]);
     }
 }

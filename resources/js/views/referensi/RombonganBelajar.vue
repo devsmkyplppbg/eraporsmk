@@ -209,6 +209,56 @@ const confirmDelete = async () => {
 const confirmClose = async () => {
     await fetchData()
 }
+const showWali = ref(false)
+const guruList = ref([])
+const guruId = ref(null)
+const rombelWali = ref(null)
+const savingWali = ref(false)
+const getGuru = async (item) => {
+    rombelWali.value = item
+    guruId.value = item.guru_id ?? null
+    showWali.value = true
+    await $api('/referensi/rombongan-belajar/daftar-guru', {
+        method: 'POST',
+        body: {
+            sekolah_id: $user.sekolah_id,
+            semester_id: $semester.semester_id,
+        },
+        onResponse({ response }) {
+            guruList.value = response._data.data
+        },
+    })
+}
+const saveWali = async () => {
+    savingWali.value = true
+    await $api('/referensi/rombongan-belajar/simpan-wali', {
+        method: 'POST',
+        body: {
+            rombongan_belajar_id: rombelWali.value.rombongan_belajar_id,
+            guru_id: guruId.value,
+            semester_id: $semester.semester_id,
+        },
+        onResponse({ response }) {
+            savingWali.value = false
+            const getData = response._data
+            if (getData?.color === 'success') {
+                showWali.value = false
+                snackBarText.value = getData.text
+                snackBarLocaltion.value = 'bottom'
+                isSnackbarVisible.value = true
+                fetchData()
+            } else {
+                notif.value = getData
+                isAlertDialogVisible.value = true
+            }
+        },
+        onResponseError({ response }) {
+            savingWali.value = false
+            notif.value = response._data ?? { color: 'error', title: 'Gagal!', text: 'Wali kelas gagal disimpan.' }
+            isAlertDialogVisible.value = true
+        },
+    })
+}
 const savePembelajaran = async () => {
     await $api('/referensi/rombongan-belajar/simpan-pembelajaran', {
         method: 'POST',
@@ -288,6 +338,12 @@ const savePembelajaran = async () => {
                                 </template>
                                 <VListItemTitle>Pembelajaran</VListItemTitle>
                             </VListItem>
+                            <VListItem @click="getGuru(item)">
+                                <template #prepend>
+                                    <VIcon icon="tabler-user-check" />
+                                </template>
+                                <VListItemTitle>Atur Wali Kelas</VListItemTitle>
+                            </VListItem>
                             <VListItem v-if="props.jenisRombel === 16" @click="hapus(item)">
                                 <template #prepend>
                                     <VIcon icon="tabler-trash" color="error" />
@@ -315,6 +371,35 @@ const savePembelajaran = async () => {
             confirmation-text="Rombel yang sudah memiliki nilai tidak bisa dihapus. Bila rombel ini masih ada di Dapodik, sinkron berikutnya akan memunculkannya lagi."
             :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete"
             @close="confirmClose" />
+        <VDialog v-model="showWali" max-width="520">
+            <VCard>
+                <VCardItem class="pb-4">
+                    <VCardTitle>Atur Wali Kelas</VCardTitle>
+                    <template #append>
+                        <DialogCloseBtn @click="showWali = false" />
+                    </template>
+                </VCardItem>
+                <VDivider />
+                <VCardText>
+                    <p class="text-body-2 mb-4">Kelas: <strong>{{ rombelWali?.nama }}</strong></p>
+                    <AppAutocomplete v-model="guruId" :items="guruList" item-title="nama_lengkap"
+                        item-value="guru_id" placeholder="== Pilih Guru ==" clearable clear-icon="tabler-x" />
+                    <VAlert color="info" variant="tonal" class="mt-4">
+                        <span class="text-body-2">Satu guru boleh menjadi wali kelas lebih dari satu kelas. Guru
+                            bertanda Lokal tidak berasal dari Dapodik.</span>
+                    </VAlert>
+                </VCardText>
+                <VCardText class="d-flex justify-end flex-wrap gap-3 pt-0">
+                    <VBtn prepend-icon="tabler-x" variant="tonal" color="secondary" @click="showWali = false">
+                        Batal
+                    </VBtn>
+                    <VBtn prepend-icon="tabler-device-floppy" :disabled="!guruId" :loading="savingWali"
+                        @click="saveWali">
+                        Simpan
+                    </VBtn>
+                </VCardText>
+            </VCard>
+        </VDialog>
         <VSnackbar v-model="isSnackbarVisible" color="success" :location="snackBarLocaltion">
             {{ snackBarText }}
         </VSnackbar>

@@ -53,6 +53,14 @@ const onFileChange = async (val) => {
         }
     })
 }
+const isiManual = () => {
+    importedData.value = [{
+        no: 1, nama: '', nuptk: '', nip: '', nik: '', jenis_kelamin: '', tempat_lahir: '', tanggal_lahir: '',
+        agama: '', alamat_jalan: '', rt: '', rw: '', desa_kelurahan: '', kecamatan: '', kodepos: '', telp_hp: '', email: '',
+    }]
+    isDialogPtk.value = true
+    updateModelValue(false)
+}
 const saving = ref(false)
 const form = ref({
     nama: {},
@@ -174,6 +182,17 @@ const onConfirmation = () => {
                                     :error-messages="errors.template_excel" @update:model-value="onFileChange"
                                     accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
                                     label="Unggah Template Excel" />
+                            </VCol>
+                        </VRow>
+                    </VCol>
+                    <VCol cols="12">
+                        <VRow no-gutters>
+                            <VCol cols="12" md="3" class="d-flex align-items-center">
+                                <label class="v-label text-body-2 text-high-emphasis">Tanpa Excel</label>
+                            </VCol>
+                            <VCol cols="12" md="9">
+                                <VBtn prepend-icon="tabler-user-plus" block color="secondary" variant="tonal"
+                                    @click="isiManual">Isi Data Manual</VBtn>
                             </VCol>
                         </VRow>
                     </VCol>

@@ -213,7 +213,10 @@ const confirmDelete = async () => {
                         <VImg :src="item.photo" />
                     </VAvatar>
                     <div class="d-flex flex-column">
-                        <h6 class="text-base">{{ item.nama_lengkap }}</h6>
+                        <h6 class="text-base">
+                        {{ item.nama_lengkap }}
+                        <VChip v-if="item.is_dapodik == 0" size="x-small" color="info" variant="tonal">Lokal</VChip>
+                    </h6>
                         <div class="text-sm">
                             {{ item.email }}
                         </div>

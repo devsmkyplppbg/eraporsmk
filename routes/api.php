@@ -97,6 +97,9 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
             Route::post('/anggota-rombel', [RombelController::class, 'anggota_rombel']);
             Route::post('/hapus-anggota-rombel', [RombelController::class, 'hapus_anggota_rombel']);
             Route::post('/hapus', [RombelController::class, 'hapus']);
+            Route::post('/daftar-guru', [RombelController::class, 'daftar_guru']);
+            Route::post('/simpan-wali', [RombelController::class, 'simpan_wali']);
+            Route::post('/hapus-wali', [RombelController::class, 'hapus_wali']);
         });
         Route::group(['prefix' => 'pd'], function () {
             Route::get('/', [PdController::class, 'index']);
@@ -172,6 +175,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('/save', [WalasController::class, 'save']);
         Route::post('/get-data', [WalasController::class, 'get_data']);
         Route::post('/hapus', [WalasController::class, 'hapus']);
+        Route::get('/daftar-rombel', [WalasController::class, 'daftar_rombel']);
+        Route::post('/pilih-rombel', [WalasController::class, 'pilih_rombel']);
     });
     Route::group(['prefix' => 'praktik-kerja-lapangan'], function () {
         Route::get('/', [PklController::class, 'index']);
