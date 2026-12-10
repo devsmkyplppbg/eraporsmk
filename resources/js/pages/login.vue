@@ -94,6 +94,9 @@ const login = async () => {
 };
 
 const onSubmit = () => {
+  if (!form.value.email?.trim() || !form.value.password)
+    return toast.warning('Email dan password wajib diisi.', { position: toast.POSITION.TOP_RIGHT });
+
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) login();
   });
@@ -160,7 +163,7 @@ const fetchData = async () => {
               <!-- email -->
               <VCol cols="12">
                 <AppTextField v-model="form.email" :error-messages="errors.email || errors.username" autofocus
-                  label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" :rules="[requiredValidator]" />
+                  label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" />
               </VCol>
 
               <!-- password -->
@@ -168,7 +171,7 @@ const fetchData = async () => {
                 <AppTextField v-model="form.password" :error-messages="errors.password" label="Password"
                   placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="password"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                  @click:append-inner="isPasswordVisible = !isPasswordVisible" :rules="[requiredValidator]" />
+                  @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
               <VCol cols="12">
                 <AppSelect :items="data_semester" item-title="nama" item-value="semester_id" label="Tahun Pelajaran"

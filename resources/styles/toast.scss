@@ -1,0 +1,57 @@
+// Toast (vue3-toastify) styled to match the app shell instead of library defaults.
+
+.Toastify__toast-container {
+  padding: 16px;
+}
+
+.Toastify__toast.Toastify__toast {
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  min-height: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  background: rgb(var(--v-theme-surface));
+  color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
+  box-shadow: 0 16px 40px -20px rgba(47, 43, 61, 0.55);
+}
+
+.Toastify__toast.Toastify__toast .Toastify__toast-body {
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  word-break: break-word;
+}
+
+.Toastify__toast.Toastify__toast .Toastify__toast-icon {
+  margin: 0;
+  width: 18px;
+  min-width: 18px;
+}
+
+.Toastify__toast.Toastify__toast .Toastify__close-button {
+  align-self: center;
+  opacity: 0.4;
+}
+
+.Toastify__toast.Toastify__toast .Toastify__close-button:hover {
+  opacity: 0.85;
+}
+
+.Toastify__toast.Toastify__toast .Toastify__progress-bar {
+  height: 3px;
+  border-end-start-radius: 11px;
+  border-end-end-radius: 11px;
+}
+@media (max-width: 480px) {
+  .Toastify__toast-container.Toastify__toast-container {
+    padding: 12px;
+  }
+
+  .Toastify__toast.Toastify__toast {
+    width: 100%;
+  }
+}
