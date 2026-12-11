@@ -19,6 +19,7 @@ declare global {
   const alphaValidator: typeof import('./resources/js/@core/utils/validators.js')['alphaValidator']
   const asyncComputed: typeof import('@vueuse/core')['asyncComputed']
   const autoResetRef: typeof import('@vueuse/core')['autoResetRef']
+  const avatarSource: typeof import('./resources/js/utils/avatarSource.js')['avatarSource']
   const avatarText: typeof import('./resources/js/@core/utils/formatters.js')['avatarText']
   const bentukPenilaian: typeof import('./resources/js/utils/mixins.js')['bentukPenilaian']
   const betweenValidator: typeof import('./resources/js/@core/utils/validators.js')['betweenValidator']
@@ -390,6 +391,7 @@ declare module 'vue' {
     readonly alphaValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['alphaValidator']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
+    readonly avatarSource: UnwrapRef<typeof import('./resources/js/utils/avatarSource.js')['avatarSource']>
     readonly avatarText: UnwrapRef<typeof import('./resources/js/@core/utils/formatters.js')['avatarText']>
     readonly bentukPenilaian: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['bentukPenilaian']>
     readonly betweenValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['betweenValidator']>
