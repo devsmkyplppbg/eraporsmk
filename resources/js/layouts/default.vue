@@ -16,6 +16,21 @@ const { layoutAttrs, injectSkinClasses } = useSkins()
 
 injectSkinClasses()
 
+// Heartbeat ringan agar pengguna yang membuka aplikasi tetap terdeteksi online.
+const heartbeat = async () => {
+  try {
+    await $api('/presence/heartbeat', { method: 'POST' })
+  } catch (error) {
+    console.error('heartbeat', error)
+  }
+}
+let heartbeatTimer
+onMounted(() => {
+  heartbeat()
+  heartbeatTimer = setInterval(heartbeat, 30000)
+})
+onBeforeUnmount(() => clearInterval(heartbeatTimer))
+
 // Pesan selamat datang disimpan sebelum login memuat ulang halaman.
 onMounted(() => {
   const welcome = sessionStorage.getItem('loginWelcome')

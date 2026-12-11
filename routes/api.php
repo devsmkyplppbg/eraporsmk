@@ -18,6 +18,7 @@ use App\Http\Controllers\PklController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\TranskripController;
 use App\Http\Controllers\SsoController;
+use App\Http\Controllers\PresenceController;
 
 Route::group(['prefix' => 'auth'], function () {
     Route::get('semester', [AuthController::class, 'semester']);
@@ -46,6 +47,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('/status-penilaian', [DashboardController::class, 'status_penilaian']);
         Route::post('/detil-penilaian', [DashboardController::class, 'detil_penilaian']);
         Route::post('/generate-nilai', [DashboardController::class, 'generate_nilai']);
+    });
+    Route::group(['prefix' => 'presence'], function () {
+        Route::get('/', [PresenceController::class, 'index']);
+        Route::post('heartbeat', [PresenceController::class, 'heartbeat']);
     });
     Route::group(['prefix' => 'sinkronisasi'], function () {
         Route::get('/', [SinkronisasiController::class, 'index']);

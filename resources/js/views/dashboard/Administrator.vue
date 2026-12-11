@@ -1,7 +1,4 @@
 <script setup>
-onMounted(async () => {
-  await fetchData();
-});
 const iconTabler = {
   'user-graduate': 'tabler-school',
   'children': 'tabler-users',
@@ -11,6 +8,13 @@ const iconTabler = {
 const rekap = ref([])
 const sekolah = ref({})
 const loadingBody = ref(true)
+const onlineUsers = ref([])
+const onlineTotal = ref(0)
+const loadingOnline = ref(true)
+const visibleOnlineUsers = computed(() => onlineUsers.value.slice(0, 12))
+let onlineTimer
+let onlineFetching = false
+
 const fetchData = async () => {
   try {
     await $api('/dashboard', {
@@ -34,6 +38,34 @@ const fetchData = async () => {
     loadingBody.value = false;
   }
 }
+
+const fetchOnline = async () => {
+  if (onlineFetching) return
+  onlineFetching = true
+  try {
+    const data = await $api('/presence', {
+      query: {
+        periode_aktif: $semester.nama,
+        detail: 1,
+      },
+    })
+    onlineTotal.value = data?.total ?? 0
+    onlineUsers.value = data?.users ?? []
+  } catch (error) {
+    console.error('fetchOnline', error)
+  } finally {
+    onlineFetching = false
+    loadingOnline.value = false
+  }
+}
+
+onMounted(() => {
+  fetchData()
+  fetchOnline()
+  onlineTimer = setInterval(fetchOnline, 10000)
+})
+
+onBeforeUnmount(() => clearInterval(onlineTimer))
 </script>
 <template>
   <VRow>
@@ -63,6 +95,41 @@ const fetchData = async () => {
           </VCol>
         </template>
       </VRow>
+    </VCol>
+    <VCol cols="12">
+      <VCard>
+        <VCardItem>
+          <template #title>
+            <div class="d-flex align-center gap-2">
+              <span class="online-indicator" />
+              Pengguna Online
+            </div>
+          </template>
+          <template #subtitle>Diperbarui otomatis setiap 10 detik</template>
+          <template #append>
+            <VChip color="success" variant="elevated" size="small">
+              {{ onlineTotal }} pengguna
+            </VChip>
+          </template>
+        </VCardItem>
+        <VDivider />
+        <VCardText>
+          <div v-if="loadingOnline" class="d-flex align-center gap-2 text-medium-emphasis">
+            <VProgressCircular size="18" width="2" indeterminate color="success" />
+            Memuat pengguna online...
+          </div>
+          <div v-else-if="onlineUsers.length" class="d-flex flex-wrap gap-2">
+            <VChip v-for="pengguna in visibleOnlineUsers" :key="pengguna.user_id" size="small" variant="tonal" color="primary">
+              {{ pengguna.name }}
+              <span class="text-medium-emphasis ms-1">{{ pengguna.role }}</span>
+            </VChip>
+            <VChip v-if="onlineTotal > visibleOnlineUsers.length" size="small" variant="tonal" color="secondary">
+              +{{ onlineTotal - visibleOnlineUsers.length }} lainnya
+            </VChip>
+          </div>
+          <div v-else class="text-medium-emphasis">Tidak ada pengguna online.</div>
+        </VCardText>
+      </VCard>
     </VCol>
     <VCol cols="12">
       <VRow>
@@ -132,6 +199,16 @@ const fetchData = async () => {
 .logistics-card-statistics {
   border-block-end: 2px solid;
   font-variant-numeric: tabular-nums;
+}
+
+.online-indicator {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(var(--v-theme-success));
+  box-shadow: 0 0 0 3px rgba(var(--v-theme-success), 0.16);
 }
 
 .school-details td:first-child {
