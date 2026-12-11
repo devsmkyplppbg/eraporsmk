@@ -64,7 +64,7 @@
                 <th width="15%" class="text-center">Tanggal</th>
                 <th width="15%">Kelas yang Ditinggalkan</th>
                 <th width="30%">Sebab-sebab Keluar atau Atas Permintaan (Tertulis)</th>
-                <th width="40%">Tanda Tangan Kepala Sekolah, Stempel Sekolah, dan Tanda Tangan OrangTua/Wali</th>
+                <th width="40%">Tanda Tangan Kepala Sekolah, Stempel Sekolah, dan Tanda Tangan Orang Tua/Wali</th>
             </tr>
         </thead>
         <tbody>
@@ -73,11 +73,16 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td style="line-height:12pt;">
-                    ______,_______________________________<br />Kepala
-                    Sekolah<br /><br /><br /><br />________________________________<br />
-                    NIP. <br /><br />
-                    OrangTua/Wali<br /><br /><br /><br />_______________________
+                <td style="line-height:13pt;">
+                    <div style="line-height:13pt !important;">______,_______________________________</div>
+                    <div style="line-height:13pt !important;">Kepala Sekolah</div>
+                    <br /><br /><br /><br />
+                    <div style="line-height:12pt;">________________________________</div>
+                    <div style="line-height:12pt;">NIP.</div>
+                    <br /><br />
+                    <div style="line-height:13pt !important;">Orang Tua/Wali</div>
+                    <br /><br /><br /><br />
+                    <div style="line-height:12pt;">_______________________</div>
                 </td>
             </tr>
             <?php } ?>
@@ -124,10 +129,12 @@
                     <p>______________________________________</p><br />
                     <p>______________________________________</p><br />
                 </td>
-                <td style="line-height:12pt;">
-                    ______,_______________________________<br />Kepala Sekolah<br /><br /><br /><br /><br /><br />
-                    ________________________________<br />
-                    NIP. <br />
+                <td style="line-height:13pt;">
+                    <div style="line-height:13pt !important;">______,_______________________________</div>
+                    <div style="line-height:13pt !important;">Kepala Sekolah</div>
+                    <br /><br /><br /><br /><br /><br />
+                    <div style="line-height:12pt;">________________________________</div>
+                    <div style="line-height:12pt;">NIP.</div>
                 </td>
             </tr>
             <?php } ?>
