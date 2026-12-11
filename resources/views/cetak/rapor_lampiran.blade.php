@@ -284,14 +284,10 @@
     ?>
     <table width="100%" style="margin-bottom:0px;">
         <tr>
-            <td style="width:46.5%;padding-right:0px;" class="text-right">
-                <p>{{ $extend }}</p>
-                <br>
-                <br>
-                <br>
-                <p>&nbsp;</p>
-            </td>
-            <td style="width:53.5%; text-align:center;">
+            <td style="text-align:center;">
+                @if ($extend)
+                    <p>{{ $extend }}</p>
+                @endif
                 <p>Mengetahui,<br>{{ $jabatan }}</p>
                 @if (get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id))
                     <img src="{{ public_path('.' . get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id)) }}"
@@ -313,8 +309,7 @@
             </td>
         </tr>
         <tr>
-            <td style="width:46.5%;"></td>
-            <td style="width:53.5%; text-align:center;" class="nip">
+            <td style="text-align:center;" class="nip">
                 NIP.
                 @if ($pd->kelas->sekolah->kasek)
                     {{ $pd->kelas->sekolah->kasek->nip }}
