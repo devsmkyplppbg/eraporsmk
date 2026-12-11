@@ -117,7 +117,7 @@ const referAndEarnSteps = [
             class="refer-link-input"
           >
             <template #append-inner>
-              <VBtn prepend-icon="tabler-copy" variant="text">
+              <VBtn prepend-icon="tabler-copy" variant="flat">
                 Copy link
               </VBtn>
             </template>

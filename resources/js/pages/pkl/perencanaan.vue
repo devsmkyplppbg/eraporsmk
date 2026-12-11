@@ -393,7 +393,7 @@ const getPembimbing = (pembimbing) => {
           </VTooltip>
           <VIcon icon="tabler-search" />
         </IconBtn>
-        <VBtn icon variant="text" color="medium-emphasis">
+        <VBtn icon variant="flat" color="secondary">
           <VIcon icon="tabler-dots-vertical" />
           <VMenu activator="parent">
             <VList>

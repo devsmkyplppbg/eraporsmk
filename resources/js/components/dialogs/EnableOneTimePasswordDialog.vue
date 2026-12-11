@@ -66,7 +66,7 @@ const dialogModelValueUpdate = val => {
           <div class="d-flex flex-wrap justify-end gap-4">
             <VBtn prepend-icon="tabler-x"
               color="secondary"
-              variant="tonal"
+              variant="flat"
               @click="resetPhoneNumber"
             >
               Cancel

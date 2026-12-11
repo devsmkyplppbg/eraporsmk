@@ -227,8 +227,8 @@ const deleteUser = async id => {
 
           <VBtn
             icon
-            variant="text"
-            color="medium-emphasis"
+            variant="flat"
+            color="secondary"
           >
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">

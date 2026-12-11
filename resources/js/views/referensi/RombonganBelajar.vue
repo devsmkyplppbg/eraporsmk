@@ -297,7 +297,7 @@ const savePembelajaran = async () => {
                 {{ item.kurikulum?.nama_kurikulum }}
             </template>
             <template #item.aksi="{ item }">
-                <VBtn icon variant="text" color="medium-emphasis">
+                <VBtn icon variant="flat" color="secondary">
                     <VIcon icon="tabler-dots-vertical" />
                     <VMenu activator="parent">
                         <VList>
@@ -363,7 +363,7 @@ const savePembelajaran = async () => {
                     </VAlert>
                 </VCardText>
                 <VCardText class="d-flex justify-end flex-wrap gap-3 pt-0">
-                    <VBtn prepend-icon="tabler-x" variant="tonal" color="secondary" :disabled="savingWali" @click="showWali = false">
+                    <VBtn prepend-icon="tabler-x" variant="flat" color="secondary" :disabled="savingWali" @click="showWali = false">
                         Batal
                     </VBtn>
                     <VBtn prepend-icon="tabler-device-floppy" :disabled="!guruId" :loading="savingWali"
@@ -375,7 +375,7 @@ const savePembelajaran = async () => {
         </VDialog>
         <VSnackbar v-model="isSnackbarVisible" color="success" :location="snackBarLocaltion">
             {{ snackBarText }}
-            <template #actions><VBtn variant="text" @click="isSnackbarVisible = false">Tutup</VBtn></template>
+            <template #actions><VBtn variant="flat" @click="isSnackbarVisible = false">Tutup</VBtn></template>
         </VSnackbar>
     </VCard>
 </template>

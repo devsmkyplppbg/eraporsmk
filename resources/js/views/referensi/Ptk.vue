@@ -458,7 +458,7 @@ const confirmDelete = async () => {
                             Hapus
                         </VBtn>
                         <v-spacer />
-                        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="isDialogVisible = false">
+                        <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="isDialogVisible = false">
                             Tutup
                         </VBtn>
                         <VBtn prepend-icon="tabler-refresh" type="submit">

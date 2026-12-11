@@ -196,7 +196,7 @@ const handleDrawerModelValueUpdate = val => {
                 </VBtn>
                 <VBtn prepend-icon="tabler-x"
                   type="reset"
-                  variant="tonal"
+                  variant="flat"
                   color="error"
                   @click="closeNavigationDrawer"
                 >

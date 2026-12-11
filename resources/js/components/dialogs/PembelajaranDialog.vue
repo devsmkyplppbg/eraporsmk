@@ -65,7 +65,7 @@ const hapus = async (pembelajaran_id) => {
         <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
         <VSpacer />
         <VToolbarItems>
-          <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">
+          <VBtn prepend-icon="tabler-device-floppy" variant="flat" @click="onSubmit">
             Simpan
           </VBtn>
         </VToolbarItems>

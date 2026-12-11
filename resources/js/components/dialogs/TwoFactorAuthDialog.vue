@@ -102,7 +102,7 @@ const openSelectedMethodDialog = () => {
           </VBtn>
           <VBtn prepend-icon="tabler-x"
             color="secondary"
-            variant="tonal"
+            variant="flat"
             @click="$emit('update:isDialogVisible', false)"
           >
             Cancel

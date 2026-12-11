@@ -123,7 +123,7 @@ const confirmClose = async () => {
         <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
         <VSpacer />
         <VToolbarItems>
-          <VBtn prepend-icon="tabler-user-minus" v-if="terpilih.length" variant="text" @click="hapusTerpilih">
+          <VBtn prepend-icon="tabler-user-minus" v-if="terpilih.length" variant="flat" @click="hapusTerpilih">
             Keluarkan Terpilih ({{ terpilih.length }})
           </VBtn>
         </VToolbarItems>

@@ -248,7 +248,7 @@ const onReset = () => {
 
             <VBtn prepend-icon="tabler-x"
               color="secondary"
-              variant="tonal"
+              variant="flat"
               @click="onReset"
             >
               Cancel

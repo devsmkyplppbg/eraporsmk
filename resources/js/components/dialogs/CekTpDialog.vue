@@ -96,7 +96,7 @@ watch(props, () => {
                 </template>
             </VCardText>
             <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-                <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="updateModelValue(false)">
+                <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="updateModelValue(false)">
                     Batal
                 </VBtn>
                 <VBtn prepend-icon="tabler-trash" @click="deleteData" :disabled="ada">

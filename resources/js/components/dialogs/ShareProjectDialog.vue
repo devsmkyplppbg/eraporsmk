@@ -132,7 +132,7 @@ const membersList = [
 
             <template #append>
               <VBtn
-                variant="text"
+                variant="flat"
                 color="secondary"
                 :icon="$vuetify.display.xs"
               >

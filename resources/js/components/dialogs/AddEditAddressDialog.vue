@@ -218,7 +218,7 @@ const addressTypes = [
               </VBtn>
 
               <VBtn prepend-icon="tabler-x"
-                variant="tonal"
+                variant="flat"
                 color="secondary"
                 @click="resetForm"
               >

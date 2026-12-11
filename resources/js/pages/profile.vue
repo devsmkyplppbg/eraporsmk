@@ -195,11 +195,11 @@ const submitForm = async () => {
                       <VBtn prepend-icon="tabler-device-floppy" type="submit">
                         Simpan
                       </VBtn>
-                      <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button"
+                      <VBtn prepend-icon="tabler-link" color="primary" variant="flat" type="button"
                         :disabled="ssoLoading || !!form.ssoEmail" @click="tautkanSso">
                         Tautkan SSO
                       </VBtn>
-                      <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" type="button" :loading="ssoLoading"
+                      <VBtn prepend-icon="tabler-unlink" color="warning" variant="flat" type="button" :loading="ssoLoading"
                         :disabled="ssoLoading || !form.ssoEmail" @click="putuskanSso">
                         Putuskan SSO
                       </VBtn>

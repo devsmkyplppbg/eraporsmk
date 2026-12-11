@@ -285,7 +285,7 @@ const confirmDialog = async () => {
                   <label class="v-label text-body-2 text-high-emphasis">Reset Capaian Kompetensi</label>
                 </VCol>
                 <VCol cols="12" md="9">
-                  <VBtn prepend-icon="tabler-restore" variant="tonal" color="error" @click="resetData">
+                  <VBtn prepend-icon="tabler-restore" variant="flat" color="error" @click="resetData">
                     Reset Capaian Kompetensi
                   </VBtn>
                 </VCol>

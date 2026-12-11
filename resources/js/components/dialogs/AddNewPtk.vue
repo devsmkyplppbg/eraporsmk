@@ -190,7 +190,7 @@ const onConfirmation = () => {
                                 <label class="v-label text-body-2 text-high-emphasis">Tanpa Excel</label>
                             </VCol>
                             <VCol cols="12" md="9">
-                                <VBtn prepend-icon="tabler-user-plus" block color="secondary" variant="tonal"
+                                <VBtn prepend-icon="tabler-user-plus" block color="secondary" variant="flat"
                                     @click="isiManual">Isi Data Manual</VBtn>
                             </VCol>
                         </VRow>
@@ -210,7 +210,7 @@ const onConfirmation = () => {
                 <VToolbarTitle>{{ cardTitle }}</VToolbarTitle>
                 <VSpacer />
                 <VToolbarItems>
-                    <VBtn prepend-icon="tabler-device-floppy" variant="text" :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
+                    <VBtn prepend-icon="tabler-device-floppy" variant="flat" :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
                 </VToolbarItems>
             </VToolbar>
             <VTable v-if="$vuetify.display.smAndUp" class="permission-table mb-6">

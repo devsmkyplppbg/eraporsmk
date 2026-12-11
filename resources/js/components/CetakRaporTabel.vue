@@ -91,7 +91,7 @@ const unduhZip = async doc => {
         Unduh semua siswa sekaligus — satu berkas ZIP berisi PDF terpisah tiap siswa:
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <VBtn v-for="doc in dokumen" :key="doc.kunci" :color="doc.warna" variant="tonal" prepend-icon="tabler-file-zip"
+        <VBtn v-for="doc in dokumen" :key="doc.kunci" :color="doc.warna" variant="flat" prepend-icon="tabler-file-zip"
           :disabled="zip.jalan" :loading="zip.jalan && zip.label === doc.label" @click="unduhZip(doc)">
           {{ doc.label }} (ZIP)
         </VBtn>
@@ -116,7 +116,7 @@ const unduhZip = async doc => {
             <ProfileSiswa :item="item" />
           </td>
           <td class="text-center" v-for="doc in dokumen" :key="doc.kunci">
-            <VBtn size="x-large" icon="tabler-file-type-pdf" :color="doc.warna" variant="text"
+            <VBtn size="x-large" icon="tabler-file-type-pdf" :color="doc.warna" variant="flat"
               :aria-label="'Unduh ' + doc.label" :href="doc.url(item)" target="_blank" />
           </td>
         </tr>

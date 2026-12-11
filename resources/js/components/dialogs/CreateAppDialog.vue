@@ -414,7 +414,7 @@ const onSubmit = () => {
             </VWindow>
 
             <div class="d-flex justify-space-between mt-6">
-              <VBtn variant="tonal"
+              <VBtn variant="flat"
                 color="secondary"
                 :disabled="currentStep === 0"
                 @click="currentStep--"

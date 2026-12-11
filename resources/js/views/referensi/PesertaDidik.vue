@@ -710,7 +710,7 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
                     </VCardText>
                     <VDivider />
                     <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-                        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="isDialogVisible = false">
+                        <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="isDialogVisible = false">
                             Tutup
                         </VBtn>
                         <VBtn prepend-icon="tabler-refresh" type="submit">

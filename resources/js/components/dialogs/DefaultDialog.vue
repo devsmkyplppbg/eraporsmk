@@ -64,7 +64,7 @@ watch(() => props.isDialogVisible, () => { gagal.value = false })
       <slot name="table" />
       <VDivider />
       <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="onCancel" :loading="confirmed" :disabled="confirmed">
+        <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="onCancel" :loading="confirmed" :disabled="confirmed">
           Tutup
         </VBtn>
         <VBtn prepend-icon="tabler-device-floppy" variant="elevated" @click="onConfirmation" :loading="confirmed" :disabled="confirmed"

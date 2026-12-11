@@ -275,7 +275,7 @@ const reFectDetil = async () => [
         </VCardText>
         <VDivider />
         <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="detilDialog = false">
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="detilDialog = false">
             Tutup
           </VBtn>
         </VCardText>

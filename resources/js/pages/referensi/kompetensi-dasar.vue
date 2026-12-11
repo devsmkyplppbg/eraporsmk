@@ -402,7 +402,7 @@ const changeFormRombel = async (val) => {
             </VTooltip>
             <VIcon icon="tabler-trash" />
           </IconBtn>
-          <VBtn icon variant="text" color="medium-emphasis">
+          <VBtn icon variant="flat" color="secondary">
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">
               <VList>

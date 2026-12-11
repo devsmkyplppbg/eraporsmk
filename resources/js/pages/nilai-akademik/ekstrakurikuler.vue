@@ -277,7 +277,7 @@ const confirmDialog = async () => {
                   <label class="v-label text-body-2 text-high-emphasis">Reset Nilai Ekstrakurikuler</label>
                 </VCol>
                 <VCol cols="12" md="9">
-                  <VBtn @click="resetNilai" color="error" variant="tonal">
+                  <VBtn @click="resetNilai" color="error" variant="flat">
                     {{ `Reset Nilai ${namaEkskul} kelas ${namaRombel}` }}
                   </VBtn>
                 </VCol>

@@ -89,7 +89,7 @@ watch(props, () => {
       </VCardText>
 
       <VCardText class="d-flex flex-wrap align-center justify-center gap-2">
-        <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="onCancel">
+        <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="onCancel">
           Batal
         </VBtn>
         <VBtn prepend-icon="tabler-check" variant="elevated" @click="onConfirmation" color="error">

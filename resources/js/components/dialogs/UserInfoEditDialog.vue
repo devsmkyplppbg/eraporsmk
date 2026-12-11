@@ -210,7 +210,7 @@ const dialogModelValueUpdate = val => {
 
               <VBtn prepend-icon="tabler-x"
                 color="secondary"
-                variant="tonal"
+                variant="flat"
                 @click="onFormReset"
               >
                 Cancel

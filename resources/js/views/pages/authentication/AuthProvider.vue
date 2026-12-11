@@ -33,7 +33,7 @@ const authProviders = [
       v-for="link in authProviders"
       :key="link.icon"
       icon
-      variant="text"
+      variant="flat"
       size="small"
       :color="global.name.value === 'dark' ? link.colorInDark : link.color"
     >
