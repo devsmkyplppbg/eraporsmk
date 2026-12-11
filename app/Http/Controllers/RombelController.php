@@ -25,7 +25,7 @@ class RombelController extends Controller
     public function index(){
         $data = RombonganBelajar::where($this->kondisi())->with([
             'wali_kelas' => function($query){
-                $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo');
+                $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin');
             },
             'jurusan_sp' => function($query){
                 $query->select('jurusan_sp_id', 'nama_jurusan_sp');
@@ -79,8 +79,7 @@ class RombelController extends Controller
                 $query->whereDoesntHave('ptk_keluar', function($query){
                     $query->where('semester_id', request()->semester_id);
                 });
-                $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo');
-            })->orderBy('nama')->get(),
+            })->orderBy('nama')->get(['guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin']),
             'kelompok' => Kelompok::where(function($query) use ($kurikulum){
                 $query->where('kurikulum', $kurikulum);
                 //if($kurikulum != 2022){

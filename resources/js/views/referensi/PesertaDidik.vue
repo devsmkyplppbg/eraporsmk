@@ -724,8 +724,3 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
             :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" />
     </VCard>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-    overflow: visible !important;
-}
-</style>

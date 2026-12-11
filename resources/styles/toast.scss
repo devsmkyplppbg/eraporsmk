@@ -33,12 +33,18 @@
 }
 
 .Toastify__toast.Toastify__toast .Toastify__close-button {
+  display: grid;
+  flex: none;
   align-self: center;
-  opacity: 0.4;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  color: rgb(var(--v-theme-on-surface));
+  opacity: 1;
 }
 
-.Toastify__toast.Toastify__toast .Toastify__close-button:hover {
-  opacity: 0.85;
+.Toastify__toast.Toastify__toast .Toastify__close-button:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
 }
 
 .Toastify__toast.Toastify__toast .Toastify__progress-bar {

@@ -2,12 +2,12 @@
 const props = defineProps({
     item: {
         type: Object,
-        required: true,
+        default: null,
     }
 })
 </script>
 <template>
-    <div class="d-flex align-center gap-x-4">
+    <div v-if="item" class="d-flex align-center gap-x-4">
         <AppAvatar :photo="item.photo" :name="item.nama_lengkap" :sex="item.jenis_kelamin" />
         <div class="d-flex flex-column">
             <h6 class="text-base">{{ item.nama_lengkap }}</h6>
@@ -16,4 +16,5 @@ const props = defineProps({
             </div>
         </div>
     </div>
+    <span v-else class="text-medium-emphasis">Belum ditetapkan</span>
 </template>

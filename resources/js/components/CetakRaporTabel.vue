@@ -124,6 +124,7 @@ const unduhZip = async doc => {
     </VTable>
   </template>
   <VDialog v-model="hasilZip.tampil" max-width="480">
+    <DialogCloseBtn @click="hasilZip.tampil = false" />
     <VCard>
       <VCardTitle class="pt-4">Unduh ZIP</VCardTitle>
       <VCardText>

@@ -61,9 +61,7 @@ const hapus = async (pembelajaran_id) => {
     transition="dialog-bottom-transition">
     <VCard>
       <VToolbar color="primary" class="sticky-header">
-        <VBtn icon variant="plain" @click="updateModelValue(false)">
-          <VIcon color="white" icon="tabler-x" />
-        </VBtn>
+        <DialogCloseBtn @click="updateModelValue(false)" />
         <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
         <VSpacer />
         <VToolbarItems>
@@ -109,7 +107,7 @@ const hapus = async (pembelajaran_id) => {
                     <VChip>
                       <template #prepend>
                         <AppAvatar :photo="item.raw.photo" :name="item.raw.nama_lengkap"
-                          :sex="item.raw.jenis_kelamin" />
+                          :sex="item.raw.jenis_kelamin" :size="28" />
                       </template>
 
                       <span>{{ item.raw.nama_lengkap }}</span>
@@ -161,9 +159,4 @@ const hapus = async (pembelajaran_id) => {
   }
 }
 
-.sticky-header {
-  position: sticky !important;
-  top: 0;
-  z-index: 1;
-}
 </style>

@@ -32,13 +32,13 @@ const emit = defineEmits([
 
 <template>
   <!-- confirmed -->
-  <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" max-width="500">
+  <VDialog :model-value="props.isDialogVisible" @update:model-value="onConfirmation" max-width="500">
+    <DialogCloseBtn @click="onConfirmation" />
     <VCard>
-      <VCardText class="text-center px-10 py-6">
-        <VBtn icon variant="outlined" :color="props.confirmColor" class="my-4"
-          style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
+      <VCardText class="text-center px-5 px-sm-10 py-6">
+        <VAvatar variant="outlined" :color="props.confirmColor" size="88" class="my-4" aria-hidden="true">
           <VIcon :icon="(props.confirmColor == 'success') ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
-        </VBtn>
+        </VAvatar>
         <h1 class="text-h4 mb-4">
           {{ props.confirmTitle }}
         </h1>

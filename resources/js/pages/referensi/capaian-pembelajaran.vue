@@ -358,8 +358,7 @@ const changeFormRombel = async (val) => {
         </template>
       </VDataTableServer>
     </VCard>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="`Tambah Data Capaian Pembelajaran`"
-      :errors="errors" @confirm="saveData">
+    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="`Tambah Data Capaian Pembelajaran`" :on-decision="saveData">
       <template #content>
         <VRow>
           <VCol cols="12">

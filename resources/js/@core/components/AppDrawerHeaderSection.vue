@@ -19,7 +19,10 @@ const emit = defineEmits(['cancel'])
     <slot name="beforeClose" />
 
     <IconBtn
-      size="small"
+      size="44"
+      type="button"
+      aria-label="Tutup panel"
+      title="Tutup"
       @click="$emit('cancel', $event)"
     >
       <VIcon

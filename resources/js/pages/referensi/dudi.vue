@@ -166,6 +166,7 @@ const reFectDetil = async () => [
       <!-- SECTION -->
     </VCard>
     <VDialog v-model="detilDialog" scrollable width="100%" content-class="scrollable-dialog">
+      <DialogCloseBtn @click="detilDialog = false" />
       <VCard>
         <VCardItem class="pb-5">
           <VCardTitle>{{ cardTitle }}</VCardTitle>
@@ -245,12 +246,12 @@ const reFectDetil = async () => [
                       <VList lines="two">
                         <template v-for="ptk of akt_pd.bimbing_pd">
                           <VListItem>
-                            <template #prepend>
+                            <template v-if="ptk.guru" #prepend>
                               <AppAvatar :photo="ptk.guru.photo" :name="ptk.guru.nama_lengkap"
                                 :sex="ptk.guru.jenis_kelamin" />
                             </template>
-                            <VListItemTitle>{{ ptk.guru.nama_lengkap }}</VListItemTitle>
-                            <VListItemSubtitle class="mt-1">{{ ptk.guru.email }}</VListItemSubtitle>
+                            <VListItemTitle>{{ ptk.guru?.nama_lengkap || 'Belum ditetapkan' }}</VListItemTitle>
+                            <VListItemSubtitle v-if="ptk.guru?.email" class="mt-1">{{ ptk.guru.email }}</VListItemSubtitle>
                           </VListItem>
                         </template>
                       </VList>
@@ -284,8 +285,3 @@ const reFectDetil = async () => [
       v-model:listData="anggotaRombel" rombel-asal @refresh="reFecthAnggota" @close="reFectDetil" />
   </section>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-  overflow: visible !important;
-}
-</style>

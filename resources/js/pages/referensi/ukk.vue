@@ -335,7 +335,7 @@ const saveData = async (val) => {
         </template>
       </VDataTableServer>
       <DefaultDialog v-model:isDialogVisible="isDialogVisible" v-model:isSubmitBtn="isSubmitBtn"
-        :dialog-title="dialogTitle" :errors="errors" @confirm="saveData">
+        :dialog-title="dialogTitle" :on-decision="saveData">
         <template #content>
           <template v-if="getAksi == 'add'">
             <VRow>

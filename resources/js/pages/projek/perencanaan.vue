@@ -356,8 +356,8 @@ const aksi = async (aksi, item) => {
         <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
       </template>
     </VDataTableServer>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle" :errors="errors"
-      :isSubmitBtn="isSubmitBtn" @confirm="saveData">
+    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
+      :isSubmitBtn="isSubmitBtn" :on-decision="saveData">
       <template #content>
         <VRow>
           <DefaultForm v-model:form="form" v-model:errors="errors" v-model:arrayData="arrayData"

@@ -82,9 +82,6 @@ dependencies:
   eslint-plugin-regexp:
     specifier: 2.7.0
     version: 2.7.0(eslint@8.57.1)
-  holiday-avatar:
-    specifier: 0.0.5
-    version: 0.0.5(vue@3.5.13)
   jwt-decode:
     specifier: 4.0.0
     version: 4.0.0
@@ -3401,10 +3398,6 @@ packages:
     engines: {node: '>=10'}
     dev: true
 
-  /chroma-js@2.6.0:
-    resolution: {integrity: sha512-BLHvCB9s8Z1EV4ethr6xnkl/P2YRFOGqfgvuMG/MyCbZPrTA+NeiByY6XvgF0zP4/2deU2CXnWyMa3zu1LqQ3A==}
-    dev: false
-
   /ci-info@3.9.0:
     resolution: {integrity: sha512-NIxF55hv4nSqQswkAeiOi1r83xy8JldOFDTWiug55KBu9Jnblncd2U6ViHmYgHf01TPZS77NJBhBMKdWj9HQMQ==}
     engines: {node: '>=8'}
@@ -5048,16 +5041,6 @@ packages:
   /headers-polyfill@4.0.3:
     resolution: {integrity: sha512-IScLbePpkvO846sIwOtOTDjutRMWdXdJmXdMvk6gCBHxFO8d+QKOQedyZSxFTTFYRSmlgSTDtXqqq4pcenBXLQ==}
     dev: true
-
-  /holiday-avatar@0.0.5(vue@3.5.13):
-    resolution: {integrity: sha512-yytU4hQ9cmxBTmDHKFLrepD7E2utFLUViLyivwH7BoIv5vIz90C1tpJGpWXB5FezTdLzvAdnttHRC2XGFF4yvg==}
-    peerDependencies:
-      vue: '>=3.0.0'
-    dependencies:
-      chroma-js: 2.6.0
-      lodash: 4.17.21
-      vue: 3.5.13(typescript@5.7.2)
-    dev: false
 
   /hookable@5.5.3:
     resolution: {integrity: sha512-Yc+BQe8SvoXH1643Qez1zqLRmbA5rCL+sSmk6TVos0LWVfNIB7PGncdlId77WzLGSIB5KaWgTaNTs2lNVEI6VQ==}

@@ -67,7 +67,7 @@ const handleDrawerModelValueUpdate = val => {
 <template>
   <VNavigationDrawer
     temporary
-    :width="400"
+    :width="Math.min(400, $vuetify.display.width)"
     location="end"
     class="scrollable-content"
     :model-value="props.isDrawerOpen"

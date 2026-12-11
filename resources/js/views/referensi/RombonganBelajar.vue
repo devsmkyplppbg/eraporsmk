@@ -288,16 +288,7 @@ const savePembelajaran = async () => {
             items-per-page-text="Item" :options="options" :loading="loadingTable" loading-text="Loading..."
             @update:sortBy="updateSortBy" :header-props="{ class: 'text-no-wrap' }">
             <template #item.wali_kelas="{ item }">
-                <div class="d-flex align-center gap-x-4">
-                    <AppAvatar :photo="item.wali_kelas.photo" :name="item.wali_kelas.nama_lengkap"
-                        :sex="item.wali_kelas.jenis_kelamin" />
-                    <div class="d-flex flex-column">
-                        <h6 class="text-base">{{ item.wali_kelas.nama_lengkap }}</h6>
-                        <div class="text-sm">
-                            {{ item.wali_kelas.email }}
-                        </div>
-                    </div>
-                </div>
+                <ProfilePtk :item="item.wali_kelas" />
             </template>
             <template #item.jurusan_sp="{ item }">
                 {{ item.jurusan_sp?.nama_jurusan_sp }}
@@ -355,13 +346,11 @@ const savePembelajaran = async () => {
             confirmation-text="Rombel yang sudah memiliki nilai tidak bisa dihapus. Bila rombel ini masih ada di Dapodik, sinkron berikutnya akan memunculkannya lagi."
             :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete"
             @close="confirmClose" />
-        <VDialog v-model="showWali" max-width="520">
+        <VDialog v-model="showWali" max-width="520" :persistent="savingWali">
+            <DialogCloseBtn :disabled="savingWali" @click="showWali = false" />
             <VCard>
                 <VCardItem class="pb-4">
                     <VCardTitle>Atur Wali Kelas</VCardTitle>
-                    <template #append>
-                        <DialogCloseBtn @click="showWali = false" />
-                    </template>
                 </VCardItem>
                 <VDivider />
                 <VCardText>
@@ -374,7 +363,7 @@ const savePembelajaran = async () => {
                     </VAlert>
                 </VCardText>
                 <VCardText class="d-flex justify-end flex-wrap gap-3 pt-0">
-                    <VBtn prepend-icon="tabler-x" variant="tonal" color="secondary" @click="showWali = false">
+                    <VBtn prepend-icon="tabler-x" variant="tonal" color="secondary" :disabled="savingWali" @click="showWali = false">
                         Batal
                     </VBtn>
                     <VBtn prepend-icon="tabler-device-floppy" :disabled="!guruId" :loading="savingWali"
@@ -386,11 +375,7 @@ const savePembelajaran = async () => {
         </VDialog>
         <VSnackbar v-model="isSnackbarVisible" color="success" :location="snackBarLocaltion">
             {{ snackBarText }}
+            <template #actions><VBtn variant="text" @click="isSnackbarVisible = false">Tutup</VBtn></template>
         </VSnackbar>
     </VCard>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-    overflow: visible !important;
-}
-</style>

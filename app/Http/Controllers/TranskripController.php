@@ -169,10 +169,11 @@ class TranskripController extends Controller
         if (!$rombel) {
             return response()->json(['siswa' => [], 'nama_rombel' => null]);
         }
+        $kolom = ['peserta_didik_id', 'nama', 'nisn', 'no_induk', 'photo', 'jenis_kelamin'];
         $siswa = PesertaDidik::whereIn('peserta_didik_id', $this->idAnggota($rombel->rombongan_belajar_id))
             ->orderByRaw('LOWER(nama)')
-            ->get(['peserta_didik_id', 'nama', 'nisn', 'no_induk', 'photo'])
-            ->map(fn ($pd) => $pd->only(['peserta_didik_id', 'nama', 'nisn', 'no_induk', 'photo']));
+            ->get($kolom)
+            ->map(fn ($pd) => $pd->only($kolom));
         return response()->json(['siswa' => $siswa, 'nama_rombel' => $rombel->nama]);
     }
 

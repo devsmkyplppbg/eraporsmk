@@ -1,15 +1,12 @@
 <script setup>
-import { watch } from 'vue'
-
 const props = defineProps({
   isDialogVisible: {
     type: Boolean,
     required: true,
   },
-  errors: {
-    type: Object,
-    required: false,
-    default: {},
+  onDecision: {
+    type: Function,
+    required: true,
   },
   dialogTitle: {
     type: String,
@@ -26,41 +23,42 @@ const props = defineProps({
   },
 })
 const confirmed = ref(false)
+const gagal = ref(false)
 const emit = defineEmits([
   'update:isDialogVisible',
-  'confirm',
 ])
-const onConfirmation = () => {
-  emit('confirm', true)
+const onConfirmation = async () => {
+  if (confirmed.value) return
   confirmed.value = true
+  gagal.value = false
+  try {
+    await props.onDecision(true)
+  } catch {
+    gagal.value = true
+  } finally {
+    confirmed.value = false
+  }
 }
 
 const onCancel = () => {
-  emit('confirm', false)
+  if (confirmed.value) return
+  props.onDecision(false)
   emit('update:isDialogVisible', false)
 }
-watch(props, () => {
-  console.log(props.isDialogVisible);
-
-  if (!props.isDialogVisible) {
-    confirmed.value = false
-  }
-  if (Object.keys(props.errors).length) {
-    confirmed.value = false
-  }
-})
+watch(() => props.isDialogVisible, () => { gagal.value = false })
 </script>
 
 <template>
   <VDialog scrollable content-class="scrollable-dialog" :max-width="props.dialogWith"
-    :model-value="props.isDialogVisible" @update:model-value="onCancel">
-    <DialogCloseBtn @click="onCancel" />
+    :model-value="props.isDialogVisible" :persistent="confirmed" @update:model-value="onCancel">
+    <DialogCloseBtn :disabled="confirmed" @click="onCancel" />
     <VCard style="position: relative;">
       <VCardItem class="pb-5">
         <VCardTitle>{{ props.dialogTitle }}</VCardTitle>
       </VCardItem>
       <VDivider />
-      <VCardText style="overflow-y: visible;">
+      <VCardText>
+        <VAlert v-if="gagal" type="error" variant="tonal" class="mb-4" role="alert">Permintaan tidak selesai. Periksa isian dan koneksi, lalu coba lagi.</VAlert>
         <slot name="content" />
       </VCardText>
       <slot name="table" />

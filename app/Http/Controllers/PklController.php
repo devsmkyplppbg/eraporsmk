@@ -369,7 +369,7 @@ class PklController extends Controller
     }
     public function get_siswa(){
         $data = [
-            'siswa' => PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo')->withWhereHas('pd_pkl', function($query){
+            'siswa' => PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo', 'jenis_kelamin')->withWhereHas('pd_pkl', function($query){
                 $query->where('pkl_id', request()->pkl_id);
             })->whereHas('anggota_rombel', function($query){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
@@ -388,7 +388,7 @@ class PklController extends Controller
         return $data;
     }
     public function get_rapor(){
-        $data = PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo')->withWhereHas('all_pd_pkl', function($query){
+        $data = PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo', 'jenis_kelamin')->withWhereHas('all_pd_pkl', function($query){
             $query->withCount(['nilai_pkl' => function($query){
                 $query->whereHas('praktik_kerja_lapangan', function($query){
                     $query->where('guru_id', request()->guru_id);

@@ -96,8 +96,9 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
             class="d-none nav-pin" :class="!configStore.isVerticalNavCollapsed && 'd-lg-block'"
             v-bind="layoutConfig.icons.verticalNavPinned"
             @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed" />
-          <Component :is="layoutConfig.app.iconRenderer || 'div'" class="d-lg-none" v-bind="layoutConfig.icons.close"
-            @click="toggleIsOverlayNavActive(false)" />
+          <IconBtn class="d-lg-none" size="44" type="button" aria-label="Tutup menu navigasi" title="Tutup" @click="toggleIsOverlayNavActive(false)">
+            <VIcon icon="tabler-x" size="24" />
+          </IconBtn>
         </div>
       </slot>
     </div>

@@ -225,8 +225,8 @@ watch(props, async () => {
       </template>
     </VDataTableServer>
     <VDialog v-model="isLoadingDialogVisible" width="300" persistent>
-      <VCard color="primary" width="300">
-        <VCardText class="pt-3">
+      <VCard color="primary">
+        <VCardText class="pt-3" role="status">
           Mohon menunggu...
           <VProgressLinear indeterminate bg-color="rgba(var(--v-theme-surface), 0.1)" :height="8" class="mb-0 mt-4" />
         </VCardText>

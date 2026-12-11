@@ -88,7 +88,7 @@ class ReferensiController extends Controller
                 $query->with([
                     'bimbing_pd' => function($query){
                         $query->with(['guru' => function($query){
-                            $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email');
+                            $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email', 'jenis_kelamin');
                         }]);
                         $query->orderBy('urutan_pembimbing');
                     }
@@ -636,7 +636,7 @@ class ReferensiController extends Controller
                 'rencana_budaya_kerja' => RencanaBudayaKerja::with(['aspek_budaya_kerja' => function($query){
                     $query->with(['budaya_kerja', 'elemen_budaya_kerja']);
                 }])->find(request()->rencana_budaya_kerja_id),
-                'data_siswa' => PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo')->withWhereHas('anggota_rombel', function($query){
+                'data_siswa' => PesertaDidik::select('peserta_didik_id', 'nama', 'nisn', 'photo', 'jenis_kelamin')->withWhereHas('anggota_rombel', function($query){
                     $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
                     $query->with([
                         'nilai_budaya_kerja' => function($query){

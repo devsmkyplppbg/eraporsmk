@@ -62,6 +62,12 @@ const generateNilai = async () => {
                 text: getData.text,
             }
         },
+    }).catch(() => {
+        loadingBtn.value = false
+        if (!isAlertDialogVisible.value) {
+            notif.value = { color: 'error', title: 'Gagal!', text: 'Permintaan tidak selesai. Periksa koneksi lalu coba lagi.' }
+            isAlertDialogVisible.value = true
+        }
     })
 }
 const confirmAlert = () => {
@@ -73,7 +79,7 @@ const confirmAlert = () => {
 <template>
     <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" max-width="100%" scrollable
         persistent content-class="scrollable-dialog">
-        <DialogCloseBtn @click="updateModelValue(false)" v-if="!loadingBtn" />
+        <DialogCloseBtn :disabled="loadingBtn" @click="updateModelValue(false)" />
         <VCard>
             <VCardItem class="pb-5">
                 <VCardTitle>{{ titleDetilNilai }}</VCardTitle>

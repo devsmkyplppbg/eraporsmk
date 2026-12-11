@@ -317,7 +317,7 @@ const postData = async () => {
           title: getData?.title ?? 'Gagal!',
           text: getData?.text ?? `Terjadi kesalahan di server (kode ${response.status}). ${getData?.message ?? ''} Silakan coba lagi atau hubungi admin.`,
         }
-        errors.value = { server: notif.value.text } // DefaultDialog melepas status loading tombol Simpan bila errors berisi
+        errors.value = { server: notif.value.text }
         isNotifVisible.value = true
       } else {
         getData = { ...getData, color: getData.color ?? (getData.icon === 'success' ? 'success' : getData.icon) }
@@ -591,8 +591,8 @@ const getRombel = (tp_mapel) => {
       </VDataTableServer>
       <!-- SECTION -->
     </VCard>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle" :errors="errors"
-      @confirm="saveData">
+    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
+      :on-decision="saveData">
       <template #content>
         <VRow>
           <template v-if="getAksi == 'edit'">
@@ -743,8 +743,3 @@ const getRombel = (tp_mapel) => {
       v-model:tpMapel="tpMapel" v-model:tpPkl="tpPkl" @delete=confirmTpDialog @close="confirmClose" />
   </section>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-  overflow: visible !important;
-}
-</style>

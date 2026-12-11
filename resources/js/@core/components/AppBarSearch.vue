@@ -122,20 +122,9 @@ watch(() => props.isDialogVisible, () => {
 
           <!-- 👉 Append Inner -->
           <template #append-inner>
-            <div class="d-flex align-start">
-              <div
-                class="text-base text-disabled cursor-pointer me-3"
-                @click="clearSearchAndCloseDialog"
-              >
-                [esc]
-              </div>
-
-              <VIcon
-                icon="tabler-x"
-                size="24"
-                @click="clearSearchAndCloseDialog"
-              />
-            </div>
+            <IconBtn size="44" type="button" aria-label="Tutup pencarian" title="Tutup" @click="clearSearchAndCloseDialog">
+              <VIcon icon="tabler-x" size="24" />
+            </IconBtn>
           </template>
         </VTextField>
       </VCardText>

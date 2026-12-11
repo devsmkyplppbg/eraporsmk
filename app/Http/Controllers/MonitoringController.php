@@ -108,7 +108,7 @@ class MonitoringController extends Controller
         ->withWhereHas('projek', function($query){
             $query->with([
                 'guru' => function($query){
-                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo');
+                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin');
                 },
                 'rencana_projek_count' => function($query){
                     $query->withCount(['aspek_budaya_kerja']);
@@ -131,7 +131,7 @@ class MonitoringController extends Controller
          $query->where('sekolah_id', request()->sekolah_id);
       })
       ->with(['wali_kelas' => function($query){
-         $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo');
+         $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin');
       }])
       ->withWhereHas('kelas_ekskul')
       ->withCount([
@@ -157,10 +157,10 @@ class MonitoringController extends Controller
             }]);
         })->with([
                 'guru_internal' => function($query){
-                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo');
+                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin');
                 },
                 'guru_eksternal' => function($query){
-                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo');
+                    $query->select('guru_id', 'nama', 'email', 'gelar_depan', 'gelar_belakang', 'photo', 'jenis_kelamin');
                 },
         ])->withCount('pd')
         ->orderBy(request()->sortby, request()->sortbydesc)

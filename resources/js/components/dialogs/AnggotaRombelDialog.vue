@@ -119,17 +119,12 @@ const confirmClose = async () => {
     transition="dialog-bottom-transition">
     <VCard>
       <VToolbar color="primary" class="sticky-header">
-        <VBtn icon variant="plain" @click="updateModelValue(false)">
-          <VIcon color="white" icon="tabler-x" />
-        </VBtn>
+        <DialogCloseBtn @click="updateModelValue(false)" />
         <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
         <VSpacer />
         <VToolbarItems>
           <VBtn prepend-icon="tabler-user-minus" v-if="terpilih.length" variant="text" @click="hapusTerpilih">
             Keluarkan Terpilih ({{ terpilih.length }})
-          </VBtn>
-          <VBtn prepend-icon="tabler-x" variant="text" @click="updateModelValue(false)">
-            Tutup
           </VBtn>
         </VToolbarItems>
       </VToolbar>
@@ -215,9 +210,4 @@ const confirmClose = async () => {
   }
 }
 
-.sticky-header {
-  position: sticky !important;
-  top: 0;
-  z-index: 1;
-}
 </style>

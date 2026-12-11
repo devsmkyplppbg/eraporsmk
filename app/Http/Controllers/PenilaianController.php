@@ -458,6 +458,7 @@ class PenilaianController extends Controller
             $data_siswa[] = [
                 'nama' => $siswa->nama,
                 'photo' => $siswa->photo,
+                'jenis_kelamin' => $siswa->jenis_kelamin,
                 'nisn' => $siswa->nisn,
                 'anggota_rombel_id' => $siswa->anggota_rombel->anggota_rombel_id,
                 'pembelajaran_id' => request()->pembelajaran_id,

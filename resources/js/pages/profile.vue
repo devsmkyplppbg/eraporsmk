@@ -9,6 +9,7 @@ definePage({
 const loadingBody = ref(true)
 const refVForm = ref()
 const profilePhotoPath = ref()
+const jenisKelamin = ref($user.jenis_kelamin)
 const showNotif = ref(false)
 const notif = ref({
   color: '',
@@ -36,6 +37,7 @@ const fetchData = async () => {
     form.value.email = getData.email
     form.value.ssoEmail = getData.sso_email
     profilePhotoPath.value = getData.profile_photo_path
+    jenisKelamin.value = getData.jenis_kelamin
   } catch (error) {
     console.error(error);
   } finally {
@@ -206,7 +208,7 @@ const submitForm = async () => {
                   </VRow>
                 </VCol>
                 <VCol cols="12" md="4" class="text-center">
-                  <AppAvatar :photo="profilePhotoPath" :name="form.name" :sex="$user.jenis_kelamin" :size="$vuetify.display.smAndDown ? 128 : 200"
+                  <AppAvatar :photo="profilePhotoPath" :name="form.name" :sex="jenisKelamin" :size="$vuetify.display.smAndDown ? 128 : 200"
                     class="mx-auto mb-4" />
                   <VFileInput v-model="form.photo" :error-messages="errors.photo" accept="image/*"
                     label="Unggah Foto Profil" />

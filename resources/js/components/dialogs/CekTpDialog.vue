@@ -50,7 +50,7 @@ watch(props, () => {
 </script>
 
 <template>
-    <VDialog v-model="props.isDialogVisible" scrollable max-width="350" content-class="scrollable-dialog">
+    <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" scrollable max-width="350" content-class="scrollable-dialog">
         <!-- Dialog close btn -->
         <DialogCloseBtn @click="updateModelValue(false)" />
 
@@ -107,8 +107,3 @@ watch(props, () => {
     </VDialog>
 </template>
 
-<style lang="scss">
-.scrollable-dialog {
-    overflow: visible !important;
-}
-</style>

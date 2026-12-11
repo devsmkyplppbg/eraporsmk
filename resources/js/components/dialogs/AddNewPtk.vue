@@ -43,7 +43,6 @@ const onFileChange = async (val) => {
         body: data,
         onResponse({ response }) {
             let getData = response._data;
-            uploading.value = false
             template_excel.value = null
             importedData.value = getData.imported_data
             if (getData.imported_data.length) {
@@ -51,7 +50,7 @@ const onFileChange = async (val) => {
                 updateModelValue(false)
             }
         }
-    })
+    }).finally(() => { uploading.value = false })
 }
 const isiManual = () => {
     importedData.value = [{
@@ -107,13 +106,13 @@ const onSubmit = async () => {
         form.value.email[el.no] = el.email
     })
     const mergedForm = { ...defaultForm, ...form.value };
-    console.log('onSubmit');
+    if (saving.value) return
+    saving.value = true
     await $api("/referensi/ptk/simpan", {
         method: "POST",
         body: mergedForm,
         onResponse({ response }) {
             let getData = response._data;
-            saving.value = false
             if (getData.errors) {
                 importedData.value.forEach(el => {
                     errors.value.nama[el.no] = getData.errors['nama.' + el.no]
@@ -141,7 +140,7 @@ const onSubmit = async () => {
                 }
             }
         }
-    })
+    }).finally(() => { saving.value = false })
 }
 const onConfirmation = () => {
     emit('close')
@@ -150,8 +149,8 @@ const onConfirmation = () => {
 </script>
 
 <template>
-    <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" max-width="500">
-        <DialogCloseBtn @click="updateModelValue(false)" v-if="!uploading" />
+    <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" max-width="500" :persistent="uploading">
+        <DialogCloseBtn :disabled="uploading" @click="updateModelValue(false)" />
         <VCard>
             <VCardItem class="pb-5">
                 <VCardTitle>{{ cardTitle }}</VCardTitle>
@@ -204,16 +203,14 @@ const onConfirmation = () => {
             </VOverlay>
         </VCard>
     </VDialog>
-    <VDialog v-model="isDialogPtk" fullscreen :scrim="false" transition="dialog-bottom-transition">
+    <VDialog v-model="isDialogPtk" fullscreen :scrim="false" :persistent="saving" transition="dialog-bottom-transition">
         <VCard>
             <VToolbar color="primary" class="sticky-header">
-                <VBtn icon variant="plain" @click="isDialogPtk = !isDialogPtk">
-                    <VIcon color="white" icon="tabler-x" />
-                </VBtn>
+                <DialogCloseBtn :disabled="saving" @click="isDialogPtk = false" />
                 <VToolbarTitle>{{ cardTitle }}</VToolbarTitle>
                 <VSpacer />
                 <VToolbarItems>
-                    <VBtn prepend-icon="tabler-device-floppy" variant="text" @click="onSubmit">Simpan</VBtn>
+                    <VBtn prepend-icon="tabler-device-floppy" variant="text" :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
                 </VToolbarItems>
             </VToolbar>
             <VTable v-if="$vuetify.display.smAndUp" class="permission-table mb-6">
@@ -369,13 +366,13 @@ const onConfirmation = () => {
             </VCardText>
         </VCard>
     </VDialog>
-    <VDialog v-model="isNotifVisible" max-width="500">
+    <VDialog :model-value="isNotifVisible" @update:model-value="onConfirmation" max-width="500">
+        <DialogCloseBtn @click="onConfirmation" />
         <VCard>
-            <VCardText class="text-center px-10 py-6">
-                <VBtn icon variant="outlined" :color="props.confirmColor" class="my-4"
-                    style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
+            <VCardText class="text-center px-5 px-sm-10 py-6">
+                <VAvatar variant="outlined" :color="notif.color" class="my-4" size="88" aria-hidden="true">
                     <VIcon :icon="(notif.color == 'success') ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
-                </VBtn>
+                </VAvatar>
                 <h1 class="text-h4 mb-4">
                     {{ notif.title }}
                 </h1>
@@ -403,9 +400,4 @@ const onConfirmation = () => {
     }
 }
 
-.sticky-header {
-    position: sticky !important;
-    top: 0;
-    z-index: 1;
-}
 </style>

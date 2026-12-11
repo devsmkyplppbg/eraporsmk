@@ -407,8 +407,8 @@ const generateLink = (item) => {
       </VDataTableServer>
       <!-- SECTION -->
     </VCard>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle" :errors="errors"
-      :isSubmitBtn="getAksi == 'add'" @confirm="saveData">
+    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
+      :isSubmitBtn="getAksi == 'add'" :on-decision="saveData">
       <template #content>
         <template v-if="getAksi == 'add'">
           <VRow>
@@ -572,8 +572,3 @@ const generateLink = (item) => {
       :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete" @close="confirmClose" />
   </section>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-  overflow: visible !important;
-}
-</style>

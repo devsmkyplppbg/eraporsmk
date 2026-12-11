@@ -476,8 +476,3 @@ const confirmDelete = async () => {
             @close="confirmClose" />
     </VCard>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-    overflow: visible !important;
-}
-</style>

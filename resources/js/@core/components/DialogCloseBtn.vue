@@ -8,17 +8,19 @@ const props = defineProps({
   iconSize: {
     type: String,
     required: false,
-    default: '20',
+    default: '24',
   },
 })
 </script>
 
 <template>
   <IconBtn
+    type="button"
     aria-label="Tutup dialog"
-    variant="elevated"
-    size="30"
-    :ripple="false"
+    title="Tutup"
+    color="surface"
+    variant="flat"
+    size="44"
     class="v-dialog-close-btn"
   >
     <VIcon

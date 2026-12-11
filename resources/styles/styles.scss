@@ -58,7 +58,7 @@
 }
 
 @media (pointer: coarse), (max-width: 959.98px) {
-  .layout-navbar :is(.v-btn--icon, .profile-menu-trigger), .v-dialog .v-dialog-close-btn {
+  .layout-navbar :is(.v-btn--icon, .profile-menu-trigger) {
     min-block-size: 44px;
     min-inline-size: 44px;
   }

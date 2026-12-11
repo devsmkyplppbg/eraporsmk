@@ -47,10 +47,10 @@ class UkkController extends Controller
                 $query->where('semester_id', request()->semester_id);
             })->with([
                 'guru_internal' => function($query){
-                    $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email');
+                    $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email', 'jenis_kelamin');
                 },
                 'guru_eksternal' => function($query){
-                    $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email');
+                    $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email', 'jenis_kelamin');
                 },
             ])->withCount('pd')
             ->orderBy(request()->sortby, request()->sortbydesc)
@@ -185,9 +185,9 @@ class UkkController extends Controller
     public function show(){
         $data = [
             'rencana' => RencanaUkk::with(['paket_ukk', 'guru_internal' => function($query){
-                $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email');
+                $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email', 'jenis_kelamin');
             }, 'guru_eksternal' => function($query){
-                $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email');
+                $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang', 'photo', 'email', 'jenis_kelamin');
             }])->find(request()->rencana_ukk_id),
             'data_siswa' => PesertaDidik::withWhereHas('nilai_ukk', function($query){
                 $query->where('rencana_ukk_id', request()->rencana_ukk_id);

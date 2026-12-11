@@ -75,6 +75,7 @@ watch(props, () => {
 <template>
   <!-- 👉 Confirm Dialog -->
   <VDialog max-width="500" :model-value="props.isDialogVisible" @update:model-value="updateModelValue">
+    <DialogCloseBtn @click="onCancel" />
     <VCard class="text-center px-2 px-sm-10 py-6">
       <VCardText>
         <VAvatar color="warning" variant="outlined" size="88" class="my-4" aria-hidden="true">
@@ -101,15 +102,16 @@ watch(props, () => {
   <!-- confirmed -->
   <VDialog v-model="confirmed" persistent width="300">
     <VCard color="primary">
-      <VCardText class="pt-3">
+      <VCardText class="pt-3" role="status">
         Mohon menunggu...
         <VProgressLinear indeterminate bg-color="rgba(var(--v-theme-surface), 0.1)" :height="8" class="mb-0 mt-4" />
       </VCardText>
     </VCard>
   </VDialog>
-  <VDialog :model-value="props.isNotifVisible" @update:model-value="updateNotifValue" max-width="500">
+  <VDialog :model-value="props.isNotifVisible" @update:model-value="closeConfirm" max-width="500">
+    <DialogCloseBtn @click="closeConfirm" />
     <VCard>
-      <VCardText class="text-center px-10 py-6">
+      <VCardText class="text-center px-5 px-sm-10 py-6">
         <VAvatar :color="props.confirmColor" variant="outlined" size="88" class="my-4" aria-hidden="true">
           <VIcon :icon="props.confirmColor == 'success' ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
         </VAvatar>

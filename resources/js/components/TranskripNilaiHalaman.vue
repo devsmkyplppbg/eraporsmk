@@ -417,6 +417,7 @@ const unggahImpor = async () => {
     </VCard>
 
     <VDialog v-model="hasilZip.tampil" max-width="480">
+      <DialogCloseBtn @click="hasilZip.tampil = false" />
       <VCard>
         <VCardTitle class="pt-4">Unduh ZIP</VCardTitle>
         <VCardText>
@@ -435,6 +436,7 @@ const unggahImpor = async () => {
       </VCard>
     </VDialog>
     <VDialog v-model="edit.tampil" max-width="1200" scrollable :persistent="edit.menyimpan">
+      <DialogCloseBtn :disabled="edit.menyimpan" @click="edit.tampil = false" />
       <VCard>
         <VCardItem class="pb-2">
           <VCardTitle>Edit Nilai Transkrip — {{ edit.nama }}</VCardTitle>
@@ -497,6 +499,7 @@ const unggahImpor = async () => {
     </VDialog>
 
     <VDialog v-model="impor.tampil" max-width="620" :persistent="impor.memuat">
+      <DialogCloseBtn :disabled="impor.memuat" @click="impor.tampil = false" />
       <VCard>
         <VCardTitle class="pt-4">Isi Nilai Transkrip via Excel — {{ namaRombel }}</VCardTitle>
         <VCardText>

@@ -90,18 +90,6 @@
 
 // Dialog responsive width
 .v-dialog {
-  // dialog custom close btn
-  .v-dialog-close-btn {
-    position: absolute;
-    z-index: 1;
-    color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity)) !important;
-    inset-block-start: 0.5rem;
-    inset-inline-end: 0.5rem;
-
-    .v-btn__overlay {
-      display: none;
-    }
-  }
 
   .v-card {
     @extend %style-scroll-bar;

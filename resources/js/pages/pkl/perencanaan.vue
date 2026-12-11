@@ -418,8 +418,8 @@ const getPembimbing = (pembimbing) => {
       </template>
     </VDataTableServer>
   </VCard>
-  <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle" :errors="errors"
-    :isSubmitBtn="form.aksi == 'add' || form.aksi == 'edit'" @confirm="saveData">
+  <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
+    :isSubmitBtn="form.aksi == 'add' || form.aksi == 'edit'" :on-decision="saveData">
     <template #content>
       <VRow>
         <VCol cols="12">

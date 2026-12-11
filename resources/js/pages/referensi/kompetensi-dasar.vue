@@ -431,8 +431,8 @@ const changeFormRombel = async (val) => {
       </VDataTableServer>
       <!-- SECTION -->
     </VCard>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle" :errors="errors"
-      @confirm="saveData">
+    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
+      :on-decision="saveData">
       <template #content>
         <template v-if="isAddNew">
           <VRow>
@@ -537,8 +537,3 @@ const changeFormRombel = async (val) => {
       :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete" @close="confirmClose" />
   </section>
 </template>
-<style lang="scss">
-.scrollable-dialog {
-  overflow: visible !important;
-}
-</style>

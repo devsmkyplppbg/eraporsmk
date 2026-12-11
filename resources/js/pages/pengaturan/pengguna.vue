@@ -123,7 +123,6 @@ const tautkanSso = async () => {
     },
     onResponse({ response }) {
       const getData = response._data
-      ssoLoading.value = false
       ssoDialog.value = false
       if (getData.sso_email !== undefined) dialogBody.value.ssoEmail = getData.sso_email
       notif.value.color = getData.color
@@ -131,10 +130,7 @@ const tautkanSso = async () => {
       notif.value.text = getData.text
       isAlertDialogVisible.value = true
     },
-    onResponseError() {
-      ssoLoading.value = false
-    },
-  })
+  }).finally(() => { ssoLoading.value = false })
 }
 const putuskanSso = async () => {
   ssoLoading.value = true
@@ -182,14 +178,13 @@ const confirmGenerate = async (val, jenis = null) => {
       },
       onResponse({ request, response, options }) {
         let getData = response._data
-        loading.value = false
         generateUserDialog.value = false
         notif.value.color = getData.color
         notif.value.title = getData.title
         notif.value.text = getData.text
         isAlertDialogVisible.value = true
       }
-    })
+    }).finally(() => { loading.value = false })
   } else {
     generateUserDialog.value = false
     window.open(`/downloads/pengguna/${val}/${$user.sekolah_id}/${$semester.semester_id}`, `_blank`);
@@ -502,7 +497,7 @@ const masukSebagai = async () => {
       <!-- SECTION -->
     </VCard>
     <VDialog v-model="isDialogVisible" width="800" scrollable>
-      <DialogCloseBtn @click="isDialogVisible = !isDialogVisible" />
+      <DialogCloseBtn @click="isDialogVisible = false" />
       <VCard style="position: relative;">
         <VCardItem class="pb-5">
           <VCardTitle>{{ dialogTitle }}</VCardTitle>
@@ -598,7 +593,8 @@ const masukSebagai = async () => {
       @close="confirmClose" />
     <AlertDialog v-model:isDialogVisible="isAlertDialogVisible" :confirm-color="notif.color"
       :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" />
-    <VDialog max-width="500" v-model="ssoDialog">
+    <VDialog max-width="500" v-model="ssoDialog" :persistent="ssoLoading">
+      <DialogCloseBtn :disabled="ssoLoading" @click="ssoDialog = false" />
       <VCard>
         <VCardItem>
           <VCardTitle>Tautkan SSO</VCardTitle>
@@ -607,8 +603,8 @@ const masukSebagai = async () => {
         <VCardText>
           <AppTextField v-model="ssoEmail" label="Email SSO" type="email" placeholder="email@contoh.com" />
         </VCardText>
-        <VCardText class="d-flex justify-end gap-3">
-          <VBtn variant="tonal" color="secondary" @click="ssoDialog = false">
+        <VCardText class="d-flex flex-wrap justify-end gap-3">
+          <VBtn variant="tonal" color="secondary" :disabled="ssoLoading" @click="ssoDialog = false">
             Batal
           </VBtn>
           <VBtn color="primary" :loading="ssoLoading" :disabled="ssoLoading || !ssoEmail" @click="tautkanSso">
@@ -618,24 +614,25 @@ const masukSebagai = async () => {
       </VCard>
     </VDialog>
     <VDialog max-width="500" v-model="dialogMasuk">
-      <VCard class="text-center px-10 py-6">
+      <DialogCloseBtn @click="dialogMasuk = false" />
+      <VCard class="text-center px-2 px-sm-8 py-6">
         <VCardText>
-          <VBtn icon variant="outlined" color="primary" class="my-4"
-            style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
+          <VAvatar variant="outlined" color="primary" class="my-4" size="88" aria-hidden="true">
             <VIcon icon="tabler-login-2" size="40" />
-          </VBtn>
+          </VAvatar>
           <h6 class="text-lg font-weight-medium">Masuk sebagai {{ targetMasuk?.name }}?</h6>
           <p class="mt-2">Anda akan melihat e-Rapor sebagai guru ini. Untuk kembali, buka menu profil (pojok kanan atas)
             lalu klik <strong>Kembali ke Admin</strong>.</p>
         </VCardText>
-        <VCardText class="d-flex align-center justify-center gap-2">
+        <VCardText class="d-flex flex-wrap align-center justify-center gap-2">
           <VBtn prepend-icon="tabler-login" variant="elevated" color="primary" @click="masukSebagai">Masuk</VBtn>
           <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="dialogMasuk = false">Batal</VBtn>
         </VCardText>
       </VCard>
     </VDialog>
     <VDialog max-width="500" v-model="dialogPasswordPtk" :persistent="loadingPasswordPtk">
-      <VCard class="px-6 py-4">
+      <DialogCloseBtn :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false" />
+      <VCard>
         <VCardItem class="pb-2">
           <VCardTitle>Password Default PTK</VCardTitle>
         </VCardItem>
@@ -661,13 +658,13 @@ const masukSebagai = async () => {
         </VCardText>
       </VCard>
     </VDialog>
-    <VDialog max-width="500" v-model="generateUserDialog">
-      <VCard class="text-center px-10 py-6">
+    <VDialog max-width="500" v-model="generateUserDialog" :persistent="loading">
+      <DialogCloseBtn :disabled="loading" @click="generateUserDialog = false" />
+      <VCard class="text-center px-2 px-sm-8 py-6">
         <VCardText>
-          <VBtn icon variant="outlined" color="warning" class="my-4"
-            style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
-            <span class="text-5xl">!</span>
-          </VBtn>
+          <VAvatar variant="outlined" color="warning" class="my-4" size="88" aria-hidden="true">
+            <VIcon icon="tabler-alert-circle" size="40" />
+          </VAvatar>
 
           <h6 class="text-lg font-weight-medium">
             {{ generateTitle }}
