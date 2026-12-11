@@ -79,10 +79,21 @@ class PdController extends Controller
                         $query->where('nama', 'ILIKE', $pola);
                     });
             });
-        })->when(request()->tingkat || request()->jurusan_sp_id || request()->rombongan_belajar_id, function($query){
+        })->when(request()->tingkat || request()->jurusan_sp_id || request()->rombongan_belajar_id, function($query) use ($keluar){
             // Tingkat, jurusan & rombel digabung dalam SATU syarat pada rombel reguler (jenis_rombel 1) sekolah+semester ini.
             // Dulu tiap filter berdiri sendiri & tanpa jenis_rombel → rombel mapel pilihan/ekskul ikut menyaring.
-            $query->whereHas('anggota_rombel.rombongan_belajar', $this->saringRombel());
+            // Untuk PD keluar, anggota_rombel juga ter-soft-delete sehingga rantai whereHas harus withTrashed.
+            $saring = $this->saringRombel();
+            $query->whereHas('anggota_rombel', function($query) use ($keluar, $saring){
+                $query->when($keluar, function($query){
+                    $query->withTrashed();
+                })->whereHas('rombongan_belajar', function($query) use ($keluar, $saring){
+                    $query->when($keluar, function($query){
+                        $query->withTrashed();
+                    });
+                    $saring($query);
+                });
+            });
         })->paginate(request()->per_page);
         // Hash password tidak dikirim ke browser. Tab Password cukup tahu apakah masih password bawaan (dihitung
         // server + cache; dulu bcryptjs di browser per baris per render = halaman berat).
