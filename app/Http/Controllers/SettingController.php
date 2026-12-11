@@ -842,10 +842,14 @@ class SettingController extends Controller
         })->orderBy('peserta_didik_id')->chunk(100, function ($data) use ($role, $adminRole, &$insert) {
             foreach($data as $d){
                 $insert++;
-                $new_password = strtolower(Str::random(8));
+                $user_email = $d->nisn
+                    ? strtolower(trim((string) $d->nisn)).'@yepelepe.web.id'
+                    : $this->check_email($d, 'peserta_didik_id');
+                $new_password = $d->tanggal_lahir
+                    ? \Carbon\Carbon::parse($d->tanggal_lahir)->format('dmY')
+                    : strtolower(Str::random(8));
                 $user = User::where('peserta_didik_id', $d->peserta_didik_id)->first();
                 if(!$user){
-                    $user_email = $this->check_email($d, 'peserta_didik_id');
                     $user = User::create([
                         'name' => $d->nama,
 						'email' => $user_email,
@@ -858,7 +862,6 @@ class SettingController extends Controller
 						'default_password' => $new_password,
                     ]);
                 } elseif(!$user->email){
-                    $user_email = $this->check_email($d, 'peserta_didik_id');
                     $user->email = $user_email;
                     $user->save();
                 }
@@ -978,7 +981,7 @@ class SettingController extends Controller
     }
     public function github(){
         try {
-            $url = 'https://api.github.com/repos/eraporsmk/erapor8/commits';
+            $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk/commits';
             $response = Http::withOptions([
                 'verify' => false,
             ])->withToken(config('app.github_token'))->get($url, [

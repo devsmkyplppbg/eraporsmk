@@ -406,7 +406,7 @@ function getLastCommit(){
     return $pushed_at;
 }
 function getCurrentHead(){
-    $url = 'https://api.github.com/repos/eraporsmk/erapor8/commits/'.get_current_git_commit();
+    $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk/commits/'.get_current_git_commit();
     try {
         $response = Http::withOptions([
             'verify' => false,

@@ -508,7 +508,7 @@ const masukSebagai = async () => {
                         :loading="hapusBerjalan === `${role.name}-${periode}`"
                         :disabled="hapusBerjalan === `${role.name}-${periode}`"
                         :aria-label="`Hapus hak akses ${role.display_name}, ${periode}`"
-                        icon="tabler-trash" variant="text" color="error" size="small"
+                        icon="tabler-trash" variant="flat" color="error" size="small"
                         @click="hapusAkses(role.name, periode)"
                       />
                     </li>
@@ -540,12 +540,12 @@ const masukSebagai = async () => {
                     <VBtn
                       v-if="isSsoLinked()"
                       :loading="ssoLoading" :disabled="ssoLoading"
-                      size="small" variant="tonal" color="warning" prepend-icon="tabler-unlink"
+                      size="small" variant="flat" color="warning" prepend-icon="tabler-unlink"
                       @click="putuskanSso"
                     >
                       Putuskan SSO
                     </VBtn>
-                    <VBtn v-else size="small" variant="tonal" prepend-icon="tabler-link" @click="openSsoDialog">
+                    <VBtn v-else size="small" variant="flat" prepend-icon="tabler-link" @click="openSsoDialog">
                       Tautkan SSO
                     </VBtn>
                   </dd>
@@ -554,7 +554,7 @@ const masukSebagai = async () => {
                   <dt>Password</dt>
                   <dd>{{ dialogBody.passwordBawaan ? dialogBody.defaultPassword : 'Custom' }}</dd>
                   <dd v-if="!dialogBody.passwordBawaan" class="mt-2">
-                    <VBtn size="small" variant="tonal" color="error" prepend-icon="tabler-restore" @click="resetPassword">
+                    <VBtn size="small" variant="flat" color="error" prepend-icon="tabler-restore" @click="resetPassword">
                       Reset Password
                     </VBtn>
                   </dd>
@@ -569,7 +569,7 @@ const masukSebagai = async () => {
         </VCardText>
         <VDivider />
         <VCardActions class="justify-end gap-2 px-4 px-sm-6 py-3">
-          <VBtn variant="text" color="secondary" @click="isDialogVisible = false">Tutup</VBtn>
+          <VBtn variant="flat" color="secondary" @click="isDialogVisible = false">Tutup</VBtn>
           <VBtn color="primary" variant="flat" prepend-icon="tabler-device-floppy" @click="onsubmit">Simpan</VBtn>
         </VCardActions>
       </VCard>
@@ -591,7 +591,7 @@ const masukSebagai = async () => {
           <AppTextField v-model="ssoEmail" label="Email SSO" type="email" placeholder="email@contoh.com" />
         </VCardText>
         <VCardText class="d-flex flex-wrap justify-end gap-3">
-          <VBtn variant="tonal" color="secondary" :disabled="ssoLoading" @click="ssoDialog = false">
+          <VBtn variant="flat" color="secondary" :disabled="ssoLoading" @click="ssoDialog = false">
             Batal
           </VBtn>
           <VBtn color="primary" :loading="ssoLoading" :disabled="ssoLoading || !ssoEmail" @click="tautkanSso">
@@ -613,7 +613,7 @@ const masukSebagai = async () => {
         </VCardText>
         <VCardText class="d-flex flex-wrap align-center justify-center gap-2">
           <VBtn prepend-icon="tabler-login" variant="elevated" color="primary" @click="masukSebagai">Masuk</VBtn>
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="dialogMasuk = false">Batal</VBtn>
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="dialogMasuk = false">Batal</VBtn>
         </VCardText>
       </VCard>
     </VDialog>
@@ -635,7 +635,7 @@ const masukSebagai = async () => {
             @click:append-inner="lihatPasswordPtk = !lihatPasswordPtk" @keyup.enter="simpanPasswordPtk" />
         </VCardText>
         <VCardText class="d-flex flex-wrap justify-end gap-2">
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false">
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" :disabled="loadingPasswordPtk" @click="dialogPasswordPtk = false">
             Batal
           </VBtn>
           <VBtn prepend-icon="tabler-device-floppy" color="warning" :loading="loadingPasswordPtk"
@@ -671,7 +671,7 @@ const masukSebagai = async () => {
           <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
             Akun PD
           </VBtn>
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="generateUserDialog = false" :loading="loading"
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="generateUserDialog = false" :loading="loading"
             :disabled="loading">
             Batal
           </VBtn>
