@@ -226,12 +226,12 @@ const loadings = ref([])
 const isDialogVisible = ref(false)
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
-const dialogTitle = ref()
 const dialogBody = ref({
   userId: null,
   nama: null,
   email: null,
   ssoEmail: null,
+  foto: null,
   passwordBawaan: false,
   defaultPassword: null,
   lastLogin: null,
@@ -239,6 +239,7 @@ const dialogBody = ref({
 const permissions = ref([])
 const availableRoles = ref([])
 const detilUser = async (user_id) => {
+  selectedRoles.value = []
   loadings.value[user_id] = true
   await $api('/setting/detil-user', {
     method: 'POST',
@@ -249,7 +250,7 @@ const detilUser = async (user_id) => {
     onResponse({ request, response, options }) {
       let getData = response._data
       loadings.value[user_id] = false
-      dialogTitle.value = `Detil ${getData.user.name}`
+      dialogBody.value.foto = getData.user.profile_photo_path
       dialogBody.value.userId = getData.user.user_id
       dialogBody.value.nama = getData.user.name
       dialogBody.value.email = getData.user.email
@@ -496,95 +497,92 @@ const masukSebagai = async () => {
       </VDataTableServer>
       <!-- SECTION -->
     </VCard>
-    <VDialog v-model="isDialogVisible" width="800" scrollable>
+    <VDialog v-model="isDialogVisible" max-width="640" scrollable>
       <DialogCloseBtn @click="isDialogVisible = false" />
-      <VCard style="position: relative;">
-        <VCardItem class="pb-5">
-          <VCardTitle>{{ dialogTitle }}</VCardTitle>
+      <VCard style="position: relative; overflow: hidden;">
+        <VCardItem class="pb-4">
+          <template #prepend>
+            <AppAvatar :photo="dialogBody.foto" :name="dialogBody.nama" />
+          </template>
+          <VCardTitle class="text-h6 text-break">{{ dialogBody.nama }}</VCardTitle>
+          <VCardSubtitle class="text-body-2 text-break">{{ dialogBody.email }}</VCardSubtitle>
         </VCardItem>
         <VDivider />
-        <VTable class="text-no-wrap">
-          <tbody>
-            <tr>
-              <td>Nama</td>
-              <td>{{ dialogBody.nama }}</td>
-            </tr>
-            <tr>
-              <td>Email</td>
-              <td>{{ dialogBody.email }}</td>
-            </tr>
-            <tr>
-              <td>Email SSO</td>
-              <td>{{ dialogBody.ssoEmail || '-' }}</td>
-            </tr>
-            <tr>
-              <td>Password</td>
-              <td>
-                <template v-if="dialogBody.passwordBawaan">
-                  {{ dialogBody.defaultPassword }}
-                </template>
-                <template v-else>
-                  <VChip size="x-small" color="error">
-                    Custom
-                  </VChip>
-                </template>
-              </td>
-            </tr>
-            <tr>
-              <td>Terakhir Login</td>
-              <td>{{ dialogBody.lastLogin }}</td>
-            </tr>
-          </tbody>
-        </VTable>
         <VCardText>
-          <h4>Hak Akses yang Dimiliki</h4>
-        </VCardText>
-        <VTable class="text-no-wrap">
-          <thead>
-            <tr>
-              <th>Tahun Pelajaran</th>
-              <th>Hak Akses</th>
-              <th class="text-center">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(permission, index) in permissions" :key="index">
-              <td>{{ permission.name }}</td>
-              <td>{{ filterRole(roles, permission.pivot.role_id) }}</td>
-              <td class="text-center">
-                <VBtn :loading="loadHapus[`${filterRole(roles, permission.pivot.role_id)}-${permission.name}`]"
+          <VRow class="mb-2">
+            <VCol cols="12" sm="4" class="text-body-2 text-medium-emphasis">Email SSO</VCol>
+            <VCol cols="12" sm="8">
+              <div class="d-flex flex-wrap align-center gap-2">
+                <span class="text-body-1 text-break">{{ dialogBody.ssoEmail || 'Belum ditautkan' }}</span>
+                <VBtn
+                  v-if="isSsoLinked()" size="small" variant="tonal" color="warning" prepend-icon="tabler-unlink"
+                  :loading="ssoLoading" :disabled="ssoLoading" @click="putuskanSso">
+                  Putuskan SSO
+                </VBtn>
+                <VBtn v-else size="small" variant="tonal" prepend-icon="tabler-link" @click="openSsoDialog">
+                  Tautkan SSO
+                </VBtn>
+              </div>
+            </VCol>
+          </VRow>
+          <VRow class="mb-2">
+            <VCol cols="12" sm="4" class="text-body-2 text-medium-emphasis">Password</VCol>
+            <VCol cols="12" sm="8">
+              <div class="d-flex flex-wrap align-center gap-2">
+                <span v-if="dialogBody.passwordBawaan" class="text-body-1">{{ dialogBody.defaultPassword }}</span>
+                <VChip v-else size="small" color="error">Custom</VChip>
+                <VBtn
+                  v-if="!dialogBody.passwordBawaan" size="small" variant="tonal" color="error"
+                  prepend-icon="tabler-restore" @click="resetPassword">
+                  Reset Password
+                </VBtn>
+              </div>
+            </VCol>
+          </VRow>
+          <VRow>
+            <VCol cols="12" sm="4" class="text-body-2 text-medium-emphasis">Terakhir Login</VCol>
+            <VCol cols="12" sm="8" class="text-body-1">{{ dialogBody.lastLogin || '-' }}</VCol>
+          </VRow>
+          <VDivider class="my-4" />
+          <h4 class="text-subtitle-2 mb-1">Hak Akses</h4>
+          <p v-if="!permissions.length" class="text-body-2 text-medium-emphasis mb-0">
+            Belum memiliki hak akses pada tahun pelajaran ini.
+          </p>
+          <template v-else>
+            <div v-for="(permission, index) in permissions" :key="index">
+              <div class="d-flex align-center justify-space-between gap-3 py-2">
+                <div class="min-w-0">
+                  <div class="text-body-2 text-high-emphasis text-break">
+                    {{ filterRole(roles, permission.pivot.role_id) }}
+                  </div>
+                  <div class="text-caption text-medium-emphasis">{{ permission.name }}</div>
+                </div>
+                <VBtn
+                  v-if="role_guru.includes(permission.pivot.role_id)"
+                  :loading="loadHapus[`${filterRole(roles, permission.pivot.role_id)}-${permission.name}`]"
                   :disabled="loadHapus[`${filterRole(roles, permission.pivot.role_id)}-${permission.name}`]"
-                  color="error" icon="tabler-trash" aria-label="Hapus hak akses"
-                  @click="hapusAkses(getRoleName(roles, permission.pivot.role_id), permission.name)"
-                  v-if="role_guru.includes(permission.pivot.role_id)" />
-              </td>
-            </tr>
-          </tbody>
-        </VTable>
-        <template v-if="availableRoles.length">
-          <VCardText>
-            <h4>Tambah Hak Akses di Tahun Pelajaran {{ $semester.nama }}</h4>
-            <VCheckbox v-for="role in availableRoles" :key="role" v-model="selectedRoles" :label="role.text"
-              :value="role.value" />
-          </VCardText>
-        </template>
-        <VDivider />
-        <VCardText class="d-flex justify-end flex-wrap gap-3">
-          <VBtn prepend-icon="tabler-restore" color="error" @click="resetPassword" v-if="!dialogBody.passwordBawaan">
-            Reset Password
-          </VBtn>
-          <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" @click="openSsoDialog">
-            Tautkan SSO
-          </VBtn>
-          <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" :loading="ssoLoading"
-            :disabled="ssoLoading || !isSsoLinked()" @click="putuskanSso">
-            Putuskan SSO
-          </VBtn>
-          <VSpacer />
-          <VBtn prepend-icon="tabler-device-floppy" @click="onsubmit">
-            Simpan
-          </VBtn>
+                  color="error" variant="text" size="small" icon="tabler-trash"
+                  :aria-label="`Hapus hak akses ${filterRole(roles, permission.pivot.role_id)} ${permission.name}`"
+                  @click="hapusAkses(getRoleName(roles, permission.pivot.role_id), permission.name)" />
+              </div>
+              <VDivider v-if="index < permissions.length - 1" />
+            </div>
+          </template>
+          <template v-if="availableRoles.length">
+            <VDivider class="my-4" />
+            <h4 class="text-subtitle-2">Tambah Hak Akses</h4>
+            <p class="text-caption text-medium-emphasis mb-2">Tahun Pelajaran {{ $semester.nama }}</p>
+            <VCheckbox
+              v-for="role in availableRoles" :key="role.value" v-model="selectedRoles" :label="role.text"
+              :value="role.value" density="compact" hide-details />
+          </template>
         </VCardText>
+        <VDivider />
+        <VCardActions class="px-6 py-4">
+          <VBtn variant="tonal" color="secondary" @click="isDialogVisible = false">Tutup</VBtn>
+          <VSpacer />
+          <VBtn prepend-icon="tabler-device-floppy" @click="onsubmit">Simpan</VBtn>
+        </VCardActions>
       </VCard>
     </VDialog>
     <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
