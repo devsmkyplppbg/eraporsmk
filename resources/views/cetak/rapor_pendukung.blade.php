@@ -13,7 +13,7 @@
             margin-left: 0px;
         }
     </style>
-    <div class="strong text-center">PETUNJUK PENGISIAN</div>
+    <div class="text-center" style="font-size:10.5pt; font-weight:bold;">PETUNJUK PENGISIAN</div>
     <br />
     <div class="lurus">
         <ol class="kosong">
@@ -52,7 +52,7 @@
         </ol>
     </div>
     <pagebreak />
-    <div class="strong text-center">KETERANGAN PINDAH SEKOLAH</div>
+    <div class="text-center" style="font-size:10.5pt; font-weight:bold;">KETERANGAN PINDAH SEKOLAH</div>
     <br />
     <p>Nama Peserta Didik : {{ strtoupper($pd->nama) }}</p>
     <table border="1" width="100%" class="table">
@@ -84,7 +84,7 @@
         </tbody>
     </table>
     <pagebreak />
-    <div class="strong text-center">KETERANGAN PINDAH SEKOLAH</div>
+    <div class="text-center" style="font-size:10.5pt; font-weight:bold;">KETERANGAN PINDAH SEKOLAH</div>
     <br />
     <p>Nama Peserta Didik : {{ $pd->nama }}</p>
     <table border="1" width="100%" class="table">
@@ -134,7 +134,7 @@
         </tbody>
     </table>
     <pagebreak />
-    <div class="strong text-center">CATATAN PRESTASI YANG PERNAH DICAPAI</div>
+    <div class="text-center" style="font-size:10.5pt; font-weight:bold;">CATATAN PRESTASI YANG PERNAH DICAPAI</div>
     <br />
     <table border="0" width="100%">
         <tr>
