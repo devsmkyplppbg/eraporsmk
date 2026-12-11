@@ -1,6 +1,4 @@
 <script setup>
-import { PerfectScrollbar } from 'vue3-perfect-scrollbar';
-
 const router = useRouter()
 const ability = useAbility()
 
@@ -78,7 +76,7 @@ const userProfileList = [
 
       <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
-        <VList>
+        <VList class="overflow-x-hidden">
           <VListItem>
             <div class="d-flex gap-2 align-center">
               <VListItemAction>
@@ -87,7 +85,7 @@ const userProfileList = [
                 </VBadge>
               </VListItemAction>
 
-              <div>
+              <div class="account-menu-identity">
                 <h6 class="text-h6 font-weight-medium">
                   {{ userData.name }}
                 </h6>
@@ -100,38 +98,43 @@ const userProfileList = [
           <VListItem>
             <VListItemSubtitle v-for="role in $roles" :key="role">{{ role }}</VListItemSubtitle>
           </VListItem>
-          <PerfectScrollbar :options="{ wheelPropagation: false }">
-            <template v-for="item in userProfileList" :key="item.title">
-              <VListItem v-if="item.type === 'navItem'" :to="item.to">
-                <template #prepend>
-                  <VIcon :icon="item.icon" size="22" />
-                </template>
+          <template v-for="item in userProfileList" :key="item.title">
+            <VListItem v-if="item.type === 'navItem'" :to="item.to">
+              <template #prepend>
+                <VIcon :icon="item.icon" size="22" />
+              </template>
 
-                <VListItemTitle>{{ item.title }}</VListItemTitle>
+              <VListItemTitle>{{ item.title }}</VListItemTitle>
 
-                <template v-if="item.badgeProps" #append>
-                  <VBadge rounded="sm" class="me-3" v-bind="item.badgeProps" />
-                </template>
-              </VListItem>
+              <template v-if="item.badgeProps" #append>
+                <VBadge rounded="sm" class="me-3" v-bind="item.badgeProps" />
+              </template>
+            </VListItem>
 
-              <VDivider v-else class="my-2" />
-            </template>
+            <VDivider v-else class="my-2" />
+          </template>
 
-            <div class="px-4 pt-2" v-if="adminAsal">
-              <VBtn block size="small" color="primary" prepend-icon="tabler-arrow-back-up" :loading="loadingKembali"
-                @click="kembaliKeAdmin">
-                Kembali ke Admin
-              </VBtn>
-            </div>
-            <div class="px-4 py-2">
-              <VBtn block size="small" color="error" append-icon="tabler-logout" @click="logout">
-                Logout
-              </VBtn>
-            </div>
-          </PerfectScrollbar>
+          <div class="px-4 pt-2" v-if="adminAsal">
+            <VBtn block size="small" color="primary" prepend-icon="tabler-arrow-back-up" :loading="loadingKembali"
+              @click="kembaliKeAdmin">
+              Kembali ke Admin
+            </VBtn>
+          </div>
+          <div class="px-4 py-2">
+            <VBtn block size="small" color="error" append-icon="tabler-logout" @click="logout">
+              Logout
+            </VBtn>
+          </div>
         </VList>
       </VMenu>
       <!-- !SECTION -->
     </button>
   </VBadge>
 </template>
+
+<style scoped>
+.account-menu-identity {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+</style>
