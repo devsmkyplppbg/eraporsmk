@@ -94,7 +94,7 @@ class CetakController extends Controller
 		$pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=0;
 		$general_title = strtoupper($pd->nama).' - '.$pd->kelas->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$pd->kelas->sekolah->nama);
 		$rapor_top = view('cetak.rapor_cover', $params);
 		$identitas_sekolah = view('cetak.identitas_sekolah', $params);
 		$identitas_peserta_didik = view('cetak.identitas_peserta_didik', $params);
@@ -143,7 +143,7 @@ class CetakController extends Controller
 			$pdf->getMpdf()->defaultfooterfontsize=7;
 			$pdf->getMpdf()->defaultfooterline=0;
 			$general_title = $get_siswa->peserta_didik->nama.' - '.$get_siswa->rombongan_belajar->nama;
-			$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+			$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$get_siswa->rombongan_belajar->sekolah->nama);
 			$rapor_top = view('cetak.rapor_top', $params);
 			$identitas_sekolah = view('cetak.identitas_sekolah', $params);
 			$identitas_peserta_didik = view('cetak.identitas_peserta_didik', $params);
@@ -302,7 +302,7 @@ class CetakController extends Controller
 		$general_title = $get_siswa->peserta_didik->nama;
 		$general_title .= ' - ';
 		$general_title .= $get_siswa->rombongan_belajar->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$get_siswa->rombongan_belajar->sekolah->nama);
 		if(request()->route('semester_id') == 20212){
 			$rapor_nilai = view('cetak.rapor_nilai.'.request()->route('semester_id'), $params);
 		} else {
@@ -358,7 +358,7 @@ class CetakController extends Controller
 		$pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=0;
 		$general_title = strtoupper($get_siswa->peserta_didik->nama).' - '.$get_siswa->rombongan_belajar->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$get_siswa->rombongan_belajar->sekolah->nama);
 		$rapor_p5bk = view('cetak.rapor_p5', $params);
 		$pdf->getMpdf()->WriteHTML($rapor_p5bk);
 		$pdf->getMpdf()->showImageErrors = true;
@@ -390,7 +390,7 @@ class CetakController extends Controller
 		$pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=0;
 		$general_title = strtoupper($pd->nama).' - '.$pd->anggota_rombel->rombongan_belajar->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'| |Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'| |'.$pd->anggota_rombel->rombongan_belajar->sekolah->nama);
 		$rapor_pendukung = view('cetak.rapor_pendukung', $params);
 		$pdf->getMpdf()->WriteHTML($rapor_pendukung);
 		return $pdf->stream($general_title.'-LAMPIRAN.pdf');
@@ -437,7 +437,7 @@ class CetakController extends Controller
 		]);
         $pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=1;
-		$pdf->getMpdf()->SetFooter($pd->nama.' - '. $pd->kelas->nama .' |{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($pd->nama.' - '. $pd->kelas->nama .' |{PAGENO}|'.$pd->kelas->sekolah->nama);
 		$general_title = $pd->nama.' - '.$pd->pd_pkl->praktik_kerja_lapangan->dudi->nama_dudi.'-'.Carbon::parse($pd->pd_pkl->praktik_kerja_lapangan->tanggal_selesai)->format('d-m-Y');
 		return $pdf->stream(clean($general_title).'.pdf');
         //return $pdf->stream('document.pdf');
@@ -549,7 +549,7 @@ class CetakController extends Controller
 		$pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=0;
 		$general_title = strtoupper($pd->nama).' - '.$pd->kelas->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$pd->kelas->sekolah->nama);
 		$rapor_akademik = view('cetak.rapor-akademik', $params);
 		$pdf->getMpdf()->WriteHTML($rapor_akademik);
 		$pdf->getMpdf()->WriteHTML('<pagebreak />');
@@ -707,7 +707,7 @@ class CetakController extends Controller
 		$general_title = $get_siswa->peserta_didik->nama;
 		$general_title .= ' - ';
 		$general_title .= $get_siswa->rombongan_belajar->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|Dicetak dari '.config('app.name').' v.'.get_setting('app_version'));
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$get_siswa->rombongan_belajar->sekolah->nama);
 		$rapor_nilai = view('cetak.rapor_akademik', $params);
 		$pdf->getMpdf()->WriteHTML($rapor_nilai);
 		$pdf->getMpdf()->WriteHTML('<pagebreak />');

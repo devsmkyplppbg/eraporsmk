@@ -291,7 +291,7 @@ class TranskripNilai
         }
         $mpdf->defaultfooterfontsize = 7;
         $mpdf->defaultfooterline = 0;
-        $mpdf->SetFooter('Transkrip Nilai - ' . strtoupper($t['siswa']->nama) . '|{PAGENO}|Dicetak dari ' . config('app.name'));
+        $mpdf->SetFooter('Transkrip Nilai - ' . strtoupper($t['siswa']->nama) . '|{PAGENO}|' . ($kop['sekolah']?->nama ?? ''));
         return $pdf;
     }
 

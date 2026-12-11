@@ -284,26 +284,23 @@
     ?>
     <table width="100%" style="margin-bottom:0px;">
         <tr>
-            <td style="width:40%;padding-right:0px;" class="text-right">
+            <td style="width:46.5%;padding-right:0px;" class="text-right">
                 <p>{{ $extend }}</p>
                 <br>
                 <br>
                 <br>
                 <p>&nbsp;</p>
             </td>
-            <td style="width:60%;">
+            <td style="width:53.5%;">
                 <p>Mengetahui,<br>{{ $jabatan }}</p>
-                <br>
                 @if (get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id))
                     <img src="{{ public_path('.' . get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id)) }}"
                         height="{{ get_setting('ttd_tinggi', $pd->sekolah_id, $pd->kelas->semester_id) . 'px' }}"
                         width="{{ get_setting('ttd_lebar', $pd->sekolah_id, $pd->kelas->semester_id) . 'px' }}"
                         class="ttd_kepsek">
                 @else
-                    <br>
-                    <br>
+                    <br><br><br><br><br><br><br>
                 @endif
-                <br>
                 <p class="nama_ttd">
                     <strong><u>
                             @if ($pd->kelas->sekolah->kasek)
@@ -316,8 +313,8 @@
             </td>
         </tr>
         <tr>
-            <td style="width:40%;"></td>
-            <td style="width:60%;" class="nip">
+            <td style="width:46.5%;"></td>
+            <td style="width:53.5%;" class="nip">
                 NIP.
                 @if ($pd->kelas->sekolah->kasek)
                     {{ $pd->kelas->sekolah->kasek->nip }}
