@@ -216,7 +216,7 @@
             <td style="width: 50%;padding:5px; vertical-align:top;">
                 <div style="padding-bottom:5px;">
                     {{ str_replace('Kab. ', '', $pd->sekolah->kabupaten) }},
-                    {{ $pd->diterima }}<br />{{ $jabatan }}
+                    {{ $pd->diterima }}<br /><br />{{ $jabatan }}
                 </div>
                 @if (get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id))
                     <div>
