@@ -2,7 +2,7 @@
 @use('App\Services\FotoSiswa')
 @section('content')
     <div class="text-center">
-        <h4>KETERANGAN TENTANG DIRI PESERTA DIDIK</h4><br>
+        <h4 style="font-weight:bold;">KETERANGAN TENTANG DIRI PESERTA DIDIK</h4><br>
         <br>
         <br>
     </div>
