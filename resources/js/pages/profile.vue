@@ -42,29 +42,9 @@ const fetchData = async () => {
     loadingBody.value = false;
   }
 }
-const ssoDialog = ref(false)
-const ssoEmail = ref('')
 const ssoLoading = ref(false)
-const openSsoDialog = () => {
-  ssoEmail.value = form.value.ssoEmail || ''
-  ssoDialog.value = true
-}
-const tautkanSso = async () => {
-  ssoLoading.value = true
-  await $api('/setting/tautkan-sso', {
-    method: 'POST',
-    body: { user_id: form.value.userId, email: ssoEmail.value },
-    onResponse({ response }) {
-      const getData = response._data
-      ssoLoading.value = false
-      ssoDialog.value = false
-      if (getData.sso_email !== undefined) form.value.ssoEmail = getData.sso_email
-      showNotif.value = true
-      notif.value = getData
-      setTimeout(() => { showNotif.value = false }, 5000)
-    },
-    onResponseError() { ssoLoading.value = false },
-  })
+const tautkanSso = () => {
+  window.location.href = '/sso/redirect?to=' + encodeURIComponent('/profile')
 }
 const putuskanSso = async () => {
   ssoLoading.value = true
@@ -216,7 +196,7 @@ const submitForm = async () => {
                         Submit
                       </VBtn>
                       <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button"
-                        :disabled="ssoLoading || !!form.ssoEmail" @click="openSsoDialog">
+                        :disabled="ssoLoading || !!form.ssoEmail" @click="tautkanSso">
                         Tautkan SSO
                       </VBtn>
                       <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" type="button" :loading="ssoLoading"
@@ -240,24 +220,5 @@ const submitForm = async () => {
         </VCard>
       </VCol>
     </VRow>
-    <VDialog max-width="500" v-model="ssoDialog">
-      <VCard>
-        <VCardItem>
-          <VCardTitle>Tautkan SSO</VCardTitle>
-        </VCardItem>
-        <VDivider />
-        <VCardText>
-          <AppTextField v-model="ssoEmail" label="Email SSO" type="email" placeholder="email@contoh.com" />
-        </VCardText>
-        <VCardText class="d-flex justify-end gap-3">
-          <VBtn variant="tonal" color="secondary" @click="ssoDialog = false">
-            Batal
-          </VBtn>
-          <VBtn color="primary" :loading="ssoLoading" :disabled="ssoLoading || !ssoEmail" @click="tautkanSso">
-            Tautkan
-          </VBtn>
-        </VCardText>
-      </VCard>
-    </VDialog>
   </div>
 </template>

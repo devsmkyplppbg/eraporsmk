@@ -94,11 +94,13 @@ class CetakController extends Controller
 		$pdf->getMpdf()->defaultfooterfontsize=7;
 		$pdf->getMpdf()->defaultfooterline=0;
 		$general_title = strtoupper($pd->nama).' - '.$pd->kelas->nama;
-		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$pd->kelas->sekolah->nama);
+		$pdf->getMpdf()->SetFooter('');
 		$rapor_top = view('cetak.rapor_cover', $params);
 		$identitas_sekolah = view('cetak.identitas_sekolah', $params);
 		$identitas_peserta_didik = view('cetak.identitas_peserta_didik', $params);
 		$pdf->getMpdf()->WriteHTML($rapor_top);
+		$pdf->getMpdf()->WriteHTML('<pagebreak />');
+		$pdf->getMpdf()->SetFooter($general_title.'|{PAGENO}|'.$pd->kelas->sekolah->nama);
 		$pdf->getMpdf()->WriteHTML($identitas_sekolah);
 		$pdf->getMpdf()->WriteHTML('<pagebreak />');
 		$pdf->getMpdf()->WriteHTML($identitas_peserta_didik);
