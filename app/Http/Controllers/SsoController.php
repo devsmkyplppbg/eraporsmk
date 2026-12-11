@@ -157,11 +157,16 @@ class SsoController extends Controller
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
             return $this->gagal('sso_email');
 
-        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+        $user = User::whereRaw('LOWER(sso_email) = ?', [$email])->first()
+            ?: User::whereRaw('LOWER(email) = ?', [$email])->first();
 
         if (!$user || (isset($user->active) && !$user->active))
             return $this->gagal('sso_user');
 
+        if (empty($user->sso_email)) {
+            $user->sso_email = $email;
+            $user->save();
+        }
         $semester = Semester::where('periode_aktif', 1)->first()
             ?: Semester::orderByDesc('semester_id')->first();
 

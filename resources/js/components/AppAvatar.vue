@@ -21,44 +21,47 @@ const hash = value => {
   }
   return h >>> 0
 }
-const seed = hash(`${props.name}|${props.sex}`)
-const random = (() => {
-  let state = seed || 1
-  return () => {
-    state ^= state << 13
-    state ^= state >>> 17
-    state ^= state << 5
-    return (state >>> 0) / 4294967296
+const seed = computed(() => hash(`${props.name}|${props.sex}`))
+const config = computed(() => {
+  const random = (() => {
+    let state = seed.value || 1
+    return () => {
+      state ^= state << 13
+      state ^= state >>> 17
+      state ^= state << 5
+      return (state >>> 0) / 4294967296
+    }
+  })()
+  const pick = list => list[Math.floor(random() * list.length)]
+
+  const label = String(props.sex || '').trim()
+  const female = label
+    ? /^(p|f|w|perempuan|wanita|female)$/i.test(label)
+    : seed.value % 2 === 0
+
+  return {
+    sex: female ? 'female' : 'male',
+    bgColor: `linear-gradient(45deg, ${pick(['#DCE4FF', '#D9F2EF', '#FFE4E1', '#EADCF8', '#FDF0D5', '#DFF3E3'])} 0%, ${pick(['#F6D6FF', '#CDEFFF', '#FFD9B7', '#D6E4FF'])} 100%)`,
+    faceColor: pick(['#F9C9B6', '#F2C9A0', '#E8B08A', '#D99E78', '#C68642', '#AC6651', '#8D5524']),
+    hairColor: '#000000',
+    shirtColor: pick(['#9287FF', '#F48150', '#5DBE7D', '#4EA8DE', '#F2C14E', '#E76F8A', '#3AAFA9']),
+    hairType: female ? pick(['femaleLong', 'femaleShort']) : pick(['normal', 'thick']),
+    earSize: pick(['small', 'big']),
+    eyeType: pick(['circle', 'oval', 'smile']),
+    noseType: pick(['short', 'long', 'round']),
+    mouthType: 'smile',
+    shirtType: pick(['hoody', 'short', 'polo']),
+    hatType: 'none',
+    glassesType: 'none',
   }
-})()
-const pick = list => list[Math.floor(random() * list.length)]
-
-const label = String(props.sex || '').trim()
-const female = label
-  ? /^(p|f|w|perempuan|wanita|female)$/i.test(label)
-  : seed % 2 === 0
-
-const config = {
-  sex: female ? 'female' : 'male',
-  bgColor: `linear-gradient(45deg, ${pick(['#DCE4FF', '#D9F2EF', '#FFE4E1', '#EADCF8', '#FDF0D5', '#DFF3E3'])} 0%, ${pick(['#F6D6FF', '#CDEFFF', '#FFD9B7', '#D6E4FF'])} 100%)`,
-  faceColor: pick(['#F9C9B6', '#F2C9A0', '#E8B08A', '#D99E78', '#C68642', '#AC6651', '#8D5524']),
-  hairColor: '#000000',
-  shirtColor: pick(['#9287FF', '#F48150', '#5DBE7D', '#4EA8DE', '#F2C14E', '#E76F8A', '#3AAFA9']),
-  hairType: female ? pick(['femaleLong', 'femaleShort']) : pick(['normal', 'thick']),
-  earSize: pick(['small', 'big']),
-  eyeType: pick(['circle', 'oval', 'smile']),
-  noseType: pick(['short', 'long', 'round']),
-  mouthType: 'smile',
-  shirtType: pick(['hoody', 'short', 'polo']),
-  hatType: 'none',
-  glassesType: 'none',
-}
+})
+const avatarKey = computed(() => `${props.name}|${props.sex}|${props.photo}|${props.size}|${props.rounded}`)
 </script>
 
 <template>
   <VAvatar :size="size" :rounded="rounded" color="transparent">
     <VImg v-if="hasPhoto" :src="photo" :alt="name" cover />
-    <HldAvatar v-else v-bind="config" shape="square" class="app-avatar__art" />
+    <HldAvatar v-else v-bind="config" :key="avatarKey" shape="square" class="app-avatar__art" />
     <slot />
   </VAvatar>
 </template>

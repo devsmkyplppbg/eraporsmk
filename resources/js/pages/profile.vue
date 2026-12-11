@@ -16,8 +16,10 @@ const notif = ref({
   text: '',
 })
 const form = ref({
+  userId: null,
   name: null,
   email: null,
+  ssoEmail: null,
   password: null,
   password_confirmation: null,
   photo: null,
@@ -29,14 +31,56 @@ const fetchData = async () => {
   try {
     const response = await useApi(createUrl('/auth/user'))
     let getData = response.data.value
+    form.value.userId = getData.user_id
     form.value.name = getData.name
     form.value.email = getData.email
+    form.value.ssoEmail = getData.sso_email
     profilePhotoPath.value = getData.profile_photo_path
   } catch (error) {
     console.error(error);
   } finally {
     loadingBody.value = false;
   }
+}
+const ssoDialog = ref(false)
+const ssoEmail = ref('')
+const ssoLoading = ref(false)
+const openSsoDialog = () => {
+  ssoEmail.value = form.value.ssoEmail || ''
+  ssoDialog.value = true
+}
+const tautkanSso = async () => {
+  ssoLoading.value = true
+  await $api('/setting/tautkan-sso', {
+    method: 'POST',
+    body: { user_id: form.value.userId, email: ssoEmail.value },
+    onResponse({ response }) {
+      const getData = response._data
+      ssoLoading.value = false
+      ssoDialog.value = false
+      if (getData.sso_email !== undefined) form.value.ssoEmail = getData.sso_email
+      showNotif.value = true
+      notif.value = getData
+      setTimeout(() => { showNotif.value = false }, 5000)
+    },
+    onResponseError() { ssoLoading.value = false },
+  })
+}
+const putuskanSso = async () => {
+  ssoLoading.value = true
+  await $api('/setting/putuskan-sso', {
+    method: 'POST',
+    body: { user_id: form.value.userId },
+    onResponse({ response }) {
+      const getData = response._data
+      ssoLoading.value = false
+      form.value.ssoEmail = null
+      showNotif.value = true
+      notif.value = getData
+      setTimeout(() => { showNotif.value = false }, 5000)
+    },
+    onResponseError() { ssoLoading.value = false },
+  })
 }
 const onFormSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
@@ -167,10 +211,18 @@ const submitForm = async () => {
                         </VCol>
                       </VRow>
                     </VCol>
-                    <VCol offset-md="3" cols="12" md="9" class="d-flex gap-4">
+                    <VCol offset-md="3" cols="12" md="9" class="d-flex gap-4 flex-wrap align-center">
                       <VBtn prepend-icon="tabler-device-floppy" type="submit">
                         Submit
                       </VBtn>
+                      <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button" @click="openSsoDialog">
+                        Tautkan SSO
+                      </VBtn>
+                      <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" type="button" :loading="ssoLoading"
+                        :disabled="ssoLoading || !form.ssoEmail" @click="putuskanSso">
+                        Putuskan SSO
+                      </VBtn>
+                      <span class="text-caption text-disabled">Email SSO: {{ form.ssoEmail || 'belum ditautkan' }}</span>
                     </VCol>
                   </VRow>
                 </VCol>
@@ -187,5 +239,24 @@ const submitForm = async () => {
         </VCard>
       </VCol>
     </VRow>
+    <VDialog max-width="500" v-model="ssoDialog">
+      <VCard>
+        <VCardItem>
+          <VCardTitle>Tautkan SSO</VCardTitle>
+        </VCardItem>
+        <VDivider />
+        <VCardText>
+          <AppTextField v-model="ssoEmail" label="Email SSO" type="email" placeholder="email@contoh.com" />
+        </VCardText>
+        <VCardText class="d-flex justify-end gap-3">
+          <VBtn variant="tonal" color="secondary" @click="ssoDialog = false">
+            Batal
+          </VBtn>
+          <VBtn color="primary" :loading="ssoLoading" :disabled="ssoLoading || !ssoEmail" @click="tautkanSso">
+            Tautkan
+          </VBtn>
+        </VCardText>
+      </VCard>
+    </VDialog>
   </div>
 </template>

@@ -70,6 +70,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('update-user', [SettingController::class, 'update_user']);
         Route::post('update-akses', [SettingController::class, 'update_akses']);
         Route::post('generate-pengguna', [SettingController::class, 'generate_pengguna']);
+        Route::post('tautkan-sso', [SettingController::class, 'tautkan_sso']);
+        Route::post('putuskan-sso', [SettingController::class, 'putuskan_sso']);
         Route::post('login-sebagai', [SettingController::class, 'login_sebagai']);
         Route::post('password-ptk', [SettingController::class, 'password_ptk']);
         Route::post('reset-setting', [SettingController::class, 'reset_setting']);

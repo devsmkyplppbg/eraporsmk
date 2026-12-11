@@ -105,6 +105,56 @@ const allRoles = (roles) => {
   var names = roles.map((a) => a.display_name);
   return names.join(", ")
 }
+const isSsoLinked = () => !!dialogBody.value.ssoEmail
+const ssoDialog = ref(false)
+const ssoEmail = ref('')
+const ssoLoading = ref(false)
+const openSsoDialog = () => {
+  ssoEmail.value = dialogBody.value.ssoEmail || ''
+  ssoDialog.value = true
+}
+const tautkanSso = async () => {
+  ssoLoading.value = true
+  await $api('/setting/tautkan-sso', {
+    method: 'POST',
+    body: {
+      user_id: dialogBody.value.userId,
+      email: ssoEmail.value,
+    },
+    onResponse({ response }) {
+      const getData = response._data
+      ssoLoading.value = false
+      ssoDialog.value = false
+      if (getData.sso_email !== undefined) dialogBody.value.ssoEmail = getData.sso_email
+      notif.value.color = getData.color
+      notif.value.title = getData.title
+      notif.value.text = getData.text
+      isAlertDialogVisible.value = true
+    },
+    onResponseError() {
+      ssoLoading.value = false
+    },
+  })
+}
+const putuskanSso = async () => {
+  ssoLoading.value = true
+  await $api('/setting/putuskan-sso', {
+    method: 'POST',
+    body: { user_id: dialogBody.value.userId },
+    onResponse({ response }) {
+      const getData = response._data
+      ssoLoading.value = false
+      if (getData.sso_email !== undefined) dialogBody.value.ssoEmail = getData.sso_email
+      notif.value.color = getData.color
+      notif.value.title = getData.title
+      notif.value.text = getData.text
+      isAlertDialogVisible.value = true
+    },
+    onResponseError() {
+      ssoLoading.value = false
+    },
+  })
+}
 const loading = ref(false)
 const generateUserDialog = ref(false)
 const dialogValue = ref()
@@ -118,13 +168,14 @@ const generateUser = async (val) => {
   }
   generateUserDialog.value = true
 }
-const confirmGenerate = async (val) => {
+const confirmGenerate = async (val, jenis = null) => {
   if (dialogValue.value == 'new') {
     loading.value = true
     await $api('/setting/generate-pengguna', {
       method: 'POST',
       body: {
         aksi: val,
+        jenis_gtk: jenis,
         semester_id: $semester.semester_id,
         sekolah_id: $user.sekolah_id,
         periode_aktif: $semester.nama,
@@ -185,6 +236,7 @@ const dialogBody = ref({
   userId: null,
   nama: null,
   email: null,
+  ssoEmail: null,
   passwordBawaan: false,
   defaultPassword: null,
   lastLogin: null,
@@ -206,6 +258,7 @@ const detilUser = async (user_id) => {
       dialogBody.value.userId = getData.user.user_id
       dialogBody.value.nama = getData.user.name
       dialogBody.value.email = getData.user.email
+      dialogBody.value.ssoEmail = getData.user.sso_email
       dialogBody.value.passwordBawaan = getData.user.password_bawaan
       dialogBody.value.defaultPassword = getData.user.default_password
       dialogBody.value.lastLogin = getData.user.login_terakhir
@@ -481,6 +534,10 @@ const masukSebagai = async () => {
               <td>{{ dialogBody.email }}</td>
             </tr>
             <tr>
+              <td>Email SSO</td>
+              <td>{{ dialogBody.ssoEmail || '-' }}</td>
+            </tr>
+            <tr>
               <td>Password</td>
               <td>
                 <template v-if="dialogBody.passwordBawaan">
@@ -536,6 +593,13 @@ const masukSebagai = async () => {
           <VBtn prepend-icon="tabler-restore" color="error" @click="resetPassword" v-if="!dialogBody.passwordBawaan">
             Reset Password
           </VBtn>
+          <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" @click="openSsoDialog">
+            Tautkan SSO
+          </VBtn>
+          <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" :loading="ssoLoading"
+            :disabled="ssoLoading || !isSsoLinked()" @click="putuskanSso">
+            Putuskan SSO
+          </VBtn>
           <VSpacer />
           <VBtn prepend-icon="tabler-device-floppy" @click="onsubmit">
             Simpan
@@ -549,6 +613,25 @@ const masukSebagai = async () => {
       @close="confirmClose" />
     <AlertDialog v-model:isDialogVisible="isAlertDialogVisible" :confirm-color="notif.color"
       :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" />
+    <VDialog max-width="500" v-model="ssoDialog">
+      <VCard>
+        <VCardItem>
+          <VCardTitle>Tautkan SSO</VCardTitle>
+        </VCardItem>
+        <VDivider />
+        <VCardText>
+          <AppTextField v-model="ssoEmail" label="Email SSO" type="email" placeholder="email@contoh.com" />
+        </VCardText>
+        <VCardText class="d-flex justify-end gap-3">
+          <VBtn variant="tonal" color="secondary" @click="ssoDialog = false">
+            Batal
+          </VBtn>
+          <VBtn color="primary" :loading="ssoLoading" :disabled="ssoLoading || !ssoEmail" @click="tautkanSso">
+            Tautkan
+          </VBtn>
+        </VCardText>
+      </VCard>
+    </VDialog>
     <VDialog max-width="500" v-model="dialogMasuk">
       <VCard class="text-center px-10 py-6">
         <VCardText>
@@ -608,9 +691,13 @@ const masukSebagai = async () => {
         </VCardText>
 
         <VCardText class="d-flex flex-wrap align-center justify-center gap-2 px-0">
-          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk')" :loading="loading"
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk', 'guru')" :loading="loading"
             :disabled="loading">
-            Akun PTK
+            Akun Guru
+          </VBtn>
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="info" @click="confirmGenerate('ptk', 'tendik')" :loading="loading"
+            :disabled="loading">
+            Akun Tendik
           </VBtn>
           <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
             Akun PD

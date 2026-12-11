@@ -35,6 +35,11 @@ const selesai = async () => {
       ? String(route.query.to)
       : '/'
     await nextTick()
+    if (window.opener && !window.opener.closed) {
+      window.opener.location.href = to
+      window.close()
+      return
+    }
     window.location.replace(to)
   } catch (err) {
     status.value = 'error'

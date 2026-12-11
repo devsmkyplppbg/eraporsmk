@@ -85,7 +85,10 @@ const onSubmit = () => {
 };
 const loginSso = () => {
   const to = route.query.to ? String(route.query.to) : '/'
-  window.location.href = '/sso/redirect?to=' + encodeURIComponent(to)
+  const url = '/sso/redirect?to=' + encodeURIComponent(to)
+  const popup = window.open(url, 'sso-login', 'width=520,height=640,menubar=no,toolbar=no,location=no,status=no')
+  if (popup) popup.focus()
+  else window.location.href = url
 }
 const pesanSso = {
   sso_disabled: 'Login SSO belum diaktifkan.',

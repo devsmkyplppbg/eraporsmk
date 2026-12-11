@@ -489,33 +489,46 @@ class SettingController extends Controller
      */
     public function users(){
         $periode = request()->periode_aktif;
-        $team = Team::where('name', $periode)->first();
         $cari = trim((string) request()->q);
         $peran = request()->role_id;
         $urut = in_array(request()->sortby, ['name', 'email', 'nuptk', 'nisn'], true) ? request()->sortby : 'name';
         $arah = strtolower((string) request()->sortbydesc) === 'desc' ? 'desc' : 'asc';
-        $data = User::with(['roles' => function($query) use ($team){
-            $query->wherePivot('team_id', $team?->id);
-        }])->where('sekolah_id', request()->sekolah_id)
-        ->whereHasRole(['guru', 'siswa', 'tu'], $periode)
-        ->when($peran && $peran !== 'all', fn ($query) => $query->whereHasRole($peran, $periode))
-        ->when($cari !== '', function($query) use ($cari){
-            $pola = '%' . $cari . '%';
-            $query->where(fn ($q) => $q->where('name', 'ILIKE', $pola)->orWhere('nuptk', 'ILIKE', $pola)
-                ->orWhere('nisn', 'ILIKE', $pola)->orWhere('email', 'ILIKE', $pola));
-        })->orderBy($urut, $arah)->paginate(request()->per_page);
-        $koleksi = $data->getCollection();
-        $jenisGuru = Ptk::whereIn('guru_id', $koleksi->pluck('guru_id')->filter())
-            ->pluck('jenis_kelamin', 'guru_id');
-        $jenisPd = PesertaDidik::whereIn('peserta_didik_id', $koleksi->pluck('peserta_didik_id')->filter())
-            ->pluck('jenis_kelamin', 'peserta_didik_id');
-        $koleksi->each(function ($user) use ($jenisGuru, $jenisPd) {
-            $user->jenis_kelamin = $jenisGuru[$user->guru_id] ?? $jenisPd[$user->peserta_didik_id] ?? NULL;
-            $user->password_bawaan = $this->passwordBawaan($user->password, $user->default_password);
-            $user->makeHidden('password');
+        $cacheKey = 'setting_users:v'.$this->usersCacheVersion().':'.md5(json_encode([
+            request()->sekolah_id, $periode, $cari, $peran, $urut, $arah,
+            request()->page, request()->per_page,
+        ]));
+        $payload = Cache::remember($cacheKey, now()->addSeconds(60), function() use ($periode, $cari, $peran, $urut, $arah){
+            $team = Team::where('name', $periode)->first();
+            $data = User::with(['roles' => function($query) use ($team){
+                $query->wherePivot('team_id', $team?->id);
+            }])->where('sekolah_id', request()->sekolah_id)
+            ->whereHasRole(['guru', 'siswa', 'tu'], $periode)
+            ->when($peran && $peran !== 'all', fn ($query) => $query->whereHasRole($peran, $periode))
+            ->when($cari !== '', function($query) use ($cari){
+                $pola = '%' . $cari . '%';
+                $query->where(fn ($q) => $q->where('name', 'ILIKE', $pola)->orWhere('nuptk', 'ILIKE', $pola)
+                    ->orWhere('nisn', 'ILIKE', $pola)->orWhere('email', 'ILIKE', $pola));
+            })->orderBy($urut, $arah)->paginate(request()->per_page);
+            $koleksi = $data->getCollection();
+            $jenisGuru = Ptk::whereIn('guru_id', $koleksi->pluck('guru_id')->filter())
+                ->pluck('jenis_kelamin', 'guru_id');
+            $jenisPd = PesertaDidik::whereIn('peserta_didik_id', $koleksi->pluck('peserta_didik_id')->filter())
+                ->pluck('jenis_kelamin', 'peserta_didik_id');
+            $koleksi->each(function ($user) use ($jenisGuru, $jenisPd) {
+                $user->jenis_kelamin = $jenisGuru[$user->guru_id] ?? $jenisPd[$user->peserta_didik_id] ?? NULL;
+                $user->password_bawaan = $this->passwordBawaan($user->password, $user->default_password);
+                $user->makeHidden('password');
+            });
+            $roles = Role::whereNotIn('id', [1,2,6])->get();
+            return ['status' => 'success', 'data' => $data->toArray(), 'roles' => $roles->toArray()];
         });
-        $roles = Role::whereNotIn('id', [1,2,6])->get();
-        return response()->json(['status' => 'success', 'data' => $data, 'roles' => $roles]);
+        return response()->json($payload);
+    }
+    private function usersCacheVersion(){
+        return (int) Cache::get('setting_users_version', 0);
+    }
+    private function flushUsersCache(){
+        Cache::forever('setting_users_version', $this->usersCacheVersion() + 1);
     }
     /** Lihat App\Services\PasswordBawaan (dipakai juga /referensi/peserta-didik). */
     private function passwordBawaan(?string $hash, ?string $bawaan): bool {
@@ -600,6 +613,9 @@ class SettingController extends Controller
             'jumlah' => $jumlah,
             'ip' => request()->ip(),
         ]);
+        if ($jumlah) {
+            $this->flushUsersCache();
+        }
         return response()->json([
             'color' => $jumlah ? 'success' : 'warning',
             'title' => $jumlah ? 'Berhasil!' : 'Tidak ada perubahan',
@@ -659,6 +675,9 @@ class SettingController extends Controller
                 'text' => $text_failed.' Silahkan coba beberapa saat lagi!',
             ];
         }
+        if ($update) {
+            $this->flushUsersCache();
+        }
         return response()->json($data);
     }
     public function update_akses(){
@@ -668,6 +687,7 @@ class SettingController extends Controller
                 $user->addRole($akses, request()->periode_aktif);
             }
         }
+        $this->flushUsersCache();
         $data = [
             'color' => 'success',
             'title' => 'Berhasil!',
@@ -678,16 +698,21 @@ class SettingController extends Controller
     public function generate_pengguna(){
         $function = 'generate_'.request()->aksi;
         $data = $this->{$function}();
+        $this->flushUsersCache();
         return response()->json($data);
     }
     private function generate_ptk(){
         $insert = 0;
-        $data = Ptk::where(function($query){
+        $jenis = request()->jenis_gtk;
+        $data = Ptk::where(function($query) use ($jenis){
             $query->whereDoesntHave('ptk_keluar', function($query){
                 $query->where('semester_id', request()->semester_id);
             });
             $query->where('sekolah_id', request()->sekolah_id);
             $query->whereNotNull('email');
+            if(in_array($jenis, ['guru', 'tendik'])){
+                $query->whereIn('jenis_ptk_id', jenis_gtk($jenis)->all());
+            }
         })->with(['bimbing_pd' => function($query){
             $query->whereHas('akt_pd', function($query){
                 $query->whereHas('anggota_akt_pd', function($query){
@@ -713,11 +738,14 @@ class SettingController extends Controller
                 $insert++;
                 $new_password = strtolower(Str::random(8));
                 $user = User::where('guru_id', $d->guru_id)->first();
-                $user_email = $this->check_email($d, 'guru_id');
                 if($user){
                     $user->name = $d->nama_lengkap;
+                    if($this->needsGeneratedEmail($user)){
+                        $user->email = $this->check_email($d, 'guru_id');
+                    }
                     $user->save();
                 } else {
+                    $user_email = $this->check_email($d, 'guru_id');
                     $user = User::create([
                         'name' => $d->nama_lengkap,
 						'email' => $user_email,
@@ -791,13 +819,13 @@ class SettingController extends Controller
             $data = [
                 'color' => 'success',
                 'title' => 'Berhasil!',
-                'text' => 'Pengguna PTK berhasil diperbaharui',
+                'text' => 'Pengguna '.($jenis === 'tendik' ? 'Tendik' : ($jenis === 'guru' ? 'Guru' : 'PTK')).' berhasil diperbaharui',
             ];
         } else {
             $data = [
                 'color' => 'error',
                 'title' => 'Gagal!',
-                'text' => 'Pengguna PTK gagal diperbaharui. Silahkan coba beberapa saat lagi!',
+                'text' => 'Pengguna '.($jenis === 'tendik' ? 'Tendik' : ($jenis === 'guru' ? 'Guru' : 'PTK')).' gagal diperbaharui. Silahkan coba beberapa saat lagi!',
             ];
         }
         return $data;
@@ -859,21 +887,72 @@ class SettingController extends Controller
         }
         return $data;
     }
+    public function tautkan_sso(){
+        $user = User::find(request()->user_id);
+        $email = strtolower(trim((string) request()->email));
+        if(!$user || !filter_var($email, FILTER_VALIDATE_EMAIL)){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Email SSO tidak valid.',
+            ]);
+        }
+        if(User::where(function ($query) use ($email){
+            $query->whereRaw('lower(email) = ?', [$email])->orWhereRaw('lower(sso_email) = ?', [$email]);
+        })->where('user_id', '<>', $user->user_id)->exists()){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Email SSO sudah digunakan pengguna lain.',
+            ]);
+        }
+        $user->sso_email = $email;
+        $user->save();
+        $this->flushUsersCache();
+        return response()->json([
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => 'Akun berhasil ditautkan dengan SSO.',
+            'sso_email' => $email,
+        ]);
+    }
+    public function putuskan_sso(){
+        $user = User::find(request()->user_id);
+        if(!$user){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Pengguna tidak ditemukan.',
+            ]);
+        }
+        $user->sso_email = null;
+        $user->save();
+        $this->flushUsersCache();
+        return response()->json([
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => 'Akun berhasil diputus dari SSO.',
+            'email' => $user->email,
+            'sso_email' => null,
+        ]);
+    }
+    private function needsGeneratedEmail($user){
+        return !$user->email || !str_ends_with(strtolower($user->email), '@yepelepe.web.id');
+    }
+    private function buat_email($nama, $kecualiUserId = null){
+        $base = Str::slug(explode(' ', trim((string) $nama))[0] ?: 'user');
+        $email = $base.'@yepelepe.web.id';
+        $i = 2;
+        while(User::where(function ($query) use ($email){
+            $query->where('email', $email)->orWhere('sso_email', $email);
+        })->when($kecualiUserId, fn ($query) => $query->where('user_id', '<>', $kecualiUserId))->exists()){
+            $email = $base.$i.'@yepelepe.web.id';
+            $i++;
+        }
+        return $email;
+    }
     private function check_email($user, $field){
-        $loggedUser = auth()->user();
-        $random = Str::random(8);
-		$user->email = ($user->email != $loggedUser->email) ? $user->email : strtolower($random).'@erapor-smk.net';
-		$user->email = strtolower($user->email);
-        if($field == 'guru_id'){
-            $find_user_email = User::where('email', $user->email)->where($field, '<>', $user->ptk_id)->first();
-		} else {
-            $find_user_email = User::where('email', $user->email)->where($field, '<>', $user->peserta_didik_id)->first();
-		}
-        $find_user_email = User::where('email', $user->email)->first();
-		if($find_user_email){
-			$user->email = strtolower($random).'@erapor-smk.net';
-		}
-        return $user->email;
+        return $this->buat_email($user->nama ?? $user->name ?? '');
     }
     public function unduhan(){
         $data = [
