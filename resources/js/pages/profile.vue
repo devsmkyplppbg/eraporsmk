@@ -215,7 +215,8 @@ const submitForm = async () => {
                       <VBtn prepend-icon="tabler-device-floppy" type="submit">
                         Submit
                       </VBtn>
-                      <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button" @click="openSsoDialog">
+                      <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button"
+                        :disabled="ssoLoading || !!form.ssoEmail" @click="openSsoDialog">
                         Tautkan SSO
                       </VBtn>
                       <VBtn prepend-icon="tabler-unlink" color="warning" variant="tonal" type="button" :loading="ssoLoading"

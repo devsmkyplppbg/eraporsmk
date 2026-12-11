@@ -291,7 +291,7 @@
                 <br>
                 <p>&nbsp;</p>
             </td>
-            <td style="width:53.5%;">
+            <td style="width:53.5%; text-align:center;">
                 <p>Mengetahui,<br>{{ $jabatan }}</p>
                 @if (get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id))
                     <img src="{{ public_path('.' . get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id)) }}"
@@ -314,7 +314,7 @@
         </tr>
         <tr>
             <td style="width:46.5%;"></td>
-            <td style="width:53.5%;" class="nip">
+            <td style="width:53.5%; text-align:center;" class="nip">
                 NIP.
                 @if ($pd->kelas->sekolah->kasek)
                     {{ $pd->kelas->sekolah->kasek->nip }}
