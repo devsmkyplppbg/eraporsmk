@@ -56,11 +56,8 @@
             <td style="width: 5%;">8.</td>
             <td style="width: 35%;padding:5px;">Alamat Peserta Didik</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ ucwords(strtolower($pd->alamat)) }} RT
+            <td style="width: 58%; line-height: 12.4pt;">{{ ucwords(strtolower($pd->alamat)) }} RT
                 {{ $pd->rt }}/RW {{ $pd->rw }},
-                @if (strcasecmp(trim($pd->alamat), trim($pd->desa_kelurahan)) !== 0)
-                    {{ ucwords(strtolower($pd->desa_kelurahan)) }},
-                @endif
                 {{ ucwords(strtolower($pd->kecamatan)) }},
                 {{ $pd->wilayah->parrentRecursive->parrentRecursive->nama }}
                 {{ $pd->kode_pos }}</td>
@@ -119,11 +116,8 @@
             <td style="width: 5%;">12.</td>
             <td style="width: 35%;padding:5px;">Alamat Orang Tua</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ ucwords(strtolower($pd->alamat)) }} RT
+            <td style="width: 58%; line-height: 12.4pt;">{{ ucwords(strtolower($pd->alamat)) }} RT
                 {{ $pd->rt }}/RW {{ $pd->rw }},
-                @if (strcasecmp(trim($pd->alamat), trim($pd->desa_kelurahan)) !== 0)
-                    {{ ucwords(strtolower($pd->desa_kelurahan)) }},
-                @endif
                 {{ ucwords(strtolower($pd->kecamatan)) }},
                 {{ $pd->wilayah->parrentRecursive->parrentRecursive->nama }}
                 {{ $pd->kode_pos }}</td>
