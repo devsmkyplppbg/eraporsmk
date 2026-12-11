@@ -387,7 +387,7 @@ const getPembimbing = (pembimbing) => {
         {{ item.akt_pd.judul_akt_pd }}
       </template>
       <template #item.actions="{ item }">
-        <IconBtn @click="aksi('detil', item)">
+        <IconBtn variant="flat" color="secondary" @click="aksi('detil', item)">
           <VTooltip activator="parent" location="top">
             Detil Data
           </VTooltip>

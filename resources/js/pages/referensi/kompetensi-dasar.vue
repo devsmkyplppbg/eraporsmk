@@ -389,14 +389,14 @@ const changeFormRombel = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn @click="edit(item)">
+          <IconBtn variant="flat" color="secondary" @click="edit(item)">
             <VTooltip activator="parent" location="top">
               Ubah Ringkasan
             </VTooltip>
             <VIcon icon="tabler-pencil" />
           </IconBtn>
 
-          <IconBtn @click="hapus(item.kompetensi_dasar_id)">
+          <IconBtn variant="flat" color="secondary" @click="hapus(item.kompetensi_dasar_id)">
             <VTooltip activator="parent" location="top">
               Reset isi ringkasan
             </VTooltip>

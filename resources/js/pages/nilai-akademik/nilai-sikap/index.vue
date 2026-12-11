@@ -185,14 +185,14 @@ const confirmClose = async () => {
             </VChip>
           </template>
           <template #item.aksi="{ item }">
-            <IconBtn :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }">
+            <IconBtn variant="flat" color="secondary" :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }">
               <VTooltip activator="parent" location="top">
                 Ubah Data
               </VTooltip>
               <VIcon icon="tabler-pencil" />
             </IconBtn>
 
-            <IconBtn @click="aksi(item.nilai_budaya_kerja_id, 'hapus')">
+            <IconBtn variant="flat" color="secondary" @click="aksi(item.nilai_budaya_kerja_id, 'hapus')">
               <VTooltip activator="parent" location="top">
                 Hapus Data
               </VTooltip>

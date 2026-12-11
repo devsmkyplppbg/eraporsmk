@@ -387,13 +387,13 @@ const generateLink = (item) => {
           <ProfilePtk :item="item.guru_eksternal" />
         </template>
         <template #item.actions="{ item }">
-          <IconBtn @click="aksi('detil', item)">
+          <IconBtn variant="flat" color="secondary" @click="aksi('detil', item)">
             <VTooltip activator="parent" location="top">
               Detil Data
             </VTooltip>
             <VIcon icon="tabler-file-search" />
           </IconBtn>
-          <IconBtn @click="aksi('hapus', item)">
+          <IconBtn variant="flat" color="secondary" @click="aksi('hapus', item)">
             <VTooltip activator="parent" location="top">
               Hapus Data
             </VTooltip>

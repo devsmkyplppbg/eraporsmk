@@ -339,13 +339,13 @@ const aksi = async (aksi, item) => {
         {{ item.pembelajaran.nama_mata_pelajaran }}
       </template>
       <template #item.actions="{ item }">
-        <IconBtn @click="aksi('edit', item)">
+        <IconBtn variant="flat" color="secondary" @click="aksi('edit', item)">
           <VTooltip activator="parent" location="top">
             Detil Data
           </VTooltip>
           <VIcon icon="tabler-pencil" />
         </IconBtn>
-        <IconBtn @click="aksi('hapus', item)">
+        <IconBtn variant="flat" color="secondary" @click="aksi('hapus', item)">
           <VTooltip activator="parent" location="top">
             Hapus Data
           </VTooltip>

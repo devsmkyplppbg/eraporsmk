@@ -290,7 +290,7 @@ const saveData = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn @click="aksi('add_unit', item)">
+          <IconBtn variant="flat" color="secondary" @click="aksi('add_unit', item)">
             <VTooltip activator="parent" location="top">
               Tambah Unit
             </VTooltip>
@@ -565,7 +565,7 @@ const saveData = async (val) => {
                     <AppTextField v-model="unit_ukk.nama_unit_en" />
                   </td>
                   <td class="text-center">
-                    <IconBtn @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })">
+                    <IconBtn variant="flat" color="secondary" @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })">
                       <VTooltip activator="parent" location="top">
                         Hapus Unit
                       </VTooltip>

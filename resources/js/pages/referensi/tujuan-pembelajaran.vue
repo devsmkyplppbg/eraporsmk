@@ -558,7 +558,7 @@ const getRombel = (tp_mapel) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn @click="aksi('mapping', item)">
+          <IconBtn variant="flat" color="secondary" @click="aksi('mapping', item)">
             <VTooltip activator="parent" location="top">
               Mapping Rombel
             </VTooltip>
