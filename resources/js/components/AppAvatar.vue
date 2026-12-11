@@ -6,7 +6,7 @@ const props = defineProps({
   name: { type: String, default: '' },
   sex: { type: String, default: '' },
   size: { type: [Number, String], default: 34 },
-  rounded: { type: Boolean, default: false },
+  rounded: { type: [Boolean, String], default: 'circle' },
 })
 
 // Foto bawaan aplikasi dianggap kosong agar avatar nice-avatar yang tampil.
@@ -42,13 +42,13 @@ const config = {
   sex: female ? 'female' : 'male',
   bgColor: `linear-gradient(45deg, ${pick(['#DCE4FF', '#D9F2EF', '#FFE4E1', '#EADCF8', '#FDF0D5', '#DFF3E3'])} 0%, ${pick(['#F6D6FF', '#CDEFFF', '#FFD9B7', '#D6E4FF'])} 100%)`,
   faceColor: pick(['#F9C9B6', '#F2C9A0', '#E8B08A', '#D99E78', '#C68642', '#AC6651', '#8D5524']),
-  hairColor: pick(['#1C1C1C', '#3B2A20', '#5B3A29', '#7A4A2B', '#A06A3F', '#C79B3B', '#4A312C']),
+  hairColor: '#000000',
   shirtColor: pick(['#9287FF', '#F48150', '#5DBE7D', '#4EA8DE', '#F2C14E', '#E76F8A', '#3AAFA9']),
-  hairType: female ? pick(['femaleLong', 'femaleShort']) : pick(['normal', 'thick', 'mohawk']),
+  hairType: female ? pick(['femaleLong', 'femaleShort']) : pick(['normal', 'thick']),
   earSize: pick(['small', 'big']),
   eyeType: pick(['circle', 'oval', 'smile']),
   noseType: pick(['short', 'long', 'round']),
-  mouthType: pick(['laugh', 'smile', 'peace']),
+  mouthType: 'smile',
   shirtType: pick(['hoody', 'short', 'polo']),
   hatType: 'none',
   glassesType: 'none',
@@ -58,13 +58,22 @@ const config = {
 <template>
   <VAvatar :size="size" :rounded="rounded" color="transparent">
     <VImg v-if="hasPhoto" :src="photo" :alt="name" cover />
-    <HldAvatar v-else v-bind="config" shape="circle" class="app-avatar__art" style="width: 100%; height: 100%" />
+    <HldAvatar v-else v-bind="config" shape="square" class="app-avatar__art" />
     <slot />
   </VAvatar>
 </template>
 
 <style scoped>
+/* Potret 200x320 dipotong ke kepala; parent VAvatar yang menentukan bentuk. */
 .app-avatar__art {
-  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 140%;
+  text-align: left;
+}
+
+.app-avatar__art :deep(div > div) {
+  height: 100% !important;
 }
 </style>

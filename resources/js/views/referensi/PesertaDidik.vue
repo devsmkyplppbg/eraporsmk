@@ -357,7 +357,7 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
                     <VCardText>
                         <VRow>
                             <VCol cols="12" class="text-center">
-                                <AppAvatar rounded :size="150" :photo="detilData?.photo"
+                                <AppAvatar :size="150" :photo="detilData?.photo"
                                     :name="detilData?.nama" :sex="detilData?.jenis_kelamin" />
                             </VCol>
                         </VRow>
