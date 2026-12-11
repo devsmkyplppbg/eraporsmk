@@ -215,8 +215,11 @@
             </td>
             <td style="width: 50%;padding:5px; vertical-align:top;">
                 <div style="padding-bottom:5px;">
-                    {{ str_replace('Kab. ', '', $pd->sekolah->kabupaten) }},
-                    {{ $pd->diterima }}<br /><br />{{ $jabatan }}
+                    <div>{{ str_replace('Kab. ', '', $pd->sekolah->kabupaten) }},
+                    {{ $pd->diterima }}</div>
+                    {{-- Spacer 2,2 pt: jarak baris tanggal ke jabatan menjadi 12 pt. --}}
+                    <div style="font-size:2.2pt; line-height:2.2pt;">&nbsp;</div>
+                    <div>{{ $jabatan }}</div>
                 </div>
                 @if (get_setting('ttd_kepsek', $pd->sekolah_id, $pd->kelas->semester_id))
                     <div>
