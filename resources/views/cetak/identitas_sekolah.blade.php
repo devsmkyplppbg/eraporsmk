@@ -1,7 +1,7 @@
 @extends('layouts.cetak')
 @section('content')
     <div class="text-center">
-        <h3>RAPOR PESERTA DIDIK<br>SEKOLAH MENENGAH KEJURUAN<br>(SMK)</h3><br>
+        <h3 style="line-height:14pt; font-weight:bold;">RAPOR PESERTA DIDIK<br>SEKOLAH MENENGAH KEJURUAN<br>(SMK)</h3><br>
     </div>
     <table width="100%">
         <tr>
