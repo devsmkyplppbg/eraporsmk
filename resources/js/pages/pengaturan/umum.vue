@@ -307,7 +307,7 @@ const saveSso = async () => {
             <VCol cols="5">
               <VRow>
                 <VCol cols="12">
-                  <VImg alt="Logo Sekolah" :src="logo_sekolah" cover class="w-80 mx-auto mb-10" />
+                  <VImg alt="Logo Sekolah" :src="logo_sekolah" contain max-height="160" max-width="220" class="mx-auto mb-6" />
                   <VFileInput v-model="form.photo" :error-messages="errors.photo" accept="image/*"
                     label="Unggah Logo Sekolah" />
                 </VCol>
