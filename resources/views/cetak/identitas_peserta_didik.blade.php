@@ -230,7 +230,7 @@
                     {{-- Ruang tanda tangan ±25 mm; mPDF hanya menghitung baris nyata, bukan height div. --}}
                     <div><br><br><br><br><br><br><br></div>
                 @endif
-                <div style="padding-top:5px; line-height:12pt;">
+                <div style="padding-top:5px;">
                 <strong><u>
                         @if ($pd->kelas->sekolah->kasek)
                             {{ $pd->kelas->sekolah->kasek->nama_lengkap }}
@@ -238,7 +238,9 @@
                             {{ $pd->kelas->sekolah->kepala_sekolah?->nama_lengkap }}
                         @endif
                     </u></strong>
-                <br>{{ label_nip_nuptk($pd->kelas->sekolah->kasek ?: $pd->kelas->sekolah->kepala_sekolah) }}
+                {{-- Spacer 2,25 pt: jarak baris nama ke NUPTK menjadi 12 pt (line-height sel dikunci 1 oleh layout). --}}
+                <div style="font-size:2.25pt; line-height:2.25pt;">&nbsp;</div>
+                {{ label_nip_nuptk($pd->kelas->sekolah->kasek ?: $pd->kelas->sekolah->kepala_sekolah) }}
                 </div>
             </td>
         </tr>
