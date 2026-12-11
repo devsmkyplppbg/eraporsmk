@@ -12,9 +12,9 @@
         <br>
         <br>
         <br>
-        <h3>RAPOR PESERTA DIDIK</h3>
-        <h3>SEKOLAH MENENGAH KEJURUAN</h3>
-        <h3>(SMK)</h3><br>
+        <h3 style="line-height:12pt; margin:0;">RAPOR PESERTA DIDIK</h3>
+        <h3 style="line-height:12pt; margin:0;">SEKOLAH MENENGAH KEJURUAN</h3>
+        <h3 style="line-height:12pt; margin:0;">(SMK)</h3><br>
         <br>
         <br>
         <br>
