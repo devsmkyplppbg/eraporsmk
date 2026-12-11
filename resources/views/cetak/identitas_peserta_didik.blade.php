@@ -230,7 +230,7 @@
                     {{-- Ruang tanda tangan ±25 mm; mPDF hanya menghitung baris nyata, bukan height div. --}}
                     <div><br><br><br><br><br><br><br></div>
                 @endif
-                <div style="padding-top:5px;">
+                <div style="padding-top:5px; line-height:12pt;">
                 <strong><u>
                         @if ($pd->kelas->sekolah->kasek)
                             {{ $pd->kelas->sekolah->kasek->nama_lengkap }}
