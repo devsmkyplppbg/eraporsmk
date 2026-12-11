@@ -500,7 +500,7 @@ const masukSebagai = async () => {
     <VDialog v-model="isDialogVisible" max-width="640" scrollable>
       <DialogCloseBtn @click="isDialogVisible = false" />
       <VCard style="position: relative; overflow: hidden;">
-        <VCardItem class="pb-4">
+        <VCardItem class="pb-4 pe-16">
           <template #prepend>
             <AppAvatar :photo="dialogBody.foto" :name="dialogBody.nama" />
           </template>
