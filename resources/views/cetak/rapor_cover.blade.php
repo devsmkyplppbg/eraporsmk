@@ -12,9 +12,9 @@
         <br>
         <br>
         <br>
-        <h3>RAPOR PESERTA DIDIK</h3>
-        <h3>SEKOLAH MENENGAH KEJURUAN</h3>
-        <h3>(SMK)</h3><br>
+        <h3 style="font-weight:bold;">RAPOR PESERTA DIDIK</h3>
+        <h3 style="font-weight:bold;">SEKOLAH MENENGAH KEJURUAN</h3>
+        <h3 style="font-weight:bold;">(SMK)</h3><br>
         <br>
         <br>
         <br>
@@ -41,7 +41,7 @@
         <br>
         <br>
         <br>
-        <h3 style="line-height:14pt;">KEMENTERIAN PENDIDIKAN DASAR DAN MENENGAH <br>REPUBLIK INDONESIA</h3>
+        <h3 style="line-height:14pt; font-weight:bold;">KEMENTERIAN PENDIDIKAN DASAR DAN MENENGAH <br>REPUBLIK INDONESIA</h3>
         <!--h3>KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET DAN TEKNOLOGI<br>REPUBLIK INDONESIA</h3-->
     </div>
     </div>
