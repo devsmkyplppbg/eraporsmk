@@ -39,34 +39,27 @@ const fetchData = async () => {
   <VRow>
     <VCol cols="12">
       <VRow class="match-height">
-        <VCol v-for="index in 6" :key="index" cols="6" sm="2" v-if="loadingBody">
-          <div>
+        <template v-if="loadingBody">
+          <VCol v-for="index in 6" :key="index" cols="6" sm="4" lg="2">
             <VCard class="text-center">
               <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
             </VCard>
-          </div>
-        </VCol>
+          </VCol>
+        </template>
         <template v-else>
-          <VCol v-for="(data, index) in rekap" :key="index" cols="6" sm="2">
-            <div>
-              <VCard class="logistics-card-statistics cursor-pointer"
-                :style="data.isHover ? `border-block-end-color: rgb(var(--v-theme-${data.color}))` : `border-block-end-color: rgba(var(--v-theme-${data.variant}),0.38)`"
-                @mouseenter="data.isHover = true" @mouseleave="data.isHover = false">
-                <VCardText>
-                  <div class="d-flex align-center gap-x-4 mb-1">
-                    <VAvatar variant="tonal" :color="data.variant" rounded>
-                      <VIcon :icon="iconTabler[data.icon] || 'tabler-circle'" :size="24" />
-                    </VAvatar>
-                    <h4 class="text-h4">
-                      {{ data.jml }}
-                    </h4>
-                  </div>
-                  <div class="text-body-1 mb-1">
-                    {{ data.data }}
-                  </div>
-                </VCardText>
-              </VCard>
-            </div>
+          <VCol v-for="(data, index) in rekap" :key="index" cols="6" sm="4" lg="2">
+            <VCard class="logistics-card-statistics"
+              :style="{ borderBlockEndColor: `rgba(var(--v-theme-${data.variant}), 0.38)` }">
+              <VCardText class="pa-4">
+                <div class="d-flex align-center flex-wrap gap-2 mb-2">
+                  <VAvatar variant="tonal" :color="data.variant" rounded>
+                    <VIcon :icon="iconTabler[data.icon] || 'tabler-circle'" :size="24" />
+                  </VAvatar>
+                  <h4 class="text-h4">{{ data.jml }}</h4>
+                </div>
+                <div class="text-body-1">{{ data.data }}</div>
+              </VCardText>
+            </VCard>
           </VCol>
         </template>
       </VRow>
@@ -81,7 +74,7 @@ const fetchData = async () => {
           </VCard>
           <VCard title="Data Sekolah" class="mb-10" v-else>
             <VDivider />
-            <VTable class="text-no-wrap">
+            <VTable class="school-details">
               <tbody>
                 <tr>
                   <td>Nama Sekolah</td>
@@ -136,35 +129,16 @@ const fetchData = async () => {
   </VRow>
 </template>
 <style lang="scss" scoped>
-@use "@core-scss/base/mixins" as mixins;
-
 .logistics-card-statistics {
-  border-block-end-style: solid;
-  border-block-end-width: 2px;
-
-  &:hover {
-    border-block-end-width: 3px;
-    margin-block-end: -1px;
-
-    @include mixins.elevation(8);
-
-    transition: all 0.1s ease-out;
-  }
+  border-block-end: 2px solid;
+  font-variant-numeric: tabular-nums;
 }
 
-.skin--bordered {
-  .logistics-card-statistics {
-    border-block-end-width: 2px;
-
-    &:hover {
-      border-block-end-width: 3px;
-      margin-block-end: -2px;
-      transition: all 0.1s ease-out;
-    }
-  }
+.school-details td:first-child {
+  white-space: nowrap;
 }
 
-.v-expansion-panel-text__wrapper {
-  padding: 0 20px 20px 124px;
+.school-details td:last-child {
+  overflow-wrap: anywhere;
 }
 </style>

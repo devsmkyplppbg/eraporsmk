@@ -73,8 +73,8 @@ const userProfileList = [
 
 <template>
   <VBadge v-if="userData" dot bordered location="bottom right" offset-x="1" offset-y="2" color="success">
-    <AppAvatar class="cursor-pointer" :photo="profilePhotoPath" :name="userData.name"
-      :sex="userData.jenis_kelamin" :size="40">
+    <button type="button" class="profile-menu-trigger d-inline-flex align-center justify-center rounded-circle" aria-label="Buka menu akun">
+      <AppAvatar :photo="profilePhotoPath" :name="userData.name" :sex="userData.jenis_kelamin" :size="40" />
 
       <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
@@ -132,6 +132,6 @@ const userProfileList = [
         </VList>
       </VMenu>
       <!-- !SECTION -->
-    </AppAvatar>
+    </button>
   </VBadge>
 </template>

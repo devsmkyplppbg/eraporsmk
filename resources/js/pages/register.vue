@@ -107,13 +107,9 @@ const onSubmit = () => {
 </script>
 
 <template>
-  <RouterLink to="/">
-    <div class="auth-logo d-none d-md-flex align-center gap-x-3">
-      <img :src="themeConfig.app.logo" height="24" />
-      <h1 class="auth-title">
-        {{ themeConfig.app.title }}
-      </h1>
-    </div>
+  <RouterLink to="/" class="auth-logo d-none d-md-flex align-center gap-x-3">
+    <img :src="themeConfig.app.logo" alt="" height="24" />
+    <span class="auth-title">{{ themeConfig.app.title }}</span>
   </RouterLink>
   <VRow no-gutters class="auth-wrapper bg-surface text-center" v-if="loadingBody">
     <VCol cols="12">
@@ -121,22 +117,22 @@ const onSubmit = () => {
     </VCol>
   </VRow>
   <VRow no-gutters class="auth-wrapper bg-surface" v-else>
-    <VCol md="8" class="d-none d-md-flex">
+    <VCol md="6" lg="8" class="d-none d-md-flex">
       <div class="position-relative bg-background w-100 me-0">
         <div class="d-flex align-center justify-center w-100 h-100" style="padding-inline: 100px;">
           <VImg max-width="500" :src="imageVariant" class="auth-illustration mt-16 mb-2" />
         </div>
 
-        <img class="auth-footer-mask" :src="authThemeMask" alt="auth-footer-mask" height="280" width="100">
+        <img class="auth-footer-mask" :src="authThemeMask" alt="" height="280" width="100">
       </div>
     </VCol>
 
-    <VCol cols="12" md="4" class="auth-card-v2 d-flex align-center justify-center"
+    <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center"
       style="background-color: rgb(var(--v-theme-surface));">
-      <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4">
+      <VCard flat :max-width="500" class="w-100 pa-1 pa-sm-4">
         <VCardText class="text-center">
           <h1 class="text-h2 mb-1">
-            <img :src="themeConfig.app.logo" height="28" /> {{ themeConfig.app.title }}
+            <img :src="themeConfig.app.logo" alt="" height="28" /> {{ themeConfig.app.title }}
           </h1>
           <p>Versi {{ themeConfig.app.version }}</p>
           <p class="mb-0">Silahkan register untuk dapat mengakses Aplikasi</p>

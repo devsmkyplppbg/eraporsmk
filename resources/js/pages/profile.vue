@@ -124,11 +124,11 @@ const submitForm = async () => {
   <div>
     <VRow>
       <VCol cols="12">
-        <VCard title="Informasi Profil Pengguna">
-          <template #append>
-            <span class="text-disabled text-subtitle-2">Perbaharui informasi profil dan alamat email akun Anda jika
-              diperlukan.</span>
-          </template>
+        <VCard>
+          <VCardItem>
+            <VCardTitle>Informasi Profil Pengguna</VCardTitle>
+            <p class="text-body-2 text-medium-emphasis mt-1 mb-0">Perbaharui informasi profil dan alamat email akun Anda jika diperlukan.</p>
+          </VCardItem>
           <VDivider />
           <VCardText v-if="showNotif">
             <VAlert border="bottom" :color="notif.color" variant="tonal">
@@ -141,12 +141,12 @@ const submitForm = async () => {
           <VCardText v-else>
             <VForm ref="refVForm" @submit.prevent="onFormSubmit">
               <VRow>
-                <VCol cols="8">
+                <VCol cols="12" md="8">
                   <VRow>
                     <VCol cols="12">
                       <VRow no-gutters>
                         <VCol cols="12" md="3" class="d-flex align-items-center">
-                          <label class="v-label text-body-2 text-high-emphasis" for="name">Nama Lengkap</label>
+                          <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-name">Nama Lengkap</label>
                         </VCol>
                         <VCol cols="12" md="9">
                           <AppTextField id="name" v-model="form.name" placeholder="Nama Lengkap" persistent-placeholder
@@ -157,7 +157,7 @@ const submitForm = async () => {
                     <VCol cols="12">
                       <VRow no-gutters>
                         <VCol cols="12" md="3" class="d-flex align-items-center">
-                          <label class="v-label text-body-2 text-high-emphasis" for="email">Email</label>
+                          <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-email">Email</label>
                         </VCol>
                         <VCol cols="12" md="9">
                           <AppTextField id="email" type="email" v-model="form.email" placeholder="Email"
@@ -168,7 +168,7 @@ const submitForm = async () => {
                     <VCol cols="12">
                       <VRow no-gutters>
                         <VCol cols="12" md="3" class="d-flex align-items-center">
-                          <label class="v-label text-body-2 text-high-emphasis" for="password">Kata Sandi Baru</label>
+                          <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-password">Kata Sandi Baru</label>
                         </VCol>
                         <VCol cols="12" md="9">
                           <AppTextField id="password" type="password" v-model="form.password"
@@ -180,9 +180,7 @@ const submitForm = async () => {
                     <VCol cols="12">
                       <VRow no-gutters>
                         <VCol cols="12" md="3" class="d-flex align-items-center">
-                          <label class="v-label text-body-2 text-high-emphasis" for="password_confirmation">Konfirmasi
-                            Kata
-                            Sandi</label>
+                          <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-password_confirmation">Konfirmasi Kata Sandi</label>
                         </VCol>
                         <VCol cols="12" md="9">
                           <AppTextField id="password_confirmation" type="password" v-model="form.password_confirmation"
@@ -193,7 +191,7 @@ const submitForm = async () => {
                     </VCol>
                     <VCol offset-md="3" cols="12" md="9" class="d-flex gap-4 flex-wrap align-center">
                       <VBtn prepend-icon="tabler-device-floppy" type="submit">
-                        Submit
+                        Simpan
                       </VBtn>
                       <VBtn prepend-icon="tabler-link" color="primary" variant="tonal" type="button"
                         :disabled="ssoLoading || !!form.ssoEmail" @click="tautkanSso">
@@ -203,20 +201,19 @@ const submitForm = async () => {
                         :disabled="ssoLoading || !form.ssoEmail" @click="putuskanSso">
                         Putuskan SSO
                       </VBtn>
-                      <span class="text-caption text-disabled">Email SSO: {{ form.ssoEmail || 'belum ditautkan' }}</span>
+                      <span class="text-caption text-medium-emphasis text-break">Email SSO: {{ form.ssoEmail || 'belum ditautkan' }}</span>
                     </VCol>
                   </VRow>
                 </VCol>
-                <VCol cols="4" class="text-center">
-                  <AppAvatar :photo="profilePhotoPath" :name="form.name" :sex="$user.jenis_kelamin" :size="250"
-                    class="mx-auto mb-10" />
+                <VCol cols="12" md="4" class="text-center">
+                  <AppAvatar :photo="profilePhotoPath" :name="form.name" :sex="$user.jenis_kelamin" :size="$vuetify.display.smAndDown ? 128 : 200"
+                    class="mx-auto mb-4" />
                   <VFileInput v-model="form.photo" :error-messages="errors.photo" accept="image/*"
                     label="Unggah Foto Profil" />
                 </VCol>
               </VRow>
             </VForm>
           </VCardText>
-          <VCardText></VCardText>
         </VCard>
       </VCol>
     </VRow>

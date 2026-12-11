@@ -440,31 +440,16 @@ const masukSebagai = async () => {
         </template>
       </VCardItem>
       <VDivider />
-      <VCardText class="d-flex flex-wrap gap-4">
-        <div class="me-3 d-flex gap-3">
-          <AppSelect v-model="options.itemsPerPage" :items="[
-            { value: 10, title: '10' },
-            { value: 25, title: '25' },
-            { value: 50, title: '50' },
-            { value: 100, title: '100' },
-          ]" style="inline-size: 6.25rem;" />
-        </div>
-        <VSpacer />
-
-        <div class="app-user-search-filter d-flex align-center flex-wrap gap-4">
-          <div style="inline-size: 15.625rem;">
-            <AppTextField v-model="options.searchQuery" placeholder="Cari Data" />
-          </div>
-          <AppSelect v-model="options.selectedRole" placeholder="Filter Hak Akses" :items="roles" clearable
-            clear-icon="tabler-x" style="inline-size: 15rem;" item-title="display_name" item-value="name" />
-          <VBtn prepend-icon="tabler-bolt" @click="generateUser('new')">
-            Atur Ulang
-          </VBtn>
-          <VBtn prepend-icon="tabler-key" color="warning" @click="bukaPasswordPtk">
-            Password Default PTK
-          </VBtn>
-        </div>
-      </VCardText>
+      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery">
+        <AppSelect v-model="options.selectedRole" label="Filter hak akses" :items="roles" clearable
+          clear-icon="tabler-x" class="table-filter-bar__filter" item-title="display_name" item-value="name" />
+        <VBtn prepend-icon="tabler-bolt" @click="generateUser('new')">
+          Atur Ulang
+        </VBtn>
+        <VBtn prepend-icon="tabler-key" color="warning" @click="bukaPasswordPtk">
+          Password Default PTK
+        </VBtn>
+      </TableFilterBar>
 
       <VDivider />
 

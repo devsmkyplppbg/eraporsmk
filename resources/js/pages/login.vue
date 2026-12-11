@@ -131,33 +131,28 @@ const fetchData = async () => {
 </script>
 
 <template>
-  <a href="javascript:void(0)">
-    <div class="auth-logo d-none d-md-flex align-center gap-x-3">
-      <img :src="themeConfig.app.logo" height="24" />
-      <h1 class="auth-title">
-        {{ themeConfig.app.title }}
-      </h1>
-    </div>
-  </a>
+  <div class="auth-logo d-none d-md-flex align-center gap-x-3">
+    <img :src="themeConfig.app.logo" alt="" height="24" />
+    <span class="auth-title">{{ themeConfig.app.title }}</span>
+  </div>
 
   <VRow no-gutters class="auth-wrapper bg-surface">
-    <VCol md="8" class="d-none d-md-flex">
+    <VCol md="6" lg="8" class="d-none d-md-flex">
       <div class="position-relative bg-background w-100 me-0">
         <div class="d-flex align-center justify-center w-100 h-100" style="padding-inline: 6.25rem">
           <VImg max-width="613" :src="bgLogin" class="auth-illustration mt-16 mb-2" v-if="bgLogin" />
           <VImg max-width="613" :src="authThemeImg" class="auth-illustration mt-16 mb-2" v-else />
         </div>
 
-        <img class="auth-footer-mask flip-in-rtl" :src="authThemeMask" alt="auth-footer-mask" height="280"
-          width="100" />
+        <img class="auth-footer-mask flip-in-rtl" :src="authThemeMask" alt="" height="280" width="100" />
       </div>
     </VCol>
 
-    <VCol cols="12" md="4" class="auth-card-v2 d-flex align-center justify-center">
-      <VCard flat :max-width="500" class="mt-sm-0 pa-6">
+    <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center">
+      <VCard flat :max-width="500" class="w-100 pa-1 pa-sm-6">
         <VCardText class="text-center">
           <h1 class="text-h2 mb-1">
-            <img :src="themeConfig.app.logo" height="28" /> {{ themeConfig.app.title }}
+            <img :src="themeConfig.app.logo" alt="" height="28" /> {{ themeConfig.app.title }}
           </h1>
           <p>Versi {{ themeConfig.app.version }}</p>
           <p class="mb-0">Silahkan login untuk dapat mengakses Aplikasi</p>
@@ -167,14 +162,14 @@ const fetchData = async () => {
             <VRow>
               <!-- email -->
               <VCol cols="12">
-                <AppTextField v-model="form.email" autofocus
+                <AppTextField v-model="form.email" autofocus autocomplete="username"
                   label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" />
               </VCol>
 
               <!-- password -->
               <VCol cols="12">
                 <AppTextField v-model="form.password" label="Password"
-                  placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="password"
+                  placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="current-password"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
@@ -209,7 +204,6 @@ const fetchData = async () => {
             </VRow>
           </VForm>
         </VCardText>
-        <VCardText></VCardText>
       </VCard>
     </VCol>
   </VRow>

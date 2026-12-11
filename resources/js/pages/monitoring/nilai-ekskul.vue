@@ -108,25 +108,7 @@ const fetchData = async () => {
       <VCardTitle>Monitoring &raquo; Penilaian Ekstrakurikuler</VCardTitle>
     </VCardItem>
     <VDivider />
-    <VCardText>
-      <VRow>
-        <VCol cols="12" md="4">
-          <AppSelect v-model="options.itemsPerPage" :items="[
-            { value: 10, title: '10' },
-            { value: 25, title: '25' },
-            { value: 50, title: '50' },
-            { value: 100, title: '100' },
-          ]" />
-        </VCol>
-        <!--VCol cols="12" md="4">
-          <AppAutocomplete v-model="options.rombongan_belajar_id" :items="dataRombel" placeholder="== Filter Rombel =="
-            item-value="rombongan_belajar_id" item-title="nama" />
-        </VCol-->
-        <VCol cols="12" md="4" offset-md="4">
-          <AppTextField v-model="options.searchQuery" placeholder="Cari Data" />
-        </VCol>
-      </VRow>
-    </VCardText>
+    <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
       :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
       <template #item.nama_ekskul="{ item }">

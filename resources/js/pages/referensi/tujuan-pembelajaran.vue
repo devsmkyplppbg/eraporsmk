@@ -508,29 +508,11 @@ const getRombel = (tp_mapel) => {
           </VCol>
         </VRow>
       </VCardText>
-      <VCardText class="d-flex flex-wrap gap-4">
-        <div class="me-3 d-flex gap-3">
-          <AppSelect v-model="options.itemsPerPage" :items="[
-            { value: 10, title: '10' },
-            { value: 25, title: '25' },
-            { value: 50, title: '50' },
-            { value: 100, title: '100' },
-          ]" style="inline-size: 6.25rem;" />
-        </div>
-        <VSpacer />
-
-        <div class="app-user-search-filter d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Search  -->
-          <div style="inline-size: 15.625rem;">
-            <AppTextField v-model="options.searchQuery" placeholder="Cari Data" />
-          </div>
-
-          <!-- 👉 Add user button -->
-          <VBtn prepend-icon="tabler-plus" @click="addNewData">
-            Tambah Data
-          </VBtn>
-        </div>
-      </VCardText>
+      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery">
+        <VBtn prepend-icon="tabler-plus" @click="addNewData">
+          Tambah Data
+        </VBtn>
+      </TableFilterBar>
 
       <VDivider />
 

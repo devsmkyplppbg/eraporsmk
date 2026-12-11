@@ -75,12 +75,11 @@ watch(props, () => {
 <template>
   <!-- 👉 Confirm Dialog -->
   <VDialog max-width="500" :model-value="props.isDialogVisible" @update:model-value="updateModelValue">
-    <VCard class="text-center px-10 py-6">
+    <VCard class="text-center px-2 px-sm-10 py-6">
       <VCardText>
-        <VBtn icon variant="outlined" color="warning" class="my-4"
-          style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
+        <VAvatar color="warning" variant="outlined" size="88" class="my-4" aria-hidden="true">
           <span class="text-5xl">!</span>
-        </VBtn>
+        </VAvatar>
 
         <h6 class="text-lg font-weight-medium">
           {{ props.confirmationQuestion }}
@@ -88,7 +87,7 @@ watch(props, () => {
         <p>{{ props.confirmationText }}</p>
       </VCardText>
 
-      <VCardText class="d-flex align-center justify-center gap-2">
+      <VCardText class="d-flex flex-wrap align-center justify-center gap-2">
         <VBtn prepend-icon="tabler-x" color="secondary" variant="tonal" @click="onCancel">
           Batal
         </VBtn>
@@ -101,7 +100,7 @@ watch(props, () => {
 
   <!-- confirmed -->
   <VDialog v-model="confirmed" persistent width="300">
-    <VCard color="primary" width="300">
+    <VCard color="primary">
       <VCardText class="pt-3">
         Mohon menunggu...
         <VProgressLinear indeterminate bg-color="rgba(var(--v-theme-surface), 0.1)" :height="8" class="mb-0 mt-4" />
@@ -111,10 +110,9 @@ watch(props, () => {
   <VDialog :model-value="props.isNotifVisible" @update:model-value="updateNotifValue" max-width="500">
     <VCard>
       <VCardText class="text-center px-10 py-6">
-        <VBtn icon variant="outlined" :color="props.confirmColor" class="my-4"
-          style=" block-size: 88px;inline-size: 88px; pointer-events: none;">
-          <VIcon :icon="(props.confirmColor == 'success') ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
-        </VBtn>
+        <VAvatar :color="props.confirmColor" variant="outlined" size="88" class="my-4" aria-hidden="true">
+          <VIcon :icon="props.confirmColor == 'success' ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
+        </VAvatar>
         <h1 class="text-h4 mb-4">
           {{ props.confirmTitle }}
         </h1>

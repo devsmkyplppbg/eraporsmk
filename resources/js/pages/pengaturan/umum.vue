@@ -229,7 +229,7 @@ const saveSso = async () => {
       <VCardText v-else>
         <VForm ref="refVForm" @submit.prevent="onFormSubmit">
           <VRow>
-            <VCol cols="7">
+            <VCol cols="12" md="7">
               <VRow>
                 <VCol cols="12" md="6">
                   <AppSelect v-model="form.semester_id" :items="data_semester" :rules="[requiredValidator]"
@@ -304,7 +304,7 @@ const saveSso = async () => {
                 </VCol>
               </VRow>
             </VCol>
-            <VCol cols="5">
+            <VCol cols="12" md="5">
               <VRow>
                 <VCol cols="12">
                   <VImg alt="Logo Sekolah" :src="logo_sekolah" contain max-height="160" max-width="220" class="mx-auto mb-6" />

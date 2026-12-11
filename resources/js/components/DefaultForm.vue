@@ -1,4 +1,5 @@
 <script setup>
+const formId = useId()
 const props = defineProps({
     resetForm: {
         type: Boolean,
@@ -117,20 +118,20 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
     <VCol cols="12">
         <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="semester_id">Tahun Pelajaran</label>
+                <label class="v-label text-body-2 text-high-emphasis" :for="`app-text-field-${formId}-semester`">Tahun Pelajaran</label>
             </VCol>
             <VCol cols="12" md="9">
-                <AppTextField id="semester_id" :value="$semester.nama" disabled />
+                <AppTextField :id="`${formId}-semester`" :value="$semester.nama" disabled />
             </VCol>
         </VRow>
     </VCol>
     <VCol cols="12">
         <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="tingkat">Tingkat Kelas</label>
+                <label class="v-label text-body-2 text-high-emphasis" :for="`app-select-${formId}-tingkat`">Tingkat Kelas</label>
             </VCol>
             <VCol cols="12" md="9">
-                <AppSelect v-model="defaultValue.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas"
+                <AppSelect :id="`${formId}-tingkat`" v-model="defaultValue.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas"
                     clearable clear-icon="tabler-x" @update:model-value="changeFormTingkat"
                     :error-messages="props.errors.tingkat" />
             </VCol>
@@ -139,11 +140,10 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
     <VCol cols="12">
         <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="rombonganBelajarId">Rombongan
-                    Belajar</label>
+                <label class="v-label text-body-2 text-high-emphasis" :for="`app-select-${formId}-rombel`">Rombongan Belajar</label>
             </VCol>
             <VCol cols="12" md="9">
-                <AppSelect v-model="defaultValue.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
+                <AppSelect :id="`${formId}-rombel`" v-model="defaultValue.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
                     :items="props.arrayData.rombel" clearable clear-icon="tabler-x"
                     @update:model-value="changeFormRombel" item-value="rombongan_belajar_id" item-title="nama"
                     :loading="props.loading.rombel" :disabled="props.loading.rombel"
@@ -154,10 +154,10 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
     <VCol cols="12" v-if="props.showMapel">
         <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="mata_pelajaran_id">Mata Pelajaran</label>
+                <label class="v-label text-body-2 text-high-emphasis" :for="`app-select-${formId}-mapel`">Mata Pelajaran</label>
             </VCol>
             <VCol cols="12" md="9">
-                <AppSelect v-model="defaultValue.pembelajaran_id" placeholder="== Pilih Mata Pelajaran =="
+                <AppSelect :id="`${formId}-mapel`" v-model="defaultValue.pembelajaran_id" placeholder="== Pilih Mata Pelajaran =="
                     :items="props.arrayData.mapel" clearable clear-icon="tabler-x" @update:model-value="changeMapel"
                     item-value="pembelajaran_id" item-title="nama_mata_pelajaran" :loading="props.loading.mapel"
                     :disabled="props.loading.mapel || props.isKunci" :error-messages="props.errors.mata_pelajaran_id"
@@ -168,10 +168,10 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
     <VCol cols="12" v-if="props.showPd">
         <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="peserta_didik_id">Peserta Didik</label>
+                <label class="v-label text-body-2 text-high-emphasis" :for="`app-autocomplete-${formId}-pd`">Peserta Didik</label>
             </VCol>
             <VCol cols="12" md="9">
-                <AppAutocomplete v-model="defaultValue.peserta_didik_id" placeholder="== Pilih Peserta Didik =="
+                <AppAutocomplete :id="`${formId}-pd`" v-model="defaultValue.peserta_didik_id" placeholder="== Pilih Peserta Didik =="
                     :items="props.arrayData.siswa" clearable clear-icon="tabler-x" @update:model-value="changePd"
                     item-value="peserta_didik_id" item-title="nama" :loading="props.loading.siswa"
                     :disabled="props.loading.siswa" :error-messages="props.errors.peserta_didik_id" return-object />

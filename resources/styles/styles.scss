@@ -14,3 +14,57 @@
 .v-table .v-table__wrapper > table > tbody > tr > td.align-top {
     vertical-align: top; padding-top: 16px;
 }
+
+// Keep page titles readable even when the card also has an action.
+:is(.layout-page-content, .v-dialog) .v-card-title {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.v-row--no-gutters > .align-items-center {
+  align-items: center;
+
+  > label.v-label {
+    padding-inline-end: 0.75rem;
+    white-space: normal;
+  }
+}
+
+@media screen and (max-width: 599.98px) {
+  .layout-wrapper .layout-page-content {
+    padding: 1rem;
+  }
+
+  :is(.layout-page-content, .v-dialog) .v-card-item:has(> .v-card-item__append) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    > .v-card-item__content {
+      flex: 1 1 12rem;
+      min-inline-size: 0;
+    }
+
+    > .v-card-item__append {
+      flex-wrap: wrap;
+      max-inline-size: 100%;
+      padding-inline-start: 0;
+    }
+  }
+
+  .v-dialog .v-card-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (pointer: coarse), (max-width: 959.98px) {
+  .layout-navbar :is(.v-btn--icon, .profile-menu-trigger), .v-dialog .v-dialog-close-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+:is(.layout-navbar button, .shortcut-icon, .v-dialog-close-btn):focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}

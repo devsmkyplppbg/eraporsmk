@@ -22,11 +22,11 @@ const setupLayouts = (layout) => {
 </script>
 
 <template>
-  <IconBtn>
+  <IconBtn aria-label="Pilih tata letak navigasi">
     <VIcon :icon="props.togglerIcon" />
 
     <VMenu activator="parent" offset="12px" location="bottom end">
-      <VCard :width="$vuetify.display.smAndDown ? 330 : 380" max-height="560" class="d-flex flex-column">
+      <VCard :width="$vuetify.display.smAndDown ? 330 : 380" max-width="calc(100vw - 2rem)" max-height="560" class="d-flex flex-column">
         <VCardItem class="py-3">
           <h6 class="text-base font-weight-medium">
             Layout
@@ -39,18 +39,15 @@ const setupLayouts = (layout) => {
         <PerfectScrollbar :options="{ wheelPropagation: false }">
           <VRow class="ma-0 mt-n1">
             <VCol v-for="(shortcut, index) in props.shortcuts" :key="shortcut.title" cols="6"
-              class="text-center border-t cursor-pointer pa-6 shortcut-icon" :class="(index + 1) % 2 ? 'border-e' : ''"
-              @click="setupLayouts(shortcut.value)">
-              <VAvatar variant="tonal" size="50">
-                <VIcon size="26" color="high-emphasis" :icon="shortcut.icon" />
-              </VAvatar>
-
-              <h6 class="text-base font-weight-medium mt-3 mb-0">
-                {{ shortcut.title }}
-              </h6>
-              <p class="text-sm mb-0">
-                {{ shortcut.subtitle }}
-              </p>
+              class="border-t pa-0" :class="(index + 1) % 2 ? 'border-e' : ''">
+              <button type="button" class="shortcut-icon w-100 h-100 text-center pa-4 pa-sm-6"
+                :aria-pressed="configStore.appContentLayoutNav === shortcut.value" @click="setupLayouts(shortcut.value)">
+                <VAvatar variant="tonal" size="50">
+                  <VIcon size="26" color="high-emphasis" :icon="shortcut.icon" />
+                </VAvatar>
+                <span class="d-block text-base font-weight-medium mt-3">{{ shortcut.title }}</span>
+                <span class="d-block text-sm">{{ shortcut.subtitle }}</span>
+              </button>
             </VCol>
           </VRow>
         </PerfectScrollbar>

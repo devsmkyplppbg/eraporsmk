@@ -14,7 +14,7 @@ import { HorizontalNavLayout } from '@layouts';
     <!-- 👉 navbar -->
     <template #navbar>
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-3">
-        <img :src="themeConfig.app.logo" height="24" />
+        <img :src="themeConfig.app.logo" alt="" height="24" />
         <h1 class="app-title text-truncate">
           {{ themeConfig.app.title }}
         </h1>
