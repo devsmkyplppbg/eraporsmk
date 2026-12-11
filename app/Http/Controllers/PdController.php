@@ -41,14 +41,24 @@ class PdController extends Controller
         };
     }
     public function index(){
-        $data = PesertaDidik::where($this->kondisi())
+        // Siswa keluar di-soft-delete oleh sinkronisasi Dapodik (peserta_didik & anggota_rombel), jadi daftar
+        // keluar harus memakai withTrashed; tanpa itu query selalu kosong.
+        $keluar = request()->status != 'aktif' && request()->status != 'password';
+        $data = PesertaDidik::when($keluar, function($query){
+            $query->withTrashed();
+        })->where($this->kondisi())
         ->with([
-            'agama', 
-            'anggota_rombel' => function($query){
-                $query->withWhereHas('rombongan_belajar', function($query){
+            'agama',
+            'anggota_rombel' => function($query) use ($keluar){
+                $query->when($keluar, function($query){
+                    $query->withTrashed();
+                })->withWhereHas('rombongan_belajar', function($query) use ($keluar){
                     $query->where('sekolah_id', request()->sekolah_id);
                     $query->where('semester_id', request()->semester_id);
                     $query->where('jenis_rombel', 1);
+                    $query->when($keluar, function($query){
+                        $query->withTrashed();
+                    });
                 });
             },
             'user' => function($query){
@@ -116,7 +126,7 @@ class PdController extends Controller
     }
     public function show($id){
         $data = [
-            'pd' => PesertaDidik::with(['agama', 'pekerjaan_ayah', 'pekerjaan_ibu', 'pekerjaan_wali'])->find($id),
+            'pd' => PesertaDidik::withTrashed()->with(['agama', 'pekerjaan_ayah', 'pekerjaan_ibu', 'pekerjaan_wali'])->find($id),
             'pekerjaan' => Pekerjaan::orderBy('pekerjaan_id')->get(),
         ];
         return response()->json($data);
@@ -139,7 +149,7 @@ class PdController extends Controller
                 'photo.max' => 'Foto maksimal 10 MB.',
             ]
         );
-        $pd = PesertaDidik::find(request()->peserta_didik_id);
+        $pd = PesertaDidik::withTrashed()->find(request()->peserta_didik_id);
         $pd->status = request()->status;
         $pd->anak_ke = request()->anak_ke;
         $pd->diterima_kelas = request()->diterima_kelas;
