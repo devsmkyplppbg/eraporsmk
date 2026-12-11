@@ -116,8 +116,8 @@ const unduhZip = async doc => {
             <ProfileSiswa :item="item" />
           </td>
           <td class="text-center" v-for="doc in dokumen" :key="doc.kunci">
-            <VBtn size="x-large" icon="tabler-file-type-pdf" :color="doc.warna" variant="text" :href="doc.url(item)"
-              target="_blank" />
+            <VBtn size="x-large" icon="tabler-file-type-pdf" :color="doc.warna" variant="text"
+              :aria-label="'Unduh ' + doc.label" :href="doc.url(item)" target="_blank" />
           </td>
         </tr>
       </tbody>

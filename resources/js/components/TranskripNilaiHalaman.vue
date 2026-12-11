@@ -397,14 +397,14 @@ const unggahImpor = async () => {
                 <ProfileSiswa :item="item" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-edit" color="primary" variant="text" @click="bukaEdit(item)" />
+                <VBtn size="x-large" icon="tabler-pencil" color="primary" variant="text" aria-label="Ubah nilai" @click="bukaEdit(item)" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-file-type-pdf" color="error" variant="text" :href="urlPdf(item)"
-                  target="_blank" />
+                <VBtn size="x-large" icon="tabler-file-type-pdf" color="error" variant="text" aria-label="Unduh PDF"
+                  :href="urlPdf(item)" target="_blank" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-file-spreadsheet" color="success" variant="text"
+                <VBtn size="x-large" icon="tabler-file-spreadsheet" color="success" variant="text" aria-label="Unduh Excel"
                   :href="urlExcelSiswa(item)" target="_blank" />
               </td>
             </tr>

@@ -416,7 +416,7 @@ const changeFormRombel = async (val) => {
                 </VListItem>
                 <VListItem @click="hapusGanda(item)">
                   <template #prepend>
-                    <VIcon icon="tabler-power" />
+                    <VIcon icon="tabler-trash" />
                   </template>
                   <VListItemTitle>Hapus Data Ganda</VListItemTitle>
                 </VListItem>

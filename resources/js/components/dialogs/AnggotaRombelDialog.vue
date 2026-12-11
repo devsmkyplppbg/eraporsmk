@@ -169,12 +169,12 @@ const confirmClose = async () => {
                 <template v-if="item.anggota_akt_pd">
                   <VBtn :loading="loadings[item.anggota_akt_pd.anggota_akt_pd_id]"
                     :disabled="loadings[item.anggota_akt_pd.anggota_akt_pd_id]" color="error" icon="tabler-trash"
-                    @click="hapus(item.anggota_akt_pd.anggota_akt_pd_id, 'prakerin')" />
+                    aria-label="Keluarkan dari anggota prakerin" @click="hapus(item.anggota_akt_pd.anggota_akt_pd_id, 'prakerin')" />
                 </template>
                 <template v-else>
                   <VBtn :loading="loadings[item.anggota_rombel.anggota_rombel_id]"
                     :disabled="loadings[item.anggota_rombel.anggota_rombel_id]" color="error" icon="tabler-trash"
-                    @click="hapus(item.anggota_rombel.anggota_rombel_id, 'rombel')" />
+                    aria-label="Keluarkan dari rombel" @click="hapus(item.anggota_rombel.anggota_rombel_id, 'rombel')" />
                 </template>
               </td>
             </tr>

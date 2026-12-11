@@ -14,7 +14,7 @@ export default [
     action: 'read',
   },
   {
-    icon: { icon: 'tabler-device-laptop' },
+    icon: { icon: 'tabler-history' },
     to: 'changelog',
     title: ' Daftar Perubahan',
     subject: 'Administrator',

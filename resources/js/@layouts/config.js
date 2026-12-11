@@ -36,8 +36,8 @@ export const layoutConfig = {
     chevronDown: { icon: 'tabler-chevron-down' },
     chevronRight: { icon: 'tabler-chevron-right' },
     close: { icon: 'tabler-x' },
-    verticalNavPinned: { icon: 'tabler-circle-dot' },
-    verticalNavUnPinned: { icon: 'tabler-circle' },
+    verticalNavPinned: { icon: 'tabler-pinned' },
+    verticalNavUnPinned: { icon: 'tabler-pinned-off' },
     sectionTitlePlaceholder: { icon: 'tabler-minus' },
   },
 }

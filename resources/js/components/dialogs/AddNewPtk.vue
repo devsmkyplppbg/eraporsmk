@@ -371,7 +371,7 @@ const onConfirmation = () => {
         <VCard>
             <VCardText class="text-center px-5 px-sm-10 py-6">
                 <VAvatar variant="outlined" :color="notif.color" class="my-4" size="88" aria-hidden="true">
-                    <VIcon :icon="(notif.color == 'success') ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
+                    <VIcon :icon="(notif.color == 'success') ? 'tabler-checks' : 'tabler-alert-circle'" size="38" />
                 </VAvatar>
                 <h1 class="text-h4 mb-4">
                     {{ notif.title }}

@@ -113,7 +113,7 @@ watch(props, () => {
     <VCard>
       <VCardText class="text-center px-5 px-sm-10 py-6">
         <VAvatar :color="props.confirmColor" variant="outlined" size="88" class="my-4" aria-hidden="true">
-          <VIcon :icon="props.confirmColor == 'success' ? 'tabler-checks' : 'tabler-xbox-x'" size="38" />
+          <VIcon :icon="props.confirmColor == 'success' ? 'tabler-checks' : 'tabler-alert-circle'" size="38" />
         </VAvatar>
         <h1 class="text-h4 mb-4">
           {{ props.confirmTitle }}

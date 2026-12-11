@@ -129,7 +129,7 @@ const hapus = async (pembelajaran_id) => {
               </td>
               <td class="text-center">
                 <VBtn :loading="loadings[item.pembelajaran_id]" :disabled="loadings[item.pembelajaran_id]" color="error"
-                  icon="tabler-trash" @click="hapus(item.pembelajaran_id)" v-if="item.kelompok_id && item.no_urut" />
+                  icon="tabler-trash" aria-label="Hapus pembelajaran" @click="hapus(item.pembelajaran_id)" v-if="item.kelompok_id && item.no_urut" />
               </td>
             </tr>
           </template>

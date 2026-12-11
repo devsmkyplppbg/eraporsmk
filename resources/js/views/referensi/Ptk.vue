@@ -208,7 +208,7 @@ const confirmDelete = async () => {
             </template>
             <template #item.detil="{ item }">
                 <VBtn :loading="loadings[item.guru_id]" :disabled="loadings[item.guru_id]" color="warning"
-                    icon="tabler-eye" @click="detilUser(item.guru_id)" />
+                    icon="tabler-eye" aria-label="Lihat detail PTK" @click="detilUser(item.guru_id)" />
             </template>
             <!-- pagination -->
             <template #bottom>

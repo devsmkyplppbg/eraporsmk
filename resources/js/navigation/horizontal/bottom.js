@@ -1,7 +1,7 @@
 export default [
   {
     title: 'Lainnya',
-    icon: { icon: 'tabler-menu' },
+    icon: { icon: 'tabler-dots' },
     children: [
       {
         icon: { icon: 'tabler-user' },
@@ -18,7 +18,7 @@ export default [
         action: 'read',
       },
       {
-        icon: { icon: 'tabler-device-laptop' },
+        icon: { icon: 'tabler-history' },
         to: 'changelog',
         title: ' Daftar Perubahan',
         subject: 'Administrator',

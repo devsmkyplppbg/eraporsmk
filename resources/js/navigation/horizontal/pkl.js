@@ -1,7 +1,7 @@
 export default [
   {
     title: 'Praktik Kerja Lapangan',
-    icon: { icon: 'tabler-stack-back' },
+    icon: { icon: 'tabler-briefcase' },
     children: [
       {
         title: 'Perencanaan',

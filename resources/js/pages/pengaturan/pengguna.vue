@@ -479,9 +479,9 @@ const masukSebagai = async () => {
         <template #item.actions="{ item }">
           <div class="d-flex gap-2 justify-center">
             <VBtn :loading="loadings[item.user_id]" :disabled="loadings[item.user_id]" color="warning" icon="tabler-eye"
-              @click="detilUser(item.user_id)" />
+              aria-label="Lihat detail pengguna" @click="detilUser(item.user_id)" />
             <VBtn v-if="item.guru_id" :loading="loadingMasuk[item.user_id]" :disabled="loadingMasuk[item.user_id]"
-              color="primary" icon @click="tanyaMasuk(item)">
+              color="primary" icon :aria-label="'Masuk sebagai ' + item.name" @click="tanyaMasuk(item)">
               <VIcon icon="tabler-login-2" />
               <VTooltip activator="parent" location="top">Masuk sebagai {{ item.name }}</VTooltip>
             </VBtn>
@@ -554,7 +554,7 @@ const masukSebagai = async () => {
               <td class="text-center">
                 <VBtn :loading="loadHapus[`${filterRole(roles, permission.pivot.role_id)}-${permission.name}`]"
                   :disabled="loadHapus[`${filterRole(roles, permission.pivot.role_id)}-${permission.name}`]"
-                  color="error" icon="tabler-trash"
+                  color="error" icon="tabler-trash" aria-label="Hapus hak akses"
                   @click="hapusAkses(getRoleName(roles, permission.pivot.role_id), permission.name)"
                   v-if="role_guru.includes(permission.pivot.role_id)" />
               </td>
