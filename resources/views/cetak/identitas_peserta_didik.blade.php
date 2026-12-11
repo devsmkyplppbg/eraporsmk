@@ -238,12 +238,7 @@
                             {{ $pd->kelas->sekolah->kepala_sekolah?->nama_lengkap }}
                         @endif
                     </u></strong>
-                <br>NIP.
-                @if ($pd->kelas->sekolah->kasek)
-                    {{ $pd->kelas->sekolah->kasek->nip }}
-                @elseif($pd->kelas->sekolah->kepala_sekolah)
-                    {{ $pd->kelas->sekolah->kepala_sekolah?->nip }}
-                @endif
+                <br>{{ label_nip_nuptk($pd->kelas->sekolah->kasek ?: $pd->kelas->sekolah->kepala_sekolah) }}
                 </div>
             </td>
         </tr>

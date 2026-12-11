@@ -235,7 +235,7 @@
                             <br>
                             <p>
                                 <strong><u>{{ $get_siswa->rombongan_belajar->wali_kelas->nama_lengkap }}</u></strong><br />
-                                NIP. {{ $get_siswa->rombongan_belajar->wali_kelas->nip }}
+                                {{ label_nip_nuptk($get_siswa->rombongan_belajar->wali_kelas) }}
                             </p>
                         </td>
                     </tr>
@@ -282,12 +282,7 @@
         <tr>
             <td style="width:40%;"></td>
             <td style="width:60%;" class="nip">
-                NIP.
-                @if ($get_siswa->peserta_didik->sekolah->kasek)
-                    {{ $get_siswa->peserta_didik->sekolah->kasek->nip }}
-                @elseif($get_siswa->peserta_didik->sekolah->kepala_sekolah)
-                    {{ $get_siswa->peserta_didik->sekolah->kepala_sekolah?->nip }}
-                @endif
+                {{ label_nip_nuptk($get_siswa->peserta_didik->sekolah->kasek ?: $get_siswa->peserta_didik->sekolah->kepala_sekolah) }}
             </td>
         </tr>
     </table>

@@ -267,7 +267,7 @@
                             <br>
                             <p>
                                 <strong><u>{{ $pd->kelas->wali_kelas->nama_lengkap }}</u></strong><br />
-                                NIP. {{ $pd->kelas->wali_kelas->nip }}
+                                {{ label_nip_nuptk($pd->kelas->wali_kelas) }}
                             </p>
                         </td>
                     </tr>
@@ -310,12 +310,7 @@
         </tr>
         <tr>
             <td style="text-align:center;" class="nip">
-                NIP.
-                @if ($pd->kelas->sekolah->kasek)
-                    {{ $pd->kelas->sekolah->kasek->nip }}
-                @elseif($pd->kelas->sekolah->kepala_sekolah)
-                    {{ $pd->kelas->sekolah->kepala_sekolah?->nip }}
-                @endif
+                {{ label_nip_nuptk($pd->kelas->sekolah->kasek ?: $pd->kelas->sekolah->kepala_sekolah) }}
             </td>
         </tr>
     </table>

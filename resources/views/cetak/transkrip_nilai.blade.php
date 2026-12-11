@@ -142,7 +142,7 @@
                 <br><br><br><br><br>
             @endif
             <b><u>{{ $kop['kepala_sekolah']?->nama_lengkap }}</u></b><br>
-            NIP. {{ $kop['kepala_sekolah']?->nip ?: '-' }}
+            {{ label_nip_nuptk($kop['kepala_sekolah']) }}
         </td>
     </tr>
 </table>

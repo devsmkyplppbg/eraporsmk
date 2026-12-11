@@ -1088,3 +1088,17 @@ function simpan_cek_sekolah($data){
     $sekolah = Sekolah::find($data->sekolah_id);
     return $sekolah;
 }
+function label_nip_nuptk($person = NULL){
+    if(!$person){
+        return 'NIP. -';
+    }
+    $nuptk = $person->nuptk ?? NULL;
+    $nip = $person->nip ?? NULL;
+    if(!empty($nuptk)){
+        return 'NUPTK. '.$nuptk;
+    }
+    if(!empty($nip)){
+        return 'NIP. '.$nip;
+    }
+    return 'NIP. -';
+}

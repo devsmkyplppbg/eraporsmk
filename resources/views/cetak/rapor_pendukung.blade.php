@@ -78,7 +78,7 @@
                     <div style="line-height:13pt !important;">Kepala Sekolah</div>
                     <br /><br /><br /><br />
                     <div style="line-height:12pt;">________________________________</div>
-                    <div style="line-height:12pt;">NIP.</div>
+                    <div style="line-height:12pt;">NUPTK</div>
                     <br /><br />
                     <div style="line-height:13pt !important;">Orang Tua/Wali</div>
                     <br /><br /><br /><br />
@@ -134,7 +134,7 @@
                     <div style="line-height:13pt !important;">Kepala Sekolah</div>
                     <br /><br /><br /><br /><br /><br />
                     <div style="line-height:12pt;">________________________________</div>
-                    <div style="line-height:12pt;">NIP.</div>
+                    <div style="line-height:12pt;">NUPTK</div>
                 </td>
             </tr>
             <?php } ?>
