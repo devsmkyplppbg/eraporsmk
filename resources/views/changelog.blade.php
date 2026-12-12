@@ -1,4 +1,10 @@
 <div class="changelog">
+    <h3>Versi 8.0.4</h3>
+    <ol>
+        <li><b class="text-success">[Pembaruan]</b> Tanggal mulai dan selesai semester kini mengikuti tahun pelajaran saat data semester diperbarui.</li>
+        <li><b class="text-success">[Pembaruan]</b> Administrator dapat memilih untuk menjalankan pembaruan saat memeriksa versi aplikasi melalui konsol.</li>
+        <li><b class="text-error">[Perbaikan]</b> Pengaturan email untuk pengiriman tautan pemulihan akun.</li>
+    </ol>
     <legend>
         <h3>Versi 8.0.3</h3>
     </legend>

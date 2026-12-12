@@ -129,10 +129,8 @@ const fetchData = async () => {
   <AuthPageLayout class="login-page" :illustration="bgLogin || authThemeImg">
     <VCard flat class="login-card">
       <header class="login-heading">
-        <div class="login-identity">
-          <h1><img :src="themeConfig.app.logo" alt="" height="22">{{ themeConfig.app.title }}</h1>
-          <span class="login-version">Versi {{ themeConfig.app.version }}</span>
-        </div>
+        <h1><img :src="themeConfig.app.logo" alt="" height="22">{{ themeConfig.app.title }}</h1>
+        <p class="login-version">Versi {{ themeConfig.app.version }}</p>
         <p class="login-intro">Silakan login untuk mengakses aplikasi.</p>
       </header>
       <VForm ref="refVForm" class="login-form" @submit.prevent="onSubmit">
@@ -162,25 +160,22 @@ const fetchData = async () => {
 
 <style lang="scss">
 .login-page {
-  --field-gap: clamp(1rem, 3.5dvh, 1.75rem);
-  --group-gap: clamp(1rem, 2.8dvh, 1.5rem);
-  .login-card { inline-size: min(100%, 28rem); overflow: visible; }
-  .login-heading { margin-block-end: clamp(1.5rem, 4dvh, 2.25rem); }
-  .login-identity, .login-heading h1 { display: flex; align-items: center; gap: 0.625rem; }
-  .login-identity { flex-wrap: wrap; gap: 0.25rem 0.875rem; }
-  .login-heading h1 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; }
+  --field-gap: clamp(0.625rem, 2dvh, 1rem);
+  --group-gap: clamp(0.5rem, 1.75dvh, 0.875rem);
+  .login-card { inline-size: min(100%, 23rem); overflow: visible; }
+  .login-heading { margin-block-end: clamp(1rem, 2.5dvh, 1.375rem); text-align: center; }
+  .login-heading h1 { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0; font-size: clamp(1.25rem, 1.6vw, 1.375rem); line-height: 1.3; }
   .login-intro, .login-version, .login-register, .login-divider { color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
   .login-intro, .login-version { font-size: 0.8125rem; line-height: 1.5; }
-  .login-intro { margin: 0.5rem 0 0; }
+  .login-version { margin: 0.125rem 0 0; }
+  .login-intro { margin: 0.375rem 0 0; }
   .login-form, .login-fields, .login-actions { display: grid; min-inline-size: 0; }
   .login-form { gap: var(--group-gap); }
   .login-fields { gap: var(--field-gap) 1.25rem; }
-  .login-fields > * { min-inline-size: 0; display: grid; align-content: start; row-gap: 0.25rem; }
-  .login-fields .v-field__input { min-block-size: 2.75rem; }
+  .login-fields > * { min-inline-size: 0; }
   .login-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; }
   .login-options .v-selection-control { margin-inline-start: -6px; }
-  .login-options a, .login-options .v-selection-control, .login-actions .v-btn { min-block-size: 2.75rem; }
-  .login-options a { display: inline-flex; align-items: center; }
+  .login-options a { display: inline-flex; align-items: center; min-block-size: 2.25rem; }
   a { color: rgb(var(--v-action-primary)); text-underline-offset: 0.2em; }
   a:hover { text-decoration: underline; }
   :is(a, button):focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }
@@ -188,12 +183,14 @@ const fetchData = async () => {
   .login-divider { display: flex; align-items: center; gap: 0.875rem; font-size: 0.8125rem; line-height: 1.25; }
   .login-register { margin: 0; text-align: center; font-size: 0.875rem; }
 }
-@media (max-height: 40rem) {
-  .login-page { --group-gap: 0.625rem; }
-  .login-page .login-heading { margin-block-end: 1.125rem; }
+@media (pointer: coarse) {
+  .login-page :is(.v-field__input, .login-options a, .v-selection-control, .login-actions .v-btn) { min-block-size: 2.75rem; }
 }
 @media (min-width: 40rem) and (max-height: 34rem) {
   .login-page {
+    .login-heading { margin-block-end: 0.625rem; }
+    .login-heading h1, .login-version { display: inline-flex; vertical-align: middle; }
+    .login-version { margin: 0 0 0 0.5rem; }
     .login-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .login-semester { grid-column: 1 / -1; }
     .login-actions:has(.login-divider) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }

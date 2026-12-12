@@ -41,6 +41,9 @@ const mask = useGenerateImageVariant(maskLight, maskDark)
   padding-block: clamp(0.75rem, 3dvh, 2.25rem);
 }
 @media (min-width: 960px) { .auth-screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-@media (min-width: 1280px) { .auth-screen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (min-width: 1280px) {
+  .auth-screen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .auth-screen.login-page { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
 @media (max-height: 40rem) { .auth-screen__form { padding-block: 0.375rem; } }
 </style>
