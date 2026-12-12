@@ -158,7 +158,6 @@ class Dapodik extends Command
             'jurusan' => 'Referensi Jurusan', 
             'kurikulum' => 'Referensi Kurikulum', 
             'mata_pelajaran' => 'Referensi Mata Pelajaran', 
-            //'mata_pelajaran_kurikulum' => 'Referensi Mata Pelajaran Kurikulum', 
             'semua_data' => 'Semua Referensi e-Rapor SMK', 
             'wilayah' => 'Referensi Wilayah', 
             'kd' => 'Referensi Kompetensi Dasar', 
@@ -579,7 +578,6 @@ class Dapodik extends Command
                 'jenis_rombel' => $data->jenis_rombel,
                 'rombel_id_dapodik' => $data->rombongan_belajar_id,
                 'deleted_at' => $soft_delete,
-                //'deleted_at' => ($data->soft_delete) ? now() : NULL,
                 'last_sync' => Carbon::now()->subDays(30),
             ]
         );
@@ -683,7 +681,6 @@ class Dapodik extends Command
     }
     private function ambil_referensi($data_sync){
         return NULL;
-        //$server = 'http://jembatan.test/api';
         $server = 'http://api.erapor-smk.net/api';
         $response = Http::withBasicAuth('masadi', '@Bismill4h#')->post($server.'/dapodik', $data_sync);
         return $response->object();
@@ -905,7 +902,6 @@ class Dapodik extends Command
             $sub_mapel[] = $data->induk_pembelajaran_id;
             $find = RombonganBelajar::find($data->rombongan_belajar_id);
             $this->simpan_guru($data->ptk_terdaftar, $user, $semester);
-            //$mapel = $this->cari_mapel($user, $semester, $data->mata_pelajaran_id);
             $this->insert_mata_pelajaran($data->mata_pelajaran, $user, $semester);
             if($find){
                 Pembelajaran::withTrashed()->updateOrCreate(

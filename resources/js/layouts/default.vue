@@ -48,7 +48,6 @@ onMounted(() => {
   })
 })
 
-// SECTION: Loading Indicator
 const isFallbackStateActive = ref(false)
 const refLoadingIndicator = ref(null)
 
@@ -61,7 +60,6 @@ watch([
   if (!isFallbackStateActive.value && refLoadingIndicator.value)
     refLoadingIndicator.value.resolveHandle()
 }, { immediate: true })
-// !SECTION
 </script>
 
 <template>

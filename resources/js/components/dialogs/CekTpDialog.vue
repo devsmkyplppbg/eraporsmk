@@ -51,10 +51,8 @@ watch(props, () => {
 
 <template>
     <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" scrollable max-width="350" content-class="scrollable-dialog">
-        <!-- Dialog close btn -->
         <DialogCloseBtn @click="updateModelValue(false)" />
 
-        <!-- Dialog Content -->
         <VCard>
             <VCardItem class="pb-5">
                 <VCardTitle>Data Turunan Tujuan Pembelajaran</VCardTitle>

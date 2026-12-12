@@ -275,7 +275,7 @@ const saveSso = async () => {
                   <VFileInput id="ttd_kepsek" v-model="form.ttd_kepsek" :error-messages="errors.ttd_kepsek"
                     accept="image/*" label="Unggah Scan TTD Kepala Sekolah" v-if="tddKepsek">
                     <template v-slot:append>
-                      <VIcon icon="tabler-trash" color="error" size="26" @click="resetSetting('ttd_kepsek')" />
+                      <VBtn type="button" icon="tabler-trash" variant="text" color="error" aria-label="Hapus scan tanda tangan kepala sekolah" @click="resetSetting('ttd_kepsek')" />
                     </template>
                   </VFileInput>
                   <VFileInput id="ttd_kepsek" v-model="form.ttd_kepsek" :error-messages="errors.ttd_kepsek"
@@ -317,7 +317,7 @@ const saveSso = async () => {
                   <VFileInput id="bg_login" v-model="form.bg_login" :error-messages="errors.bg_login" accept="image/*"
                     label="Unggah Kustom Background" v-if="bgLogin">
                     <template v-slot:append>
-                      <VIcon icon="tabler-trash" color="error" size="26" @click="resetSetting('bg_login')" />
+                      <VBtn type="button" icon="tabler-trash" variant="text" color="error" aria-label="Hapus latar halaman login" @click="resetSetting('bg_login')" />
                     </template>
                   </VFileInput>
                   <VFileInput id="bg_login" v-model="form.bg_login" :error-messages="errors.bg_login" accept="image/*"
@@ -333,7 +333,7 @@ const saveSso = async () => {
                   <VFileInput v-model="form.logo_dinas" :error-messages="errors.logo_dinas" accept="image/*"
                     label="Unggah Logo Dinas (kosong = logo Tut Wuri)">
                     <template v-if="logoDinas" #append>
-                      <VIcon icon="tabler-trash" color="error" size="26" @click="resetSetting('logo_dinas', true)" />
+                      <VBtn type="button" icon="tabler-trash" variant="text" color="error" aria-label="Hapus logo dinas" @click="resetSetting('logo_dinas', true)" />
                     </template>
                   </VFileInput>
                 </VCol>
@@ -342,7 +342,7 @@ const saveSso = async () => {
                   <VFileInput v-model="form.kop_gambar" :error-messages="errors.kop_gambar" accept="image/*"
                     label="Unggah Gambar Kop (opsional, ±2000 × 300 px)">
                     <template v-if="kopGambar" #append>
-                      <VIcon icon="tabler-trash" color="error" size="26" @click="resetSetting('kop_gambar', true)" />
+                      <VBtn type="button" icon="tabler-trash" variant="text" color="error" aria-label="Hapus gambar kop transkrip" @click="resetSetting('kop_gambar', true)" />
                     </template>
                   </VFileInput>
                 </VCol>

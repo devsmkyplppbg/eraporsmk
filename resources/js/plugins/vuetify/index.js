@@ -9,7 +9,6 @@ import { staticPrimaryColor, staticPrimaryDarkenColor, themes } from './theme'
 import { getI18n } from '@/plugins/i18n/index'
 import { themeConfig } from '@themeConfig'
 
-// Styles
 import { cookieRef } from '@/@layouts/stores/config'
 import '@core-scss/template/libs/vuetify/index.scss'
 import 'vuetify/styles'

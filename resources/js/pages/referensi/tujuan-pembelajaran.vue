@@ -20,7 +20,6 @@ const options = ref({
   sortby: 'updated_at',
   sortbydesc: 'DESC',
 });
-// Headers
 const headers = [
   {
     key: 'mata_pelajaran_id',
@@ -516,9 +515,8 @@ const getRombel = (tp_mapel) => {
 
       <VDivider />
 
-      <!-- SECTION datatable -->
       <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.mata_pelajaran_id="{ item }">
           <template v-if="item.cp">
             {{ item.cp.mata_pelajaran.nama }}
@@ -558,13 +556,13 @@ const getRombel = (tp_mapel) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn variant="flat" color="secondary" @click="aksi('mapping', item)">
+          <IconBtn aria-label="Petakan rombongan belajar" @click="aksi('mapping', item)">
             <VTooltip activator="parent" location="top">
               Mapping Rombel
             </VTooltip>
             <VIcon icon="tabler-copy" />
           </IconBtn>
-          <VBtn icon variant="flat" color="secondary">
+          <VBtn icon variant="text" color="on-surface" aria-label="Aksi tujuan pembelajaran lainnya">
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">
               <VList>
@@ -584,12 +582,10 @@ const getRombel = (tp_mapel) => {
             </VMenu>
           </VBtn>
         </template>
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
       :on-decision="saveData">
@@ -683,14 +679,14 @@ const getRombel = (tp_mapel) => {
                   </VCol>
                   <VCol cols="12" md="9">
                     <VRow no-gutters>
-                      <VCol cols="6">
+                      <VCol cols="12" md="6">
                         <VFileInput id="template_excel" v-model="form.template_excel"
                           :error-messages="errors.template_excel"
                           accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
                           label="Unggah Template Excel" />
                       </VCol>
-                      <VCol cols="6">
-                        <VBtn prepend-icon="tabler-download" color="primary" class="ms-3" block :href="linkTemplateTp" target="_blank">
+                      <VCol cols="12" md="6" class="pt-2 pt-md-0 ps-md-3">
+                        <VBtn prepend-icon="tabler-download" variant="outlined" color="on-surface" :href="linkTemplateTp" target="_blank">
                           Unduh Template TP
                         </VBtn>
                       </VCol>

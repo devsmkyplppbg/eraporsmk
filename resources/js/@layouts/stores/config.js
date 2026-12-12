@@ -12,19 +12,14 @@ export const cookieRef = (key, defaultValue) => {
 export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   const route = useRoute()
 
-  // 👉 Navbar Type
   const navbarType = ref(layoutConfig.navbar.type)
 
-  // 👉 Navbar Type
   const isNavbarBlurEnabled = cookieRef('isNavbarBlurEnabled', layoutConfig.navbar.navbarBlur)
 
-  // 👉 Vertical Nav Collapsed
   const isVerticalNavCollapsed = cookieRef('isVerticalNavCollapsed', layoutConfig.verticalNav.isVerticalNavCollapsed)
 
-  // 👉 App Content Width
   const appContentWidth = cookieRef('appContentWidth', layoutConfig.app.contentWidth)
 
-  // 👉 App Content Layout Nav
   const appContentLayoutNav = cookieRef('appContentLayoutNav', layoutConfig.app.contentLayoutNav)
 
   watch(appContentLayoutNav, val => {
@@ -37,16 +32,12 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   })
 
 
-  // 👉 Horizontal Nav Type
   const horizontalNavType = ref(layoutConfig.horizontalNav.type)
 
-  //  👉 Horizontal Nav Popover Offset
   const horizontalNavPopoverOffset = ref(layoutConfig.horizontalNav.popoverOffset)
 
-  // 👉 Footer Type
   const footerType = ref(layoutConfig.footer.type)
 
-  // 👉 Misc
   const breakpointRef = ref(false)
 
 
@@ -65,7 +56,6 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   })
 
 
-  // 👉 Layout Classes
   const _layoutClasses = computed(() => {
     const { y: windowScrollY } = useWindowScroll()
     
@@ -87,7 +77,6 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   })
 
 
-  // 👉 RTL
   // const isAppRTL = ref(layoutConfig.app.isRTL)
   const isAppRTL = ref(false)
 
@@ -96,7 +85,6 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   })
 
 
-  // 👉 Is Vertical Nav Mini
   /*
       This function will return true if current state is mini. Mini state means vertical nav is:
         - Collapsed

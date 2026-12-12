@@ -376,7 +376,7 @@ const getPembimbing = (pembimbing) => {
     <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
     <VDivider />
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loading.table" loading-text="Loading..." @update:sortBy="updateSortBy">
+      :loading="loading.table" @update:sortBy="updateSortBy">
       <template #item.rombongan_belajar="{ item }">
         {{ item.rombongan_belajar.nama }}
       </template>
@@ -387,13 +387,13 @@ const getPembimbing = (pembimbing) => {
         {{ item.akt_pd.judul_akt_pd }}
       </template>
       <template #item.actions="{ item }">
-        <IconBtn variant="flat" color="secondary" @click="aksi('detil', item)">
+        <IconBtn aria-label="Lihat detail perencanaan PKL" @click="aksi('detil', item)">
           <VTooltip activator="parent" location="top">
             Detil Data
           </VTooltip>
           <VIcon icon="tabler-search" />
         </IconBtn>
-        <VBtn icon variant="flat" color="secondary">
+        <VBtn icon variant="text" color="on-surface" aria-label="Aksi perencanaan PKL lainnya">
           <VIcon icon="tabler-dots-vertical" />
           <VMenu activator="parent">
             <VList>

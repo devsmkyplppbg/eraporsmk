@@ -298,7 +298,6 @@ class SettingController extends Controller
                 [
                     'key' => 'token_dapodik',
                     'sekolah_id' => request()->sekolah_id,
-                    //'semester_id' => request()->semester_id,
                 ],
                 [
                     'value' => request()->token_dapodik,
@@ -310,7 +309,6 @@ class SettingController extends Controller
                 [
                     'key' => 'url_dapodik',
                     'sekolah_id' => request()->sekolah_id,
-                    //'semester_id' => request()->semester_id,
                 ],
                 [
                     'value' => request()->url_dapodik,

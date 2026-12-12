@@ -1,14 +1,12 @@
 @use "@core-scss/base/utils";
 @use "@configured-variables" as variables;
 
-// 👉 Application
 // ℹ️ We need accurate vh in mobile devices as well
 .v-application__wrap {
   /* stylelint-disable-next-line liberty/use-logical-spec */
   min-height: 100dvh;
 }
 
-// 👉 Typography
 h1,
 h2,
 h3,
@@ -35,7 +33,6 @@ body,
   color: rgba(var(--v-theme-on-background), var(--v-medium-emphasis-opacity));
 }
 
-// 👉 Grid
 // Remove margin-bottom of v-input_details inside grid (validation error message)
 .v-row {
   .v-col,
@@ -46,7 +43,6 @@ body,
   }
 }
 
-// 👉 Button
 // Update tonal variant disabled opacity
 .v-btn--disabled {
   opacity: 0.65;
@@ -62,7 +58,6 @@ body,
   }
 }
 
-// 👉 Card
 
 // Removes padding-top for immediately placed v-card-text after itself
 .v-card-text {
@@ -117,7 +112,6 @@ body,
   }
 }
 
-// 👉 List
 .v-list {
   // Set icons opacity to .87
   .v-list-item__prepend > .v-icon,
@@ -125,8 +119,6 @@ body,
     opacity: 1;
   }
 }
-
-// 👉 Card list
 
 /*
   ℹ️ Custom class
@@ -167,7 +159,6 @@ body,
   }
 }
 
-// 👉 Divider
 .v-divider {
   color: rgb(var(--v-border-color));
 }
@@ -176,7 +167,6 @@ body,
   block-size: inherit;
 }
 
-// 👉 DataTable
 .v-data-table {
   /* stylelint-disable-next-line no-descending-specificity */
   .v-checkbox-btn .v-selection-control__wrapper {
@@ -192,12 +182,10 @@ body,
   }
 }
 
-// 👉 v-field
 .v-field:hover .v-field__outline {
   --v-field-border-opacity: var(--v-medium-emphasis-opacity);
 }
 
-// 👉 VLabel
 .v-label {
   opacity: 1 !important;
 
@@ -206,33 +194,28 @@ body,
   }
 }
 
-// 👉 Overlay
 .v-overlay__scrim,
 .v-navigation-drawer__scrim {
   background: rgba(var(--v-overlay-scrim-background), var(--v-overlay-scrim-opacity)) !important;
   opacity: 1 !important;
 }
 
-// 👉 VMessages
 .v-messages {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
   opacity: 1 !important;
 }
 
-// 👉 Alert close btn
 .v-alert__close {
   .v-btn--icon .v-icon {
     --v-icon-size-multiplier: 1.5;
   }
 }
 
-// 👉 Badge icon alignment
 .v-badge__badge {
   display: flex;
   align-items: center;
 }
 
-// 👉 Btn focus outline style removed
 .v-btn:focus-visible::after {
   opacity: 0 !important;
 }
@@ -244,12 +227,10 @@ body,
   }
 }
 
-// 👉 VCard and VList subtitle color
 .v-list-item-subtitle {
   color: rgba(var(--v-theme-on-background), var(--v-medium-emphasis-opacity));
 }
 
-// 👉 placeholders
 .v-field__input {
   @at-root {
     & input::placeholder,

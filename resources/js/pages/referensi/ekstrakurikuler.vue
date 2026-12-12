@@ -15,7 +15,6 @@ const options = ref({
   sortby: 'nama_ekskul',
   sortbydesc: 'ASC',
 });
-// Headers
 const headers = [
   {
     title: 'Nama Ekstrakurikuler',
@@ -111,7 +110,6 @@ const reFecthAnggota = async () => {
 </script>
 <template>
   <section>
-    <!-- 👉 Widgets -->
     <VCard class="mb-6">
       <VCardItem class="pb-4">
         <VCardTitle>Data Ekstrakurikuler</VCardTitle>
@@ -119,27 +117,24 @@ const reFecthAnggota = async () => {
       <VDivider />
       <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
       <VDivider />
-      <!-- SECTION datatable -->
       <VDataTableServer class="text-no-wrap" :items="items" :server-items-length="total" :headers="headers"
-        :options="options" :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :options="options" :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.guru="{ item }">
           {{ item.guru.nama_lengkap }}
         </template>
         <template #item.anggota="{ item }">
           <VBadge :content="item.rombongan_belajar.anggota_rombel_count" color="success">
-            <VBtn prepend-icon="tabler-eye" :loading="loadingAnggota[item.rombongan_belajar_id]"
+            <VBtn prepend-icon="tabler-eye" variant="text" color="on-surface" :loading="loadingAnggota[item.rombongan_belajar_id]"
               :disabled="loadingAnggota[item.rombongan_belajar_id]" @click="anggota(item.rombongan_belajar_id)"
-              size="x-small">
+              size="small">
               Detil
             </VBtn>
           </VBadge>
         </template>
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <AnggotaRombelDialog v-model:isDialogVisible="showAnggota" v-model:isLoading="isLoading" :dialog-title="dialogTitle"
       v-model:listData="anggotaRombel" rombel-asal @refresh="reFecthAnggota" />

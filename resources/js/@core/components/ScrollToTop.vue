@@ -18,6 +18,8 @@ const scrollToTop = () => {
       v-show="y > 200"
       icon
       density="comfortable"
+      aria-label="Kembali ke atas"
+      title="Kembali ke atas"
       @click="scrollToTop"
     >
       <VIcon

@@ -508,7 +508,6 @@ class SinkronisasiController extends Controller
                                     'id_evaluasi' => $matev->id_evaluasi,
                                     'anggota_rombel_id' => $nilai_akhir->anggota_rombel_id,
                                     'nilai_kognitif_angka' => $nilai_akhir->nilai,
-                                    //'a_beku' => 1,
                                     'create_date' => Carbon::now()->timezone('UTC')->subHour(),
                                     'last_update' => Carbon::now()->timezone('UTC'),
                                     'soft_delete' => 0,
@@ -523,8 +522,6 @@ class SinkronisasiController extends Controller
                                     'id_evaluasi' => $matev->id_evaluasi,
                                     'anggota_rombel_id' => $nilai_akhir->anggota_rombel_id,
                                     'nilai_kognitif_angka' => $nilai_akhir->nilai,
-                                    //'ket_kognitif' => $deskripsi,
-                                    //'a_beku' => 1,
                                     'create_date' => Carbon::now()->timezone('UTC')->subHour(),
                                     'last_update' => Carbon::now()->timezone('UTC'),
                                     'soft_delete' => 0,
@@ -763,7 +760,6 @@ class SinkronisasiController extends Controller
         }
         $data = [
             'json' => $items,
-			//'result' => $result,
         ];
         return response()->json($data);
     }

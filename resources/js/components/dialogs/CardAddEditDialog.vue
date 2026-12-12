@@ -44,11 +44,9 @@ const dialogModelValueUpdate = val => {
     :model-value="props.isDialogVisible"
     @update:model-value="dialogModelValueUpdate"
   >
-    <!-- Dialog close btn -->
     <DialogCloseBtn @click="dialogModelValueUpdate(false)" />
 
     <VCard class="pa-2 pa-sm-10">
-      <!-- 👉 Title -->
       <VCardItem class="text-center">
         <VCardTitle>
           <h4 class="text-h4 mb-2">
@@ -63,7 +61,6 @@ const dialogModelValueUpdate = val => {
       <VCardText class="pt-6">
         <VForm @submit.prevent="() => {}">
           <VRow>
-            <!-- 👉 Card Number -->
             <VCol cols="12">
               <AppTextField
                 v-model="cardDetails.number"
@@ -73,7 +70,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Card Name -->
             <VCol
               cols="12"
               md="6"
@@ -85,7 +81,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Card Expiry -->
             <VCol
               cols="12"
               md="3"
@@ -97,7 +92,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Card CVV -->
             <VCol
               cols="12"
               md="3"
@@ -110,7 +104,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Card Primary Set -->
             <VCol cols="12">
               <VSwitch
                 v-model="cardDetails.isPrimary"
@@ -118,7 +111,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Card actions -->
             <VCol
               cols="12"
               class="text-center"

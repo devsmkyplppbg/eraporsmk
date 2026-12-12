@@ -152,8 +152,6 @@ watch(() => route.fullPath, hideContent)
       <slot />
     </div>
 
-    <!-- SECTION Popper Content -->
-    <!-- 👉 Without transition -->
     <template v-if="!themeConfig.horizontalNav.transition">
       <div
         ref="refPopper"
@@ -168,7 +166,6 @@ watch(() => route.fullPath, hideContent)
       </div>
     </template>
 
-    <!-- 👉 CSS Transition -->
     <template v-else-if="typeof themeConfig.horizontalNav.transition === 'string'">
       <Transition :name="themeConfig.horizontalNav.transition">
         <div
@@ -186,7 +183,6 @@ watch(() => route.fullPath, hideContent)
       </Transition>
     </template>
 
-    <!-- 👉 Transition Component -->
     <template v-else>
       <Component :is="themeConfig.horizontalNav.transition">
         <div
@@ -203,7 +199,6 @@ watch(() => route.fullPath, hideContent)
         </div>
       </Component>
     </template>
-    <!-- !SECTION -->
   </div>
 </template>
 

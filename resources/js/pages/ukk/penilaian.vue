@@ -182,7 +182,7 @@ const confirmClose = async () => {
                 </td>
                 <td>{{ kesimpulanUkk(siswa) }}</td>
                 <td class="text-center">
-                  <VBtn prepend-icon="tabler-printer" color="success" size="small" :href="generateLink(siswa)"
+                  <VBtn prepend-icon="tabler-printer" variant="text" color="on-surface" size="small" :href="generateLink(siswa)"
                     target="_blank" v-if="generateLink(siswa)">Cetak</VBtn>
                 </td>
               </tr>

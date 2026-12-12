@@ -53,7 +53,6 @@ watch(() => props.modelValue, () => {
 
 <template>
   <div class="pa-6 productDescriptionEditor">
-    <!-- buttons -->
     <div
       v-if="editor"
       class="d-flex gap-1 flex-wrap align-center"

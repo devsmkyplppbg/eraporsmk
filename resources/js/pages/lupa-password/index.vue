@@ -76,15 +76,12 @@ const notify = () => {
 <template>
     <div class="auth-wrapper d-flex align-center justify-center pa-4">
         <div class="position-relative my-sm-16">
-            <!-- 👉 Top shape -->
             <VNodeRenderer :nodes="h('div', { innerHTML: authV1TopShape })"
                 class="text-primary auth-v1-top-shape d-none d-sm-block" />
 
-            <!-- 👉 Bottom shape -->
             <VNodeRenderer :nodes="h('div', { innerHTML: authV1BottomShape })"
                 class="text-primary auth-v1-bottom-shape d-none d-sm-block" />
 
-            <!-- 👉 Auth card -->
             <VCard class="auth-card" max-width="460" :class="$vuetify.display.smAndUp ? 'pa-6' : 'pa-0'">
                 <VCardItem class="justify-center">
                     <VCardTitle>
@@ -111,20 +108,17 @@ const notify = () => {
                 <VCardText>
                     <VForm ref="refVForm" @submit.prevent="resetPassword">
                         <VRow>
-                            <!-- email -->
                             <VCol cols="12">
                                 <AppTextField v-model="form.email" autofocus label="Email" type="email"
                                     :rules="[requiredValidator, emailValidator]" :error-messages="errors.email" />
                             </VCol>
 
-                            <!-- kirim tautan -->
                             <VCol cols="12" class="pt-2">
                                 <VBtn prepend-icon="tabler-send" block type="submit" :loading="loadingButton" :disabled="loadingButton">
                                     Kirim Tautan Reset
                                 </VBtn>
                             </VCol>
 
-                            <!-- back to login -->
                             <VCol cols="12">
                                 <RouterLink class="d-flex align-center justify-center" :to="{ name: 'login' }">
                                     <VIcon icon="tabler-chevron-left" size="20" class="me-1 flip-in-rtl" />

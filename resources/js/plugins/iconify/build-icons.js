@@ -68,7 +68,6 @@ const sources = {
         // },
     ],
 };
-// File to save bundle to
 const target = join(__dirname, 'icons.css');
 (async function () {
     // Create directory for output if missing

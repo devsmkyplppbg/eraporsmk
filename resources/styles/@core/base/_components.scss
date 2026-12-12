@@ -4,7 +4,6 @@
 @use "@configured-variables" as variables;
 @use "@styles/variables/_vuetify.scss" as vuetify;
 
-// 👉 Avatar group
 .v-avatar-group {
   display: flex;
   align-items: center;
@@ -30,7 +29,6 @@
   }
 }
 
-// 👉 Button outline with default color border color
 .v-alert--variant-outlined,
 .v-avatar--variant-outlined,
 .v-btn.v-btn--variant-outlined,
@@ -46,7 +44,6 @@
   }
 }
 
-// 👉 Custom Input
 .v-label.custom-input {
   padding: 1rem;
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
@@ -77,7 +74,6 @@
   }
 }
 
-// 👉 Datatable
 .v-data-table-footer__pagination {
   @include layoutMixins.rtl {
     .v-btn {
@@ -127,7 +123,6 @@
   }
 }
 
-// 👉 Expansion panel
 .v-expansion-panels.customized-panels {
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
   border-radius: vuetify.$border-radius-root;
@@ -177,7 +172,6 @@
   }
 }
 
-// 👉 Switch
 .v-switch .v-selection-control:not(.v-selection-control--dirty) .v-switch__thumb {
   color: #fff !important;
 }

@@ -1,7 +1,6 @@
 import { canNavigate } from '@layouts/plugins/casl';
 
 export const setupGuards = router => {
-  // 👉 router.beforeEach
   // Docs: https://router.vuejs.org/guide/advanced/navigation-guards.html#global-before-guards
   router.beforeEach(to => {
     if (to.meta.title)

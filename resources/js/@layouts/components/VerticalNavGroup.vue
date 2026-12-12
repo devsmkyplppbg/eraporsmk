@@ -152,14 +152,12 @@ watch(configStore.isVerticalNavMini(isVerticalNavHovered), val => {
         </template>
       </template>
       <Component :is="TransitionGroup" name="transition-slide-x">
-        <!-- 👉 Title -->
         <Component :is="layoutConfig.app.i18n.enable ? 'i18n-t' : 'span'"
           v-bind="getDynamicI18nProps(item.title, 'span')" v-show="!hideTitleAndBadge" key="title"
           class="nav-item-title">
           {{ item.title }}
         </Component>
 
-        <!-- 👉 Badge -->
         <Component :is="layoutConfig.app.i18n.enable ? 'i18n-t' : 'span'"
           v-bind="getDynamicI18nProps(item.badgeContent, 'span')" v-show="!hideTitleAndBadge" v-if="item.badgeContent"
           key="badge" class="nav-item-badge" :class="item.badgeClass">

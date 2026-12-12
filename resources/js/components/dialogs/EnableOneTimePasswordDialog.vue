@@ -40,12 +40,10 @@ const dialogModelValueUpdate = val => {
     :model-value="props.isDialogVisible"
     @update:model-value="dialogModelValueUpdate"
   >
-    <!-- Dialog close btn -->
     <DialogCloseBtn @click="dialogModelValueUpdate(false)" />
 
     <VCard class="pa-2 pa-sm-10">
       <VCardText>
-        <!-- 👉 Title -->
         <h5 class="text-h5 mb-2">
           Verify Your Mobile Number for SMS
         </h5>

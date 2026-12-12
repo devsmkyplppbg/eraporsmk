@@ -164,7 +164,7 @@ const onConfirmation = () => {
                                 <label class="v-label text-body-2 text-high-emphasis">Unduh Template</label>
                             </VCol>
                             <VCol cols="12" md="9">
-                                <VBtn prepend-icon="tabler-download" block color="warning" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
+                                <VBtn prepend-icon="tabler-download" block variant="outlined" color="on-surface" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
                                     target="_blank">
                                     Unduh Template</VBtn>
                             </VCol>

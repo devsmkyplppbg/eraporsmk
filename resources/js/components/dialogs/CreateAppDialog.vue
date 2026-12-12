@@ -158,7 +158,6 @@ const onSubmit = () => {
     min-height="590"
     @update:model-value="dialogVisibleUpdate"
   >
-    <!-- 👉 dialog close btn -->
     <DialogCloseBtn
       size="small"
       @click="emit('update:isDialogVisible', false)"
@@ -168,7 +167,6 @@ const onSubmit = () => {
       min-height="590"
     >
       <VCardText class="pa-5 pa-sm-16">
-        <!-- 👉 Title -->
         <h4 class="text-h4 text-center mb-2">
           Create App
         </h4>
@@ -202,7 +200,6 @@ const onSubmit = () => {
               v-model="currentStep"
               class="disable-tab-transition stepper-content"
             >
-              <!-- 👉 category -->
               <VWindowItem>
                 <AppTextField
                   label="Application Name"
@@ -250,7 +247,6 @@ const onSubmit = () => {
                 </VRadioGroup>
               </VWindowItem>
 
-              <!-- 👉 Frameworks -->
               <VWindowItem>
                 <h5 class="text-h5 mb-4">
                   Select Framework
@@ -291,7 +287,6 @@ const onSubmit = () => {
                 </VRadioGroup>
               </VWindowItem>
 
-              <!-- 👉 Database Engine -->
               <VWindowItem>
                 <AppTextField
                   label="Database Name"
@@ -337,7 +332,6 @@ const onSubmit = () => {
                 </VRadioGroup>
               </VWindowItem>
 
-              <!-- 👉 Billing form -->
               <VWindowItem>
                 <h6 class="text-h6 mb-6">
                   Payment Details

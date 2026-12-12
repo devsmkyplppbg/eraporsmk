@@ -1,6 +1,5 @@
 import { setupLayouts } from 'virtual:generated-layouts';
 import { createRouter, createWebHistory } from 'vue-router/auto';
-//import { redirects, routes } from './additional-routes'
 import { setupGuards } from './guards';
 
 function recursiveLayouts(route) {
@@ -23,10 +22,8 @@ const router = createRouter({
     return { top: 0 }
   },
   extendRoutes: pages => [
-    //...redirects,
     ...[
       ...pages,
-      //...routes,
     ].map(route => recursiveLayouts(route)),
   ],
 })

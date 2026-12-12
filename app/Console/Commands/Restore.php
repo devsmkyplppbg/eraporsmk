@@ -26,10 +26,6 @@ class Restore extends Command
      */
     public function handle()
     {
-        //DB::select("DROP SCHEMA IF EXISTS ref CASCADE");
-        //DB::select("DROP SCHEMA IF EXISTS dapodik CASCADE");
-        //DB::select("DROP SCHEMA IF EXISTS public CASCADE");
-        //DB::select("CREATE SCHEMA public");
         //$this->call('migrate:refresh');
         //$this->call('migrate:reset');
         //$this->call('backup:restore');

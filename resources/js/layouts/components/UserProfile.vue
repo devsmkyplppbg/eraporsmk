@@ -74,7 +74,6 @@ const userProfileList = [
     <button type="button" class="profile-menu-trigger d-inline-flex align-center justify-center rounded-circle" aria-label="Buka menu akun">
       <AppAvatar :photo="profilePhotoPath" :name="userData.name" :sex="userData.jenis_kelamin" :size="40" />
 
-      <!-- SECTION Menu -->
       <VMenu activator="parent" width="240" location="bottom end" offset="12px">
         <VList class="overflow-x-hidden">
           <VListItem>
@@ -127,7 +126,6 @@ const userProfileList = [
           </div>
         </VList>
       </VMenu>
-      <!-- !SECTION -->
     </button>
   </VBadge>
 </template>

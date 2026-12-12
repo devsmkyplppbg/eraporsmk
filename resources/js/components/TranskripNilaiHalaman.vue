@@ -362,11 +362,11 @@ const unggahImpor = async () => {
         <VDivider />
         <VCardText>
           <div class="d-flex flex-wrap gap-2">
-            <VBtn color="error" variant="flat" prepend-icon="tabler-file-zip" :loading="zip.jalan" :disabled="zip.jalan"
+            <VBtn color="on-surface" variant="outlined" prepend-icon="tabler-file-zip" :loading="zip.jalan" :disabled="zip.jalan"
               @click="unduhZip">
               PDF Semua Siswa (ZIP)
             </VBtn>
-            <VBtn color="success" variant="flat" prepend-icon="tabler-file-spreadsheet" :href="urlExcelKelas"
+            <VBtn color="on-surface" variant="outlined" prepend-icon="tabler-file-spreadsheet" :href="urlExcelKelas"
               target="_blank" :disabled="zip.jalan">
               Excel Satu Kelas
             </VBtn>
@@ -397,15 +397,15 @@ const unggahImpor = async () => {
                 <ProfileSiswa :item="item" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-pencil" color="primary" variant="flat" aria-label="Ubah nilai" @click="bukaEdit(item)" />
+                <VBtn icon="tabler-pencil" color="on-surface" variant="text" :aria-label="`Ubah nilai ${item.nama}`" title="Ubah nilai" @click="bukaEdit(item)" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-file-type-pdf" color="error" variant="flat" aria-label="Unduh PDF"
-                  :href="urlPdf(item)" target="_blank" />
+                <VBtn icon="tabler-file-type-pdf" color="on-surface" variant="text" :aria-label="`Buka PDF transkrip ${item.nama} (tab baru)`"
+                  title="Buka PDF transkrip" :href="urlPdf(item)" target="_blank" rel="noopener" />
               </td>
               <td class="text-center">
-                <VBtn size="x-large" icon="tabler-file-spreadsheet" color="success" variant="flat" aria-label="Unduh Excel"
-                  :href="urlExcelSiswa(item)" target="_blank" />
+                <VBtn icon="tabler-file-spreadsheet" color="on-surface" variant="text" :aria-label="`Unduh Excel transkrip ${item.nama}`"
+                  title="Unduh Excel transkrip" :href="urlExcelSiswa(item)" target="_blank" rel="noopener" />
               </td>
             </tr>
           </tbody>
@@ -480,7 +480,8 @@ const unggahImpor = async () => {
                     <td v-for="k in edit.kolom" :key="k.kunci" class="sel"
                       :title="b.m.rapor?.[k.kunci] != null ? `Nilai rapor: ${b.m.rapor[k.kunci]}` : 'Tidak ada nilai rapor'">
                       <input v-model="edit.isian[b.m.mata_pelajaran_id][k.kunci]"
-                        :class="['input-nilai', kelasSel(b.m, k.kunci)]" inputmode="decimal" maxlength="6">
+                        :class="['input-nilai', kelasSel(b.m, k.kunci)]" :aria-label="`Nilai ${b.m.nama}, kelas ${k.kelas}, semester ${k.semester}`"
+                        inputmode="decimal" maxlength="6">
                     </td>
                   </tr>
                 </template>
@@ -509,7 +510,7 @@ const unggahImpor = async () => {
             <li>Isi/ubah nilai (0–100), simpan, lalu unggah kembali di sini.</li>
           </ol>
           <AppSelect v-model="impor.kunci" :items="kolomImpor" label="Kolom Semester" placeholder="== Pilih Kolom ==" />
-          <VBtn class="mt-3" color="success" variant="flat" prepend-icon="tabler-download" :href="urlTemplate"
+          <VBtn class="mt-3" color="on-surface" variant="outlined" prepend-icon="tabler-download" :href="urlTemplate"
             target="_blank" :disabled="!urlTemplate">
             Unduh Template
           </VBtn>

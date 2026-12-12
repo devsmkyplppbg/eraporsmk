@@ -100,7 +100,6 @@ const pricingPlans = [
 </script>
 
 <template>
-  <!-- 👉 Title and subtitle -->
   <div class="text-center">
     <h3 class="text-h3 pricing-title mb-2">
       {{ props.title ? props.title : 'Pricing Plans' }}
@@ -112,8 +111,6 @@ const pricingPlans = [
       Choose the best plan to fit your needs.
     </p>
   </div>
-
-  <!-- 👉 Annual and monthly price toggler -->
 
   <div class="d-flex font-weight-medium text-body-1 align-center justify-center mx-auto mt-12 mb-6">
     <VLabel
@@ -152,7 +149,6 @@ const pricingPlans = [
     </div>
   </div>
 
-  <!-- SECTION pricing plans -->
   <VRow>
     <VCol
       v-for="plan in pricingPlans"
@@ -160,7 +156,6 @@ const pricingPlans = [
       v-bind="props"
       cols="12"
     >
-      <!-- 👉  Card -->
       <VCard
         flat
         border
@@ -170,7 +165,6 @@ const pricingPlans = [
           style="block-size: 3.75rem;"
           class="text-end"
         >
-          <!-- 👉 Popular -->
           <VChip
             v-show="plan.isPopular"
             label
@@ -181,7 +175,6 @@ const pricingPlans = [
           </VChip>
         </VCardText>
 
-        <!-- 👉 Plan logo -->
         <VCardText>
           <VImg
             :height="120"
@@ -190,15 +183,12 @@ const pricingPlans = [
             class="mx-auto mb-5"
           />
 
-          <!-- 👉 Plan name -->
           <h4 class="text-h4 mb-1 text-center">
             {{ plan.name }}
           </h4>
           <p class="mb-0 text-body-1 text-center">
             {{ plan.tagLine }}
           </p>
-
-          <!-- 👉 Plan price  -->
 
           <div class="position-relative">
             <div class="d-flex justify-center pt-5 pb-10">
@@ -213,7 +203,6 @@ const pricingPlans = [
               </div>
             </div>
 
-            <!-- 👉 Annual Price -->
             <span
               v-show="annualMonthlyPlanPriceToggler"
               class="annual-price-text position-absolute text-caption text-disabled pb-4"
@@ -221,8 +210,6 @@ const pricingPlans = [
               {{ plan.yearlyPrice === 0 ? 'free' : `USD ${plan.yearlyPrice}/Year` }}
             </span>
           </div>
-
-          <!-- 👉 Plan features -->
 
           <VList class="card-list mb-4">
             <VListItem
@@ -243,7 +230,6 @@ const pricingPlans = [
             </VListItem>
           </VList>
 
-          <!-- 👉 Plan actions -->
           <VBtn
             block
             :color="plan.current ? 'success' : 'primary'"
@@ -257,7 +243,6 @@ const pricingPlans = [
       </VCard>
     </VCol>
   </VRow>
-  <!-- !SECTION  -->
 </template>
 
 <style lang="scss" scoped>

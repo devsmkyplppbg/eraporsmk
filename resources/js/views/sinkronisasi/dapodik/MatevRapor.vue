@@ -90,21 +90,7 @@ watch(props, async () => {
 <template>
   <div>
     <VCard>
-      <VCardText class="d-flex flex-wrap gap-4">
-        <div class="d-flex gap-2 align-center">
-          <AppSelect v-model="options.itemsPerPage" :items="[
-            { value: 10, title: '10' },
-            { value: 25, title: '25' },
-            { value: 50, title: '50' },
-            { value: 100, title: '100' },
-          ]" style="inline-size: 15.5rem;" />
-        </div>
-        <VSpacer />
-        <div class="d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Search  -->
-          <AppTextField v-model="options.searchQuery" placeholder="Cari data" style="inline-size: 15.625rem;" />
-        </div>
-      </VCardText>
+      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
       <VDivider />
       <VDataTableServer v-model:page="options.page" :items-per-page="options.itemsPerPage" :items-per-page-options="[
         { value: 10, title: '10' },
@@ -113,7 +99,7 @@ watch(props, async () => {
         { value: 100, title: '100' },
       ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers"
         items-per-page-text="Item" class="text-no-wrap" :options="options" :loading="loadingTable"
-        loading-text="Loading..." @update:sortBy="updateSortBy">
+        @update:sortBy="updateSortBy">
         <template #item.guru="{ item }">
           {{ item.pembelajaran.guru.nama_lengkap }}
         </template>

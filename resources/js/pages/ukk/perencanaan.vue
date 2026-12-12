@@ -19,7 +19,6 @@ const options = ref({
   sortby: 'updated_at',
   sortbydesc: 'DESC',
 });
-// Headers
 const headers = [
   {
     key: 'paket_ukk',
@@ -374,9 +373,8 @@ const generateLink = (item) => {
 
       <VDivider />
 
-      <!-- SECTION datatable -->
       <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.paket_ukk="{ item }">
           {{ item.paket_ukk.nama_paket_id }}
         </template>
@@ -387,25 +385,23 @@ const generateLink = (item) => {
           <ProfilePtk :item="item.guru_eksternal" />
         </template>
         <template #item.actions="{ item }">
-          <IconBtn variant="flat" color="secondary" @click="aksi('detil', item)">
+          <IconBtn aria-label="Lihat detail perencanaan UKK" @click="aksi('detil', item)">
             <VTooltip activator="parent" location="top">
               Detil Data
             </VTooltip>
             <VIcon icon="tabler-file-search" />
           </IconBtn>
-          <IconBtn variant="flat" color="secondary" @click="aksi('hapus', item)">
+          <IconBtn color="error" aria-label="Hapus perencanaan UKK" @click="aksi('hapus', item)">
             <VTooltip activator="parent" location="top">
               Hapus Data
             </VTooltip>
             <VIcon icon="tabler-trash" color="error" />
           </IconBtn>
         </template>
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
       :isSubmitBtn="getAksi == 'add'" :on-decision="saveData">
@@ -557,7 +553,7 @@ const generateLink = (item) => {
                   <td class="text-center">{{ siswa.nilai_ukk?.nilai }}</td>
                   <td>{{ kesimpulanUkk(siswa) }}</td>
                   <td class="text-center">
-                    <VBtn prepend-icon="tabler-printer" color="success" size="small" :href="generateLink(siswa)"
+                    <VBtn prepend-icon="tabler-printer" variant="text" color="on-surface" size="small" :href="generateLink(siswa)"
                       target="_blank" v-if="generateLink(siswa)">Cetak</VBtn>
                   </td>
                 </template>

@@ -16,8 +16,6 @@ class Kelompok extends Model
         return Attribute::make(
             get: function (mixed $value, array $attributes){
 				$nama_kelompok = $attributes['nama_kelompok'];
-				//$nama_kelompok = Str::of($nama_kelompok)->replace('A. Kelompok', '');
-				//$nama_kelompok = Str::of($nama_kelompok)->replace('B. Kelompok', '');
 				$nama_kelompok = Str::replaceFirst('A. Kelompok', '', $nama_kelompok);
 				$nama_kelompok = Str::replaceFirst('B. Kelompok', '', $nama_kelompok);
 				$nama_kelompok = Str::trim($nama_kelompok);

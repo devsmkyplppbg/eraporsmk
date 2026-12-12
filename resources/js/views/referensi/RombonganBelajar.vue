@@ -285,7 +285,7 @@ const savePembelajaran = async () => {
             { value: 20, title: '20' },
             { value: 50, title: '50' },
         ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers"
-            items-per-page-text="Item" :options="options" :loading="loadingTable" loading-text="Loading..."
+            items-per-page-text="Item" :options="options" :loading="loadingTable"
             @update:sortBy="updateSortBy" :header-props="{ class: 'text-no-wrap' }">
             <template #item.wali_kelas="{ item }">
                 <ProfilePtk :item="item.wali_kelas" />
@@ -297,7 +297,7 @@ const savePembelajaran = async () => {
                 {{ item.kurikulum?.nama_kurikulum }}
             </template>
             <template #item.aksi="{ item }">
-                <VBtn icon variant="flat" color="secondary">
+                <VBtn icon variant="text" color="on-surface" aria-label="Aksi rombongan belajar">
                     <VIcon icon="tabler-dots-vertical" />
                     <VMenu activator="parent">
                         <VList>
@@ -329,7 +329,6 @@ const savePembelajaran = async () => {
                     </VMenu>
                 </VBtn>
             </template>
-            <!-- pagination -->
             <template #bottom>
                 <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage"
                     :total-items="total" />

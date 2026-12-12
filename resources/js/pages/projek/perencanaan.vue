@@ -331,7 +331,7 @@ const aksi = async (aksi, item) => {
     <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
     <VDivider />
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+      :loading="loadingTable" @update:sortBy="updateSortBy">
       <template #item.rombongan_belajar="{ item }">
         {{ item.pembelajaran.rombongan_belajar.nama }}
       </template>
@@ -339,13 +339,13 @@ const aksi = async (aksi, item) => {
         {{ item.pembelajaran.nama_mata_pelajaran }}
       </template>
       <template #item.actions="{ item }">
-        <IconBtn variant="flat" color="secondary" @click="aksi('edit', item)">
+        <IconBtn aria-label="Ubah data projek" @click="aksi('edit', item)">
           <VTooltip activator="parent" location="top">
-            Detil Data
+            Ubah Data
           </VTooltip>
           <VIcon icon="tabler-pencil" />
         </IconBtn>
-        <IconBtn variant="flat" color="secondary" @click="aksi('hapus', item)">
+        <IconBtn color="error" aria-label="Hapus data projek" @click="aksi('hapus', item)">
           <VTooltip activator="parent" location="top">
             Hapus Data
           </VTooltip>

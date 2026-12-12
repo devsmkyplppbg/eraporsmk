@@ -60,12 +60,10 @@ const dialogModelValueUpdate = val => {
     :model-value="props.isDialogVisible"
     @update:model-value="dialogModelValueUpdate"
   >
-    <!-- Dialog close btn -->
     <DialogCloseBtn @click="dialogModelValueUpdate(false)" />
 
     <VCard class="pa-sm-10 pa-2">
       <VCardText>
-        <!-- 👉 Title -->
         <h4 class="text-h4 text-center mb-2">
           Edit User Information
         </h4>
@@ -73,13 +71,11 @@ const dialogModelValueUpdate = val => {
           Updating user details will receive a privacy audit.
         </p>
 
-        <!-- 👉 Form -->
         <VForm
           class="mt-6"
           @submit.prevent="onFormSubmit"
         >
           <VRow>
-            <!-- 👉 First Name -->
             <VCol
               cols="12"
               md="6"
@@ -91,7 +87,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Last Name -->
             <VCol
               cols="12"
               md="6"
@@ -103,7 +98,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Username -->
             <VCol cols="12">
               <AppTextField
                 v-model="userData.username"
@@ -112,7 +106,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Billing Email -->
             <VCol
               cols="12"
               md="6"
@@ -124,7 +117,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Status -->
             <VCol
               cols="12"
               md="6"
@@ -137,7 +129,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Tax Id -->
             <VCol
               cols="12"
               md="6"
@@ -149,7 +140,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Contact -->
             <VCol
               cols="12"
               md="6"
@@ -161,7 +151,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Language -->
             <VCol
               cols="12"
               md="6"
@@ -177,7 +166,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Country -->
             <VCol
               cols="12"
               md="6"
@@ -190,7 +178,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Switch -->
             <VCol cols="12">
               <VSwitch
                 v-model="isUseAsBillingAddress"
@@ -199,7 +186,6 @@ const dialogModelValueUpdate = val => {
               />
             </VCol>
 
-            <!-- 👉 Submit and Cancel -->
             <VCol
               cols="12"
               class="d-flex flex-wrap justify-center gap-4"

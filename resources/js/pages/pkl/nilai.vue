@@ -78,7 +78,7 @@ const cetakPkl = (peserta_didik_id, pkl_id) => {
                   {{ siswa.all_pd_pkl[0].praktik_kerja_lapangan.nama_dudi }}
                 </td>
                 <td class="text-center">
-                  <VBtn prepend-icon="tabler-printer" color="success" size="small"
+                  <VBtn prepend-icon="tabler-printer" variant="text" color="on-surface" size="small"
                     @click="cetakPkl(siswa.peserta_didik_id, siswa.all_pd_pkl[0].pkl_id)" target="_blank"
                     v-if="siswa.all_pd_pkl[0].nilai_pkl_count">Cetak</VBtn>
                 </td>
@@ -93,7 +93,7 @@ const cetakPkl = (peserta_didik_id, pkl_id) => {
                   {{ pkl.praktik_kerja_lapangan.nama_dudi }}
                 </td>
                 <td>
-                  <VBtn prepend-icon="tabler-printer" color="success" size="small"
+                  <VBtn prepend-icon="tabler-printer" variant="text" color="on-surface" size="small"
                     @click="cetakPkl(siswa.peserta_didik_id, pkl.pkl_id)" target="_blank" v-if="pkl.nilai_pkl_count">
                     Cetak</VBtn>
                 </td>

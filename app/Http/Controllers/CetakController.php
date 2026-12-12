@@ -157,7 +157,6 @@ class CetakController extends Controller
 		}
 	}
 	public function rapor_nilai_akhir(Request $request){
-		//header("Content-Type: application/pdf");
 		$cari_tingkat_akhir = RombonganBelajar::where('sekolah_id', request()->route('sekolah_id'))->where('semester_id', request()->route('semester_id'))->where('tingkat', 13)->first();
 		$get_siswa = AnggotaRombel::with([
 			'kehadiran',
@@ -244,7 +243,6 @@ class CetakController extends Controller
 							'deskripsi_mata_pelajaran' => $callback,
 							'single_deskripsi_mata_pelajaran' => $callback,
 						]);
-						//$query->whereNull('induk_pembelajaran_id');
 						$query->whereNotNull('kelompok_id');
 						$query->whereNotNull('no_urut');
 						$query->orderBy('kelompok_id', 'asc');
@@ -285,8 +283,6 @@ class CetakController extends Controller
 			'find_anggota_rombel_pilihan' => $find_anggota_rombel_pilihan,
 			'opsi' => $opsi,
 		);
-		//return view('cetak.rapor_nilai', $params);
-		//return view('cetak.rapor_catatan', $params);
 		$pdf = PDF::loadView('cetak.blank', $params, [], [
 			'mode' => '+aCJK',
 			'autoScriptToLang' => true,
@@ -442,7 +438,6 @@ class CetakController extends Controller
 		$pdf->getMpdf()->SetFooter($pd->nama.' - '. $pd->kelas->nama .' |{PAGENO}|'.$pd->kelas->sekolah->nama);
 		$general_title = $pd->nama.' - '.$pd->pd_pkl->praktik_kerja_lapangan->dudi->nama_dudi.'-'.Carbon::parse($pd->pd_pkl->praktik_kerja_lapangan->tanggal_selesai)->format('d-m-Y');
 		return $pdf->stream(clean($general_title).'.pdf');
-        //return $pdf->stream('document.pdf');
     }
 	public function rapor_akademik(){
 		$pd = PesertaDidik::with([
@@ -561,7 +556,6 @@ class CetakController extends Controller
 		return $pdf->stream(clean($general_title).'-RAPOR-AKADEMIK.pdf');
 	}
 	public function rapor_akademik_old(Request $request){
-		//header("Content-Type: application/pdf");
 		$cari_tingkat_akhir = RombonganBelajar::where('sekolah_id', request()->route('sekolah_id'))->where('semester_id', request()->route('semester_id'))->where('tingkat', 13)->first();
 		$get_siswa = AnggotaRombel::with([
 			'kehadiran',
@@ -650,7 +644,6 @@ class CetakController extends Controller
 							'deskripsi_mata_pelajaran' => $callback,
 							'single_deskripsi_mata_pelajaran' => $callback,
 						]);
-						//$query->whereNull('induk_pembelajaran_id');
 						$query->whereNotNull('kelompok_id');
 						$query->whereNotNull('no_urut');
 						$query->orderBy('kelompok_id', 'asc');
@@ -690,8 +683,6 @@ class CetakController extends Controller
 			'find_anggota_rombel_pilihan' => $find_anggota_rombel_pilihan,
 			'opsi' => $opsi,
 		);
-		//return view('cetak.rapor_nilai', $params);
-		//return view('cetak.rapor_catatan', $params);
 		$pdf = PDF::loadView('cetak.blank', $params, [], [
 			'mode' => '+aCJK',
 			'autoScriptToLang' => true,

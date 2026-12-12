@@ -51,12 +51,6 @@ const headers = [
     sortable: false,
     align: 'center',
   },
-  /*{
-    key: 'actions',
-    title: 'Detil',
-    sortable: false,
-    align: 'center',
-  },*/
 ]
 onMounted(async () => {
   await fetchData()
@@ -100,7 +94,6 @@ const fetchData = async () => {
     let getData = response.data.value
     items.value = getData.data
     total.value = getData.total
-    //dataRombel.value = getData.rombel
   } catch (error) {
     console.error(error)
   } finally {
@@ -134,7 +127,7 @@ const jumlahAspek = (array) => {
     <VDivider />
     <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+      :loading="loadingTable" @update:sortBy="updateSortBy">
       <template #item.rombel="{ item }">
         {{ item.nama }}
       </template>
@@ -151,7 +144,7 @@ const jumlahAspek = (array) => {
         {{ jumlahAspek(item.projek.rencana_projek_count) }}
       </template>
       <template #item.actions="{ item }">
-        <VBtn prepend-icon="tabler-eye" size="x-small" color="success" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
+        <VBtn prepend-icon="tabler-eye" size="small" variant="text" color="on-surface" @click="detil(item)" :loading="loadingBtn[item.pembelajaran_id]"
           :disabled="loadingBtn[item.pembelajaran_id]">
           Detil
         </VBtn>

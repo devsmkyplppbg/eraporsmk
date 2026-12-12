@@ -134,7 +134,6 @@ class ReferensiController extends Controller
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
             $query->where('mata_pelajaran_id', '<>', '800001000');
-            //$query->whereNull('induk_pembelajaran_id');
             $query->orWhere('guru_pengajar_id', request()->guru_id);
             if(request()->rombongan_belajar_id){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
@@ -142,7 +141,6 @@ class ReferensiController extends Controller
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
             $query->where('mata_pelajaran_id', '<>', '800001000');
-            //$query->whereNull('induk_pembelajaran_id');
         };
     }
     private function kondisiPembelajaran($mata_pelajaran_id = NULL){
@@ -166,7 +164,6 @@ class ReferensiController extends Controller
                 $query->orWhere('guru_id', request()->guru_id);
                 $query->whereNotNull('kelompok_id');
                 $query->whereNotNull('no_urut');
-                //$query->whereNull('induk_pembelajaran_id');
                 if(request()->add_kd){
                     $query->whereHas('rombongan_belajar', function($query){
                         $query->whereHas('kurikulum', function($query){
@@ -186,7 +183,6 @@ class ReferensiController extends Controller
                 $query->orWhere('guru_pengajar_id', request()->guru_id);
                 $query->whereNotNull('kelompok_id');
                 $query->whereNotNull('no_urut');
-                //$query->whereNull('induk_pembelajaran_id');
                 if(request()->add_kd){
                     $query->whereHas('rombongan_belajar', function($query){
                         $query->whereHas('kurikulum', function($query){
@@ -205,7 +201,6 @@ class ReferensiController extends Controller
                 $query->where('guru_id', request()->guru_id);
                 $query->whereNotNull('kelompok_id');
                 $query->whereNotNull('no_urut');
-                //$query->whereNull('induk_pembelajaran_id');
                 if(request()->add_kd && !request()->rombongan_belajar_id){
                     $query->whereHas('rombongan_belajar', function($query){
                         $query->whereHas('kurikulum', function($query){
@@ -241,7 +236,6 @@ class ReferensiController extends Controller
                 }
                 $query->where('sekolah_id', request()->sekolah_id);
                 $query->where('semester_id', request()->semester_id);
-                //$query->whereNull('induk_pembelajaran_id');
             }
         };
     }
@@ -1010,9 +1004,7 @@ class ReferensiController extends Controller
         if(request()->aksi == 'mapping'){
             request()->validate(
                 [
-                    //'tingkat' => 'required',
                     'tp_id' => 'required',
-                    //'rombongan_belajar_id' => 'required',
                 ],
                 [
                     'tingkat.required' => 'Tingkat Kelas tidak boleh kosong!!',
@@ -1053,8 +1045,6 @@ class ReferensiController extends Controller
                         }
                     }
                 }
-                //$delete = TpMapel::whereNotIn('pembelajaran_id', $pembelajaran_id)->where('tp_id', request()->tp_id)->delete();
-                //$insert = $insert + $delete;
             } else {
                 $insert = TpMapel::whereHas('pembelajaran', function($query) use ($mata_pelajaran_id){
                     $query->where(function($query) use ($mata_pelajaran_id){
@@ -1088,14 +1078,12 @@ class ReferensiController extends Controller
                     'tingkat' => 'required',
                     'rombongan_belajar_id' => 'required',
                     'mata_pelajaran_id' => 'required',
-                    //'cp_id' => 'required',
                     'template_excel' => 'required|mimes:xlsx',
                 ],
                 [
                     'tingkat.required' => 'Tingkat Kelas tidak boleh kosong!!',
                     'rombongan_belajar_id.required' => 'Rombongan Belajar tidak boleh kosong!!',
                     'mata_pelajaran_id.required' => 'Mata Pelajaran tidak boleh kosong!!',
-                    //'cp_id.required' => 'CP tidak boleh kosong!!',
                     'template_excel.required' => 'Template TP tidak boleh kosong!!',
                     'template_excel.mimes' => 'Template TP harus berupa file dengan ekstensi: xlsx.',
                 ]

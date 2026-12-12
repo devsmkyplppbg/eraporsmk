@@ -56,12 +56,6 @@ const headers = [
     sortable: false,
     align: 'center',
   },
-  /*{
-    key: 'actions',
-    title: 'Detil',
-    sortable: false,
-    align: 'center',
-  },*/
 ]
 onMounted(async () => {
   await fetchData()
@@ -105,7 +99,6 @@ const fetchData = async () => {
     let getData = response.data.value
     items.value = getData.data
     total.value = getData.total
-    //dataRombel.value = getData.rombel
   } catch (error) {
     console.error(error)
   } finally {
@@ -121,7 +114,7 @@ const fetchData = async () => {
     <VDivider />
     <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+      :loading="loadingTable" @update:sortBy="updateSortBy">
       <template #item.kelas="{ item }">
         {{ item.rombongan_belajar.nama }}
       </template>

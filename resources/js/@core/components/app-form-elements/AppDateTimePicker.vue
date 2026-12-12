@@ -126,7 +126,6 @@ const elementId = computed(() => {
 
 <template>
   <div class="app-picker-field">
-    <!-- v-input -->
     <VLabel v-if="fieldProps.label" class="mb-1 text-body-2" :for="elementId" :text="fieldProps.label" />
 
     <VInput v-bind="{ ...inputProps, ...rootAttrs }" :model-value="modelValue" :hide-details="props.hideDetails" :class="[{
@@ -135,14 +134,12 @@ const elementId = computed(() => {
       'v-text-field--flush-details': ['plain', 'underlined'].includes(props.variant),
     }, props.class]" class="position-relative v-text-field" :style="props.style">
       <template #default="{ id, isDirty, isValid, isDisabled, isReadonly, validate }">
-        <!-- v-field -->
         <VField v-bind="{ ...fieldProps, label: undefined }" :id="id.value" role="textbox"
           :active="focused || isDirty.value || isCalendarOpen" :focused="focused || isCalendarOpen"
           :dirty="isDirty.value || props.dirty" :error="isValid.value === false" :disabled="isDisabled.value"
           @click:clear="onClear">
           <template #default="{ props: vFieldProps }">
             <div v-bind="vFieldProps">
-              <!-- flat-picker  -->
               <FlatPickr v-if="!isInlinePicker" v-bind="compAttrs" ref="refFlatPicker" :model-value="modelValue"
                 :placeholder="props.placeholder" :readonly="isReadonly.value"
                 class="flat-picker-custom-style h-100 w-100" :disabled="isReadonly.value"

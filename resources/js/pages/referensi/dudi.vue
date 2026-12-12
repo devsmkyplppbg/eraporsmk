@@ -15,7 +15,6 @@ const options = ref({
   sortby: 'nama',
   sortbydesc: 'ASC',
 });
-// Headers
 const headers = [
   {
     title: 'Nama',
@@ -138,7 +137,6 @@ const reFectDetil = async () => [
 </script>
 <template>
   <section>
-    <!-- 👉 Widgets -->
     <VCard class="mb-6">
       <VCardItem class="pb-4">
         <VCardTitle>Data Dunia Usaha dan Industri</VCardTitle>
@@ -146,24 +144,21 @@ const reFectDetil = async () => [
       <VDivider />
       <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
       <VDivider />
-      <!-- SECTION datatable -->
       <VDataTableServer class="text-no-wrap" :items="items" :server-items-length="total" :headers="headers"
-        :options="options" :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :options="options" :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.aktifitas="{ item }">
           {{ item.akt_pd_count }}
         </template>
         <template #item.aksi="{ item }">
-          <VBtn prepend-icon="tabler-eye" color="error" @click="detil(item.dudi_id)" size="x-small" :loading="loadingDetil[item.dudi_id]"
+          <VBtn prepend-icon="tabler-eye" variant="text" color="on-surface" @click="detil(item.dudi_id)" size="small" :loading="loadingDetil[item.dudi_id]"
             :disabled="loadingDetil[item.dudi_id]">
             Detil
           </VBtn>
         </template>
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <VDialog v-model="detilDialog" scrollable width="100%" content-class="scrollable-dialog">
       <DialogCloseBtn @click="detilDialog = false" />
@@ -258,7 +253,7 @@ const reFectDetil = async () => [
                     </td>
                     <td class="text-center">{{ akt_pd.anggota_akt_pd_count }}</td>
                     <td class="text-center">
-                      <VBtn prepend-icon="tabler-eye" color="error" @click="getAnggota(akt_pd.akt_pd_id)" size="x-small">
+                      <VBtn prepend-icon="tabler-eye" variant="text" color="on-surface" @click="getAnggota(akt_pd.akt_pd_id)" size="small">
                         Detil
                       </VBtn>
                     </td>

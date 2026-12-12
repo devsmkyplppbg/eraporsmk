@@ -289,7 +289,7 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
             { value: 50, title: '50' },
         ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers"
             items-per-page-text="Item" class="text-no-wrap" :options="options" :loading="loadingTable"
-            loading-text="Loading..." @update:sortBy="updateSortBy">
+            @update:sortBy="updateSortBy">
             <template #item.nama="{ item }">
                 <div class="d-flex align-center gap-x-4">
                     <AppAvatar :photo="item.photo" :name="item.nama" :sex="item.jenis_kelamin" />
@@ -324,9 +324,8 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat'];
             </template>
             <template #item.detil="{ item }">
                 <VBtn :loading="loadings[item.peserta_didik_id]" :disabled="loadings[item.peserta_didik_id]"
-                    color="warning" icon="tabler-eye" aria-label="Lihat detail peserta didik" @click="detilUser(item.peserta_didik_id)" />
+                    variant="text" color="on-surface" icon="tabler-eye" aria-label="Lihat detail peserta didik" @click="detilUser(item.peserta_didik_id)" />
             </template>
-            <!-- pagination -->
             <template #bottom>
                 <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage"
                     :total-items="total" />

@@ -191,7 +191,7 @@ const confirmDelete = async () => {
             { value: 50, title: '50' },
         ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers"
             items-per-page-text="Item" class="text-no-wrap" :options="options" :loading="loadingTable"
-            loading-text="Loading..." @update:sortBy="updateSortBy">
+            @update:sortBy="updateSortBy">
             <template #item.nama="{ item }">
                 <div class="d-flex align-center gap-x-4">
                     <AppAvatar :photo="item.photo" :name="item.nama_lengkap" :sex="item.jenis_kelamin" />
@@ -207,10 +207,9 @@ const confirmDelete = async () => {
                 </div>
             </template>
             <template #item.detil="{ item }">
-                <VBtn :loading="loadings[item.guru_id]" :disabled="loadings[item.guru_id]" color="warning"
+                <VBtn :loading="loadings[item.guru_id]" :disabled="loadings[item.guru_id]" variant="text" color="on-surface"
                     icon="tabler-eye" aria-label="Lihat detail PTK" @click="detilUser(item.guru_id)" />
             </template>
-            <!-- pagination -->
             <template #bottom>
                 <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage"
                     :total-items="total" />

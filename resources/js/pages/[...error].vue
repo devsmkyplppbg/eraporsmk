@@ -19,22 +19,21 @@ definePage({
   <div class="misc-wrapper">
     <ErrorHeader
       status-code="404"
-      title="Page Not Found ⚠️"
-      description="We couldn't find the page you are looking for."
+      title="Halaman tidak ditemukan"
+      description="Kami tidak dapat menemukan halaman yang Anda cari."
     />
 
     <VBtn prepend-icon="tabler-arrow-left"
       to="/"
       class="mb-11"
     >
-      Back to Home
+      Kembali ke Beranda
     </VBtn>
 
-    <!-- 👉 Image -->
     <div class="misc-avatar w-100 text-center">
       <VImg
         :src="misc404"
-        alt="error 404"
+        alt=""
         :max-height="$vuetify.display.smAndDown ? 350 : 500"
         class="mx-auto"
       />
@@ -43,7 +42,7 @@ definePage({
     <img
       class="misc-footer-img d-none d-md-block"
       :src="authThemeMask"
-      alt="misc-footer-img"
+      alt=""
       height="320"
     >
   </div>

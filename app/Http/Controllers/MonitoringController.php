@@ -58,19 +58,16 @@ class MonitoringController extends Controller
             });
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
-            //$query->whereNull('induk_pembelajaran_id');
             $query->orWhereHas('guru', function($query){
                 $query->where('nama', 'ILIKE', '%' . request()->q . '%');
             });
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
-            //$query->whereNull('induk_pembelajaran_id');
             $query->orWhereHas('pengajar', function($query){
                 $query->where('nama', 'ILIKE', '%' . request()->q . '%');
             });
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
-            //$query->whereNull('induk_pembelajaran_id');
         })
         ->paginate(request()->per_page);
         $result = [];

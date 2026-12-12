@@ -97,7 +97,6 @@ function getUpdaterID($sekolah_id, $npsn, $semester_id, $email){
             }
         }
     } catch (\Throwable $th) {
-        //throw $th;
     }
     return $updater_id;
 }
@@ -444,7 +443,6 @@ function cekUpdate(){
             }
         }
     } catch (\Throwable $th) {
-        //throw $th;
     }
     return $tersedia;
 }

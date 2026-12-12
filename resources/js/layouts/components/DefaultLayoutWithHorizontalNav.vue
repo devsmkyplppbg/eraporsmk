@@ -1,7 +1,6 @@
 <script setup>
 import navItems from '@/navigation/horizontal';
 import { themeConfig } from '@themeConfig';
-// Components
 import Footer from '@/layouts/components/Footer.vue';
 import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue';
 import NavbarThemeSwitcher from '@/layouts/components/NavbarThemeSwitcher.vue';
@@ -11,7 +10,6 @@ import { HorizontalNavLayout } from '@layouts';
 
 <template>
   <HorizontalNavLayout :nav-items="navItems">
-    <!-- 👉 navbar -->
     <template #navbar>
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-3">
         <img :src="themeConfig.app.logo" alt="" height="24" />
@@ -26,10 +24,8 @@ import { HorizontalNavLayout } from '@layouts';
       <UserProfile />
     </template>
 
-    <!-- 👉 Pages -->
     <slot />
 
-    <!-- 👉 Footer -->
     <template #footer>
       <Footer />
     </template>

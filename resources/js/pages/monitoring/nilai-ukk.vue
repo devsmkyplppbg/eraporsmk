@@ -55,12 +55,6 @@ const headers = [
     sortable: false,
     align: 'center',
   },
-  /*{
-    key: 'actions',
-    title: 'Detil',
-    sortable: false,
-    align: 'center',
-  },*/
 ]
 onMounted(async () => {
   await fetchData()
@@ -104,7 +98,6 @@ const fetchData = async () => {
     let getData = response.data.value
     items.value = getData.data
     total.value = getData.total
-    //dataRombel.value = getData.rombel
   } catch (error) {
     console.error(error)
   } finally {
@@ -123,7 +116,7 @@ const fetchData = async () => {
         label="Filter rombel" item-value="rombongan_belajar_id" item-title="nama" />
     </TableFilterBar>
     <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+      :loading="loadingTable" @update:sortBy="updateSortBy">
       <template #item.jurusan="{ item }">
         {{ item.paket_ukk.jurusan.nama_jurusan }}
       </template>

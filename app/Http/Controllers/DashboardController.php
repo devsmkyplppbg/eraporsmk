@@ -351,7 +351,6 @@ class DashboardController extends Controller
       $result_pilihan = [];
       $rombel_pilihan = '';
       if($rombel){
-         //$rombel = $rombel->nama;
          $pembelajaran = Pembelajaran::where(function($query){
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
@@ -440,8 +439,6 @@ class DashboardController extends Controller
       return response()->json([
          'pembelajaran' => $result, 
          'rombel' => $rombel,
-         //'pembelajaran_pilihan' => $result_pilihan,
-         //'rombel_pilihan' => $rombel_pilihan,
       ]);
    }
    public function anggota_dinilai($pembelajaran_id, $rombongan_belajar_id){

@@ -1,4 +1,3 @@
-// Write your overrides
 .v-table .v-table__wrapper > table > thead > tr > th:not(:last-child), .v-table .v-table__wrapper > table > tbody > tr > td:not(:last-child) {
     border-right: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
@@ -15,13 +14,16 @@
     vertical-align: top; padding-top: 16px;
 }
 
-// Keep page titles readable even when the card also has an action.
-:is(.layout-page-content, .v-dialog) .v-card-title {
+:is(.layout-content-wrapper, .layout-page-content, .page-content-container) {
+  min-inline-size: 0;
+}
+
+:is(.layout-page-content, .v-dialog) :is(.v-card-title, .v-card-subtitle) {
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
-.v-row--no-gutters > .align-items-center {
+.v-row--no-gutters > :is(.align-items-center, .align-center) {
   align-items: center;
 
   > label.v-label {
@@ -57,14 +59,22 @@
   }
 }
 
+@media (max-width: 959.98px) {
+  .v-row--no-gutters > .v-col-12:has(> label.v-label):not(:last-child) {
+    padding-block-end: 0.25rem;
+  }
+}
+
 @media (pointer: coarse), (max-width: 959.98px) {
+  :is(.layout-page-content, .auth-wrapper, .v-dialog .v-table) .v-btn,
   .layout-navbar :is(.v-btn--icon, .profile-menu-trigger) {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
 }
 
-:is(.layout-navbar button, .shortcut-icon, .v-dialog-close-btn):focus-visible {
+:is(.layout-page-content, .v-dialog, .auth-wrapper) :is(a, button):focus-visible,
+:is(.layout-navbar button, .layout-vertical-nav button, .shortcut-icon, .v-dialog-close-btn):focus-visible {
   outline: 2px solid rgb(var(--v-theme-primary));
   outline-offset: 2px;
 }

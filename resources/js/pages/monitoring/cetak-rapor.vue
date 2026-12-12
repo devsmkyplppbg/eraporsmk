@@ -1,5 +1,4 @@
 <script setup>
-// Isi tabel + unduh ZIP: components/CetakRaporTabel.vue (sama dengan Wali Kelas & Admin "Cetak Rapor Kelas").
 definePage({
   meta: {
     action: 'read',
@@ -84,7 +83,7 @@ const changeRombel = async (val) => {
         <VCol cols="12">
           <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="semester_id">Tahun Pelajaran</label>
+              <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-semester_id">Tahun Pelajaran</label>
             </VCol>
             <VCol cols="12" md="9">
               <AppTextField id="semester_id" :value="$semester.nama" disabled />
@@ -94,10 +93,10 @@ const changeRombel = async (val) => {
         <VCol cols="12">
           <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="tingkat">Tingkat Kelas</label>
+              <label class="v-label text-body-2 text-high-emphasis" for="app-select-tingkat">Tingkat Kelas</label>
             </VCol>
             <VCol cols="12" md="9">
-              <AppSelect v-model="form.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas" clearable
+              <AppSelect id="tingkat" v-model="form.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas" clearable
                 clear-icon="tabler-x" @update:model-value="changeTingkat" />
             </VCol>
           </VRow>
@@ -105,11 +104,11 @@ const changeRombel = async (val) => {
         <VCol cols="12">
           <VRow no-gutters>
             <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="rombonganBelajarId">Rombongan
+              <label class="v-label text-body-2 text-high-emphasis" for="app-select-rombonganBelajarId">Rombongan
                 Belajar</label>
             </VCol>
             <VCol cols="12" md="9">
-              <AppSelect v-model="form.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
+              <AppSelect id="rombonganBelajarId" v-model="form.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
                 :items="arrayData.rombel" clearable clear-icon="tabler-x" @update:model-value="changeRombel"
                 item-value="rombongan_belajar_id" item-title="nama" :loading="loading.rombel"
                 :disabled="loading.rombel" />

@@ -349,7 +349,6 @@ class AuthController extends Controller
         }
         $userAbility = array_filter(array_merge($general, $admin, $tu, $guru, $waka, $wali, $pilihan, $kaprog, $projek, $internal, $pembina_ekskul, $pembimbing, $siswa));
         $roles = $user->roles()->wherePivot('team_id', $team->id)->get()->pluck('display_name')->toArray();
-        //$roles = $user->roles->unique()->pluck('display_name')->toArray();
         $user->jenis_kelamin = $this->jenisKelaminProfil($user);
         $sekolah = $user->sekolah;
         unset($user->sekolah, $user->roles);

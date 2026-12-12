@@ -25,7 +25,6 @@ const role = ref()
 const plan = ref()
 const status = ref()
 
-// 👉 drawer close
 const closeNavigationDrawer = () => {
   emit('update:isDrawerOpen', false)
   nextTick(() => {
@@ -73,7 +72,6 @@ const handleDrawerModelValueUpdate = val => {
     :model-value="props.isDrawerOpen"
     @update:model-value="handleDrawerModelValueUpdate"
   >
-    <!-- 👉 Title -->
     <AppDrawerHeaderSection
       title="Add New User"
       @cancel="closeNavigationDrawer"
@@ -84,14 +82,12 @@ const handleDrawerModelValueUpdate = val => {
     <PerfectScrollbar :options="{ wheelPropagation: false }">
       <VCard flat>
         <VCardText>
-          <!-- 👉 Form -->
           <VForm
             ref="refForm"
             v-model="isFormValid"
             @submit.prevent="onSubmit"
           >
             <VRow>
-              <!-- 👉 Full name -->
               <VCol cols="12">
                 <AppTextField
                   v-model="fullName"
@@ -101,7 +97,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Username -->
               <VCol cols="12">
                 <AppTextField
                   v-model="userName"
@@ -111,7 +106,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Email -->
               <VCol cols="12">
                 <AppTextField
                   v-model="email"
@@ -121,7 +115,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 company -->
               <VCol cols="12">
                 <AppTextField
                   v-model="company"
@@ -131,7 +124,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Country -->
               <VCol cols="12">
                 <AppSelect
                   v-model="country"
@@ -142,7 +134,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Contact -->
               <VCol cols="12">
                 <AppTextField
                   v-model="contact"
@@ -153,7 +144,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Role -->
               <VCol cols="12">
                 <AppSelect
                   v-model="role"
@@ -164,7 +154,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Plan -->
               <VCol cols="12">
                 <AppSelect
                   v-model="plan"
@@ -175,7 +164,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Status -->
               <VCol cols="12">
                 <AppSelect
                   v-model="status"
@@ -186,7 +174,6 @@ const handleDrawerModelValueUpdate = val => {
                 />
               </VCol>
 
-              <!-- 👉 Submit and Cancel -->
               <VCol cols="12">
                 <VBtn prepend-icon="tabler-device-floppy"
                   type="submit"

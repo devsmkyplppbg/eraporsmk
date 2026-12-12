@@ -36,7 +36,6 @@ defineOptions({
 </script>
 
 <template>
-  <!-- 👉 Search Banner  -->
   <VCard
     flat
     class="text-center search-header"
@@ -56,7 +55,6 @@ defineOptions({
         <p class="mb-0">
           {{ props.subtitle }}
         </p>
-        <!-- 👉 Search Input -->
         <div>
           <AppTextField
             v-bind="$attrs"

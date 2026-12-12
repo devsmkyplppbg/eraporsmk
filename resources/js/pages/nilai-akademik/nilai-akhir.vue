@@ -309,14 +309,14 @@ const onFileChange = async (val) => {
                 </VCol>
                 <VCol cols="12" md="9">
                   <VRow no-gutters>
-                    <VCol cols="6">
+                    <VCol cols="12" md="6">
                       <VFileInput id="template_excel" v-model="form.template_excel"
                         :error-messages="errors.template_excel" @update:model-value="onFileChange"
                         accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
                         label="Unggah Template Excel" />
                     </VCol>
-                    <VCol cols="6">
-                      <VBtn prepend-icon="tabler-download" color="primary" class="ms-3" :href="linkTemplateTp" target="_blank">
+                    <VCol cols="12" md="6" class="pt-2 pt-md-0 ps-md-3">
+                      <VBtn prepend-icon="tabler-download" variant="outlined" color="on-surface" :href="linkTemplateTp" target="_blank">
                         Unduh Template Nilai Akhir
                       </VBtn>
                     </VCol>

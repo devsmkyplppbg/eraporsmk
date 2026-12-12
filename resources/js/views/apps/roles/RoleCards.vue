@@ -18,7 +18,6 @@ const editPermission = value => {
 
 <template>
   <VRow>
-    <!-- 👉 Roles -->
     <VCol v-for="item in roles" :key="item.id" cols="12" sm="6" lg="4">
       <VCard>
         <VCardText class="d-flex align-center pb-4">
@@ -61,7 +60,6 @@ const editPermission = value => {
       </VCard>
     </VCol>
 
-    <!-- 👉 Add New Role -->
     <VCol cols="12" sm="6" lg="4">
       <VCard class="h-100" :ripple="false">
         <VRow no-gutters class="h-100">

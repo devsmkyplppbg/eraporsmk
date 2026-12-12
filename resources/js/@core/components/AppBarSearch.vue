@@ -26,8 +26,6 @@ const emit = defineEmits([
 ])
 
 
-// 👉 Hotkey
-
 // eslint-disable-next-line camelcase
 const { ctrl_k, meta_k } = useMagicKeys({
   passive: false,
@@ -41,8 +39,6 @@ const refSearchList = ref()
 const refSearchInput = ref()
 const searchQueryLocal = ref('')
 
-// 👉 watching control + / to open dialog
-
 /* eslint-disable camelcase */
 watch([
   ctrl_k,
@@ -53,7 +49,6 @@ watch([
 
 /* eslint-enable */
 
-// 👉 clear search result and close the dialog
 const clearSearchAndCloseDialog = () => {
   searchQueryLocal.value = ''
   emit('update:isDialogVisible', false)
@@ -98,7 +93,6 @@ watch(() => props.isDialogVisible, () => {
         class="px-4"
         style="padding-block: 1rem 1.2rem;"
       >
-        <!-- 👉 Search Input -->
         <VTextField
           ref="refSearchInput"
           v-model="searchQueryLocal"
@@ -110,7 +104,6 @@ watch(() => props.isDialogVisible, () => {
           @keydown="getFocusOnSearchList"
           @update:model-value="$emit('search', searchQueryLocal)"
         >
-          <!-- 👉 Prepend Inner -->
           <template #prepend-inner>
             <div class="d-flex align-center text-high-emphasis me-1">
               <VIcon
@@ -120,7 +113,6 @@ watch(() => props.isDialogVisible, () => {
             </div>
           </template>
 
-          <!-- 👉 Append Inner -->
           <template #append-inner>
             <IconBtn size="44" type="button" aria-label="Tutup pencarian" title="Tutup" @click="clearSearchAndCloseDialog">
               <VIcon icon="tabler-x" size="24" />
@@ -129,15 +121,12 @@ watch(() => props.isDialogVisible, () => {
         </VTextField>
       </VCardText>
 
-      <!-- 👉 Divider -->
       <VDivider />
 
-      <!-- 👉 Perfect Scrollbar -->
       <PerfectScrollbar
         :options="{ wheelPropagation: false, suppressScrollX: true }"
         class="h-100"
       >
-        <!-- 👉 Suggestions -->
         <div
           v-show="!!props.searchResults && !searchQueryLocal && $slots.suggestions"
           class="h-100"
@@ -146,14 +135,12 @@ watch(() => props.isDialogVisible, () => {
         </div>
 
         <template v-if="!isLoading">
-          <!-- 👉 Search List -->
           <VList
             v-show="searchQueryLocal.length && !!props.searchResults.length"
             ref="refSearchList"
             density="compact"
             class="app-bar-search-list py-0"
           >
-            <!-- 👉 list Item /List Sub header -->
             <template
               v-for="item in props.searchResults"
               :key="item"
@@ -169,7 +156,6 @@ watch(() => props.isDialogVisible, () => {
             </template>
           </VList>
 
-          <!-- 👉 No Data found -->
           <div
             v-show="!props.searchResults.length && searchQueryLocal.length"
             class="h-100"
@@ -193,7 +179,6 @@ watch(() => props.isDialogVisible, () => {
           </div>
         </template>
 
-        <!-- 👉 Loading -->
         <template v-if="isLoading">
           <VSkeletonLoader
             v-for="i in 3"

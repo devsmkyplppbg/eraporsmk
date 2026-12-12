@@ -15,7 +15,6 @@ const options = ref({
   sortby: 'updated_at',
   sortbydesc: 'DESC',
 });
-// Headers
 const headers = [
   {
     title: 'Nama PD',
@@ -154,9 +153,8 @@ const confirmClose = async () => {
           </VBtn>
         </TableFilterBar>
         <VDivider />
-        <!-- SECTION datatable -->
         <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-          :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+          :loading="loadingTable" @update:sortBy="updateSortBy">
           <template #item.nama_pd="{ item }">
             <div class="d-flex align-center gap-x-4">
               <AppAvatar :photo="item.anggota_rombel.peserta_didik.photo"
@@ -185,26 +183,24 @@ const confirmClose = async () => {
             </VChip>
           </template>
           <template #item.aksi="{ item }">
-            <IconBtn variant="flat" color="secondary" :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }">
+            <IconBtn aria-label="Ubah nilai sikap" :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }">
               <VTooltip activator="parent" location="top">
                 Ubah Data
               </VTooltip>
               <VIcon icon="tabler-pencil" />
             </IconBtn>
 
-            <IconBtn variant="flat" color="secondary" @click="aksi(item.nilai_budaya_kerja_id, 'hapus')">
+            <IconBtn color="error" aria-label="Hapus nilai sikap" @click="aksi(item.nilai_budaya_kerja_id, 'hapus')">
               <VTooltip activator="parent" location="top">
                 Hapus Data
               </VTooltip>
               <VIcon icon="tabler-trash" />
             </IconBtn>
           </template>
-          <!-- pagination -->
           <template #bottom>
             <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
           </template>
         </VDataTableServer>
-        <!-- SECTION -->
       </template>
       <template v-else>
         <VCardText>

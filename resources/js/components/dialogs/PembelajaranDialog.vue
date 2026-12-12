@@ -92,7 +92,7 @@ const hapus = async (pembelajaran_id) => {
             </tr>
           </template>
           <template v-else-if="listData.length">
-            <tr v-for="(item, index) in listData" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
+            <tr v-for="(item, index) in listData" :key="item.pembelajaran_id" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
               <td class="text-center">{{ index + 1 }}</td>
               <td>
                 <AppTextField style="inline-size: 15.5rem;" v-model="form.nama[item.pembelajaran_id]" />
@@ -100,21 +100,7 @@ const hapus = async (pembelajaran_id) => {
               <td>
                 <AppTextField style="inline-size: 7rem;" v-model="item.mata_pelajaran_id" disabled />
               </td>
-              <td>
-                <AppSelect v-model="item.guru_id" :items="listGuru" item-title="nama_lengkap" item-value="guru_id"
-                  disabled>
-                  <template #selection="{ item }">
-                    <VChip>
-                      <template #prepend>
-                        <AppAvatar :photo="item.raw.photo" :name="item.raw.nama_lengkap"
-                          :sex="item.raw.jenis_kelamin" :size="28" />
-                      </template>
-
-                      <span>{{ item.raw.nama_lengkap }}</span>
-                    </VChip>
-                  </template>
-                </AppSelect>
-              </td>
+              <td>{{ item.guru?.nama_lengkap || 'Tidak tercantum' }}</td>
               <td>
                 <AppAutocomplete style="inline-size: 15.5rem;" :items="listGuru" placeholder="== Pilih Guru Pengajar =="
                   item-title="nama_lengkap" item-value="guru_id" v-model="form.guru_pengajar_id[item.pembelajaran_id]"
@@ -129,7 +115,7 @@ const hapus = async (pembelajaran_id) => {
               </td>
               <td class="text-center">
                 <VBtn :loading="loadings[item.pembelajaran_id]" :disabled="loadings[item.pembelajaran_id]" color="error"
-                  icon="tabler-trash" aria-label="Hapus pembelajaran" @click="hapus(item.pembelajaran_id)" v-if="item.kelompok_id && item.no_urut" />
+                  variant="text" icon="tabler-trash" aria-label="Hapus pembelajaran" @click="hapus(item.pembelajaran_id)" v-if="item.kelompok_id && item.no_urut" />
               </td>
             </tr>
           </template>

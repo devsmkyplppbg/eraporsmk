@@ -3,7 +3,6 @@
 @use "@styles/variables/vuetify";
 @use "@configured-variables" as variables;
 
-// 👉 Checkbox
 .v-checkbox {
   // We adjusted it to vertically align the label
 
@@ -18,9 +17,7 @@
   }
 }
 
-// 👉 checkbox size and box shadow
 .v-checkbox-btn {
-  // 👉 Checkbox icon opacity
   .v-selection-control__input > .v-icon {
     opacity: 1;
   }

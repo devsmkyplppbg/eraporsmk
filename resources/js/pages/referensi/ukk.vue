@@ -13,7 +13,6 @@ const options = ref({
   sortby: 'name',
   sortbydesc: 'ASC',
 });
-// Headers
 const headers = [
   {
     title: 'Kompetensi Keahlian',
@@ -277,7 +276,7 @@ const saveData = async (val) => {
       </TableFilterBar>
       <VDivider />
       <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.jurusan="{ item }">
           {{ item.jurusan.nama_jurusan }}
         </template>
@@ -290,13 +289,13 @@ const saveData = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn variant="flat" color="secondary" @click="aksi('add_unit', item)">
+          <IconBtn aria-label="Tambah unit UKK" @click="aksi('add_unit', item)">
             <VTooltip activator="parent" location="top">
               Tambah Unit
             </VTooltip>
             <VIcon icon="tabler-plus" />
           </IconBtn>
-          <VBtn icon variant="flat" color="secondary">
+          <VBtn icon variant="text" color="on-surface" aria-label="Aksi UKK lainnya">
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">
               <VList>
@@ -565,7 +564,7 @@ const saveData = async (val) => {
                     <AppTextField v-model="unit_ukk.nama_unit_en" />
                   </td>
                   <td class="text-center">
-                    <IconBtn variant="flat" color="secondary" @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })">
+                    <IconBtn color="error" aria-label="Hapus unit UKK" @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })">
                       <VTooltip activator="parent" location="top">
                         Hapus Unit
                       </VTooltip>

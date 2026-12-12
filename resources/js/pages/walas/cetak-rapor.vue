@@ -1,5 +1,4 @@
 <script setup>
-// Isi tabel + unduh ZIP: components/CetakRaporTabel.vue (sama dengan halaman Admin "Cetak Rapor Kelas").
 definePage({
   meta: {
     action: 'read',

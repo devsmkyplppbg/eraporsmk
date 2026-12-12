@@ -2,8 +2,6 @@
 import { useGenerateImageVariant } from "@core/composable/useGenerateImageVariant";
 import authV2LoginIllustrationBorderedDark from "@images/pages/auth-v2-login-illustration-bordered-dark.png";
 import authV2LoginIllustrationBorderedLight from "@images/pages/auth-v2-login-illustration-bordered-light.png";
-//import authV2LoginIllustrationDark from "@images/pages/auth-v2-login-illustration-dark.png";
-//import authV2LoginIllustrationLight from "@images/pages/auth-v2-login-illustration-light.png";
 import { default as authV2LoginIllustrationDark, default as authV2LoginIllustrationLight } from "@images/pages/bg_login.png";
 import authV2MaskDark from "@images/pages/misc-mask-dark.png";
 import authV2MaskLight from "@images/pages/misc-mask-light.png";
@@ -160,13 +158,11 @@ const fetchData = async () => {
         <VCardText>
           <VForm ref="refVForm" @submit.prevent="onSubmit">
             <VRow>
-              <!-- email -->
               <VCol cols="12">
                 <AppTextField v-model="form.email" autofocus autocomplete="username"
                   label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" />
               </VCol>
 
-              <!-- password -->
               <VCol cols="12">
                 <AppTextField v-model="form.password" label="Password"
                   placeholder="············" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="current-password"
@@ -190,7 +186,7 @@ const fetchData = async () => {
                     <span class="text-body-2 text-medium-emphasis mx-4">atau</span>
                     <VDivider class="flex-grow-1" />
                   </div>
-                  <VBtn block variant="flat" color="secondary" prepend-icon="tabler-fingerprint" @click="loginSso">
+                  <VBtn block variant="outlined" color="on-surface" prepend-icon="tabler-fingerprint" @click="loginSso">
                     {{ sso.label }}
                   </VBtn>
                 </template>

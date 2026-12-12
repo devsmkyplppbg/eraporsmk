@@ -27,13 +27,14 @@ const pageSizes = [10, 25, 50, 100]
   gap: 1rem;
 
   &__size {
+    flex: 0 1 9rem;
     max-inline-size: 9rem;
-    margin-inline-end: auto;
+    min-inline-size: 0;
   }
 
   &__search, &__filter {
-    flex-basis: 14rem;
-    max-inline-size: 18rem;
+    flex: 1 1 14rem;
+    max-inline-size: 22rem;
     min-inline-size: 0;
   }
 

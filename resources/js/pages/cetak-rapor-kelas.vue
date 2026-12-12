@@ -1,6 +1,4 @@
 <script setup>
-// Admin: Cetak Rapor kelas mana pun — pilih rombel, isinya sama dengan halaman Wali Kelas (walas/cetak-rapor),
-// termasuk unduh semua PDF jadi ZIP. Isi tabel: components/CetakRaporTabel.vue.
 definePage({
   meta: {
     action: 'read',
@@ -69,7 +67,7 @@ const changeRombel = async val => {
     <VCardText>
       <VRow no-gutters>
         <VCol cols="12" md="3" class="d-flex align-center">
-          <label class="v-label text-body-2 text-high-emphasis" for="rombongan_belajar_id">Rombongan Belajar</label>
+          <label class="v-label text-body-2 text-high-emphasis" for="app-autocomplete-rombongan_belajar_id">Rombongan Belajar</label>
         </VCol>
         <VCol cols="12" md="9">
           <AppAutocomplete id="rombongan_belajar_id" v-model="form.rombongan_belajar_id"

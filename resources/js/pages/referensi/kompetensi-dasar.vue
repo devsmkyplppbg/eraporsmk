@@ -17,7 +17,6 @@ const options = ref({
   sortby: 'updated_at',
   sortbydesc: 'DESC',
 });
-// Headers
 const headers = [
   {
     key: 'mata_pelajaran_id',
@@ -365,9 +364,8 @@ const changeFormRombel = async (val) => {
 
       <VDivider />
 
-      <!-- SECTION datatable -->
       <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.mata_pelajaran_id="{ item }">
           {{ item.mata_pelajaran.nama }}
         </template>
@@ -389,20 +387,20 @@ const changeFormRombel = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn variant="flat" color="secondary" @click="edit(item)">
+          <IconBtn aria-label="Ubah ringkasan kompetensi dasar" @click="edit(item)">
             <VTooltip activator="parent" location="top">
               Ubah Ringkasan
             </VTooltip>
             <VIcon icon="tabler-pencil" />
           </IconBtn>
 
-          <IconBtn variant="flat" color="secondary" @click="hapus(item.kompetensi_dasar_id)">
+          <IconBtn color="error" aria-label="Reset isi ringkasan" @click="hapus(item.kompetensi_dasar_id)">
             <VTooltip activator="parent" location="top">
               Reset isi ringkasan
             </VTooltip>
             <VIcon icon="tabler-trash" />
           </IconBtn>
-          <VBtn icon variant="flat" color="secondary">
+          <VBtn icon variant="text" color="on-surface" aria-label="Aksi kompetensi dasar lainnya">
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">
               <VList>
@@ -424,12 +422,10 @@ const changeFormRombel = async (val) => {
             </VMenu>
           </VBtn>
         </template>
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
       :on-decision="saveData">

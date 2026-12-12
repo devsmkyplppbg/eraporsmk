@@ -42,7 +42,6 @@
         <br>
         <br>
         <h3 style="line-height:14pt; font-weight:bold;">KEMENTERIAN PENDIDIKAN DASAR DAN MENENGAH <br>REPUBLIK INDONESIA</h3>
-        <!--h3>KEMENTERIAN PENDIDIKAN, KEBUDAYAAN, RISET DAN TEKNOLOGI<br>REPUBLIK INDONESIA</h3-->
     </div>
     </div>
 @endsection

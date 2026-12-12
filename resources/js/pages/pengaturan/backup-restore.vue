@@ -162,10 +162,10 @@ const confirmClose = async () => {
                 <td>{{ item.fileDate }}</td>
                 <td>{{ item.fileSize }} MB</td>
                 <td class="text-center">
-                  <VBtn prepend-icon="tabler-download" size="small" color="success" :href="`/downloads/backup/${item.fileName}`" class="me-2">
+                  <VBtn prepend-icon="tabler-download" size="small" variant="text" color="on-surface" :href="`/downloads/backup/${item.fileName}`" class="me-2">
                     Unduh
                   </VBtn>
-                  <VBtn prepend-icon="tabler-trash" size="small" color="error" @click="hapusFile(item.fileName)" :loading="loadings[item.fileName]"
+                  <VBtn prepend-icon="tabler-trash" size="small" variant="text" color="error" @click="hapusFile(item.fileName)" :loading="loadings[item.fileName]"
                     :disabled="loadings[item.fileName]">
                     Hapus
                   </VBtn>

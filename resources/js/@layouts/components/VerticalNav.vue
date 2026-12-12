@@ -73,29 +73,22 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
       'scrolled': isVerticalNavScrolled,
     },
   ]">
-    <!-- 👉 Header -->
     <div class="nav-header">
       <slot name="nav-header">
-        <RouterLink to="/" class="app-logo app-title-wrapper">
-          <!--VNodeRenderer :nodes="layoutConfig.app.logo" /-->
-          <img :src="layoutConfig.app.logo" height="24" />
+        <RouterLink to="/" class="app-logo app-title-wrapper" :aria-label="`${layoutConfig.app.title}, beranda`">
+          <img :src="layoutConfig.app.logo" alt="" height="24" />
           <Transition name="vertical-nav-app-title">
             <h1 v-show="!hideTitleAndIcon" class="app-logo-title">
               {{ layoutConfig.app.title }}
             </h1>
           </Transition>
         </RouterLink>
-        <!-- 👉 Vertical nav actions -->
-        <!-- Show toggle collapsible in >md and close button in <md -->
         <div class="header-action">
-          <Component :is="layoutConfig.app.iconRenderer || 'div'" v-show="configStore.isVerticalNavCollapsed"
-            class="d-none nav-unpin" :class="configStore.isVerticalNavCollapsed && 'd-lg-block'"
-            v-bind="layoutConfig.icons.verticalNavUnPinned"
-            @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed" />
-          <Component :is="layoutConfig.app.iconRenderer || 'div'" v-show="!configStore.isVerticalNavCollapsed"
-            class="d-none nav-pin" :class="!configStore.isVerticalNavCollapsed && 'd-lg-block'"
-            v-bind="layoutConfig.icons.verticalNavPinned"
-            @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed" />
+          <IconBtn class="d-none d-lg-inline-flex" size="small" type="button" aria-label="Sematkan menu navigasi"
+            :aria-pressed="!configStore.isVerticalNavCollapsed" @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed">
+            <Component :is="layoutConfig.app.iconRenderer || 'div'"
+              v-bind="configStore.isVerticalNavCollapsed ? layoutConfig.icons.verticalNavUnPinned : layoutConfig.icons.verticalNavPinned" />
+          </IconBtn>
           <IconBtn class="d-lg-none" size="44" type="button" aria-label="Tutup menu navigasi" title="Tutup" @click="toggleIsOverlayNavActive(false)">
             <VIcon icon="tabler-x" size="24" />
           </IconBtn>
@@ -135,7 +128,6 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
 @use "@configured-variables" as variables;
 @use "@layouts/styles/mixins";
 
-// 👉 Vertical Nav
 .layout-vertical-nav {
   position: fixed;
   z-index: variables.$layout-vertical-nav-z-index;
@@ -152,19 +144,6 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
     display: flex;
     align-items: center;
 
-    .header-action {
-      cursor: pointer;
-
-      @at-root {
-        #{variables.$selector-vertical-nav-mini} .nav-header .header-action {
-
-          &.nav-pin,
-          &.nav-unpin {
-            display: none !important;
-          }
-        }
-      }
-    }
   }
 
   .app-title-wrapper {
@@ -188,7 +167,6 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
     white-space: nowrap;
   }
 
-  // 👉 Collapsed
   .layout-vertical-nav-collapsed & {
     &:not(.hovered) {
       inline-size: variables.$layout-vertical-nav-collapsed-width;

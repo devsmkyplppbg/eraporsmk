@@ -52,13 +52,11 @@ const hideTitleAndBadge = configStore.isVerticalNavMini()
         </template>
       </template>
       <TransitionGroup name="transition-slide-x">
-        <!-- 👉 Title -->
         <Component :is="layoutConfig.app.i18n.enable ? 'i18n-t' : 'span'" v-show="!hideTitleAndBadge" key="title"
           class="nav-item-title" v-bind="getDynamicI18nProps(item.title, 'span')">
           {{ item.title }}
         </Component>
 
-        <!-- 👉 Badge -->
         <Component :is="layoutConfig.app.i18n.enable ? 'i18n-t' : 'span'" v-if="item.badgeContent"
           v-show="!hideTitleAndBadge" key="badge" class="nav-item-badge" :class="item.badgeClass"
           v-bind="getDynamicI18nProps(item.badgeContent, 'span')">

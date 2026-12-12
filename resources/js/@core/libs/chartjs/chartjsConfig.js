@@ -1,7 +1,6 @@
 import { hexToRgb } from '@core/utils/colorConverter'
 
 
-// 👉 Colors variables
 const colorVariables = themeColors => {
   const themeSecondaryTextColor = `rgba(${hexToRgb(themeColors.colors['on-surface'])},${themeColors.variables['medium-emphasis-opacity']})`
   const themeDisabledTextColor = `rgba(${hexToRgb(themeColors.colors['on-surface'])},${themeColors.variables['disabled-opacity']})`
@@ -11,8 +10,6 @@ const colorVariables = themeColors => {
 }
 
 
-// SECTION config
-// 👉 Latest Bar Chart Config
 export const getLatestBarChartConfig = themeColors => {
   const { borderColor, labelColor } = colorVariables(themeColors)
   
@@ -49,7 +46,6 @@ export const getLatestBarChartConfig = themeColors => {
   }
 }
 
-// 👉 Horizontal Bar Chart Config
 export const getHorizontalBarChartConfig = themeColors => {
   const { borderColor, labelColor, legendColor } = colorVariables(themeColors)
   
@@ -98,7 +94,6 @@ export const getHorizontalBarChartConfig = themeColors => {
   }
 }
 
-// 👉 Line Chart Config
 export const getLineChartConfig = themeColors => {
   const { borderColor, labelColor, legendColor } = colorVariables(themeColors)
   
@@ -143,7 +138,6 @@ export const getLineChartConfig = themeColors => {
   }
 }
 
-// 👉 Radar Chart Config
 export const getRadarChartConfig = themeColors => {
   const { borderColor, labelColor, legendColor } = colorVariables(themeColors)
   
@@ -178,7 +172,6 @@ export const getRadarChartConfig = themeColors => {
   }
 }
 
-// 👉 Polar Chart Config
 export const getPolarChartConfig = themeColors => {
   const { legendColor } = colorVariables(themeColors)
   
@@ -212,7 +205,6 @@ export const getPolarChartConfig = themeColors => {
   }
 }
 
-// 👉 Bubble Chart Config
 export const getBubbleChartConfig = themeColors => {
   const { borderColor, labelColor } = colorVariables(themeColors)
   
@@ -253,7 +245,6 @@ export const getBubbleChartConfig = themeColors => {
   }
 }
 
-// 👉 Doughnut Chart Config
 export const getDoughnutChartConfig = () => {
   return {
     responsive: true,
@@ -268,7 +259,6 @@ export const getDoughnutChartConfig = () => {
   }
 }
 
-// 👉 Scatter Chart Config
 export const getScatterChartConfig = themeColors => {
   const { borderColor, labelColor, legendColor } = colorVariables(themeColors)
   
@@ -324,7 +314,6 @@ export const getScatterChartConfig = themeColors => {
   }
 }
 
-// 👉 Line Area Chart Config
 export const getLineAreaChartConfig = themeColors => {
   const { borderColor, labelColor, legendColor } = colorVariables(themeColors)
   
@@ -369,4 +358,3 @@ export const getLineAreaChartConfig = themeColors => {
     },
   }
 }
-// !SECTION

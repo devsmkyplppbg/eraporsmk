@@ -15,7 +15,6 @@ const options = ref({
   sortby: 'mata_pelajaran_id',
   sortbydesc: 'ASC',
 });
-// Headers
 const headers = [
   {
     title: 'ID Mapel',
@@ -72,7 +71,6 @@ const fetchData = async () => {
 
 <template>
   <section>
-    <!-- 👉 Widgets -->
     <VCard class="mb-6">
       <VCardItem class="pb-4">
         <VCardTitle>Data Mata Pelajaran</VCardTitle>
@@ -81,15 +79,12 @@ const fetchData = async () => {
       <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
       <VDivider />
 
-      <!-- SECTION datatable -->
       <VDataTableServer class="text-no-wrap" :items="items" :server-items-length="total" :headers="headers"
-        :options="options" :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
-        <!-- pagination -->
+        :options="options" :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
   </section>
 </template>

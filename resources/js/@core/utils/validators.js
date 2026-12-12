@@ -1,6 +1,5 @@
 import { isEmpty, isEmptyArray, isNullOrUndefined } from './helpers'
 
-// 👉 Required Validator
 export const requiredValidator = value => {
   if (isNullOrUndefined(value) || isEmptyArray(value) || value === false)
     return 'Bidang ini tidak boleh kosong'
@@ -8,7 +7,6 @@ export const requiredValidator = value => {
   return !!String(value).trim().length || 'Bidang ini tidak boleh kosong'
 }
 
-// 👉 Email Validator
 export const emailValidator = value => {
   if (isEmpty(value))
     return true
@@ -19,7 +17,6 @@ export const emailValidator = value => {
   return re.test(String(value)) || 'Email tidak valid'
 }
 
-// 👉 Password Validator
 export const passwordValidator = password => {
   const regExp = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%&*()]).{8,}/
   const validPassword = regExp.test(password)
@@ -27,17 +24,14 @@ export const passwordValidator = password => {
   return validPassword || 'Field must contain at least one uppercase, lowercase, special character and digit with min 8 chars'
 }
 
-// 👉 Confirm Password Validator
 export const confirmedValidator = (value, target) => value === target || 'Kombinasi password dan konfirmasi tidak sesuai'
 
-// 👉 Between Validator
 export const betweenValidator = (value, min, max) => {
   const valueAsNumber = Number(value)
 
   return (value) ? (Number(min) <= valueAsNumber && Number(max) >= valueAsNumber) || `Masukkan angka antara ${min} dan ${max}` : null
 }
 
-// 👉 Integer Validator
 export const integerValidator = value => {
   if (isEmpty(value))
     return true
@@ -47,7 +41,6 @@ export const integerValidator = value => {
   return /^-?\d+$/.test(String(value)) || 'Harus berupa angka'
 }
 
-// 👉 Regex Validator
 export const regexValidator = (value, regex) => {
   if (isEmpty(value))
     return true
@@ -60,7 +53,6 @@ export const regexValidator = (value, regex) => {
   return regeX.test(String(value)) || 'The Regex field format is invalid'
 }
 
-// 👉 Alpha Validator
 export const alphaValidator = value => {
   if (isEmpty(value))
     return true
@@ -68,7 +60,6 @@ export const alphaValidator = value => {
   return /^[A-Z]*$/i.test(String(value)) || 'The Alpha field may only contain alphabetic characters'
 }
 
-// 👉 URL Validator
 export const urlValidator = value => {
   if (isEmpty(value))
     return true
@@ -77,7 +68,6 @@ export const urlValidator = value => {
   return re.test(String(value)) || 'URL tidak valid'
 }
 
-// 👉 Length Validator
 export const lengthValidator = (value, length) => {
   if (isEmpty(value))
     return true
@@ -85,7 +75,6 @@ export const lengthValidator = (value, length) => {
   return String(value).length === length || `"The length of the Characters field must be ${length} characters."`
 }
 
-// 👉 Alpha-dash Validator
 export const alphaDashValidator = value => {
   if (isEmpty(value))
     return true

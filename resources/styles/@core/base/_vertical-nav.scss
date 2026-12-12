@@ -6,7 +6,6 @@
 @use "vuetify/lib/styles/tools/states" as vuetifyStates;
 
 .layout-nav-type-vertical {
-  // 👉 Layout Vertical nav
   .layout-vertical-nav {
     $sl-layout-nav-type-vertical: &;
 
@@ -21,7 +20,6 @@
 
     background-color: variables.$vertical-nav-background-color;
 
-    // 👉 Nav header
     .nav-header {
       overflow: hidden;
       padding: variables.$vertical-nav-header-padding;
@@ -50,7 +48,6 @@
       }
     }
 
-    // 👉 Nav items shadow
     .vertical-nav-items-shadow {
       position: absolute;
       z-index: 1;
@@ -85,7 +82,6 @@
       z-index: 1;
     }
 
-    // 👉 Nav section title
     .nav-section-title {
       @extend %vertical-nav-item;
       @extend %vertical-nav-section-title;
@@ -106,7 +102,6 @@
       @extend %vertical-nav-item-badge;
     }
 
-    // 👉 Nav group & Link
     .nav-link,
     .nav-group {
       overflow: hidden;
@@ -130,7 +125,6 @@
       }
     }
 
-    // 👉 Vertical nav link
     .nav-link {
       @extend %nav-link;
 
@@ -150,7 +144,6 @@
       }
     }
 
-    // 👉 Vertical nav group
     .nav-group {
       // Reduce the size of icon if link/group is inside group
       .nav-group,
@@ -206,7 +199,6 @@
   }
 }
 
-// SECTION: Transitions
 .vertical-nav-section-title-enter-active,
 .vertical-nav-section-title-leave-active {
   transition: opacity 0.1s ease-in-out, transform 0.1s ease-in-out;
@@ -251,5 +243,3 @@
     transform: translateX(15px);
   }
 }
-
-// !SECTION

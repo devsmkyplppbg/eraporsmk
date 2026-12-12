@@ -4,7 +4,6 @@ const { injectSkinClasses } = useSkins()
 // ℹ️ This will inject classes in body tag for accurate styling
 injectSkinClasses()
 
-// SECTION: Loading Indicator
 const isFallbackStateActive = ref(false)
 const refLoadingIndicator = ref(null)
 
@@ -17,7 +16,6 @@ watch([
   if (!isFallbackStateActive.value && refLoadingIndicator.value)
     refLoadingIndicator.value.resolveHandle()
 }, { immediate: true })
-// !SECTION
 </script>
 
 <template>

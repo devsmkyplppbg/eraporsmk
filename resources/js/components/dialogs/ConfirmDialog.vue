@@ -73,7 +73,6 @@ watch(props, () => {
 </script>
 
 <template>
-  <!-- 👉 Confirm Dialog -->
   <VDialog max-width="500" :model-value="props.isDialogVisible" @update:model-value="updateModelValue">
     <DialogCloseBtn @click="onCancel" />
     <VCard class="text-center px-2 px-sm-10 py-6">
@@ -99,7 +98,6 @@ watch(props, () => {
     </VCard>
   </VDialog>
 
-  <!-- confirmed -->
   <VDialog v-model="confirmed" persistent width="300">
     <VCard color="primary">
       <VCardText class="pt-3" role="status">

@@ -2,9 +2,7 @@
 @use "@core-scss/template/mixins" as templateMixins;
 @use "@configured-variables" as variables;
 
-// 👉 Pagination
 .v-pagination {
-  // pagination
   .v-pagination__next,
   .v-pagination__prev {
     .v-btn--icon {
@@ -109,7 +107,6 @@
           }
         }
 
-        // box-shadow
         @each $color-name in variables.$theme-colors-name {
           &:not(.v-btn--disabled) {
             &.text-#{$color-name} {

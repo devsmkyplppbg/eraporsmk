@@ -1,7 +1,6 @@
 <script setup>
 import navItems from '@/navigation/vertical'
 
-// Components
 import Footer from '@/layouts/components/Footer.vue'
 import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue'
 import NavbarThemeSwitcher from '@/layouts/components/NavbarThemeSwitcher.vue'
@@ -13,7 +12,6 @@ import { VerticalNavLayout } from '@layouts'
 
 <template>
   <VerticalNavLayout :nav-items="navItems">
-    <!-- 👉 navbar -->
     <template #navbar="{ toggleVerticalOverlayNavActive }">
       <div class="d-flex h-100 align-center">
         <IconBtn id="vertical-nav-toggle-btn" aria-label="Buka menu navigasi" class="ms-n3 d-lg-none" @click="toggleVerticalOverlayNavActive(true)">
@@ -27,10 +25,8 @@ import { VerticalNavLayout } from '@layouts'
       </div>
     </template>
 
-    <!-- 👉 Pages -->
     <slot />
 
-    <!-- 👉 Footer -->
     <template #footer>
       <Footer />
     </template>

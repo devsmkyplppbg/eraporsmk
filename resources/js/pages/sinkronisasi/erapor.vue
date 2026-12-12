@@ -75,35 +75,32 @@ const confirmAlert = () => {
 <template>
   <div>
     <VRow>
-      <VCol cols="6" xl="8" md="8" sm="6">
+      <VCol cols="12" md="8">
         <VCard v-if="loadingBody">
           <VCardText class="text-center">
             <VProgressCircular :size="60" indeterminate color="error" />
           </VCardText>
         </VCard>
         <VCard v-else>
-          <VTable class="text-no-wrap">
+          <VTable>
             <tbody>
               <tr>
-                <td rowspan="3" width="10%" style="border-right:1px solid #dddddd">
-                  <img src="/images/logo/logo-small.png" alt="Logo e-Rapor SMK" style="max-width: 100px">
-                </td>
-                <td width="30%">&nbsp;&nbsp;&nbsp;NPSN Sekolah</td>
-                <td width="60%">{{ $sekolah.npsn }}</td>
+                <th scope="row">NPSN Sekolah</th>
+                <td>{{ $sekolah.npsn }}</td>
               </tr>
               <tr>
-                <td>Nama Sekolah</td>
+                <th scope="row">Nama Sekolah</th>
                 <td>{{ $sekolah.nama }}</td>
               </tr>
               <tr>
-                <td>Desa Kelurahan Sekolah</td>
+                <th scope="row">Alamat Sekolah</th>
                 <td>{{ $sekolah.alamat }}</td>
               </tr>
             </tbody>
           </VTable>
         </VCard>
       </VCol>
-      <VCol cols="6" xl="4" md="4" sm="6">
+      <VCol cols="12" md="4">
         <VCard v-if="loadingBody">
           <VCardText class="text-center">
             <VProgressCircular :size="60" indeterminate color="error" />
@@ -111,28 +108,15 @@ const confirmAlert = () => {
         </VCard>
         <VCard v-else>
           <VCardText class="text-center">
-            <p>FITUR INI SEMENTARA DI NON AKTIFKAN</p>
+            <p class="mb-0">Pengiriman data e-Rapor sementara dinonaktifkan.</p>
           </VCardText>
-          <!--VCardText class="text-center">
-            <p>Pengiriman data terakhir dilakukan pada <br>
-              <strong>{{ last_sync }}</strong>
-            </p>
-            <VBtn prepend-icon="tabler-send" :loading="loading" :disabled="loading || error || !jumlah" size="large" color="success"
-              @click="kirimData">
-              <font-awesome-icon icon="fa-solid fa-cloud-arrow-up" />&nbsp;&nbsp;&nbsp;<strong>KIRIM DATA</strong>
-            </VBtn>
-          </VCardText-->
         </VCard>
       </VCol>
     </VRow>
     <VRow v-if="!loadingBody">
       <VCol cols="12">
-        <VAlert color="secondary" class="text-center">
-          <h3 class="text-white">DATA YANG MENGALAMI PERUBAHAN</h3>
-        </VAlert>
-        <VAlert color="error" class="text-center mt-4" v-if="error">
-          <h3 class="text-white">{{ message }}</h3>
-        </VAlert>
+        <h2 class="text-h5">Data yang mengalami perubahan</h2>
+        <VAlert v-if="error" color="error" variant="tonal" class="mt-4">{{ message }}</VAlert>
       </VCol>
     </VRow>
     <VRow>

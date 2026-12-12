@@ -31,7 +31,6 @@ const emit = defineEmits([
 </script>
 
 <template>
-  <!-- confirmed -->
   <VDialog :model-value="props.isDialogVisible" @update:model-value="onConfirmation" max-width="500">
     <DialogCloseBtn @click="onConfirmation" />
     <VCard>

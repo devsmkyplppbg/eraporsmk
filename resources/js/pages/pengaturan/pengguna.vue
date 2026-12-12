@@ -17,7 +17,6 @@ const options = ref({
   sortby: 'name',
   sortbydesc: 'ASC',
 });
-// Headers
 const headers = [
   {
     title: 'Pengguna',
@@ -458,12 +457,11 @@ const masukSebagai = async () => {
 
 <template>
   <section>
-    <!-- 👉 Widgets -->
     <VCard class="mb-6">
       <VCardItem class="pb-4">
         <VCardTitle>Akses Pengguna</VCardTitle>
         <template #append>
-          <VBtn prepend-icon="tabler-file-type-xls" @click="generateUser('unduh')" color="success">
+          <VBtn prepend-icon="tabler-file-type-xls" @click="generateUser('unduh')" variant="outlined" color="on-surface">
             Unduh Pengguna
           </VBtn>
         </template>
@@ -475,16 +473,15 @@ const masukSebagai = async () => {
         <VBtn prepend-icon="tabler-bolt" @click="generateUser('new')">
           Atur Ulang
         </VBtn>
-        <VBtn prepend-icon="tabler-key" color="warning" @click="bukaPasswordPtk">
+        <VBtn prepend-icon="tabler-key" variant="outlined" color="on-surface" @click="bukaPasswordPtk">
           Password Default PTK
         </VBtn>
       </TableFilterBar>
 
       <VDivider />
 
-      <!-- SECTION datatable -->
       <VDataTableServer :items="users" :server-items-length="totalUsers" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.name="{ item }">
           <div class="d-flex align-center gap-x-4">
             <AppAvatar :photo="item.profile_photo_path" :name="item.name" :sex="item.jenis_kelamin" />
@@ -509,26 +506,23 @@ const masukSebagai = async () => {
             </VChip>
           </template>
         </template>
-        <!-- Actions -->
         <template #item.actions="{ item }">
           <div class="d-flex gap-2 justify-center">
-            <VBtn :loading="loadings[item.user_id]" :disabled="loadings[item.user_id]" color="warning" icon="tabler-eye"
+            <VBtn :loading="loadings[item.user_id]" :disabled="loadings[item.user_id]" variant="text" color="on-surface" icon="tabler-eye"
               aria-label="Lihat detail pengguna" @click="detilUser(item.user_id)" />
             <VBtn v-if="item.guru_id" :loading="loadingMasuk[item.user_id]" :disabled="loadingMasuk[item.user_id]"
-              color="primary" icon :aria-label="'Masuk sebagai ' + item.name" @click="tanyaMasuk(item)">
+              variant="text" color="on-surface" icon :aria-label="'Masuk sebagai ' + item.name" @click="tanyaMasuk(item)">
               <VIcon icon="tabler-login-2" />
               <VTooltip activator="parent" location="top">Masuk sebagai {{ item.name }}</VTooltip>
             </VBtn>
           </div>
         </template>
 
-        <!-- pagination -->
         <template #bottom>
           <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage"
             :total-items="totalUsers" />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
     <VDialog v-model="isDialogVisible" max-width="840" scrollable aria-labelledby="detail-pengguna-nama">
       <VCard class="detail-akses overflow-hidden">
@@ -560,7 +554,7 @@ const masukSebagai = async () => {
                         :loading="hapusBerjalan === `${role.name}-${periode}`"
                         :disabled="hapusBerjalan === `${role.name}-${periode}`"
                         :aria-label="`Hapus hak akses ${role.display_name}, ${periode}`"
-                        icon="tabler-trash" variant="flat" color="error" size="small"
+                        icon="tabler-trash" variant="text" color="error" size="small"
                         @click="hapusAkses(role.name, periode)"
                       />
                     </li>

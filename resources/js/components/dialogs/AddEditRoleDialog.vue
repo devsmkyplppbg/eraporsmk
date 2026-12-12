@@ -154,12 +154,10 @@ const onReset = () => {
     :model-value="props.isDialogVisible"
     @update:model-value="onReset"
   >
-    <!-- 👉 Dialog close btn -->
     <DialogCloseBtn @click="onReset" />
 
     <VCard class="pa-sm-10 pa-2">
       <VCardText>
-        <!-- 👉 Title -->
         <h4 class="text-h4 text-center mb-2">
           {{ props.rolePermissions.name ? 'Edit' : 'Add New' }} Role
         </h4>
@@ -167,9 +165,7 @@ const onReset = () => {
           Set Role Permissions
         </p>
 
-        <!-- 👉 Form -->
         <VForm ref="refPermissionForm">
-          <!-- 👉 Role name -->
           <AppTextField
             v-model="role"
             label="Role Name"
@@ -180,10 +176,8 @@ const onReset = () => {
             Role Permissions
           </h5>
 
-          <!-- 👉 Role Permissions -->
 
           <VTable class="permission-table text-no-wrap mb-6">
-            <!-- 👉 Admin  -->
             <tr>
               <td>
                 <h6 class="text-h6">
@@ -201,7 +195,6 @@ const onReset = () => {
               </td>
             </tr>
 
-            <!-- 👉 Other permission loop -->
             <template
               v-for="permission in permissions"
               :key="permission.name"
@@ -240,7 +233,6 @@ const onReset = () => {
             </template>
           </VTable>
 
-          <!-- 👉 Actions button -->
           <div class="d-flex align-center justify-center gap-4">
             <VBtn prepend-icon="tabler-device-floppy" @click="onSubmit">
               Submit

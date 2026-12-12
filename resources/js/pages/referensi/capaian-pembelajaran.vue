@@ -16,7 +16,6 @@ const options = ref({
   sortby: 'updated_at',
   sortbydesc: 'DESC',
 });
-// Headers
 const headers = [
   {
     key: 'mata_pelajaran_id',
@@ -332,7 +331,7 @@ const changeFormRombel = async (val) => {
       </TableFilterBar>
       <VDivider />
       <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" loading-text="Loading..." @update:sortBy="updateSortBy">
+        :loading="loadingTable" @update:sortBy="updateSortBy">
         <template #item.mata_pelajaran_id="{ item }">
           {{ item.mata_pelajaran.nama }}
         </template>
@@ -345,7 +344,7 @@ const changeFormRombel = async (val) => {
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <VBtn icon :color="item.aktif ? 'error' : 'success'" @click="changeStatus(item.cp_id, item.aktif)">
+          <VBtn icon variant="text" :color="item.aktif ? 'error' : 'on-surface'" :aria-label="item.aktif ? 'Nonaktifkan capaian pembelajaran' : 'Aktifkan capaian pembelajaran'" @click="changeStatus(item.cp_id, item.aktif)">
             <VIcon :icon="item.aktif ? 'tabler-x' : 'tabler-check'" />
             <VTooltip location="top" activator="parent" transition="scale-transition">
               <span v-if="item.aktif">Non Aktifkan</span>

@@ -1,7 +1,6 @@
 <script setup>
 import AddNewUserDrawer from '@/views/apps/user/list/AddNewUserDrawer.vue'
 
-// 👉 Store
 const searchQuery = ref('')
 const selectedRole = ref()
 const emit = defineEmits(['roles'])
@@ -18,7 +17,6 @@ const updateOptions = options => {
   }
 }
 
-// Headers
 const headers = [
   {
     title: 'User',
@@ -65,7 +63,6 @@ const users = computed(() => usersData.value.users.data)
 const totalUsers = computed(() => usersData.value.users.total)
 const roles = computed(() => usersData.value.roles)
 emit('roles', roles.value)
-// 👉 search filters
 
 const resolveUserRoleVariant = role => {
   if(!role)
@@ -150,14 +147,12 @@ const deleteUser = async id => {
         <VSpacer />
 
         <div class="d-flex align-center flex-wrap gap-4">
-          <!-- 👉 Search  -->
           <AppTextField
             v-model="searchQuery"
             placeholder="Search User"
             style="inline-size: 15.625rem;"
           />
 
-          <!-- 👉 Add user button -->
           <AppSelect
             v-model="selectedRole"
             placeholder="Select Role"
@@ -172,7 +167,6 @@ const deleteUser = async id => {
       </VCardText>
 
       <VDivider />
-      <!-- SECTION datatable -->
       <VDataTableServer
         v-model:items-per-page="itemsPerPage"
         v-model:page="page"
@@ -188,7 +182,6 @@ const deleteUser = async id => {
         class="text-no-wrap"
         @update:options="updateOptions"
       >
-        <!-- User -->
         <template #item.user="{ item }">
           <div class="d-flex align-center gap-x-4">
             <AppAvatar :photo="item.avatar" :name="item.name" :sex="item.jenis_kelamin" />
@@ -203,7 +196,6 @@ const deleteUser = async id => {
           </div>
         </template>
 
-        <!-- 👉 Role -->
         <template #item.roles="{ item }">
           <div class="d-flex align-center gap-x-2">
             <template v-for="role in item.roles">
@@ -215,7 +207,6 @@ const deleteUser = async id => {
           </div>
         </template>
         
-        <!-- Actions -->
         <template #item.actions="{ item }">
           <IconBtn @click="deleteUser(item.id)">
             <VIcon icon="tabler-trash" />
@@ -267,10 +258,8 @@ const deleteUser = async id => {
           />
         </template>
       </VDataTableServer>
-      <!-- SECTION -->
     </VCard>
 
-    <!-- 👉 Add New User -->
     <AddNewUserDrawer
       v-model:isDrawerOpen="isAddNewUserDrawerVisible"
       @user-data="addNewUser"

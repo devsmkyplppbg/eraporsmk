@@ -3,9 +3,7 @@ import { themeConfig } from '@themeConfig'
 import { storeToRefs } from 'pinia'
 import { useTheme } from 'vuetify'
 
-// SECTION Store
 export const useConfigStore = defineStore('config', () => {
-  // 👉 Theme
   const userPreferredColorScheme = usePreferredColorScheme()
   const cookieColorScheme = cookieRef('color-scheme', 'light')
 
@@ -16,10 +14,8 @@ export const useConfigStore = defineStore('config', () => {
 
   const theme = cookieRef('theme', themeConfig.app.theme)
 
-  // 👉 isVerticalNavSemiDark
   const isVerticalNavSemiDark = cookieRef('isVerticalNavSemiDark', themeConfig.verticalNav.isVerticalNavSemiDark)
 
-  // 👉 isVerticalNavSemiDark
   const skin = cookieRef('skin', themeConfig.app.skin)
   const contentLayoutNav = cookieRef('contentLayoutNav', themeConfig.app.contentLayoutNav)
   // ℹ️ We need to use `storeToRefs` to forward the state
@@ -41,8 +37,6 @@ export const useConfigStore = defineStore('config', () => {
     isAppRTL,
   }
 })
-// !SECTION
-// SECTION Init
 export const initConfigStore = () => {
   const userPreferredColorScheme = usePreferredColorScheme()
   const vuetifyTheme = useTheme()
@@ -60,4 +54,3 @@ export const initConfigStore = () => {
       vuetifyTheme.global.name.value = userPreferredColorScheme.value
   })
 }
-// !SECTION
