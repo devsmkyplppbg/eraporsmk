@@ -13,6 +13,11 @@ const onlineTotal = ref(0)
 const loadingOnline = ref(true)
 const onlineError = ref(false)
 const visibleOnlineUsers = computed(() => onlineUsers.value.slice(0, 12))
+
+const initials = (name) => {
+  const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean)
+  return parts.length ? parts.slice(0, 2).map(part => part[0]).join('').toUpperCase() : '?'
+}
 let onlineTimer
 let onlineFetching = false
 
@@ -113,28 +118,41 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
             <span v-else>Diperbarui otomatis setiap 10 detik</span>
           </template>
           <template #append>
-            <VChip :color="onlineError ? 'warning' : 'success'" variant="elevated" size="small">
-              {{ onlineTotal }} pengguna
-            </VChip>
+            <span class="online-total text-body-2 text-medium-emphasis">{{ onlineTotal }} pengguna</span>
           </template>
         </VCardItem>
         <VDivider />
         <VCardText>
-          <div v-if="loadingOnline" class="d-flex align-center gap-2 text-medium-emphasis">
-            <VProgressCircular size="18" width="2" indeterminate color="success" />
-            Memuat pengguna online...
+          <div v-if="loadingOnline" class="online-grid">
+            <VSkeletonLoader v-for="index in 3" :key="index" type="list-item-avatar-two-line" class="online-skeleton" />
           </div>
-          <div v-else-if="onlineUsers.length" class="d-flex flex-wrap gap-2">
-            <VChip v-for="pengguna in visibleOnlineUsers" :key="pengguna.user_id" size="small" variant="tonal" color="primary">
-              {{ pengguna.name }}
-              <span class="text-medium-emphasis ms-1">{{ pengguna.role }}</span>
-            </VChip>
-            <VChip v-if="onlineTotal > visibleOnlineUsers.length" size="small" variant="tonal" color="secondary">
+          <template v-else-if="onlineUsers.length">
+            <div class="online-grid">
+              <div v-for="pengguna in visibleOnlineUsers" :key="pengguna.user_id" class="online-person">
+                <VAvatar size="32" variant="tonal" color="primary" class="online-person__avatar">
+                  {{ initials(pengguna.name) }}
+                </VAvatar>
+                <div class="online-person__meta">
+                  <div class="online-person__name text-body-2 font-weight-medium">
+                    {{ pengguna.name }}
+                  </div>
+                  <div class="online-person__role text-caption text-medium-emphasis">
+                    {{ pengguna.role || 'Pengguna' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-if="onlineTotal > visibleOnlineUsers.length" class="online-more text-caption text-medium-emphasis">
               +{{ onlineTotal - visibleOnlineUsers.length }} lainnya
-            </VChip>
+            </div>
+          </template>
+          <div v-else-if="onlineError" class="online-state">
+            <div class="text-body-2 font-weight-medium text-warning">Daftar pengguna belum tersedia</div>
+            <div class="text-caption text-medium-emphasis">Mencoba lagi otomatis setiap 10 detik.</div>
           </div>
-          <div v-else-if="onlineError" class="text-error">Gagal memuat pengguna online. Mencoba lagi...</div>
-          <div v-else class="text-medium-emphasis">Belum ada pengguna online dalam 90 detik terakhir.</div>
+          <div v-else class="online-state">
+            <div class="text-body-2 font-weight-medium text-medium-emphasis">Belum ada pengguna online</div>
+          </div>
         </VCardText>
       </VCard>
     </VCol>
@@ -209,6 +227,7 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
 }
 
 .online-indicator {
+  position: relative;
   display: inline-block;
   flex: 0 0 auto;
   width: 10px;
@@ -218,9 +237,87 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
   box-shadow: 0 0 0 3px rgba(var(--v-theme-success), 0.16);
 }
 
+.online-indicator::after {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(var(--v-theme-success), 0.35);
+  border-radius: inherit;
+  content: '';
+  animation: online-pulse 2s ease-out infinite;
+}
+
 .online-indicator.is-error {
   background: rgb(var(--v-theme-warning));
   box-shadow: 0 0 0 3px rgba(var(--v-theme-warning), 0.16);
+}
+
+.online-indicator.is-error::after {
+  border-color: rgba(var(--v-theme-warning), 0.35);
+  animation: none;
+}
+
+.online-total {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.online-person {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-inline-size: 0;
+}
+
+.online-person__meta {
+  min-inline-size: 0;
+}
+
+.online-person__name,
+.online-person__role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-more {
+  margin-block-start: 0.75rem;
+}
+
+.online-state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.online-skeleton {
+  border-radius: 0.5rem;
+}
+
+@keyframes online-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online-indicator::after {
+    animation: none;
+  }
 }
 
 .school-details td:first-child {
