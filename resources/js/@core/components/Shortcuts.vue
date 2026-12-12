@@ -13,12 +13,6 @@ const props = defineProps({
     required: true,
   },
 })
-const setupLayouts = (layout) => {
-  // ℹ️ The layout reads `appContentLayoutNav` on load; keep both refs in sync so the
-  // choice survives a reload.
-  configStore.appContentLayoutNav = layout
-  configStore.contentLayoutNav = layout
-}
 </script>
 
 <template>
@@ -41,7 +35,7 @@ const setupLayouts = (layout) => {
             <VCol v-for="(shortcut, index) in props.shortcuts" :key="shortcut.title" cols="6"
               class="border-t pa-0" :class="(index + 1) % 2 ? 'border-e' : ''">
               <button type="button" class="shortcut-icon w-100 h-100 text-center pa-4 pa-sm-6"
-                :aria-pressed="configStore.appContentLayoutNav === shortcut.value" @click="setupLayouts(shortcut.value)">
+                :aria-pressed="configStore.appContentLayoutNav === shortcut.value" @click="configStore.appContentLayoutNav = shortcut.value">
                 <VAvatar variant="tonal" size="50">
                   <VIcon size="26" color="high-emphasis" :icon="shortcut.icon" />
                 </VAvatar>

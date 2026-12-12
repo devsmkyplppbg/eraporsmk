@@ -1015,30 +1015,39 @@ class SettingController extends Controller
         ];
         return response()->json($data);
     }
-    public function github(){
+    public function github(Request $request){
+        $request->validate([
+            'page' => 'sometimes|integer|min:1',
+            'per_page' => 'sometimes|integer|between:1,100',
+        ]);
+        $page = $request->integer('page', 1);
+        $perPage = $request->integer('per_page', 10);
+        $repo = 'devsmkyplppbg/eraporsmk';
+
         try {
-            $url = 'https://api.github.com/repos/devsmkyplppbg/eraporsmk/commits';
-            $response = Http::withOptions([
-                'verify' => false,
-            ])->withToken(config('app.github_token'))->get($url, [
-                'page' => request()->page,
-                'per_page' => request()->per_page,
-            ]);
-            $data = [
-                'data' => $response->json(),
-                'headers' => $response->headers(),
-                'activeTab' => request()->activeTab,
-                'url' => $url,
-                'lastPullDate' => $this->getLastPulldate(),
-            ];
-        } catch (\Throwable $th) {
-            $data = [
-                'data' => [],
-                'headers' => [],
-                'message' => $th->getMessage(),
-            ];
+            $feed = Cache::remember("changelog:{$repo}:main:{$page}:{$perPage}", 300, function () use ($repo, $page, $perPage) {
+                $response = Http::acceptJson()->connectTimeout(3)->timeout(8)
+                    ->get("https://api.github.com/repos/{$repo}/commits", [
+                        'sha' => 'main', 'page' => $page, 'per_page' => $perPage,
+                    ])->throw();
+                $rows = $response->json();
+                if (!is_array($rows) || !array_is_list($rows)) {
+                    throw new \UnexpectedValueException('Invalid GitHub commit list');
+                }
+                return [
+                    'data' => array_map(static fn ($row) => [
+                        'sha' => $row['sha'],
+                        'message' => $row['commit']['message'],
+                        'date' => $row['commit']['author']['date'],
+                        'author' => $row['commit']['author']['name'],
+                    ], $rows),
+                    'has_next' => str_contains($response->header('Link'), 'rel="next"'),
+                ];
+            });
+        } catch (\Illuminate\Http\Client\HttpClientException|\UnexpectedValueException $e) {
+            return response()->json(['message' => 'Riwayat commit GitHub belum dapat dimuat.'], 503);
         }
-        return response()->json($data);
+        return response()->json($feed + ['lastPullDate' => $this->getLastPulldate()]);
     }
     public function check_update(){
         $local = getLastCommit();

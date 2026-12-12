@@ -25,7 +25,6 @@ export const createLayouts = userConfig => {
 
     // Reactive Values (Store)
     configStore.$patch({
-      appContentLayoutNav: cookieRef('appContentLayoutNav', userConfig.app?.contentLayoutNav ?? layoutConfig.app.contentLayoutNav).value,
       appContentWidth: cookieRef('appContentWidth', userConfig.app?.contentWidth ?? layoutConfig.app.contentWidth).value,
       footerType: cookieRef('footerType', userConfig.footer?.type ?? layoutConfig.footer.type).value,
       navbarType: cookieRef('navbarType', userConfig.navbar?.type ?? layoutConfig.navbar.type).value,

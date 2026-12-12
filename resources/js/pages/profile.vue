@@ -198,7 +198,7 @@ const submitForm = async () => {
                         :disabled="ssoLoading || !!form.ssoEmail" @click="tautkanSso">
                         Tautkan SSO
                       </VBtn>
-                      <VBtn prepend-icon="tabler-unlink" color="on-surface" variant="text" type="button" :loading="ssoLoading"
+                      <VBtn prepend-icon="tabler-unlink" color="warning" variant="flat" type="button" :loading="ssoLoading"
                         :disabled="ssoLoading || !form.ssoEmail" @click="putuskanSso">
                         Putuskan SSO
                       </VBtn>

@@ -17,7 +17,6 @@ export const useConfigStore = defineStore('config', () => {
   const isVerticalNavSemiDark = cookieRef('isVerticalNavSemiDark', themeConfig.verticalNav.isVerticalNavSemiDark)
 
   const skin = cookieRef('skin', themeConfig.app.skin)
-  const contentLayoutNav = cookieRef('contentLayoutNav', themeConfig.app.contentLayoutNav)
   // ℹ️ We need to use `storeToRefs` to forward the state
   const { isLessThanOverlayNavBreakpoint, appContentWidth, navbarType, isNavbarBlurEnabled, appContentLayoutNav, isVerticalNavCollapsed, footerType, isAppRTL } = storeToRefs(useLayoutConfigStore())
   
@@ -25,7 +24,6 @@ export const useConfigStore = defineStore('config', () => {
     theme,
     isVerticalNavSemiDark,
     skin,
-    contentLayoutNav,
     // @layouts exports
     isLessThanOverlayNavBreakpoint,
     appContentWidth,

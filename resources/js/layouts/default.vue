@@ -8,9 +8,6 @@ const DefaultLayoutWithHorizontalNav = defineAsyncComponent(() => import('./comp
 const DefaultLayoutWithVerticalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithVerticalNav.vue'))
 const configStore = useConfigStore()
 
-// ℹ️ Nav type follows the user's choice at every breakpoint, so a horizontal
-// layout picked on desktop is not reverted to vertical after a reload.
-
 const { layoutAttrs, injectSkinClasses } = useSkins()
 
 injectSkinClasses()

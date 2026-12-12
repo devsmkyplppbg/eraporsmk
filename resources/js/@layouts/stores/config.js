@@ -1,4 +1,5 @@
 import { AppContentLayoutNav, NavbarType } from '@layouts/enums'
+import { resolveNavLayout } from '@layouts/navigationPreference'
 import { injectionKeyIsVerticalNavHovered } from '@layouts/symbols'
 import { _setDirAttr } from '@layouts/utils'
 
@@ -20,7 +21,13 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
 
   const appContentWidth = cookieRef('appContentWidth', layoutConfig.app.contentWidth)
 
-  const appContentLayoutNav = cookieRef('appContentLayoutNav', layoutConfig.app.contentLayoutNav)
+  const savedNav = cookieRef('appContentLayoutNav', null)
+  const roles = useCookie('roles')
+  const isLessThanOverlayNavBreakpoint = useMediaQuery(`(max-width: ${layoutConfig.app.overlayNavFromBreakpoint}px)`)
+  const appContentLayoutNav = computed({
+    get: () => resolveNavLayout(savedNav.value, roles.value, isLessThanOverlayNavBreakpoint.value, layoutConfig.app.contentLayoutNav),
+    set(value) { savedNav.value = value },
+  })
 
   watch(appContentLayoutNav, val => {
     // If Navbar type is hidden while switching to horizontal nav => Reset it to sticky
@@ -37,24 +44,6 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   const horizontalNavPopoverOffset = ref(layoutConfig.horizontalNav.popoverOffset)
 
   const footerType = ref(layoutConfig.footer.type)
-
-  const breakpointRef = ref(false)
-
-
-  // Sync with `useMediaQuery`
-  watchEffect(() => {
-    breakpointRef.value = useMediaQuery(`(max-width: ${layoutConfig.app.overlayNavFromBreakpoint}px)`).value
-  })
-
-  const isLessThanOverlayNavBreakpoint = computed({
-    get() {
-      return breakpointRef.value // Getter for reactive state
-    },
-    set(value) {
-      breakpointRef.value = value // Allow manual mutation
-    },
-  })
-
 
   const _layoutClasses = computed(() => {
     const { y: windowScrollY } = useWindowScroll()
