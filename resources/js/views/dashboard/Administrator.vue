@@ -11,6 +11,7 @@ const loadingBody = ref(true)
 const onlineUsers = ref([])
 const onlineTotal = ref(0)
 const loadingOnline = ref(true)
+const onlineError = ref(false)
 const visibleOnlineUsers = computed(() => onlineUsers.value.slice(0, 12))
 let onlineTimer
 let onlineFetching = false
@@ -43,6 +44,7 @@ const fetchOnline = async () => {
   if (onlineFetching) return
   onlineFetching = true
   try {
+    onlineError.value = false
     const data = await $api('/presence', {
       query: {
         periode_aktif: $semester.nama,
@@ -52,6 +54,7 @@ const fetchOnline = async () => {
     onlineTotal.value = data?.total ?? 0
     onlineUsers.value = data?.users ?? []
   } catch (error) {
+    onlineError.value = true
     console.error('fetchOnline', error)
   } finally {
     onlineFetching = false
@@ -105,7 +108,10 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
               Pengguna Online
             </div>
           </template>
-          <template #subtitle>Diperbarui otomatis setiap 10 detik</template>
+          <template #subtitle>
+            <span v-if="onlineError" class="text-warning">Gagal memperbarui data</span>
+            <span v-else>Diperbarui otomatis setiap 10 detik</span>
+          </template>
           <template #append>
             <VChip color="success" variant="elevated" size="small">
               {{ onlineTotal }} pengguna
@@ -127,7 +133,8 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
               +{{ onlineTotal - visibleOnlineUsers.length }} lainnya
             </VChip>
           </div>
-          <div v-else class="text-medium-emphasis">Tidak ada pengguna online.</div>
+          <div v-else-if="onlineError" class="text-error">Gagal memuat pengguna online. Mencoba lagi...</div>
+          <div v-else class="text-medium-emphasis">Belum ada pengguna online dalam 90 detik terakhir.</div>
         </VCardText>
       </VCard>
     </VCol>
