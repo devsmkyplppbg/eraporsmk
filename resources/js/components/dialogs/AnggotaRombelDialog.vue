@@ -49,6 +49,7 @@ const anggotaRombelId = ref()
 const deleteData = ref()
 const terpilih = ref([])
 const idRombel = item => item.anggota_akt_pd ? null : item.anggota_rombel?.anggota_rombel_id
+const idKeluar = item => item.anggota_akt_pd?.anggota_akt_pd_id ?? idRombel(item)
 const bisaDicentang = computed(() => props.listData.map(idRombel).filter(Boolean))
 const semuaTerpilih = computed(() => bisaDicentang.value.length > 0 && terpilih.value.length === bisaDicentang.value.length)
 const sebagianTerpilih = computed(() => terpilih.value.length > 0 && !semuaTerpilih.value)
@@ -69,6 +70,7 @@ const hapus = async (anggota_rombel_id, data) => {
   deleteData.value = data
   isConfirmDialogVisible.value = true
 }
+const hapusAnggota = item => hapus(idKeluar(item), item.anggota_akt_pd ? 'prakerin' : 'rombel')
 const hapusTerpilih = () => {
   if (!terpilih.value.length)
     return
@@ -116,24 +118,48 @@ const confirmClose = async () => {
 
 <template>
   <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" fullscreen :scrim="false"
-    transition="dialog-bottom-transition">
-    <VCard>
-      <VToolbar color="surface" class="sticky-header">
+    transition="dialog-bottom-transition" aria-labelledby="judul-anggota-rombel">
+    <VCard class="member-roster">
+      <header class="member-roster__header">
         <DialogCloseBtn @click="updateModelValue(false)" />
-        <VToolbarTitle :title="dialogTitle">{{ dialogTitle }}</VToolbarTitle>
-        <template v-if="terpilih.length" #append>
-          <VBtn type="button" prepend-icon="tabler-user-minus" color="error" variant="flat" @click="hapusTerpilih">
-            Keluarkan Terpilih ({{ terpilih.length }})
+        <h2 id="judul-anggota-rombel" class="text-h6">{{ isLoading ? 'Anggota Rombel' : dialogTitle }}</h2>
+        <div v-if="!isLoading && (terpilih.length || ($vuetify.display.smAndDown && bisaDicentang.length))" class="member-roster__actions">
+          <VCheckbox v-if="$vuetify.display.smAndDown" label="Pilih semua" hide-details density="compact"
+            :model-value="semuaTerpilih" :indeterminate="sebagianTerpilih" @update:model-value="pilihSemua" />
+          <VBtn v-if="terpilih.length" type="button" prepend-icon="tabler-user-minus" color="error" variant="flat" @click="hapusTerpilih">
+            Keluarkan ({{ terpilih.length }})
           </VBtn>
-        </template>
-      </VToolbar>
-      <VTable class="permission-table mb-6">
+        </div>
+      </header>
+      <div v-if="isLoading" class="pa-6 text-center" role="status">
+        <VProgressCircular indeterminate size="24" aria-hidden="true" class="me-2" /> Memuat anggota rombel…
+      </div>
+      <p v-else-if="!listData.length" class="pa-6 text-center">Belum ada anggota rombel.</p>
+      <ol v-else-if="$vuetify.display.smAndDown" class="member-roster__list" role="list" aria-label="Daftar anggota rombel">
+        <li v-for="(item, index) in listData" :key="item.peserta_didik_id">
+          <div class="member-roster__name">
+            <VCheckbox v-if="idRombel(item)" v-model="terpilih" :value="idRombel(item)" hide-details density="compact"
+              :label="`${index + 1}. ${item.nama}`" />
+            <span v-else>{{ index + 1 }}. {{ item.nama }}</span>
+            <VBtn v-if="idKeluar(item)" type="button" variant="text" color="error" icon="tabler-trash" size="44"
+              :aria-label="`Keluarkan ${item.nama} dari ${item.anggota_akt_pd ? 'prakerin' : 'rombel'}`"
+              :loading="loadings[idKeluar(item)]" :disabled="loadings[idKeluar(item)]" @click="hapusAnggota(item)" />
+          </div>
+          <dl>
+            <div><dt>NISN</dt><dd>{{ item.nisn || '-' }}</dd></div>
+            <div><dt>Jenis kelamin</dt><dd>{{ item.jenis_kelamin || '-' }}</dd></div>
+            <div><dt>{{ isReguler ? 'Rombel' : 'Rombel Asal' }}</dt><dd>{{ item.kelas?.nama || '-' }}</dd></div>
+            <div><dt>Agama</dt><dd>{{ item.agama?.nama || '-' }}</dd></div>
+          </dl>
+        </li>
+      </ol>
+      <VTable v-else class="permission-table mb-6">
         <thead>
           <tr>
             <th class="text-center" style="inline-size: 3rem;">
               <VCheckbox :model-value="semuaTerpilih" :indeterminate="sebagianTerpilih"
                 :disabled="isLoading || !bisaDicentang.length" hide-details density="compact"
-                title="Pilih semua" @update:model-value="pilihSemua" />
+                aria-label="Pilih semua" title="Pilih semua" @update:model-value="pilihSemua" />
             </th>
             <th class="text-center">No</th>
             <th>Nama</th>
@@ -145,44 +171,23 @@ const confirmClose = async () => {
           </tr>
         </thead>
         <tbody>
-          <template v-if="isLoading">
-            <tr>
-              <td class="text-center" colspan="8">
-                <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
-              </td>
-            </tr>
-          </template>
-          <template v-else-if="listData.length">
-            <tr v-for="(item, index) in listData" :key="item.peserta_didik_id">
-              <td class="text-center">
-                <VCheckbox v-if="idRombel(item)" v-model="terpilih" :value="idRombel(item)" hide-details
-                  density="compact" />
-              </td>
-              <td class="text-center">{{ index + 1 }}</td>
-              <td>{{ item.nama }}</td>
-              <td class="text-center">{{ item.nisn }}</td>
-              <td class="text-center">{{ item.jenis_kelamin }}</td>
-              <td>{{ item.kelas?.nama ?? '-' }}</td>
-              <td>{{ item.agama?.nama }}</td>
-              <td class="text-center">
-                <template v-if="item.anggota_akt_pd">
-                  <VBtn :loading="loadings[item.anggota_akt_pd.anggota_akt_pd_id]"
-                    :disabled="loadings[item.anggota_akt_pd.anggota_akt_pd_id]" variant="text" color="error" icon="tabler-trash"
-                    aria-label="Keluarkan dari anggota prakerin" @click="hapus(item.anggota_akt_pd.anggota_akt_pd_id, 'prakerin')" />
-                </template>
-                <template v-else>
-                  <VBtn :loading="loadings[item.anggota_rombel.anggota_rombel_id]"
-                    :disabled="loadings[item.anggota_rombel.anggota_rombel_id]" variant="text" color="error" icon="tabler-trash"
-                    aria-label="Keluarkan dari rombel" @click="hapus(item.anggota_rombel.anggota_rombel_id, 'rombel')" />
-                </template>
-              </td>
-            </tr>
-          </template>
-          <template v-else>
-            <tr>
-              <td class="text-center" colspan="8">Tidak ada untuk ditampilkan</td>
-            </tr>
-          </template>
+          <tr v-for="(item, index) in listData" :key="item.peserta_didik_id">
+            <td class="text-center">
+              <VCheckbox v-if="idRombel(item)" v-model="terpilih" :value="idRombel(item)" hide-details
+                density="compact" :aria-label="`Pilih ${item.nama}`" />
+            </td>
+            <td class="text-center">{{ index + 1 }}</td>
+            <td>{{ item.nama }}</td>
+            <td class="text-center">{{ item.nisn }}</td>
+            <td class="text-center">{{ item.jenis_kelamin }}</td>
+            <td>{{ item.kelas?.nama ?? '-' }}</td>
+            <td>{{ item.agama?.nama }}</td>
+            <td class="text-center">
+              <VBtn v-if="idKeluar(item)" type="button" variant="text" color="error" icon="tabler-trash"
+                :aria-label="`Keluarkan ${item.nama} dari ${item.anggota_akt_pd ? 'prakerin' : 'rombel'}`"
+                :loading="loadings[idKeluar(item)]" :disabled="loadings[idKeluar(item)]" @click="hapusAnggota(item)" />
+            </td>
+          </tr>
         </tbody>
       </VTable>
     </VCard>
@@ -193,6 +198,42 @@ const confirmClose = async () => {
     :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog"
     @close="confirmClose" />
 </template>
+<style scoped>
+.member-roster { display: flex; flex-direction: column; block-size: 100%; min-block-size: 0; }
+.member-roster__header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  flex: none;
+  padding: 0.5rem 1rem;
+  border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+  background: rgb(var(--v-theme-surface));
+}
+.member-roster__header h2 { overflow-wrap: anywhere; }
+.member-roster__actions, .member-roster__name { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.member-roster__list {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  list-style: none;
+}
+.member-roster__list li { padding: 0.625rem 1rem 1rem; border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+.member-roster__name { overflow-wrap: anywhere; font-weight: 600; }
+.member-roster__name .v-input { min-inline-size: 0; }
+.member-roster__name :deep(.v-label) { color: inherit; opacity: 1; white-space: normal; font-weight: 600; }
+.member-roster__list dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin-block-start: 0.375rem; }
+.member-roster__list dt { color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); font-size: 0.8125rem; }
+.member-roster__list dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 959.98px) {
+  .member-roster__header { grid-template-columns: auto minmax(0, 1fr); }
+  .member-roster__actions { grid-column: 1 / -1; flex-wrap: wrap; }
+  .member-roster__actions .v-btn, .member-roster :deep(.v-selection-control) { min-block-size: 44px; }
+}
+</style>
 <style lang="scss">
 .permission-table {
   td {

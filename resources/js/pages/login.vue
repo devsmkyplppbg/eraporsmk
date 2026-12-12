@@ -128,8 +128,8 @@ const fetchData = async () => {
 </script>
 
 <template>
-  <div class="auth-logo d-none d-md-flex align-center gap-x-3">
-    <img :src="themeConfig.app.logo" alt="" height="24" />
+  <div class="auth-logo login-brand d-none d-md-flex align-center gap-x-2">
+    <img :src="themeConfig.app.logo" alt="" height="20" />
     <span class="auth-title">{{ themeConfig.app.title }}</span>
   </div>
 
@@ -148,11 +148,11 @@ const fetchData = async () => {
     <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center">
       <VCard flat :max-width="500" class="login-card w-100 px-1 px-sm-6">
         <VCardText class="login-heading text-center">
-          <h1 class="text-h4 text-sm-h2 mb-1">
-            <img :src="themeConfig.app.logo" alt="" height="28" /> {{ themeConfig.app.title }}
+          <h1 class="mb-1">
+            <img :src="themeConfig.app.logo" alt="" height="22" /> {{ themeConfig.app.title }}
           </h1>
-          <p>Versi {{ themeConfig.app.version }}</p>
-          <p class="mb-0">Silahkan login untuk dapat mengakses Aplikasi</p>
+          <p class="login-version">Versi {{ themeConfig.app.version }}</p>
+          <p class="login-intro mb-0">Silahkan login untuk dapat mengakses Aplikasi</p>
         </VCardText>
         <VCardText>
           <VForm ref="refVForm" @submit.prevent="onSubmit">
@@ -210,10 +210,14 @@ const fetchData = async () => {
 @use "@core-scss/template/pages/page-auth";
 
 html:has(.login-page) { overflow-y: auto; }
+.login-brand .auth-title { font-size: 1.0625rem; line-height: 1.35; }
 
 .login-page {
   --login-gap: clamp(0.5rem, calc(6dvh - 1.75rem), 1.5rem);
 
+  .login-heading h1 { display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; }
+  .login-version { margin-block-end: 0.625rem; font-size: 0.8125rem; }
+  .login-intro { font-size: 0.8125rem; line-height: 1.5; }
   .login-art { position: absolute; inset: 0; }
   .auth-illustration { max-block-size: calc(100% - 4.5rem); }
   .auth-footer-mask { max-block-size: 100%; }

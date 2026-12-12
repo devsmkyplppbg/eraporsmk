@@ -25,7 +25,7 @@ export const layoutConfig = {
   verticalNav: {
     isVerticalNavCollapsed: false,
     defaultNavItemIconProps: { icon: 'tabler-circle' },
-    defaultNavItemAwesomeIconProps: 'hand-point-right',
+    defaultNavItemAwesomeIconProps: '',
   },
   horizontalNav: {
     type: HorizontalNavType.Sticky,

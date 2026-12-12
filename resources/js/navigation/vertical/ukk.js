@@ -6,14 +6,14 @@ export default [
       {
         title: 'Perencanaan',
         to: 'ukk-perencanaan',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'tabler-calendar-event' },
         action: 'read',
         subject: 'Kaprog',
       },
       {
         title: 'Penilaian',
         to: 'ukk-penilaian',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'tabler-clipboard-check' },
         action: 'read',
         subject: 'Internal',
       },

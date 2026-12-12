@@ -1,4 +1,7 @@
 <script setup>
+import { Indonesian } from 'flatpickr/dist/l10n/id.js'
+import { notifyUser } from '@/utils/notifyUser'
+
 const props = defineProps({
     isDialogVisible: {
         type: Boolean,
@@ -21,64 +24,48 @@ const emit = defineEmits([
     'close'
 ])
 const isDialogPtk = ref(false)
+const manualEntry = ref(false)
+const birthDateConfig = { locale: Indonesian, dateFormat: 'Y-m-d', maxDate: 'today' }
+const genderOptions = [{ title: 'Laki-laki', value: 'L' }, { title: 'Perempuan', value: 'P' }]
 const uploading = ref(false)
 const template_excel = ref(null)
-const errors = ref({
-    template_excel: null,
-    nama: {},
-    nik: {},
-    jenis_kelamin: {},
-    tempat_lahir: {},
-    tanggal_lahir: {},
-    agama: {},
-    email: {},
-})
+const errors = ref({})
 const importedData = ref([])
 const onFileChange = async (val) => {
+    if (!val || uploading.value) return
     uploading.value = true
-    const data = new FormData();
-    data.append('template_excel', val);
-    await $api("/referensi/ptk/upload", {
-        method: "POST",
-        body: data,
-        onResponse({ response }) {
-            let getData = response._data;
-            template_excel.value = null
-            importedData.value = getData.imported_data
-            if (getData.imported_data.length) {
-                isDialogPtk.value = true
-                updateModelValue(false)
-            }
+    errors.value = {}
+    const data = new FormData()
+    data.append('template_excel', val)
+    try {
+        const result = await $api('/referensi/ptk/upload', { method: 'POST', body: data })
+        if (result.imported_data?.length) {
+            manualEntry.value = false
+            importedData.value = result.imported_data
+            isDialogPtk.value = true
+            updateModelValue(false)
+        } else {
+            errors.value = result.errors || { template_excel: 'Tidak ada data dalam berkas ini.' }
         }
-    }).finally(() => { uploading.value = false })
+    } catch (error) {
+        errors.value = error.data?.errors || { template_excel: 'Berkas belum dapat dibaca. Periksa berkas dan coba lagi.' }
+    } finally {
+        template_excel.value = null
+        uploading.value = false
+    }
+}
+const emptyTeacher = {
+    nama: '', nuptk: '', nip: '', nik: '', jenis_kelamin: '', tempat_lahir: '', tanggal_lahir: '',
+    agama: '', alamat_jalan: '', rt: '', rw: '', desa_kelurahan: '', kecamatan: '', kodepos: '', telp_hp: '', email: '',
 }
 const isiManual = () => {
-    importedData.value = [{
-        no: 1, nama: '', nuptk: '', nip: '', nik: '', jenis_kelamin: '', tempat_lahir: '', tanggal_lahir: '',
-        agama: '', alamat_jalan: '', rt: '', rw: '', desa_kelurahan: '', kecamatan: '', kodepos: '', telp_hp: '', email: '',
-    }]
+    errors.value = {}
+    manualEntry.value = true
+    importedData.value = [{ no: 1, ...emptyTeacher }]
     isDialogPtk.value = true
     updateModelValue(false)
 }
 const saving = ref(false)
-const form = ref({
-    nama: {},
-    nuptk: {},
-    nip: {},
-    nik: {},
-    jenis_kelamin: {},
-    tempat_lahir: {},
-    tanggal_lahir: {},
-    agama: {},
-    alamat_jalan: {},
-    rt: {},
-    rw: {},
-    desa_kelurahan: {},
-    kecamatan: {},
-    kodepos: {},
-    telp_hp: {},
-    email: {},
-})
 const isNotifVisible = ref(false)
 const notif = ref({
     color: null,
@@ -86,61 +73,29 @@ const notif = ref({
     text: null,
 })
 const onSubmit = async () => {
-    const defaultForm = { jenis_gtk: props.jenisGtk, sekolah_id: $user.sekolah_id }
-    importedData.value.forEach(el => {
-        form.value.nama[el.no] = el.nama
-        form.value.nuptk[el.no] = el.nuptk
-        form.value.nip[el.no] = el.nip
-        form.value.nik[el.no] = el.nik
-        form.value.jenis_kelamin[el.no] = el.jenis_kelamin
-        form.value.tempat_lahir[el.no] = el.tempat_lahir
-        form.value.tanggal_lahir[el.no] = el.tanggal_lahir
-        form.value.agama[el.no] = el.agama
-        form.value.alamat_jalan[el.no] = el.alamat_jalan
-        form.value.rt[el.no] = el.rt
-        form.value.rw[el.no] = el.rw
-        form.value.desa_kelurahan[el.no] = el.desa_kelurahan
-        form.value.kecamatan[el.no] = el.kecamatan
-        form.value.kodepos[el.no] = el.kodepos
-        form.value.telp_hp[el.no] = el.telp_hp
-        form.value.email[el.no] = el.email
-    })
-    const mergedForm = { ...defaultForm, ...form.value };
     if (saving.value) return
     saving.value = true
-    await $api("/referensi/ptk/simpan", {
-        method: "POST",
-        body: mergedForm,
-        onResponse({ response }) {
-            let getData = response._data;
-            if (getData.errors) {
-                importedData.value.forEach(el => {
-                    errors.value.nama[el.no] = getData.errors['nama.' + el.no]
-                    errors.value.nik[el.no] = getData.errors['nik.' + el.no]
-                    errors.value.jenis_kelamin[el.no] = getData.errors['jenis_kelamin.' + el.no]
-                    errors.value.tempat_lahir[el.no] = getData.errors['tempat_lahir.' + el.no]
-                    errors.value.tanggal_lahir[el.no] = getData.errors['tanggal_lahir.' + el.no]
-                    errors.value.agama[el.no] = getData.errors['agama.' + el.no]
-                    errors.value.email[el.no] = getData.errors['email.' + el.no]
-                })
-                //getData.errors
-            } else {
-                isDialogPtk.value = false
-                notif.value = getData
-                isNotifVisible.value = true
-                errors.value = {
-                    template_excel: null,
-                    nama: {},
-                    nik: {},
-                    jenis_kelamin: {},
-                    tempat_lahir: {},
-                    tanggal_lahir: {},
-                    agama: {},
-                    email: {},
-                }
-            }
+    errors.value = {}
+    const payload = { jenis_gtk: props.jenisGtk, sekolah_id: $user.sekolah_id }
+    for (const field of Object.keys(emptyTeacher)) {
+        payload[field] = {}
+        for (const row of importedData.value) payload[field][row.no] = row[field]
+    }
+    try {
+        const result = await $api('/referensi/ptk/simpan', { method: 'POST', body: payload })
+        if (result.errors) {
+            errors.value = result.errors
+            return
         }
-    }).finally(() => { saving.value = false })
+        isDialogPtk.value = false
+        notif.value = result
+        isNotifVisible.value = true
+    } catch (error) {
+        if (error.data?.errors) errors.value = error.data.errors
+        else notifyUser('error', 'Data belum tersimpan', 'Periksa koneksi dan coba lagi.')
+    } finally {
+        saving.value = false
+    }
 }
 const onConfirmation = () => {
     emit('close')
@@ -156,46 +111,13 @@ const onConfirmation = () => {
                 <VCardTitle>{{ cardTitle }}</VCardTitle>
             </VCardItem>
             <VDivider />
-            <VCardText>
-                <VRow>
-                    <VCol cols="12">
-                        <VRow no-gutters>
-                            <VCol cols="12" md="3" class="d-flex align-items-center">
-                                <label class="v-label text-body-2 text-high-emphasis">Unduh Template</label>
-                            </VCol>
-                            <VCol cols="12" md="9">
-                                <VBtn prepend-icon="tabler-download" block variant="outlined" color="on-surface" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
-                                    target="_blank">
-                                    Unduh Template</VBtn>
-                            </VCol>
-                        </VRow>
-                    </VCol>
-                    <VCol cols="12">
-                        <VRow no-gutters>
-                            <VCol cols="12" md="3" class="d-flex align-items-center">
-                                <label class="v-label text-body-2 text-high-emphasis">Unggah
-                                    Template</label>
-                            </VCol>
-                            <VCol cols="12" md="9">
-                                <VFileInput id="template_excel" v-model="template_excel"
-                                    :error-messages="errors.template_excel" @update:model-value="onFileChange"
-                                    accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                                    label="Unggah Template Excel" />
-                            </VCol>
-                        </VRow>
-                    </VCol>
-                    <VCol cols="12">
-                        <VRow no-gutters>
-                            <VCol cols="12" md="3" class="d-flex align-items-center">
-                                <label class="v-label text-body-2 text-high-emphasis">Tanpa Excel</label>
-                            </VCol>
-                            <VCol cols="12" md="9">
-                                <VBtn prepend-icon="tabler-user-plus" block color="secondary" variant="flat"
-                                    @click="isiManual">Isi Data Manual</VBtn>
-                            </VCol>
-                        </VRow>
-                    </VCol>
-                </VRow>
+            <VCardText class="entry-options">
+                <VBtn prepend-icon="tabler-user-plus" block color="primary" variant="flat" @click="isiManual">Isi Data Manual</VBtn>
+                <VDivider />
+                <VFileInput v-model="template_excel" :error-messages="errors.template_excel" @update:model-value="onFileChange"
+                    accept=".xlsx,.xls" label="Unggah template Excel" />
+                <VBtn prepend-icon="tabler-download" variant="outlined" color="on-surface" :href="`/excel/format_excel_${props.jenisGtk}.xlsx`"
+                    target="_blank" rel="noopener">Unduh Template</VBtn>
             </VCardText>
             <VOverlay v-model="uploading" contained persistent scroll-strategy="none"
                 class="align-center justify-center">
@@ -203,17 +125,14 @@ const onConfirmation = () => {
             </VOverlay>
         </VCard>
     </VDialog>
-    <VDialog v-model="isDialogPtk" fullscreen :scrim="false" :persistent="saving" transition="dialog-bottom-transition">
-        <VCard>
-            <VToolbar color="surface" class="sticky-header">
+    <VDialog v-model="isDialogPtk" :fullscreen="!manualEntry || $vuetify.display.xs" :max-width="manualEntry ? 760 : undefined"
+        :scrim="manualEntry" :persistent="saving" aria-labelledby="ptk-entry-title" transition="dialog-bottom-transition">
+        <VCard class="ptk-entry">
+            <header class="ptk-entry__header">
+                <h2 id="ptk-entry-title" class="text-h6">{{ cardTitle }}{{ manualEntry ? ' Manual' : '' }}</h2>
                 <DialogCloseBtn :disabled="saving" @click="isDialogPtk = false" />
-                <VToolbarTitle :title="cardTitle">{{ cardTitle }}</VToolbarTitle>
-                <template #append>
-                    <VBtn type="button" color="primary" variant="flat" prepend-icon="tabler-device-floppy"
-                        :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
-                </template>
-            </VToolbar>
-            <VTable v-if="$vuetify.display.smAndUp" class="permission-table mb-6">
+            </header>
+            <VTable v-if="!manualEntry && $vuetify.display.smAndUp" class="permission-table ptk-preview">
                 <thead>
                     <tr>
                         <th class="text-center">No</th>
@@ -236,11 +155,11 @@ const onConfirmation = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="item in importedData">
+                    <tr v-for="item in importedData" :key="item.no">
                         <td class="text-center">{{ item.no }}</td>
                         <td>
                             <AppTextField v-model="item.nama" placeholder="nama" style="inline-size: 15.625rem;"
-                                :error-messages="errors.nama[item.no]" />
+                                :error-messages="errors[`nama.${item.no}`]" />
                         </td>
                         <td>
                             <AppTextField v-model="item.nuptk" placeholder="nuptk" style="inline-size: 11rem;" />
@@ -250,23 +169,23 @@ const onConfirmation = () => {
                         </td>
                         <td>
                             <AppTextField v-model="item.nik" placeholder="nik" style="inline-size: 11rem;"
-                                :error-messages="errors.nik[item.no]" />
+                                :error-messages="errors[`nik.${item.no}`]" />
                         </td>
                         <td>
                             <AppTextField v-model="item.jenis_kelamin" placeholder="L/P" style="inline-size: 3rem;"
-                                :error-messages="errors.jenis_kelamin[item.no]" />
+                                :error-messages="errors[`jenis_kelamin.${item.no}`]" />
                         </td>
                         <td>
                             <AppTextField v-model="item.tempat_lahir" placeholder="tempat_lahir"
-                                style="inline-size: 9rem;" :error-messages="errors.tempat_lahir[item.no]" />
+                                style="inline-size: 9rem;" :error-messages="errors[`tempat_lahir.${item.no}`]" />
                         </td>
                         <td>
-                            <AppTextField v-model="item.tanggal_lahir" placeholder="tanggal_lahir"
-                                style="inline-size: 7rem;" :error-messages="errors.tanggal_lahir[item.no]" />
+                            <AppTextField v-model="item.tanggal_lahir" type="date" aria-label="Tanggal lahir"
+                                style="inline-size: 10rem;" :error-messages="errors[`tanggal_lahir.${item.no}`]" />
                         </td>
                         <td>
                             <AppTextField v-model="item.agama" placeholder="agama" style="inline-size: 5rem;"
-                                :error-messages="errors.agama[item.no]" />
+                                :error-messages="errors[`agama.${item.no}`]" />
                         </td>
                         <td>
                             <AppTextField v-model="item.alamat_jalan" placeholder="alamat_jalan"
@@ -294,76 +213,51 @@ const onConfirmation = () => {
                         </td>
                         <td>
                             <AppTextField v-model="item.email" placeholder="email" style="inline-size: 15rem;"
-                                :error-messages="errors.email[item.no]" />
+                                :error-messages="errors[`email.${item.no}`]" />
                         </td>
                     </tr>
                 </tbody>
             </VTable>
-            <VCardText v-else>
-                <VCard v-for="item in importedData" :key="item.no" variant="outlined" class="mb-4">
-                    <VCardItem class="pb-2">
-                        <VCardTitle class="text-body-2">Data {{ item.no }}</VCardTitle>
-                    </VCardItem>
-                    <VDivider />
-                    <VCardText>
-                        <VRow>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.nama" label="Nama" :error-messages="errors.nama[item.no]" />
-                            </VCol>
-                            <VCol cols="6">
-                                <AppTextField v-model="item.nuptk" label="NUPTK" />
-                            </VCol>
-                            <VCol cols="6">
-                                <AppTextField v-model="item.nip" label="NIP" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.nik" label="NIK (16 digit, opsional)"
-                                    :error-messages="errors.nik[item.no]" />
-                            </VCol>
-                            <VCol cols="4">
-                                <AppTextField v-model="item.jenis_kelamin" label="L/P"
-                                    :error-messages="errors.jenis_kelamin[item.no]" />
-                            </VCol>
-                            <VCol cols="8">
-                                <AppTextField v-model="item.tempat_lahir" label="Tempat Lahir"
-                                    :error-messages="errors.tempat_lahir[item.no]" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.tanggal_lahir" label="Tanggal Lahir (YYYY-MM-DD)"
-                                    :error-messages="errors.tanggal_lahir[item.no]" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.agama" label="Agama" :error-messages="errors.agama[item.no]" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.alamat_jalan" label="Alamat Jalan" />
-                            </VCol>
-                            <VCol cols="4">
-                                <AppTextField v-model="item.rt" label="RT" />
-                            </VCol>
-                            <VCol cols="4">
-                                <AppTextField v-model="item.rw" label="RW" />
-                            </VCol>
-                            <VCol cols="4">
-                                <AppTextField v-model="item.kodepos" label="Kodepos" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.desa_kelurahan" label="Desa/Kelurahan" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.kecamatan" label="Kecamatan" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.telp_hp" label="Telp/HP" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="item.email" label="Email (opsional)"
-                                    :error-messages="errors.email[item.no]" />
-                            </VCol>
-                        </VRow>
-                    </VCardText>
-                </VCard>
-            </VCardText>
+            <div v-else class="ptk-entry__body">
+                <div v-for="item in importedData" :key="item.no" class="ptk-entry__record">
+                    <h3 v-if="!manualEntry" class="text-h6 mb-3">Data {{ item.no }}</h3>
+                    <fieldset>
+                        <legend>Identitas</legend>
+                        <div class="ptk-fields">
+                            <AppTextField v-model="item.nama" label="Nama lengkap" class="ptk-wide" :error-messages="errors[`nama.${item.no}`]" />
+                            <AppTextField v-model="item.nuptk" label="NUPTK" inputmode="numeric" />
+                            <AppTextField v-model="item.nip" label="NIP" inputmode="numeric" />
+                            <AppTextField v-model="item.nik" label="NIK (opsional)" inputmode="numeric" maxlength="16" :error-messages="errors[`nik.${item.no}`]" />
+                            <AppSelect v-model="item.jenis_kelamin" label="Jenis kelamin" :items="genderOptions" :error-messages="errors[`jenis_kelamin.${item.no}`]" />
+                            <AppTextField v-model="item.tempat_lahir" label="Tempat lahir" :error-messages="errors[`tempat_lahir.${item.no}`]" />
+                            <AppDateTimePicker v-if="manualEntry" v-model="item.tanggal_lahir" label="Tanggal lahir" aria-label="Tanggal lahir"
+                                placeholder="Pilih tanggal" :config="birthDateConfig" :error-messages="errors[`tanggal_lahir.${item.no}`]" />
+                            <AppTextField v-else v-model="item.tanggal_lahir" type="date" label="Tanggal lahir" :error-messages="errors[`tanggal_lahir.${item.no}`]" />
+                            <AppTextField v-model="item.agama" label="Agama" :error-messages="errors[`agama.${item.no}`]" />
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Alamat dan kontak</legend>
+                        <div class="ptk-fields">
+                            <AppTextField v-model="item.alamat_jalan" class="ptk-wide" label="Alamat jalan" />
+                            <div class="ptk-locality ptk-wide">
+                                <AppTextField v-model="item.rt" label="RT" inputmode="numeric" />
+                                <AppTextField v-model="item.rw" label="RW" inputmode="numeric" />
+                                <AppTextField v-model="item.kodepos" label="Kode pos" inputmode="numeric" />
+                            </div>
+                            <AppTextField v-model="item.desa_kelurahan" label="Desa/Kelurahan" />
+                            <AppTextField v-model="item.kecamatan" label="Kecamatan" />
+                            <AppTextField v-model="item.telp_hp" label="Nomor telepon" type="tel" />
+                            <AppTextField v-model="item.email" label="Email (opsional)" type="email" :error-messages="errors[`email.${item.no}`]" />
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <VCardActions class="ptk-entry__footer">
+                <VBtn variant="text" :disabled="saving" @click="isDialogPtk = false">Batal</VBtn>
+                <VBtn type="button" color="primary" variant="flat" prepend-icon="tabler-device-floppy"
+                    :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
+            </VCardActions>
         </VCard>
     </VDialog>
     <VDialog :model-value="isNotifVisible" @update:model-value="onConfirmation" max-width="500">
@@ -384,6 +278,28 @@ const onConfirmation = () => {
         </VCard>
     </VDialog>
 </template>
+<style scoped>
+.entry-options, .ptk-entry__record, .ptk-fields, .ptk-locality { display: grid; gap: 1rem; }
+.entry-options .v-btn { justify-self: start; }
+.ptk-entry { display: flex; flex-direction: column; min-block-size: 0; }
+.ptk-entry__header, .ptk-entry__footer { flex: none; display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem clamp(1rem, 4vw, 1.5rem); }
+.ptk-entry__header { justify-content: space-between; border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+.ptk-entry__footer { justify-content: flex-end; border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); padding-block-end: max(0.625rem, env(safe-area-inset-bottom)); }
+.ptk-entry__body, .ptk-preview { min-block-size: 0; flex: 1 1 auto; }
+.ptk-entry__body { overflow: auto; overscroll-behavior: contain; padding: 1.25rem clamp(1rem, 4vw, 1.5rem); }
+.ptk-entry__record + .ptk-entry__record { margin-block-start: 2rem; }
+.ptk-entry fieldset { min-inline-size: 0; border: 0; padding: 0; }
+.ptk-entry legend { margin-block-end: 0.75rem; color: rgb(var(--v-theme-on-surface)); font-weight: 600; }
+.ptk-fields > *, .ptk-locality > * { min-inline-size: 0; }
+.ptk-locality { grid-template-columns: 1fr 1fr 2fr; }
+@media (min-width: 600px) {
+    .ptk-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ptk-wide { grid-column: 1 / -1; }
+}
+@media (max-width: 599.98px) {
+    .ptk-entry__footer .v-btn { min-block-size: 44px; }
+}
+</style>
 <style lang="scss">
 .permission-table {
     td {

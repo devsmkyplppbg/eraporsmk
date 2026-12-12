@@ -15,6 +15,7 @@ const showPassword = ref(false)
 const showConfirmation = ref(false)
 const errors = ref({})
 const busy = ref(false)
+const filled = computed(() => Boolean(password.value?.trim() && confirmation.value?.trim()))
 
 async function loadAccount(token) {
   linkState.value = 'loading'
@@ -37,7 +38,7 @@ async function loadAccount(token) {
 watch(() => route.params.token, loadAccount, { immediate: true })
 
 async function savePassword() {
-  if (busy.value || linkState.value !== 'ready' || account.value?.token !== route.params.token) return
+  if (busy.value || !filled.value || linkState.value !== 'ready' || account.value?.token !== route.params.token) return
   busy.value = true
   errors.value = {}
   try {
@@ -65,7 +66,7 @@ async function savePassword() {
 </script>
 
 <template>
-  <AccountRecoveryPanel title="Buat kata sandi baru" description="Gunakan minimal 6 karakter untuk kata sandi akun e-Rapor Anda." icon="tabler-lock">
+  <AccountRecoveryPanel title="Buat kata sandi baru" description="Gunakan minimal 6 karakter untuk kata sandi akun e-Rapor Anda.">
     <p v-if="linkState === 'loading'" role="status">Memeriksa tautan pemulihan…</p>
     <div v-else-if="linkState === 'invalid'">
       <p role="alert" class="mb-3">Tautan ini tidak berlaku atau sudah digunakan.</p>
@@ -75,17 +76,17 @@ async function savePassword() {
       <p role="alert" class="mb-3">Tautan belum dapat diperiksa. Periksa koneksi Anda.</p>
       <VBtn variant="outlined" @click="loadAccount(route.params.token)">Coba lagi</VBtn>
     </div>
-    <VForm v-else ref="recoveryForm" @submit.prevent="savePassword">
+    <VForm v-else ref="recoveryForm" validate-on="submit" @submit.prevent="savePassword">
       <AppTextField :model-value="account.email" label="Email akun" type="email" readonly autocomplete="username" :error-messages="errors.email" />
       <AppTextField v-model="password" label="Kata sandi baru" :type="showPassword ? 'text' : 'password'" autocomplete="new-password"
         :append-inner-icon="showPassword ? 'tabler-eye-off' : 'tabler-eye'" @click:append-inner="showPassword = !showPassword"
         :error-messages="errors.password" @update:model-value="errors.password = undefined"
-        :rules="[requiredValidator, v => String(v || '').length >= 6 || 'Gunakan minimal 6 karakter.']" />
+        aria-required="true" :rules="[v => !v || v.length >= 6 || 'Gunakan minimal 6 karakter.']" />
       <AppTextField v-model="confirmation" label="Konfirmasi kata sandi baru" :type="showConfirmation ? 'text' : 'password'" autocomplete="new-password"
         :append-inner-icon="showConfirmation ? 'tabler-eye-off' : 'tabler-eye'" @click:append-inner="showConfirmation = !showConfirmation"
         :error-messages="errors.password_confirmation" @update:model-value="errors.password_confirmation = undefined"
-        :rules="[requiredValidator, v => confirmedValidator(v, password)]" />
-      <VBtn block type="submit" prepend-icon="tabler-device-floppy" :loading="busy" :disabled="busy">Simpan kata sandi</VBtn>
+        aria-required="true" :rules="[v => !v || confirmedValidator(v, password)]" />
+      <VBtn block type="submit" prepend-icon="tabler-device-floppy" :loading="busy" :disabled="busy || !filled">Simpan kata sandi</VBtn>
     </VForm>
   </AccountRecoveryPanel>
 </template>

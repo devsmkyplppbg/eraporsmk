@@ -6,14 +6,14 @@ export default [
       {
         title: 'Perencanaan',
         to: 'projek-perencanaan',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'tabler-calendar-event' },
         action: 'read',
         subject: 'Projek',
       },
       {
         title: 'Penilaian',
         to: 'projek-penilaian',
-        icon: { icon: 'tabler-hand-finger-right' },
+        icon: { icon: 'tabler-clipboard-check' },
         action: 'read',
         subject: 'Projek',
       },
