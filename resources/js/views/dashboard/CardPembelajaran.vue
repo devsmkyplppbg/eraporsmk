@@ -158,15 +158,17 @@ const refreshNilai = () => {
   <div>
     <VRow>
       <VCol cols="12">
-        <VCard class="text-center mb-10" v-if="loadingBody">
-          <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+        <VCard class="text-center" v-if="loadingBody">
+          <VProgressCircular :size="36" indeterminate color="primary" class="my-6" aria-label="Memuat data pembelajaran" />
         </VCard>
-        <VCard v-else>
-          <VCardItem class="pb-4">
+        <VCard v-else flat class="lesson-panel">
+          <VCardItem class="lesson-heading">
+            <template #prepend>
+              <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="24" aria-hidden="true" />
+            </template>
             <VCardTitle>{{ cardTitleAlt }}</VCardTitle>
             <template #append v-if="cardSubTitle">
-              <div class="d-flex align-center text-disabled text-subtitle-2">Status Penilaian di Rombongan Belajar ini :
-                &nbsp;&nbsp;&nbsp;
+              <div class="lesson-status">Status penilaian:
                 <VSwitch v-model="status_penilaian" :label="`${status_penilaian ? 'Aktif' : 'Non Aktif'}`"
                   @update:model-value="changeStatus" />
               </div>
@@ -237,3 +239,16 @@ const refreshNilai = () => {
     </VRow>
   </div>
 </template>
+
+<style scoped>
+.lesson-panel { border: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+.lesson-heading { background: rgba(var(--v-theme-primary), 0.055); }
+.lesson-heading :deep(.v-card-item__prepend) { color: rgb(var(--v-action-primary)); }
+.lesson-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: rgb(var(--v-theme-on-surface));
+}
+</style>

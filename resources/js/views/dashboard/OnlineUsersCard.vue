@@ -45,11 +45,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <VCard tag="section" aria-label="Pengguna Online" class="presence-card">
+  <VCard tag="section" flat aria-label="Pengguna Online" class="presence-card"
+    :class="{ 'has-activity': presence?.total > 0 && !failed, 'is-stale': failed }">
     <header class="presence-head">
       <div>
         <h2 class="text-h5">Pengguna Online</h2>
-        <p class="presence-caption"><span class="presence-dot" :class="{ live: presence && !failed }" aria-hidden="true" />{{
+        <p class="presence-caption"><span class="presence-dot" aria-hidden="true" />{{
           loading ? 'Memuat aktivitas…' : failed ? 'Pembaruan tertunda' : 'Aktif dalam 90 detik terakhir'
         }}</p>
       </div>
@@ -63,7 +64,7 @@ onBeforeUnmount(() => {
       <template v-else-if="visibleUsers.length">
         <ul :id="listId" class="presence-list" aria-label="Daftar pengguna online">
           <li v-for="person in visibleUsers" :key="person.user_id" class="presence-person">
-            <VAvatar variant="tonal" color="secondary" size="36" class="presence-initials" aria-hidden="true">{{ initials(person.name) }}</VAvatar>
+            <span class="presence-initials" aria-hidden="true">{{ initials(person.name) }}</span>
             <span class="presence-name">{{ person.name || 'Pengguna tanpa nama' }}</span>
             <span class="presence-role">{{ person.role || 'Peran tidak tersedia' }}</span>
           </li>
@@ -87,8 +88,13 @@ onBeforeUnmount(() => {
 <style scoped>
 .presence-card {
   container-type: inline-size;
-  --presence-inset: 1.25rem;
+  --presence-inset: var(--home-inset, 1.25rem);
+  --status-ink: var(--v-action-secondary);
+  --status-tint: var(--v-theme-secondary);
+  border: var(--home-line, thin solid rgba(var(--v-border-color), var(--v-border-opacity)));
 }
+.has-activity { --status-ink: var(--v-action-success); --status-tint: var(--v-theme-success); }
+.is-stale { --status-ink: var(--v-action-warning); --status-tint: var(--v-theme-warning); }
 .presence-head {
   display: flex;
   flex-wrap: wrap;
@@ -96,6 +102,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: var(--presence-inset);
+  background: rgba(var(--status-tint), 0.075);
 }
 .presence-caption, .presence-role, .presence-note, .presence-footer {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
@@ -113,15 +120,14 @@ onBeforeUnmount(() => {
   block-size: 0.5rem;
   flex: none;
   border-radius: 50%;
-  background: currentColor;
+  background: rgb(var(--status-ink));
 }
-.presence-dot.live { background: rgb(var(--v-action-success)); }
 @media (prefers-reduced-motion: no-preference) {
-  .presence-dot.live { animation: presence-pulse 1.4s ease-out 2; }
+  .has-activity .presence-dot { animation: presence-pulse 1.4s ease-out 2; }
   @keyframes presence-pulse { 50% { box-shadow: 0 0 0 0.1875rem rgba(var(--v-theme-success), 0.14); } }
 }
 .presence-count {
-  color: rgb(var(--v-theme-on-surface));
+  color: rgb(var(--status-ink));
   font-size: 1.375rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -142,7 +148,17 @@ onBeforeUnmount(() => {
   padding-block: 0.625rem;
 }
 .presence-person + .presence-person { border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
-.presence-initials { font-size: 0.8125rem; font-weight: 600; }
+.presence-initials {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  background: rgba(var(--v-theme-info), 0.10);
+  color: rgb(var(--v-action-info));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
 .presence-name { color: rgb(var(--v-theme-on-surface)); font-weight: 500; overflow-wrap: anywhere; }
 .presence-role { max-inline-size: 9rem; overflow-wrap: anywhere; }
 .presence-message, .presence-note { margin: 0; padding-block: 1rem; }
