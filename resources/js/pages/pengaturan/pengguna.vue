@@ -705,6 +705,9 @@ const masukSebagai = async () => {
             <VIcon icon="tabler-alert-circle" size="40" />
           </VAvatar>
 
+          <h6 class="text-lg font-weight-medium">
+            {{ generateTitle }}
+          </h6>
           <p v-if="!generatingPd">Silahkan Pilih Jenis Akun</p>
           <p v-else>Mohon tunggu, akun sedang dibuat.</p>
         </VCardText>
