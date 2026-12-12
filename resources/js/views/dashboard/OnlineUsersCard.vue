@@ -89,11 +89,12 @@ onBeforeUnmount(() => {
 .presence-card {
   container-type: inline-size;
   --presence-inset: var(--home-inset, 1.25rem);
+  --status-tone: var(--v-theme-secondary);
   --status-ink: var(--v-action-secondary);
   border: var(--home-line, thin solid rgba(var(--v-border-color), var(--v-border-opacity)));
 }
-.has-activity { --status-ink: var(--v-action-success); }
-.is-stale { --status-ink: var(--v-action-warning); }
+.has-activity { --status-tone: var(--v-theme-success); --status-ink: var(--v-action-success); }
+.is-stale { --status-tone: var(--v-theme-warning); --status-ink: var(--v-action-warning); }
 .presence-head {
   display: flex;
   flex-wrap: wrap;
@@ -101,6 +102,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: var(--presence-inset);
+  background-color: rgba(var(--status-tone), 0.065);
 }
 .presence-caption, .presence-role, .presence-note, .presence-footer {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));

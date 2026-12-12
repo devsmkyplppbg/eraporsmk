@@ -184,13 +184,23 @@ const fetchData = async () => {
 
 .login-page {
   .login-scene {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
     position: sticky;
     align-self: flex-start;
     inset-block-start: 0;
     block-size: 100vh;
     block-size: 100dvh;
   }
-  .login-illustration { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .login-illustration {
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: min(90%, 38.3125rem);
+    max-block-size: calc(100% - 8rem);
+    object-fit: contain;
+  }
   .v-checkbox .v-selection-control { margin-inline-start: -6px; }
   a.text-primary { --v-theme-primary: var(--v-action-primary); }
   :is(a, button):focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }

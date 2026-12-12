@@ -161,7 +161,7 @@ const refreshNilai = () => {
         <VCard class="text-center" v-if="loadingBody">
           <VProgressCircular :size="36" indeterminate color="primary" class="my-6" aria-label="Memuat data pembelajaran" />
         </VCard>
-        <VCard v-else flat class="lesson-panel">
+        <VCard v-else flat class="lesson-panel" :class="{ 'lesson-panel--wali': cardSubTitle }">
           <header class="lesson-heading">
             <h2 class="text-h6">
               <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="18" aria-hidden="true" />{{ cardTitleAlt }}
@@ -237,10 +237,23 @@ const refreshNilai = () => {
 </template>
 
 <style scoped>
-.lesson-panel { border: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
-.lesson-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding: 1rem; }
+.lesson-panel {
+  --lesson-tone: var(--v-theme-primary);
+  --lesson-ink: var(--v-action-primary);
+  border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+.lesson-panel--wali { --lesson-tone: var(--v-theme-info); --lesson-ink: var(--v-action-info); }
+.lesson-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem;
+  background-color: rgba(var(--lesson-tone), 0.09);
+}
 .lesson-heading h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; overflow-wrap: anywhere; }
-.lesson-heading h2 .v-icon { color: rgb(var(--v-action-primary)); flex: none; }
+.lesson-heading h2 .v-icon { color: rgb(var(--lesson-ink)); flex: none; }
 .lesson-status {
   display: flex;
   align-items: center;
