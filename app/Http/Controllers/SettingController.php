@@ -696,7 +696,24 @@ class SettingController extends Controller
         return response()->json($data);
     }
     public function generate_pengguna(){
-        $function = 'generate_'.request()->aksi;
+        $aksi = request()->input('aksi');
+        if(!in_array($aksi, ['pd', 'ptk'], true)){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Aksi generate tidak dikenal.',
+            ], 422);
+        }
+        $admin = request()->user();
+        $semester = Semester::find(request()->semester_id);
+        if(!$admin || !$semester || $semester->nama !== request()->periode_aktif || (string) $admin->sekolah_id !== (string) request()->sekolah_id){
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Anda tidak memiliki akses untuk melakukan aksi ini.',
+            ], 403);
+        }
+        $function = 'generate_'.$aksi;
         $data = $this->{$function}();
         $this->flushUsersCache();
         return response()->json($data);
@@ -834,61 +851,82 @@ class SettingController extends Controller
         $insert = 0;
         $role = Role::where('name', 'siswa')->first();
         $adminRole = Role::where('name', 'admin')->first();
-        PesertaDidik::where(function($query){
+        $query = PesertaDidik::where(function($query){
             $query->whereDoesntHave('pd_keluar', function($query){
                 $query->where('semester_id', request()->semester_id);
             });
             $query->where('sekolah_id', request()->sekolah_id);
-        })->orderBy('peserta_didik_id')->chunk(100, function ($data) use ($role, $adminRole, &$insert) {
-            foreach($data as $d){
-                $insert++;
-                $user_email = $d->nisn
-                    ? strtolower(trim((string) $d->nisn)).'@yepelepe.web.id'
-                    : $this->check_email($d, 'peserta_didik_id');
-                $new_password = $d->tanggal_lahir
-                    ? \Carbon\Carbon::parse($d->tanggal_lahir)->format('dmY')
-                    : strtolower(Str::random(8));
-                $user = User::where('peserta_didik_id', $d->peserta_didik_id)->first();
-                if(!$user){
-                    $user = User::create([
-                        'name' => $d->nama,
-						'email' => $user_email,
-						'nisn'	=> $d->nisn,
-						'password' => bcrypt($new_password),
-						'last_sync'	=> now(),
-						'sekolah_id'	=> request()->sekolah_id,
-						'password_dapo'	=> md5($new_password),
-						'peserta_didik_id'	=> $d->peserta_didik_id,
-						'default_password' => $new_password,
-                    ]);
-                } elseif(!$user->email){
-                    $user->email = $user_email;
-                    $user->save();
-                }
-                if(!$d->email){
-                    $d->email = $user->email;
-                    $d->save();
-                }
-                $user->removeRole($adminRole, request()->periode_aktif);
-                if(!$user->hasRole($role, request()->periode_aktif)){
-                    $user->addRole($role, request()->periode_aktif);
-                }
+        })->orderBy('peserta_didik_id');
+        $total = (clone $query)->count();
+        $chunked = request()->has('offset') || request()->has('limit');
+        if($chunked){
+            $limit = min(100, max(10, (int) request()->input('limit', 50)));
+            $offset = max(0, (int) request()->input('offset', 0));
+        } else {
+            $limit = $total;
+            $offset = 0;
+        }
+        $rows = $query->skip($offset)->take($limit)->get();
+        foreach($rows as $d){
+            $insert++;
+            $user_email = $d->nisn
+                ? strtolower(trim((string) $d->nisn)).'@yepelepe.web.id'
+                : $this->check_email($d, 'peserta_didik_id');
+            $new_password = $d->tanggal_lahir
+                ? \Carbon\Carbon::parse($d->tanggal_lahir)->format('dmY')
+                : strtolower(Str::random(8));
+            $user = User::where('peserta_didik_id', $d->peserta_didik_id)->first();
+            if(!$user){
+                $user = User::create([
+                    'name' => $d->nama,
+                    'email' => $user_email,
+                    'nisn' => $d->nisn,
+                    'password' => bcrypt($new_password),
+                    'last_sync' => now(),
+                    'sekolah_id' => request()->sekolah_id,
+                    'password_dapo' => md5($new_password),
+                    'peserta_didik_id' => $d->peserta_didik_id,
+                    'default_password' => $new_password,
+                ]);
+            } elseif(!$user->email){
+                $user->email = $user_email;
+                $user->save();
             }
-        });
+            if(!$d->email){
+                $d->email = $user->email;
+                $d->save();
+            }
+            $user->removeRole($adminRole, request()->periode_aktif);
+            if(!$user->hasRole($role, request()->periode_aktif)){
+                $user->addRole($role, request()->periode_aktif);
+            }
+        }
+        $processed = $offset + $rows->count();
+        $done = !$chunked || $processed >= $total || $rows->isEmpty();
+        $result = [
+            'done' => $done,
+            'processed' => $processed,
+            'total' => $total,
+        ];
+        if(!$done){
+            return array_merge($result, [
+                'color' => 'info',
+                'title' => 'Memproses...',
+                'text' => $processed.' dari '.$total.' akun PD diproses',
+            ]);
+        }
         if($insert){
-            $data = [
+            return array_merge($result, [
                 'color' => 'success',
                 'title' => 'Berhasil!',
                 'text' => 'Pengguna Peserta Didik berhasil diperbaharui',
-            ];
-        } else {
-            $data = [
-                'color' => 'error',
-                'title' => 'Gagal!',
-                'text' => 'Pengguna Peserta Didik gagal diperbaharui. Silahkan coba beberapa saat lagi!',
-            ];
+            ]);
         }
-        return $data;
+        return array_merge($result, [
+            'color' => 'error',
+            'title' => 'Gagal!',
+            'text' => 'Pengguna Peserta Didik gagal diperbaharui. Silahkan coba beberapa saat lagi!',
+        ]);
     }
     public function tautkan_sso(){
         $user = User::find(request()->user_id);

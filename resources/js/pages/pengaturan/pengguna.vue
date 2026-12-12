@@ -154,6 +154,10 @@ const putuskanSso = async () => {
   })
 }
 const loading = ref(false)
+const generatingPd = ref(false)
+const generateProcessed = ref(0)
+const generateTotal = ref(0)
+const generateProgress = computed(() => generateTotal.value ? Math.round((generateProcessed.value / generateTotal.value) * 100) : 0)
 const generateUserDialog = ref(false)
 const dialogValue = ref()
 const generateTitle = ref()
@@ -166,9 +170,60 @@ const generateUser = async (val) => {
   }
   generateUserDialog.value = true
 }
+const showGenerateResult = (data) => {
+  generateUserDialog.value = false
+  notif.value.color = data?.color ?? 'error'
+  notif.value.title = data?.title ?? 'Gagal!'
+  notif.value.text = data?.text ?? 'Gagal memproses permintaan.'
+  isAlertDialogVisible.value = true
+}
+const generatePd = async () => {
+  generatingPd.value = true
+  generateProcessed.value = 0
+  generateTotal.value = 0
+  let offset = 0
+  try {
+    while (true) {
+      const data = await $api('/setting/generate-pengguna', {
+        method: 'POST',
+        body: {
+          aksi: 'pd',
+          semester_id: $semester.semester_id,
+          sekolah_id: $user.sekolah_id,
+          periode_aktif: $semester.nama,
+          offset,
+          limit: 50,
+        },
+      })
+      if (!data) throw new Error('Respons kosong')
+      generateProcessed.value = data.processed ?? generateProcessed.value
+      generateTotal.value = data.total ?? generateTotal.value
+      if (data.done) {
+        showGenerateResult(data)
+        break
+      }
+      if (data.processed <= offset) throw new Error('Proses tidak berlanjut')
+      offset = data.processed
+    }
+  } catch (error) {
+    console.error('generatePd', error)
+    showGenerateResult({
+      color: 'error',
+      title: 'Gagal!',
+      text: 'Gagal memproses akun PD. Silakan coba lagi.',
+    })
+  } finally {
+    generatingPd.value = false
+    loading.value = false
+  }
+}
 const confirmGenerate = async (val, jenis = null) => {
   if (dialogValue.value == 'new') {
     loading.value = true
+    if (val == 'pd') {
+      await generatePd()
+      return
+    }
     await $api('/setting/generate-pengguna', {
       method: 'POST',
       body: {
@@ -178,14 +233,11 @@ const confirmGenerate = async (val, jenis = null) => {
         sekolah_id: $user.sekolah_id,
         periode_aktif: $semester.nama,
       },
-      onResponse({ request, response, options }) {
-        let getData = response._data
-        generateUserDialog.value = false
-        notif.value.color = getData.color
-        notif.value.title = getData.title
-        notif.value.text = getData.text
-        isAlertDialogVisible.value = true
-      }
+      onResponse({ response }) {
+        showGenerateResult(response._data)
+      },
+    }).catch(() => {
+      showGenerateResult()
     }).finally(() => { loading.value = false })
   } else {
     generateUserDialog.value = false
@@ -653,25 +705,36 @@ const masukSebagai = async () => {
             <VIcon icon="tabler-alert-circle" size="40" />
           </VAvatar>
 
-          <h6 class="text-lg font-weight-medium">
-            {{ generateTitle }}
-          </h6>
-          <p>Silahkan Pilih Jenis Akun</p>
+          <p v-if="!generatingPd">Silahkan Pilih Jenis Akun</p>
+          <p v-else>Mohon tunggu, akun sedang dibuat.</p>
         </VCardText>
 
-        <VCardText class="d-flex flex-wrap align-center justify-center gap-2 px-0">
-          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk', 'guru')" :loading="loading"
+        <VCardText v-if="generatingPd" class="px-0">
+          <VProgressLinear
+            :model-value="generateProgress"
+            :indeterminate="!generateTotal"
+            color="primary"
+            height="6"
+            rounded
+          />
+          <p class="text-caption text-medium-emphasis mt-3 mb-0">
+            {{ generateTotal ? `Memproses ${generateProcessed} dari ${generateTotal} akun...` : 'Menyiapkan data akun...' }}
+          </p>
+        </VCardText>
+
+        <VCardText v-else class="d-flex flex-wrap align-center justify-center gap-2 px-0">
+          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('ptk', 'guru')" :loading="loading"
             :disabled="loading">
             Akun Guru
           </VBtn>
-          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="info" @click="confirmGenerate('ptk', 'tendik')" :loading="loading"
+          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('ptk', 'tendik')" :loading="loading"
             :disabled="loading">
             Akun Tendik
           </VBtn>
-          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
+          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
             Akun PD
           </VBtn>
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="generateUserDialog = false" :loading="loading"
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="text" @click="generateUserDialog = false" :loading="loading"
             :disabled="loading">
             Batal
           </VBtn>
