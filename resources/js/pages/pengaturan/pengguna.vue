@@ -726,18 +726,18 @@ const masukSebagai = async () => {
         </VCardText>
 
         <VCardText v-else class="d-flex flex-wrap align-center justify-center gap-2 px-0">
-          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('ptk', 'guru')" :loading="loading"
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="primary" @click="confirmGenerate('ptk', 'guru')" :loading="loading"
             :disabled="loading">
             Akun Guru
           </VBtn>
-          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('ptk', 'tendik')" :loading="loading"
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="info" @click="confirmGenerate('ptk', 'tendik')" :loading="loading"
             :disabled="loading">
             Akun Tendik
           </VBtn>
-          <VBtn prepend-icon="tabler-user-plus" variant="outlined" color="primary" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
+          <VBtn prepend-icon="tabler-user-plus" variant="elevated" color="error" @click="confirmGenerate('pd')" :loading="loading" :disabled="loading">
             Akun PD
           </VBtn>
-          <VBtn prepend-icon="tabler-x" color="secondary" variant="text" @click="generateUserDialog = false" :loading="loading"
+          <VBtn prepend-icon="tabler-x" color="secondary" variant="flat" @click="generateUserDialog = false" :loading="loading"
             :disabled="loading">
             Batal
           </VBtn>
