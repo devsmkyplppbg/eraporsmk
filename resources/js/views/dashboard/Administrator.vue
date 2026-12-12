@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
         <VCardItem>
           <template #title>
             <div class="d-flex align-center gap-2">
-              <span class="online-indicator" />
+              <span class="online-indicator" :class="{ 'is-error': onlineError }" />
               Pengguna Online
             </div>
           </template>
@@ -113,7 +113,7 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
             <span v-else>Diperbarui otomatis setiap 10 detik</span>
           </template>
           <template #append>
-            <VChip color="success" variant="elevated" size="small">
+            <VChip :color="onlineError ? 'warning' : 'success'" variant="elevated" size="small">
               {{ onlineTotal }} pengguna
             </VChip>
           </template>
@@ -216,6 +216,11 @@ onBeforeUnmount(() => clearInterval(onlineTimer))
   border-radius: 50%;
   background: rgb(var(--v-theme-success));
   box-shadow: 0 0 0 3px rgba(var(--v-theme-success), 0.16);
+}
+
+.online-indicator.is-error {
+  background: rgb(var(--v-theme-warning));
+  box-shadow: 0 0 0 3px rgba(var(--v-theme-warning), 0.16);
 }
 
 .school-details td:first-child {
