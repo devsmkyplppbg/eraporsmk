@@ -26,10 +26,10 @@
   }
 
   .layout-footer {
+    @extend %blurry-bg;
+
     @at-root {
       .layout-footer-sticky#{&} {
-        background-color: rgb(var(--v-theme-surface));
-
         @include mixins.elevation(3);
       }
     }

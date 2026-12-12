@@ -30,7 +30,7 @@ async function sendLink() {
 </script>
 
 <template>
-  <AccountRecoveryPanel :title="sentTo ? 'Periksa email Anda' : 'Pemulihan akun'"
+  <AccountRecoveryPanel :title="sentTo ? 'Periksa email Anda' : 'Lupa Password'"
     :description="sentTo ? `Tautan pemulihan dikirim ke ${sentTo}.` : ''">
     <VForm v-if="!sentTo" ref="recoveryForm" validate-on="submit" @submit.prevent="sendLink">
       <AppTextField v-model.trim="email" type="email" label="Email akun" prepend-inner-icon="tabler-mail" autocomplete="email" aria-required="true"

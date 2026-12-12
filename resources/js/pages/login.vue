@@ -3,7 +3,6 @@ import { useGenerateImageVariant } from "@core/composable/useGenerateImageVarian
 import authV2LoginIllustrationBorderedDark from "@images/pages/auth-v2-login-illustration-bordered-dark.png";
 import authV2LoginIllustrationBorderedLight from "@images/pages/auth-v2-login-illustration-bordered-light.png";
 import { default as authV2LoginIllustrationDark, default as authV2LoginIllustrationLight } from "@images/pages/bg_login.png";
-import AuthPageLayout from '@/components/AuthPageLayout.vue';
 import { themeConfig } from "@themeConfig";
 import { notifyUser } from '@/utils/notifyUser';
 const authThemeImg = useGenerateImageVariant(
@@ -126,76 +125,74 @@ const fetchData = async () => {
 </script>
 
 <template>
-  <AuthPageLayout class="login-page" :illustration="bgLogin || authThemeImg">
-    <VCard flat class="login-card">
-      <header class="login-heading">
-        <h1><img :src="themeConfig.app.logo" alt="" height="22">{{ themeConfig.app.title }}</h1>
-        <p class="login-version">Versi {{ themeConfig.app.version }}</p>
-        <p class="login-intro">Silakan login untuk mengakses aplikasi.</p>
-      </header>
-      <VForm ref="refVForm" class="login-form" @submit.prevent="onSubmit">
-        <div class="login-fields">
-          <AppTextField v-model="form.email" autofocus autocomplete="username" label="Email/NUPTK/NISN" />
-          <AppTextField v-model="form.password" label="Password" :type="isPasswordVisible ? 'text' : 'password'" autocomplete="current-password"
-            :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" @click:append-inner="isPasswordVisible = !isPasswordVisible" />
-          <AppSelect v-model="form.semester_id" class="login-semester" :items="data_semester" item-title="nama" item-value="semester_id"
-            label="Tahun Pelajaran" placeholder="Pilih tahun pelajaran" />
-        </div>
-        <div class="login-options">
-          <VCheckbox v-model="form.remember" label="Simpan Login" />
-          <RouterLink :to="{ name: 'lupa-password' }">Lupa Password?</RouterLink>
-        </div>
-        <div class="login-actions">
-          <VBtn prepend-icon="tabler-login" block type="submit" :loading="loadingButton" :disabled="loadingButton">Login</VBtn>
-          <template v-if="sso.enabled">
-            <div class="login-divider"><VDivider /><span>atau</span><VDivider /></div>
-            <VBtn block variant="flat" color="secondary" prepend-icon="tabler-fingerprint" @click="loginSso">{{ sso.label }}</VBtn>
-          </template>
-        </div>
-        <p v-if="allowRegister" class="login-register">Pengguna baru? <RouterLink :to="{ name: 'register' }">Daftar di sini</RouterLink></p>
-      </VForm>
-    </VCard>
-  </AuthPageLayout>
+  <VRow no-gutters class="auth-wrapper login-page bg-surface">
+    <VCol v-if="$vuetify.display.mdAndUp" md="6" lg="8" class="login-scene bg-background">
+      <img class="login-illustration" :src="bgLogin || authThemeImg" alt="">
+      <div class="auth-logo d-flex align-center gap-x-3" aria-hidden="true">
+        <img :src="themeConfig.app.logo" alt="" height="24">
+        <span class="auth-title">{{ themeConfig.app.title }}</span>
+      </div>
+    </VCol>
+    <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center">
+      <VCard flat :max-width="500" class="w-100 pa-1 pa-sm-6">
+        <VCardText class="text-center">
+          <h1 class="text-h4 text-sm-h2 mb-1">
+            <img :src="themeConfig.app.logo" alt="" height="28"> {{ themeConfig.app.title }}
+          </h1>
+          <p>Versi {{ themeConfig.app.version }}</p>
+          <p class="mb-0">Silakan login untuk mengakses aplikasi.</p>
+        </VCardText>
+        <VCardText>
+          <VForm ref="refVForm" @submit.prevent="onSubmit">
+            <VRow>
+              <VCol cols="12">
+                <AppTextField v-model="form.email" autofocus autocomplete="username" label="Email/NUPTK/NISN" placeholder="Email/NUPTK/NISN" />
+              </VCol>
+              <VCol cols="12">
+                <AppTextField v-model="form.password" label="Password" placeholder="············" autocomplete="current-password"
+                  :type="isPasswordVisible ? 'text' : 'password'" :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
+                  @click:append-inner="isPasswordVisible = !isPasswordVisible" />
+              </VCol>
+              <VCol cols="12">
+                <AppSelect v-model="form.semester_id" :items="data_semester" item-title="nama" item-value="semester_id"
+                  label="Tahun Pelajaran" placeholder="Pilih tahun pelajaran" />
+                <div class="d-flex align-center flex-wrap justify-space-between my-6">
+                  <VCheckbox v-model="form.remember" label="Simpan Login" />
+                  <RouterLink class="text-primary" :to="{ name: 'lupa-password' }">Lupa Password?</RouterLink>
+                </div>
+                <VBtn prepend-icon="tabler-login" block type="submit" :loading="loadingButton" :disabled="loadingButton">Login</VBtn>
+                <template v-if="sso.enabled">
+                  <div class="d-flex align-center my-6">
+                    <VDivider class="flex-grow-1" /><span class="text-body-2 text-medium-emphasis mx-4">atau</span><VDivider class="flex-grow-1" />
+                  </div>
+                  <VBtn block variant="flat" color="secondary" prepend-icon="tabler-fingerprint" @click="loginSso">{{ sso.label }}</VBtn>
+                </template>
+              </VCol>
+              <VCol v-if="allowRegister" cols="12" class="text-center">
+                Pengguna baru? <RouterLink class="text-primary ms-1" :to="{ name: 'register' }">Daftar di sini</RouterLink>
+              </VCol>
+            </VRow>
+          </VForm>
+        </VCardText>
+      </VCard>
+    </VCol>
+  </VRow>
 </template>
 
 <style lang="scss">
+@use "@core-scss/template/pages/page-auth";
+
 .login-page {
-  --field-gap: clamp(0.625rem, 2dvh, 1rem);
-  --group-gap: clamp(0.5rem, 1.75dvh, 0.875rem);
-  .login-card { inline-size: min(100%, 23rem); overflow: visible; }
-  .login-heading { margin-block-end: clamp(1rem, 2.5dvh, 1.375rem); text-align: center; }
-  .login-heading h1 { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0; font-size: clamp(1.25rem, 1.6vw, 1.375rem); line-height: 1.3; }
-  .login-intro, .login-version, .login-register, .login-divider { color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); }
-  .login-intro, .login-version { font-size: 0.8125rem; line-height: 1.5; }
-  .login-version { margin: 0.125rem 0 0; }
-  .login-intro { margin: 0.375rem 0 0; }
-  .login-form, .login-fields, .login-actions { display: grid; min-inline-size: 0; }
-  .login-form { gap: var(--group-gap); }
-  .login-fields { gap: var(--field-gap) 1.25rem; }
-  .login-fields > * { min-inline-size: 0; }
-  .login-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; }
-  .login-options .v-selection-control { margin-inline-start: -6px; }
-  .login-options a { display: inline-flex; align-items: center; min-block-size: 2.25rem; }
-  a { color: rgb(var(--v-action-primary)); text-underline-offset: 0.2em; }
-  a:hover { text-decoration: underline; }
-  :is(a, button):focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }
-  .login-actions { gap: 0.625rem; }
-  .login-divider { display: flex; align-items: center; gap: 0.875rem; font-size: 0.8125rem; line-height: 1.25; }
-  .login-register { margin: 0; text-align: center; font-size: 0.875rem; }
-}
-@media (pointer: coarse) {
-  .login-page :is(.v-field__input, .login-options a, .v-selection-control, .login-actions .v-btn) { min-block-size: 2.75rem; }
-}
-@media (min-width: 40rem) and (max-height: 34rem) {
-  .login-page {
-    .login-heading { margin-block-end: 0.625rem; }
-    .login-heading h1, .login-version { display: inline-flex; vertical-align: middle; }
-    .login-version { margin: 0 0 0 0.5rem; }
-    .login-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .login-semester { grid-column: 1 / -1; }
-    .login-actions:has(.login-divider) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-    .login-divider hr { display: none; }
-    .login-actions .v-btn { height: auto; white-space: normal; }
+  .login-scene {
+    position: sticky;
+    align-self: flex-start;
+    inset-block-start: 0;
+    block-size: 100vh;
+    block-size: 100dvh;
   }
+  .login-illustration { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .v-checkbox .v-selection-control { margin-inline-start: -6px; }
+  a.text-primary { --v-theme-primary: var(--v-action-primary); }
+  :is(a, button):focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }
 }
 </style>

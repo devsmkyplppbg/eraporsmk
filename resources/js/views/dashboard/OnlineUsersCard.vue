@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
     :class="{ 'has-activity': presence?.total > 0 && !failed, 'is-stale': failed }">
     <header class="presence-head">
       <div>
-        <h2 class="text-h5">Pengguna Online</h2>
+        <h2 class="text-h6">Pengguna Online</h2>
         <p class="presence-caption"><span class="presence-dot" aria-hidden="true" />{{
           loading ? 'Memuat aktivitas…' : failed ? 'Pembaruan tertunda' : 'Aktif dalam 90 detik terakhir'
         }}</p>
@@ -90,11 +90,10 @@ onBeforeUnmount(() => {
   container-type: inline-size;
   --presence-inset: var(--home-inset, 1.25rem);
   --status-ink: var(--v-action-secondary);
-  --status-tint: var(--v-theme-secondary);
   border: var(--home-line, thin solid rgba(var(--v-border-color), var(--v-border-opacity)));
 }
-.has-activity { --status-ink: var(--v-action-success); --status-tint: var(--v-theme-success); }
-.is-stale { --status-ink: var(--v-action-warning); --status-tint: var(--v-theme-warning); }
+.has-activity { --status-ink: var(--v-action-success); }
+.is-stale { --status-ink: var(--v-action-warning); }
 .presence-head {
   display: flex;
   flex-wrap: wrap;
@@ -102,7 +101,6 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   padding: var(--presence-inset);
-  background: rgba(var(--status-tint), 0.075);
 }
 .presence-caption, .presence-role, .presence-note, .presence-footer {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
@@ -128,7 +126,7 @@ onBeforeUnmount(() => {
 }
 .presence-count {
   color: rgb(var(--status-ink));
-  font-size: 1.375rem;
+  font-size: 1rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -144,7 +142,7 @@ onBeforeUnmount(() => {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 0.75rem;
-  min-block-size: 3.75rem;
+  min-block-size: 3.25rem;
   padding-block: 0.625rem;
 }
 .presence-person + .presence-person { border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }

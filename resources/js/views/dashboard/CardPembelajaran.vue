@@ -49,12 +49,12 @@ const fetchData = async () => {
         rombel.value = getData.rombel
         if(getData.rombel){
           if(getData.rombel.jenis_rombel == 1){
-            cardTitleAlt.value = `Anda adalah Wali Kelas Rombongan Belajar ${rombel.value.nama}`
+            cardTitleAlt.value = `Wali kelas: ${rombel.value.nama}`
           } else {
-            cardTitleAlt.value = `Anda adalah Wali Kelas Rombongan Belajar (Matpel Pilihan) ${rombel.value.nama}`
+            cardTitleAlt.value = `Wali kelas (mata pelajaran pilihan): ${rombel.value.nama}`
           }
         } else {
-          cardTitleAlt.value = cardTitleAlt.value
+          cardTitleAlt.value = props.cardTitle
         }
         status_penilaian.value = rombel.value?.kunci_nilai ? false : true
         rombel_pilihan.value = getData.rombel_pilihan
@@ -162,18 +162,14 @@ const refreshNilai = () => {
           <VProgressCircular :size="36" indeterminate color="primary" class="my-6" aria-label="Memuat data pembelajaran" />
         </VCard>
         <VCard v-else flat class="lesson-panel">
-          <VCardItem class="lesson-heading">
-            <template #prepend>
-              <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="24" aria-hidden="true" />
-            </template>
-            <VCardTitle>{{ cardTitleAlt }}</VCardTitle>
-            <template #append v-if="cardSubTitle">
-              <div class="lesson-status">Status penilaian:
-                <VSwitch v-model="status_penilaian" :label="`${status_penilaian ? 'Aktif' : 'Non Aktif'}`"
-                  @update:model-value="changeStatus" />
-              </div>
-            </template>
-          </VCardItem>
+          <header class="lesson-heading">
+            <h2 class="text-h6">
+              <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="18" aria-hidden="true" />{{ cardTitleAlt }}
+            </h2>
+            <div v-if="cardSubTitle && rombel" class="lesson-status text-body-2">Status penilaian:
+              <VSwitch v-model="status_penilaian" :label="status_penilaian ? 'Aktif' : 'Nonaktif'" @update:model-value="changeStatus" />
+            </div>
+          </header>
           <VDivider />
           <VTable class="text-no-wrap">
             <thead>
@@ -242,8 +238,9 @@ const refreshNilai = () => {
 
 <style scoped>
 .lesson-panel { border: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
-.lesson-heading { background: rgba(var(--v-theme-primary), 0.055); }
-.lesson-heading :deep(.v-card-item__prepend) { color: rgb(var(--v-action-primary)); }
+.lesson-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding: 1rem; }
+.lesson-heading h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; overflow-wrap: anywhere; }
+.lesson-heading h2 .v-icon { color: rgb(var(--v-action-primary)); flex: none; }
 .lesson-status {
   display: flex;
   align-items: center;

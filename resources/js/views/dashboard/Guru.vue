@@ -5,14 +5,13 @@ import CardPembelajaran from './CardPembelajaran.vue';
   <div>
     <VRow>
       <VCol cols="12">
-        <CardPembelajaran :card-title="`Mata Pelajaran yang diampu di Tahun Pelajaran ${$semester.nama}`"
-          card-url="/dashboard"></CardPembelajaran>
+        <CardPembelajaran card-title="Mata pelajaran yang diampu" card-url="/dashboard" />
       </VCol>
       <VCol cols="12" v-if="$can('read', 'Wali')">
-        <CardPembelajaran card-url="/dashboard/wali" :cardSubTitle="true"></CardPembelajaran>
+        <CardPembelajaran card-title="Rombongan belajar wali kelas" card-url="/dashboard/wali" card-sub-title />
       </VCol>
       <VCol cols="12" v-if="$can('read', 'Pilihan')">
-        <CardPembelajaran card-url="/dashboard/wali-matpil" :cardSubTitle="true"></CardPembelajaran>
+        <CardPembelajaran card-title="Rombongan belajar mata pelajaran pilihan" card-url="/dashboard/wali-matpil" card-sub-title />
       </VCol>
     </VRow>
   </div>
