@@ -1,0 +1,66 @@
+@media screen {
+  [data-area] {
+    --area-tone: var(--v-theme-primary);
+    --area-ink: var(--v-action-primary);
+  }
+
+  :is([data-area="referensi"], [data-area="profile"], [data-area="walas"], [data-area="sinkronisasi"]) {
+    --area-tone: var(--v-theme-info);
+    --area-ink: var(--v-action-info);
+  }
+
+  :is([data-area="cetak-rapor-kelas"], [data-area="monitoring"], [data-area="transkrip-nilai"], [data-area="unduhan"]) {
+    --area-tone: var(--v-theme-warning);
+    --area-ink: var(--v-action-warning);
+  }
+
+  [data-area]:not([data-area="beranda"]) .layout-page-content {
+    .v-card:not([class*="bg-"]) {
+      border: thin solid rgba(var(--area-tone), 0.19);
+      box-shadow: 0 3px 12px rgba(var(--v-shadow-key-umbra-color), 0.07);
+
+      > .v-card-item:first-child, > .v-card-title:first-child {
+        background: linear-gradient(105deg, rgba(var(--area-tone), 0.13), rgba(var(--area-tone), 0.045));
+      }
+    }
+
+    .v-card-title:not([class*="text-"]) {
+      color: rgb(var(--area-ink));
+      font-weight: 650;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    .table-filter-bar { background-color: rgba(var(--area-tone), 0.035); }
+    .table-filter-bar .v-field { background-color: rgb(var(--v-theme-surface)); }
+
+    :is(.v-form, .table-filter-bar) .v-label:not(.v-field-label) {
+      font-weight: 550;
+      line-height: 1.45;
+    }
+
+    .v-table__wrapper { font-variant-numeric: tabular-nums; }
+    .v-table__wrapper > table > thead > tr > th:not([class*="bg-"]) {
+      background-color: rgb(var(--v-theme-surface));
+      background-image: linear-gradient(rgba(var(--area-tone), 0.085), rgba(var(--area-tone), 0.085));
+      font-weight: 650;
+      letter-spacing: 0.025em;
+    }
+
+    .v-table tbody tr:focus-within { background-color: rgba(var(--area-tone), 0.055); }
+    .v-expansion-panel-title--active { background-color: rgba(var(--area-tone), 0.075); }
+    .v-card-subtitle { color: rgb(var(--v-theme-on-surface)); opacity: var(--v-medium-emphasis-opacity); }
+
+    .unduhan-content :is(h2, h3) { color: rgb(var(--area-ink)); margin-block: 1.25rem 0.625rem; }
+    .unduhan-content :first-child:is(h2, h3) { margin-block-start: 0; }
+    .unduhan-content a { color: rgb(var(--v-action-primary)); text-underline-offset: 0.15em; }
+  }
+
+  .scrollable-dialog > .v-card > .v-card-item:first-child,
+  .v-dialog--fullscreen .sticky-header .v-toolbar__content {
+    background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.10), rgba(var(--v-theme-primary), 0.035));
+  }
+
+  .layout-blank .misc-wrapper .misc-avatar { background-color: rgba(var(--v-theme-primary), 0.04); }
+  .layout-blank .auth-wrapper:not(.login-page) .auth-card-v2 .v-card { border: thin solid rgba(var(--v-theme-primary), 0.16); }
+}

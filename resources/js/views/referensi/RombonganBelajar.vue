@@ -1,4 +1,6 @@
 <script setup>
+import { notifyUser } from '@/utils/notifyUser'
+
 const props = defineProps({
     cardTitle: {
         type: String,
@@ -105,8 +107,6 @@ const anggotaRombel = ref([])
 const guru = ref([])
 const kelompok = ref([])
 const isLoading = ref(false)
-const snackBarText = ref('')
-const snackBarLocaltion = ref('')
 const getAnggota = async (rombongan_belajar_id) => {
     isLoading.value = true
     rombonganBelajarId.value = rombongan_belajar_id
@@ -160,15 +160,12 @@ const getPembelajaran = async (rombongan_belajar_id) => {
     })
 }
 const reFecthData = async () => {
-    snackBarText.value = 'Pembelajaran berhasil dihapus'
-    snackBarLocaltion.value = 'bottom'
-    isSnackbarVisible.value = true
+    notifyUser('success', 'Pembelajaran dihapus', 'Daftar pembelajaran kelas telah diperbarui.')
     getPembelajaran(rombonganBelajarId.value)
 }
 const reFecthAnggota = async () => {
     getAnggota(rombonganBelajarId.value)
 }
-const isSnackbarVisible = ref(false)
 // Hapus rombel Matpel Pilihan (mis. rombel ganda hasil sinkron Dapodik). Server menolak bila bukan admin,
 // bukan matpel pilihan, atau sudah ada nilai — pesannya tampil di dialog notifikasi.
 const isConfirmDialogVisible = ref(false)
@@ -243,9 +240,7 @@ const saveWali = async () => {
             const getData = response._data
             if (getData?.color === 'success') {
                 showWali.value = false
-                snackBarText.value = getData.text
-                snackBarLocaltion.value = 'bottom'
-                isSnackbarVisible.value = true
+                notifyUser('success', 'Wali kelas disimpan', getData.text)
                 fetchData()
             } else {
                 notif.value = getData
@@ -263,12 +258,13 @@ const savePembelajaran = async () => {
     await $api('/referensi/rombongan-belajar/simpan-pembelajaran', {
         method: 'POST',
         body: form.value,
-        onResponse() {
-            snackBarText.value = 'Pembelajaran berhasil disimpan'
-            snackBarLocaltion.value = 'top'
-            isSnackbarVisible.value = true
+        onResponse({ response }) {
+            if (!response.ok) return
+            notifyUser('success', 'Pembelajaran berhasil disimpan', 'Perubahan pada kelas ini telah disimpan.')
             getPembelajaran(rombonganBelajarId.value)
-        }
+        },
+    }).catch(() => {
+        notifyUser('error', 'Pembelajaran belum tersimpan', 'Periksa koneksi Anda, lalu coba simpan lagi.')
     })
 }
 </script>
@@ -372,10 +368,6 @@ const savePembelajaran = async () => {
                 </VCardText>
             </VCard>
         </VDialog>
-        <VSnackbar v-model="isSnackbarVisible" color="success" :location="snackBarLocaltion">
-            {{ snackBarText }}
-            <template #actions><VBtn variant="flat" @click="isSnackbarVisible = false">Tutup</VBtn></template>
-        </VSnackbar>
     </VCard>
 </template>
 

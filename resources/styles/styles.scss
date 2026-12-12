@@ -1,3 +1,20 @@
+@use "./workspace";
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans/public-sans-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("../fonts/public-sans/public-sans-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 .v-table .v-table__wrapper > table > thead > tr > th:not(:last-child), .v-table .v-table__wrapper > table > tbody > tr > td:not(:last-child) {
     border-right: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
 }

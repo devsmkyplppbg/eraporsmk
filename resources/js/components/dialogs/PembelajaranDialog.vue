@@ -1,4 +1,6 @@
 <script setup>
+import { notifyUser } from '@/utils/notifyUser'
+
 const props = defineProps({
   isDialogVisible: {
     type: Boolean,
@@ -48,11 +50,12 @@ const hapus = async (pembelajaran_id) => {
     body: {
       pembelajaran_id: pembelajaran_id
     },
-    onResponse() {
-      loadings.value[pembelajaran_id] = false
-      emit('refresh')
-    }
-  })
+    onResponse({ response }) {
+      if (response.ok) emit('refresh')
+    },
+  }).catch(() => {
+    notifyUser('error', 'Pembelajaran belum dihapus', 'Periksa koneksi Anda, lalu coba lagi.')
+  }).finally(() => { loadings.value[pembelajaran_id] = false })
 }
 </script>
 

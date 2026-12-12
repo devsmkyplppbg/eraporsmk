@@ -1,7 +1,7 @@
 @use "@core-scss/template/mixins" as templateMixins;
 @use "@configured-variables" as variables;
 
-body .v-btn:not(:where(.login-page *)) {
+body .v-btn {
   --v-theme-overlay-multiplier: 1;
   --v-hover-opacity: 0.06;
   --v-focus-opacity: 0.08;

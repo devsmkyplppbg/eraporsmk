@@ -1,7 +1,12 @@
 %blurry-bg {
-  /* stylelint-disable property-no-vendor-prefix */
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  /* stylelint-enable */
-  background-color: rgb(var(--v-theme-surface), 0.9);
+  background-color: rgb(var(--v-theme-surface));
+  background-image: linear-gradient(110deg, rgba(var(--area-tone, var(--v-theme-primary)), 0.09), transparent 68%);
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media screen and (prefers-reduced-transparency: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
+      background-color: rgba(var(--v-theme-surface), 0.88);
+      -webkit-backdrop-filter: saturate(115%) blur(8px);
+      backdrop-filter: saturate(115%) blur(8px);
+    }
+  }
 }

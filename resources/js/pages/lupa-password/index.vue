@@ -1,138 +1,43 @@
 <script setup>
-import authV1BottomShape from '@images/svg/auth-v1-bottom-shape.svg?raw';
-import authV1TopShape from '@images/svg/auth-v1-top-shape.svg?raw';
-import { VNodeRenderer } from '@layouts/components/VNodeRenderer';
-import { themeConfig } from '@themeConfig';
-import { toast } from 'vue3-toastify';
-import 'vue3-toastify/dist/index.css';
-definePage({
-    meta: {
-        layout: 'blank',
-        public: true,
-    },
-})
+import AccountRecoveryPanel from '@/components/AccountRecoveryPanel.vue'
+import { notifyUser } from '@/utils/notifyUser'
 
-const form = ref({
-    email: '',
-    password: '',
-    password_confirmation: '',
-    token: '',
-})
-const errors = ref({
-    email: undefined,
-    password: undefined,
-    password_confirmation: undefined,
-    token: undefined,
-})
-const refVForm = ref()
-const loadingButton = ref(false)
-const resetPassword = () => {
-    console.log('resetPassword');
-    refVForm.value?.validate().then(({ valid: isValid }) => {
-        if (isValid) postData();
-    });
-}
-const postData = async () => {
-    errors.value = {
-        email: undefined,
-        password: undefined,
-        password_confirmation: undefined,
-        token: undefined,
-    }
-    loadingButton.value = true
-    try {
-        const res = await $api("/auth/reset-password", {
-            method: "POST",
-            body: {
-                email: form.value.email,
-                password: form.value.password,
-                password_confirmation: form.value.password_confirmation,
-                token: form.value.token,
-            },
-            onResponseError({ response }) {
-                errors.value = response._data.errors;
-                loadingButton.value = false
-            },
-        });
-        notify()
-    } catch (err) {
-        loadingButton.value = false
-        console.error(err);
-    } finally {
-        loadingButton.value = false
-    }
-}
-const notify = () => {
-    toast(
-        `Kami telah mengirimkan tautan reset password melalui email Anda!`, {
-        closeOnClick: false,
-        autoClose: 5000,
-        position: toast.POSITION.TOP_RIGHT,
-        dangerouslyHTMLString: true,
-    });
+definePage({ meta: { layout: 'blank', public: true, title: 'Lupa Password' } })
+
+const email = ref('')
+const emailErrors = ref([])
+const sentTo = ref('')
+const busy = ref(false)
+const recoveryForm = ref(null)
+
+async function sendLink() {
+  if (busy.value) return
+  busy.value = true
+  emailErrors.value = []
+  try {
+    const { valid } = await recoveryForm.value.validate()
+    if (!valid) return
+    const address = email.value.trim()
+    await $api('/auth/reset-password', { method: 'POST', body: { email: address } })
+    sentTo.value = address
+    notifyUser('success', 'Tautan terkirim', 'Periksa kotak masuk atau folder spam Anda.')
+  } catch (error) {
+    emailErrors.value = error.data?.errors?.email ?? ['Tautan belum terkirim. Periksa koneksi Anda dan coba lagi.']
+  } finally {
+    busy.value = false
+  }
 }
 </script>
 
 <template>
-    <div class="auth-wrapper d-flex align-center justify-center pa-4">
-        <div class="position-relative my-sm-16">
-            <VNodeRenderer :nodes="h('div', { innerHTML: authV1TopShape })"
-                class="text-primary auth-v1-top-shape d-none d-sm-block" />
-
-            <VNodeRenderer :nodes="h('div', { innerHTML: authV1BottomShape })"
-                class="text-primary auth-v1-bottom-shape d-none d-sm-block" />
-
-            <VCard class="auth-card" max-width="460" :class="$vuetify.display.smAndUp ? 'pa-6' : 'pa-0'">
-                <VCardItem class="justify-center">
-                    <VCardTitle>
-                        <RouterLink to="/">
-                            <div class="app-logo">
-                                <img :src="themeConfig.app.logo" height="28" />
-                                <h1 class="app-logo-title">
-                                    {{ themeConfig.app.title }}
-                                </h1>
-                            </div>
-                        </RouterLink>
-                    </VCardTitle>
-                </VCardItem>
-
-                <VCardText class="pb-2">
-                    <h4 class="text-h4 mb-2">
-                        Lupa Password?
-                    </h4>
-                    <p class="text-body-2 text-medium-emphasis mb-0">
-                        Masukkan email akun Anda. Kami akan mengirimkan tautan untuk mengatur ulang password.
-                    </p>
-                </VCardText>
-
-                <VCardText>
-                    <VForm ref="refVForm" @submit.prevent="resetPassword">
-                        <VRow>
-                            <VCol cols="12">
-                                <AppTextField v-model="form.email" autofocus label="Email" type="email"
-                                    :rules="[requiredValidator, emailValidator]" :error-messages="errors.email" />
-                            </VCol>
-
-                            <VCol cols="12" class="pt-2">
-                                <VBtn prepend-icon="tabler-send" block type="submit" :loading="loadingButton" :disabled="loadingButton">
-                                    Kirim Tautan Reset
-                                </VBtn>
-                            </VCol>
-
-                            <VCol cols="12">
-                                <RouterLink class="d-flex align-center justify-center" :to="{ name: 'login' }">
-                                    <VIcon icon="tabler-chevron-left" size="20" class="me-1 flip-in-rtl" />
-                                    <span>Kembali ke laman login</span>
-                                </RouterLink>
-                            </VCol>
-                        </VRow>
-                    </VForm>
-                </VCardText>
-            </VCard>
-        </div>
-    </div>
+  <AccountRecoveryPanel :title="sentTo ? 'Periksa email Anda' : 'Lupa kata sandi?'"
+    :description="sentTo ? `Tautan untuk mengatur ulang kata sandi telah dikirim ke ${sentTo}.` : 'Masukkan email yang terdaftar di e-Rapor. Kami akan mengirimkan tautan untuk membuat kata sandi baru.'"
+    :icon="sentTo ? 'tabler-mail-opened' : 'tabler-key'">
+    <VForm v-if="!sentTo" ref="recoveryForm" @submit.prevent="sendLink">
+      <AppTextField v-model="email" type="email" label="Email akun" autocomplete="email" autofocus
+        :rules="[requiredValidator, emailValidator]" :error-messages="emailErrors" @update:model-value="emailErrors = []" />
+      <VBtn block type="submit" prepend-icon="tabler-send" :loading="busy" :disabled="busy">Kirim tautan reset</VBtn>
+    </VForm>
+    <VBtn v-else variant="text" @click="sentTo = ''; email = ''">Gunakan email lain</VBtn>
+  </AccountRecoveryPanel>
 </template>
-
-<style lang="scss">
-@use "@core-scss/template/pages/page-auth";
-</style>

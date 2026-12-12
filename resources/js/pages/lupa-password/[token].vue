@@ -1,196 +1,91 @@
 <script setup>
-import authV1BottomShape from '@images/svg/auth-v1-bottom-shape.svg?raw';
-import authV1TopShape from '@images/svg/auth-v1-top-shape.svg?raw';
-import { VNodeRenderer } from '@layouts/components/VNodeRenderer';
-import { themeConfig } from '@themeConfig';
-definePage({
-    meta: {
-        layout: 'blank',
-        public: true,
-    },
-})
+import AccountRecoveryPanel from '@/components/AccountRecoveryPanel.vue'
+import { notifyUser } from '@/utils/notifyUser'
+
+definePage({ meta: { layout: 'blank', public: true, title: 'Buat Kata Sandi Baru' } })
+
 const route = useRoute()
 const router = useRouter()
-const form = ref({
-    email: '',
-    password: '',
-    password_confirmation: '',
-    token: '',
-})
-const errors = ref({
-    email: undefined,
-    password: undefined,
-    password_confirmation: undefined,
-    token: undefined,
-})
-const refVForm = ref()
-const loadingButton = ref(false)
-const resetPassword = () => {
-    console.log('resetPassword');
-    refVForm.value?.validate().then(({ valid: isValid }) => {
-        if (isValid) postData();
-    });
-}
-const isConfirmDialogVisible = ref(false)
-const isNotifVisible = ref(false)
-const notif = ref({
-    color: null,
-    title: null,
-    text: null,
-})
-const validasiToken = ref(false)
-const confirmClose = () => {
-    console.log('confirmClose');
-    if (!validasiToken.value) {
-        console.log(validasiToken.value);
-        router.replace("/login")
-    }
-}
-const postData = async () => {
-    errors.value = {
-        email: undefined,
-        password: undefined,
-        password_confirmation: undefined,
-        token: undefined,
-    }
-    loadingButton.value = true
-    try {
-        const res = await $api("/auth/reset-password", {
-            method: "POST",
-            body: {
-                email: form.value.email,
-                password: form.value.password,
-                password_confirmation: form.value.password_confirmation,
-                token: form.value.token,
-            },
-            onResponseError({ response }) {
-                errors.value = response._data.errors;
-                loadingButton.value = false
-            },
-            onResponse({ response }) {
-                let getData = response._data
-                if (!getData.errors) {
-                    isNotifVisible.value = true
-                    notif.value = getData
-                    validasiToken.value = getData.error
-                }
-                /*
-                await nextTick(() => {
-                    console.log(res);
+const recoveryForm = ref(null)
+const account = shallowRef(null)
+const linkState = ref('loading')
+const password = ref('')
+const confirmation = ref('')
+const showPassword = ref(false)
+const showConfirmation = ref(false)
+const errors = ref({})
+const busy = ref(false)
 
-                router.replace("/login").then(() => {
-                        notify()
-                    });
-                });
-                */
-            },
-        });
-    } catch (err) {
-        loadingButton.value = false
-        console.error(err);
-    } finally {
-        loadingButton.value = false
+async function loadAccount(token) {
+  linkState.value = 'loading'
+  account.value = null
+  password.value = confirmation.value = ''
+  errors.value = {}
+  try {
+    const data = await $api('/auth/get-email', { method: 'POST', body: { token } })
+    if (token !== route.params.token) return
+    if (data?.token === token && data.email) {
+      account.value = data
+      linkState.value = 'ready'
+    } else {
+      linkState.value = 'invalid'
     }
+  } catch {
+    if (token === route.params.token) linkState.value = 'failed'
+  }
 }
-const token = ref()
-const isPasswordVisible = ref(false);
-const isConfirmPasswordVisible = ref(false)
-onMounted(async () => {
-    await $api("/auth/get-email", {
-        method: "POST",
-        body: {
-            token: route.params.token,
-        },
-        onResponse({ response }) {
-            let getData = response._data
-            token.value = getData.token
-            form.value.email = getData.email
-            form.value.token = getData.token
-        }
-    })
-})
+watch(() => route.params.token, loadAccount, { immediate: true })
+
+async function savePassword() {
+  if (busy.value || linkState.value !== 'ready' || account.value?.token !== route.params.token) return
+  busy.value = true
+  errors.value = {}
+  try {
+    if (!(await recoveryForm.value.validate()).valid) return
+    const data = await $api('/auth/reset-password', { method: 'POST', body: {
+      email: account.value.email, token: account.value.token, password: password.value, password_confirmation: confirmation.value,
+    } })
+    if (data.error) {
+      linkState.value = 'invalid'
+      return
+    }
+    if (data.error !== false || data.color !== 'success') {
+      notifyUser('error', 'Pembaruan belum terkonfirmasi', 'Respons server tidak dapat dibaca. Coba login atau minta tautan baru.')
+      return
+    }
+    await router.replace({ name: 'login' })
+    notifyUser('success', 'Kata sandi diperbarui', 'Silakan login menggunakan kata sandi baru.')
+  } catch (error) {
+    errors.value = error.data?.errors ?? {}
+    if (!Object.keys(errors.value).length) notifyUser('error', 'Kata sandi belum disimpan', 'Periksa koneksi Anda, lalu coba lagi.')
+  } finally {
+    busy.value = false
+  }
+}
 </script>
 
 <template>
-    <div class="auth-wrapper d-flex align-center justify-center pa-4">
-        <div class="position-relative my-sm-16">
-            <VNodeRenderer :nodes="h('div', { innerHTML: authV1TopShape })"
-                class="text-primary auth-v1-top-shape d-none d-sm-block" />
-
-            <VNodeRenderer :nodes="h('div', { innerHTML: authV1BottomShape })"
-                class="text-primary auth-v1-bottom-shape d-none d-sm-block" />
-
-            <VCard class="auth-card" max-width="460" :class="$vuetify.display.smAndUp ? 'pa-6' : 'pa-0'">
-                <VCardItem class="justify-center">
-                    <VCardTitle>
-                        <RouterLink to="/">
-                            <div class="app-logo">
-                                <img :src="themeConfig.app.logo" height="28" />
-                                <h1 class="app-logo-title">
-                                    {{ themeConfig.app.title }}
-                                </h1>
-                            </div>
-                        </RouterLink>
-                    </VCardTitle>
-                </VCardItem>
-
-                <VCardText class="pb-2">
-                    <h4 class="text-h4 mb-2">
-                        Buat Password Baru
-                    </h4>
-                    <p class="text-body-2 text-medium-emphasis mb-0">
-                        Tentukan password baru untuk akun Anda.
-                    </p>
-                </VCardText>
-
-                <VCardText>
-                    <VForm ref="refVForm" @submit.prevent="resetPassword">
-                        <VRow>
-                            <VCol cols="12">
-                                <AppTextField v-model="form.email" autofocus label="Email" type="email"
-                                    :rules="[requiredValidator, emailValidator]" :error-messages="errors.email"
-                                    disabled />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="form.password" :error-messages="errors.password" label="Password Baru"
-                                    placeholder="············" :type="isPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="new-password"
-                                    :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                                    @click:append-inner="isPasswordVisible = !isPasswordVisible"
-                                    :rules="[requiredValidator]" />
-                            </VCol>
-                            <VCol cols="12">
-                                <AppTextField v-model="form.password_confirmation"
-                                    :error-messages="errors.password_confirmation" label="Konfirmasi Password Baru"
-                                    placeholder="············" :type="isConfirmPasswordVisible ? 'text' : 'password'"
-                                    autocomplete="new-password"
-                                    :append-inner-icon="isConfirmPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                                    @click:append-inner="isConfirmPasswordVisible = !isConfirmPasswordVisible"
-                                    :rules="[requiredValidator, confirmedValidator(form.password_confirmation, form.password)]" />
-                            </VCol>
-                            <VCol cols="12" class="pt-2">
-                                <VBtn prepend-icon="tabler-device-floppy" block type="submit" :loading="loadingButton" :disabled="loadingButton">
-                                    Simpan Password
-                                </VBtn>
-                            </VCol>
-
-                            <VCol cols="12">
-                                <RouterLink class="d-flex align-center justify-center" :to="{ name: 'login' }">
-                                    <VIcon icon="tabler-chevron-left" size="20" class="me-1 flip-in-rtl" />
-                                    <span>Kembali ke laman login</span>
-                                </RouterLink>
-                            </VCol>
-                        </VRow>
-                    </VForm>
-                </VCardText>
-            </VCard>
-        </div>
-        <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-            confirmation-question="Apakah Anda yakin?" confirmation-text="Tindakan ini tidak dapat dikembalikan!"
-            :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @close="confirmClose" />
+  <AccountRecoveryPanel title="Buat kata sandi baru" description="Gunakan minimal 6 karakter untuk kata sandi akun e-Rapor Anda." icon="tabler-lock">
+    <p v-if="linkState === 'loading'" role="status">Memeriksa tautan pemulihan…</p>
+    <div v-else-if="linkState === 'invalid'">
+      <p role="alert" class="mb-3">Tautan ini tidak berlaku atau sudah digunakan.</p>
+      <VBtn :to="{ name: 'lupa-password' }" prepend-icon="tabler-mail">Minta tautan baru</VBtn>
     </div>
+    <div v-else-if="linkState === 'failed'">
+      <p role="alert" class="mb-3">Tautan belum dapat diperiksa. Periksa koneksi Anda.</p>
+      <VBtn variant="outlined" @click="loadAccount(route.params.token)">Coba lagi</VBtn>
+    </div>
+    <VForm v-else ref="recoveryForm" @submit.prevent="savePassword">
+      <AppTextField :model-value="account.email" label="Email akun" type="email" readonly autocomplete="username" :error-messages="errors.email" />
+      <AppTextField v-model="password" label="Kata sandi baru" :type="showPassword ? 'text' : 'password'" autocomplete="new-password"
+        :append-inner-icon="showPassword ? 'tabler-eye-off' : 'tabler-eye'" @click:append-inner="showPassword = !showPassword"
+        :error-messages="errors.password" @update:model-value="errors.password = undefined"
+        :rules="[requiredValidator, v => String(v || '').length >= 6 || 'Gunakan minimal 6 karakter.']" />
+      <AppTextField v-model="confirmation" label="Konfirmasi kata sandi baru" :type="showConfirmation ? 'text' : 'password'" autocomplete="new-password"
+        :append-inner-icon="showConfirmation ? 'tabler-eye-off' : 'tabler-eye'" @click:append-inner="showConfirmation = !showConfirmation"
+        :error-messages="errors.password_confirmation" @update:model-value="errors.password_confirmation = undefined"
+        :rules="[requiredValidator, v => confirmedValidator(v, password)]" />
+      <VBtn block type="submit" prepend-icon="tabler-device-floppy" :loading="busy" :disabled="busy">Simpan kata sandi</VBtn>
+    </VForm>
+  </AccountRecoveryPanel>
 </template>
-
-<style lang="scss">
-@use "@core-scss/template/pages/page-auth";
-</style>

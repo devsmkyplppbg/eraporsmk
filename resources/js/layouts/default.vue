@@ -2,8 +2,7 @@
 import { useConfigStore } from '@core/stores/config'
 import { AppContentLayoutNav } from '@layouts/enums'
 import PemilihRombelWalas from '@/components/PemilihRombelWalas.vue'
-import { toast } from 'vue3-toastify'
-import 'vue3-toastify/dist/index.css'
+import { notifyUser } from '@/utils/notifyUser'
 
 const DefaultLayoutWithHorizontalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithHorizontalNav.vue'))
 const DefaultLayoutWithVerticalNav = defineAsyncComponent(() => import('./components/DefaultLayoutWithVerticalNav.vue'))
@@ -39,13 +38,7 @@ onMounted(() => {
     return
   sessionStorage.removeItem('loginWelcome')
   const { nama, role } = JSON.parse(welcome)
-  toast(
-    `<strong>Selamat Datang ${nama}</strong><br>Anda telah berhasil masuk sebagai <strong>${role}</strong>. Sekarang Anda dapat mulai berselancar di Aplikasi e-Rapor SMK!`, {
-    closeOnClick: false,
-    autoClose: 5000,
-    position: toast.POSITION.TOP_RIGHT,
-    dangerouslyHTMLString: true,
-  })
+  notifyUser('success', `Selamat datang, ${nama}`, `Anda masuk sebagai ${role}.`)
 })
 
 const isFallbackStateActive = ref(false)
@@ -63,7 +56,7 @@ watch([
 </script>
 
 <template>
-  <Component v-bind="layoutAttrs"
+  <Component v-bind="layoutAttrs" :data-area="$route.path.split('/')[1] || 'beranda'"
     :is="configStore.appContentLayoutNav === AppContentLayoutNav.Vertical ? DefaultLayoutWithVerticalNav : DefaultLayoutWithHorizontalNav">
     <AppLoadingIndicator ref="refLoadingIndicator" />
 

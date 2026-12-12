@@ -6,8 +6,7 @@ import { default as authV2LoginIllustrationDark, default as authV2LoginIllustrat
 import authV2MaskDark from "@images/pages/misc-mask-dark.png";
 import authV2MaskLight from "@images/pages/misc-mask-light.png";
 import { themeConfig } from "@themeConfig";
-import { toast } from 'vue3-toastify';
-import 'vue3-toastify/dist/index.css';
+import { notifyUser } from '@/utils/notifyUser';
 const authThemeImg = useGenerateImageVariant(
   authV2LoginIllustrationLight,
   authV2LoginIllustrationDark,
@@ -48,7 +47,7 @@ const login = async () => {
       },
       onResponseError({ response }) {
         const daftar = Object.values(response._data?.errors ?? {}).flat().filter(Boolean)
-        toast.error(daftar[0] || 'Email atau password salah.', { position: toast.POSITION.TOP_RIGHT })
+        notifyUser('error', 'Login gagal', daftar[0] || 'Email atau password salah.')
         loadingButton.value = false
       },
     });
@@ -75,7 +74,7 @@ const login = async () => {
 
 const onSubmit = () => {
   if (!form.value.email?.trim() || !form.value.password)
-    return toast.warning('Email dan password wajib diisi.', { position: toast.POSITION.TOP_RIGHT });
+    return notifyUser('warning', 'Lengkapi formulir', 'Email dan password wajib diisi.');
 
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) login();
@@ -107,7 +106,7 @@ onMounted(async () => {
     const pesan = route.query.sso_message
       ? String(route.query.sso_message)
       : (pesanSso[String(route.query.sso_error)] || 'Gagal masuk dengan SSO.')
-    toast.error(pesan, { position: toast.POSITION.TOP_RIGHT })
+    notifyUser('error', 'Login SSO gagal', pesan)
   }
 });
 const fetchData = async () => {
@@ -146,7 +145,7 @@ const fetchData = async () => {
       </div>
     </VCol>
 
-    <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center">
+    <VCol cols="12" md="6" lg="4" class="auth-card-v2 d-flex align-center justify-center justify-md-start">
       <VCard flat :max-width="500" class="w-100 pa-1 pa-sm-6">
         <VCardText class="text-center">
           <h1 class="text-h2 mb-1">
@@ -208,9 +207,23 @@ const fetchData = async () => {
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth";
 
-.login-page .v-btn:not(.v-btn--disabled, .v-btn--loading):is(:hover, :focus, :active) {
-  &.bg-primary { --v-theme-primary: var(--v-theme-primary-darken-1); }
-  &.bg-secondary { --v-theme-secondary: var(--v-theme-secondary-darken-1); }
+@media screen and (min-width: 960px) {
+  html:has(.login-page) { overflow-y: auto; }
+  .layout-blank .login-page {
+    block-size: 100vh;
+    block-size: 100dvh;
+    min-block-size: 0;
+    flex: none;
+  }
+  .login-page > .v-col-md-6 { block-size: 100%; min-block-size: 0; }
+  .login-page .auth-illustration { max-block-size: calc(100% - 4.5rem); }
+  .login-page .auth-footer-mask { max-block-size: 100%; }
+  .login-page .auth-card-v2 { flex-direction: column; overflow-y: auto; }
+  .login-page .auth-card-v2 > .v-card { flex: none; margin-block: auto; }
+}
+
+.login-page a.text-primary {
+  --v-theme-primary: var(--v-action-primary);
 }
 
 // Kotak centang digeser 6px ke kiri agar sejajar dengan tepi kiri kolom password.

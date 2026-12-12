@@ -4,7 +4,6 @@ import { registerPlugins } from '@core/utils/plugins'
 
 import '@core-scss/template/index.scss'
 import '@styles/styles.scss'
-import '@styles/toast.scss'
 
 const app = createApp(App)
 

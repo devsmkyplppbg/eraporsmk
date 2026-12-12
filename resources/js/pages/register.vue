@@ -5,8 +5,7 @@ import { default as authV2RegisterIllustrationDark, default as authV2RegisterIll
 import authV2MaskDark from '@images/pages/misc-mask-dark.png';
 import authV2MaskLight from '@images/pages/misc-mask-light.png';
 import { themeConfig } from '@themeConfig';
-import { toast } from 'vue3-toastify';
-import 'vue3-toastify/dist/index.css';
+import { notifyUser } from '@/utils/notifyUser';
 import { VForm } from 'vuetify/components/VForm';
 const imageVariant = useGenerateImageVariant(authV2RegisterIllustrationLight, authV2RegisterIllustrationDark, authV2RegisterIllustrationBorderedLight, authV2RegisterIllustrationBorderedDark, true)
 const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
@@ -54,16 +53,7 @@ const failed = ref({
   password: undefined,
 });
 const isPasswordVisible = ref(false)
-const notify = () => {
-  toast(
-    `<strong>Registrasi Berhasil</strong>
-    <br>Anda telah berhasil register. Sekarang Anda dapat mulai berselancar di Aplikasi e-Rapor SMK!`, {
-    closeOnClick: false,
-    autoClose: 5000,
-    position: toast.POSITION.TOP_RIGHT,
-    dangerouslyHTMLString: true,
-  });
-}
+const notify = () => notifyUser('success', 'Registrasi berhasil', 'Akun sudah siap digunakan untuk login.')
 const register = async () => {
   loadingButton.value = true
   try {

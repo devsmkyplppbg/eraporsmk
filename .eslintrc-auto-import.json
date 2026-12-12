@@ -373,6 +373,7 @@
     "dataCapaian": true,
     "buatZipPdf": true,
     "avatarSource": true,
-    "groupRolesByPeriod": true
+    "groupRolesByPeriod": true,
+    "notifyUser": true
   }
 }
