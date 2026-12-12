@@ -44,7 +44,6 @@ const fetchOnline = async () => {
   if (onlineFetching) return
   onlineFetching = true
   try {
-    onlineError.value = false
     const data = await $api('/presence', {
       query: {
         periode_aktif: $semester.nama,
@@ -53,6 +52,7 @@ const fetchOnline = async () => {
     })
     onlineTotal.value = data?.total ?? 0
     onlineUsers.value = data?.users ?? []
+    onlineError.value = false
   } catch (error) {
     onlineError.value = true
     console.error('fetchOnline', error)
