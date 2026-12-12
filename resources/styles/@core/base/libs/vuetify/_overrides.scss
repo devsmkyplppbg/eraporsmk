@@ -43,10 +43,6 @@ body,
   }
 }
 
-// Update tonal variant disabled opacity
-.v-btn--disabled {
-  opacity: 0.65;
-}
 
 @if variables.$vuetify-reduce-default-compact-button-icon-size {
   .v-btn--density-compact.v-btn--size-default {

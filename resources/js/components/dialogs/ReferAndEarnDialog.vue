@@ -130,7 +130,6 @@ const referAndEarnSteps = [
               size="38"
             >
               <VIcon
-                color="white"
                 icon="tabler-brand-facebook"
                 size="22"
               />
@@ -143,7 +142,6 @@ const referAndEarnSteps = [
               size="38"
             >
               <VIcon
-                color="white"
                 icon="tabler-brand-twitter"
                 size="22"
               />
@@ -156,7 +154,6 @@ const referAndEarnSteps = [
               size="38"
             >
               <VIcon
-                color="white"
                 icon="tabler-brand-linkedin"
                 size="22"
               />

@@ -134,7 +134,7 @@ const fetchData = async () => {
     <span class="auth-title">{{ themeConfig.app.title }}</span>
   </div>
 
-  <VRow no-gutters class="auth-wrapper bg-surface">
+  <VRow no-gutters class="auth-wrapper login-page bg-surface">
     <VCol md="6" lg="8" class="d-none d-md-flex">
       <div class="position-relative bg-background w-100 me-0">
         <div class="d-flex align-center justify-center w-100 h-100" style="padding-inline: 6.25rem">
@@ -186,7 +186,7 @@ const fetchData = async () => {
                     <span class="text-body-2 text-medium-emphasis mx-4">atau</span>
                     <VDivider class="flex-grow-1" />
                   </div>
-                  <VBtn block variant="outlined" color="on-surface" prepend-icon="tabler-fingerprint" @click="loginSso">
+                  <VBtn block variant="flat" color="secondary" prepend-icon="tabler-fingerprint" @click="loginSso">
                     {{ sso.label }}
                   </VBtn>
                 </template>
@@ -207,6 +207,11 @@ const fetchData = async () => {
 
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth";
+
+.login-page .v-btn:not(.v-btn--disabled, .v-btn--loading):is(:hover, :focus, :active) {
+  &.bg-primary { --v-theme-primary: var(--v-theme-primary-darken-1); }
+  &.bg-secondary { --v-theme-secondary: var(--v-theme-secondary-darken-1); }
+}
 
 // Kotak centang digeser 6px ke kiri agar sejajar dengan tepi kiri kolom password.
 .auth-card-v2 .v-checkbox .v-selection-control {

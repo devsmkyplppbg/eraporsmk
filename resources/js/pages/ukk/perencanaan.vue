@@ -395,7 +395,7 @@ const generateLink = (item) => {
             <VTooltip activator="parent" location="top">
               Hapus Data
             </VTooltip>
-            <VIcon icon="tabler-trash" color="error" />
+            <VIcon icon="tabler-trash" />
           </IconBtn>
         </template>
         <template #bottom>

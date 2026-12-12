@@ -3,8 +3,11 @@
 
 %boxed-content {
   @at-root #{&}-spacing {
-    // TODO: Use grid gutter variable here
     padding-inline: 1.5rem;
+
+    @media screen and (max-width: 599.98px) {
+      padding-inline: 1rem;
+    }
   }
 
   inline-size: 100%;

@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { createVuetify } from 'vuetify'
 import { VBtn } from 'vuetify/components/VBtn'
 import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
+import { buttonColors } from './buttonColors'
 import defaults from './defaults'
 import { icons } from './icons'
 import { staticPrimaryColor, staticPrimaryDarkenColor, themes } from './theme'
@@ -33,6 +34,8 @@ export default function (app) {
   }
 
   const optionTheme = deepMerge({ themes }, cookieThemeValues)
+  for (const theme of Object.values(optionTheme.themes))
+    Object.assign(theme.variables, buttonColors(theme))
 
   const vuetify = createVuetify({
     aliases: {

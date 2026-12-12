@@ -46,9 +46,6 @@
         }
       }
 
-      &.v-btn--disabled {
-        opacity: 0.45;
-      }
 
       &.v-btn--size-large {
         font-size: 0.9375rem;
@@ -76,10 +73,10 @@
         .v-pagination__item {
           .v-btn {
             &:hover {
-              color: rgb(var(--v-theme-#{$color-name}));
+              color: rgb(var(--v-action-#{$color-name}));
 
               .v-btn__overlay {
-                background-color: rgb(var(--v-theme-#{$color-name}));
+                background-color: currentColor;
               }
             }
           }
@@ -90,7 +87,7 @@
     .v-pagination__item--is-active {
       .v-btn {
         &:not([class*="text-"]) {
-          color: rgb(var(--v-theme-primary));
+          color: rgb(var(--v-action-primary));
 
           &:not(.v-btn--variant-outlined) {
             .v-btn__underlay {
@@ -122,7 +119,7 @@
               }
 
               .v-btn__content {
-                color: #fff;
+                color: rgb(var(--v-action-on-fill));
               }
 
               &.v-btn--variant-outlined {

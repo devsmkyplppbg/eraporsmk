@@ -568,7 +568,7 @@ const saveData = async (val) => {
                       <VTooltip activator="parent" location="top">
                         Hapus Unit
                       </VTooltip>
-                      <VIcon icon="tabler-trash" color="error" />
+                      <VIcon icon="tabler-trash" />
                     </IconBtn>
                   </td>
                 </tr>

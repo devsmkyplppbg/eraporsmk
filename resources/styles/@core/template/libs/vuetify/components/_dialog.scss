@@ -32,7 +32,29 @@
   .v-toolbar.sticky-header {
     position: sticky;
     z-index: 2;
+    border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
     inset-block-start: 0;
+
+    .v-toolbar-title { min-inline-size: 0; }
+    .v-toolbar__append {
+      flex: none;
+      margin-inline-end: var(--dialog-inset);
+    }
+
+    @media (max-width: 599.98px) {
+      .v-toolbar__append > .v-btn { min-block-size: 44px; }
+      .v-toolbar-title { margin-inline: var(--dialog-inset); }
+      .v-toolbar-title__placeholder {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 1rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+    }
 
     .v-dialog-close-btn {
       margin-inline-start: var(--dialog-inset);

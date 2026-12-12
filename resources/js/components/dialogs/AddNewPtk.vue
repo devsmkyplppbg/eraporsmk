@@ -205,13 +205,13 @@ const onConfirmation = () => {
     </VDialog>
     <VDialog v-model="isDialogPtk" fullscreen :scrim="false" :persistent="saving" transition="dialog-bottom-transition">
         <VCard>
-            <VToolbar color="primary" class="sticky-header">
+            <VToolbar color="surface" class="sticky-header">
                 <DialogCloseBtn :disabled="saving" @click="isDialogPtk = false" />
-                <VToolbarTitle>{{ cardTitle }}</VToolbarTitle>
-                <VSpacer />
-                <VToolbarItems>
-                    <VBtn prepend-icon="tabler-device-floppy" variant="flat" :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
-                </VToolbarItems>
+                <VToolbarTitle :title="cardTitle">{{ cardTitle }}</VToolbarTitle>
+                <template #append>
+                    <VBtn type="button" color="primary" variant="flat" prepend-icon="tabler-device-floppy"
+                        :loading="saving" :disabled="saving" @click="onSubmit">Simpan</VBtn>
+                </template>
             </VToolbar>
             <VTable v-if="$vuetify.display.smAndUp" class="permission-table mb-6">
                 <thead>

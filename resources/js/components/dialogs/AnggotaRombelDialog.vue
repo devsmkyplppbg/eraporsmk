@@ -118,15 +118,14 @@ const confirmClose = async () => {
   <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" fullscreen :scrim="false"
     transition="dialog-bottom-transition">
     <VCard>
-      <VToolbar color="primary" class="sticky-header">
+      <VToolbar color="surface" class="sticky-header">
         <DialogCloseBtn @click="updateModelValue(false)" />
-        <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
-        <VSpacer />
-        <VToolbarItems>
-          <VBtn prepend-icon="tabler-user-minus" v-if="terpilih.length" variant="flat" @click="hapusTerpilih">
+        <VToolbarTitle :title="dialogTitle">{{ dialogTitle }}</VToolbarTitle>
+        <template v-if="terpilih.length" #append>
+          <VBtn type="button" prepend-icon="tabler-user-minus" color="error" variant="flat" @click="hapusTerpilih">
             Keluarkan Terpilih ({{ terpilih.length }})
           </VBtn>
-        </VToolbarItems>
+        </template>
       </VToolbar>
       <VTable class="permission-table mb-6">
         <thead>

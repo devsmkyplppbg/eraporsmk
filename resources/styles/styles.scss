@@ -14,7 +14,12 @@
     vertical-align: top; padding-top: 16px;
 }
 
-:is(.layout-content-wrapper, .layout-page-content, .page-content-container) {
+:is(.v-application__wrap, .layout-wrapper, .layout-content-wrapper, .layout-page-content, .page-content-container) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+:is(.layout-page-content, .v-dialog) .v-row > :is(.v-col, [class*="v-col-"]) {
   min-inline-size: 0;
 }
 
@@ -34,7 +39,7 @@
 
 @media screen and (max-width: 599.98px) {
   .layout-wrapper .layout-page-content {
-    padding: 1rem;
+    padding-block: 1rem;
   }
 
   :is(.layout-page-content, .v-dialog) .v-card-item:has(> .v-card-item__append) {
@@ -66,15 +71,15 @@
 }
 
 @media (pointer: coarse), (max-width: 959.98px) {
-  :is(.layout-page-content, .auth-wrapper, .v-dialog .v-table) .v-btn,
+  :is(.layout-page-content, .auth-wrapper:not(.login-page), .v-dialog .v-table) .v-btn,
   .layout-navbar :is(.v-btn--icon, .profile-menu-trigger) {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
 }
 
-:is(.layout-page-content, .v-dialog, .auth-wrapper) :is(a, button):focus-visible,
+:is(.layout-page-content, .v-dialog, .auth-wrapper:not(.login-page)) :is(a, button):focus-visible,
 :is(.layout-navbar button, .layout-vertical-nav button, .shortcut-icon, .v-dialog-close-btn):focus-visible {
-  outline: 2px solid rgb(var(--v-theme-primary));
+  outline: 2px solid rgb(var(--v-action-primary));
   outline-offset: 2px;
 }

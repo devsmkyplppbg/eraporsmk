@@ -1,330 +1,121 @@
 <script setup>
-const iconTabler = {
-  'user-graduate': 'tabler-school',
-  'children': 'tabler-users',
-  'list-check': 'tabler-list-check',
-  'spell-check': 'tabler-text-spellcheck',
-}
-const rekap = ref([])
-const sekolah = ref({})
-const loadingBody = ref(true)
-const onlineUsers = ref([])
-const onlineTotal = ref(0)
-const loadingOnline = ref(true)
-const onlineError = ref(false)
-const visibleOnlineUsers = computed(() => onlineUsers.value.slice(0, 12))
+import OnlineUsersCard from './OnlineUsersCard.vue'
 
-const initials = (name) => {
-  const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean)
-  return parts.length ? parts.slice(0, 2).map(part => part[0]).join('').toUpperCase() : '?'
-}
-let onlineTimer
-let onlineFetching = false
-
-const fetchData = async () => {
-  try {
-    await $api('/dashboard', {
-      method: 'POST',
-      body: {
-        periode_aktif: $semester.nama,
-        sekolah_id: $user.sekolah_id,
-        semester_id: $semester.semester_id,
-      },
-      onResponse({ request, response, options }) {
-        let getData = response._data
-        if(getData){
-          rekap.value = getData.rekap
-          sekolah.value = getData.sekolah
-        }
-      },
-    })
-  } catch (error) {
-    console.error('fetchData', error);
-  } finally {
-    loadingBody.value = false;
-  }
-}
-
-const fetchOnline = async () => {
-  if (onlineFetching) return
-  onlineFetching = true
-  try {
-    const data = await $api('/presence', {
-      query: {
-        periode_aktif: $semester.nama,
-        detail: 1,
-      },
-    })
-    onlineTotal.value = data?.total ?? 0
-    onlineUsers.value = data?.users ?? []
-    onlineError.value = false
-  } catch (error) {
-    onlineError.value = true
-    console.error('fetchOnline', error)
-  } finally {
-    onlineFetching = false
-    loadingOnline.value = false
-  }
-}
-
-onMounted(() => {
-  fetchData()
-  fetchOnline()
-  onlineTimer = setInterval(fetchOnline, 10000)
+const dashboard = shallowRef(null)
+const failed = ref(false)
+const numbers = new Intl.NumberFormat('id-ID')
+const school = computed(() => dashboard.value?.sekolah)
+const address = computed(() => {
+  const s = school.value
+  return s ? [s.desa_kelurahan, s.kecamatan, s.kabupaten, s.provinsi, s.kode_pos].filter(Boolean).join(', ') : ''
 })
 
-onBeforeUnmount(() => clearInterval(onlineTimer))
+async function fetchData() {
+  failed.value = false
+  try {
+    dashboard.value = await $api('/dashboard', {
+      method: 'POST',
+      body: { periode_aktif: $semester.nama, sekolah_id: $user.sekolah_id, semester_id: $semester.semester_id },
+    })
+  } catch {
+    failed.value = true
+  }
+}
+onMounted(fetchData)
 </script>
+
 <template>
-  <VRow>
-    <VCol cols="12">
-      <VRow class="match-height">
-        <template v-if="loadingBody">
-          <VCol v-for="index in 6" :key="index" cols="6" sm="4" lg="2">
-            <VCard class="text-center">
-              <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
-            </VCard>
-          </VCol>
-        </template>
-        <template v-else>
-          <VCol v-for="(data, index) in rekap" :key="index" cols="6" sm="4" lg="2">
-            <VCard class="logistics-card-statistics"
-              :style="{ borderBlockEndColor: `rgba(var(--v-theme-${data.variant}), 0.38)` }">
-              <VCardText class="pa-4">
-                <div class="d-flex align-center flex-wrap gap-2 mb-2">
-                  <VAvatar variant="tonal" :color="data.variant" rounded>
-                    <VIcon :icon="iconTabler[data.icon] || 'tabler-circle'" :size="24" />
-                  </VAvatar>
-                  <h4 class="text-h4">{{ data.jml }}</h4>
-                </div>
-                <div class="text-body-1">{{ data.data }}</div>
-              </VCardText>
-            </VCard>
-          </VCol>
-        </template>
-      </VRow>
-    </VCol>
-    <VCol cols="12">
-      <VCard>
-        <VCardItem>
-          <template #title>
-            <div class="d-flex align-center gap-2">
-              <span class="online-indicator" :class="{ 'is-error': onlineError }" />
-              Pengguna Online
-            </div>
-          </template>
-          <template #subtitle>
-            <span v-if="onlineError" class="text-warning">Gagal memperbarui data</span>
-            <span v-else>Diperbarui otomatis setiap 10 detik</span>
-          </template>
-          <template #append>
-            <span class="online-total text-body-2 text-medium-emphasis">{{ onlineTotal }} pengguna</span>
-          </template>
-        </VCardItem>
-        <VDivider />
-        <VCardText>
-          <div v-if="loadingOnline" class="online-grid">
-            <VSkeletonLoader v-for="index in 3" :key="index" type="list-item-avatar-two-line" class="online-skeleton" />
-          </div>
-          <template v-else-if="onlineUsers.length">
-            <div class="online-grid">
-              <div v-for="pengguna in visibleOnlineUsers" :key="pengguna.user_id" class="online-person">
-                <VAvatar size="32" variant="tonal" color="primary" class="online-person__avatar">
-                  {{ initials(pengguna.name) }}
-                </VAvatar>
-                <div class="online-person__meta">
-                  <div class="online-person__name text-body-2 font-weight-medium">
-                    {{ pengguna.name }}
-                  </div>
-                  <div class="online-person__role text-caption text-medium-emphasis">
-                    {{ pengguna.role || 'Pengguna' }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div v-if="onlineTotal > visibleOnlineUsers.length" class="online-more text-caption text-medium-emphasis">
-              +{{ onlineTotal - visibleOnlineUsers.length }} lainnya
-            </div>
-          </template>
-          <div v-else-if="onlineError" class="online-state">
-            <div class="text-body-2 font-weight-medium text-warning">Daftar pengguna belum tersedia</div>
-            <div class="text-caption text-medium-emphasis">Mencoba lagi otomatis setiap 10 detik.</div>
-          </div>
-          <div v-else class="online-state">
-            <div class="text-body-2 font-weight-medium text-medium-emphasis">Belum ada pengguna online</div>
-          </div>
-        </VCardText>
+  <div class="school-dashboard">
+    <header class="dashboard-heading">
+      <h1 class="text-h4">Beranda</h1>
+      <span class="dashboard-period">{{ $semester.nama }}</span>
+    </header>
+    <VCard v-if="failed" class="dashboard-notice" role="status">
+      Rekap dan data sekolah belum dapat dimuat.
+      <VBtn variant="text" @click="fetchData">Coba lagi</VBtn>
+    </VCard>
+    <VCard v-else tag="section" aria-label="Ringkasan sekolah" :aria-busy="!dashboard">
+      <dl v-if="dashboard" class="school-summary">
+        <div v-for="stat in dashboard.rekap" :key="stat.data">
+          <dt>{{ stat.data }}</dt>
+          <dd>{{ numbers.format(stat.jml) }}</dd>
+        </div>
+      </dl>
+      <div v-else class="school-summary" aria-label="Memuat ringkasan sekolah">
+        <VSkeletonLoader v-for="n in 6" :key="n" type="list-item-two-line" />
+      </div>
+    </VCard>
+
+    <div class="dashboard-panels">
+      <OnlineUsersCard />
+      <VCard v-if="!failed" tag="section" aria-label="Data Sekolah" class="school-panel" :aria-busy="!dashboard">
+        <header>
+          <h2 class="text-h5">Data Sekolah</h2>
+          <p v-if="school" class="school-name">{{ school.nama }}</p>
+        </header>
+        <dl v-if="school" class="school-details">
+          <div><dt>NPSN</dt><dd>{{ school.npsn || 'Tidak tercantum' }}</dd></div>
+          <div><dt>Kepala sekolah</dt><dd>{{ school.kepala_sekolah?.nama_lengkap || 'Tidak tercantum' }}</dd></div>
+          <div class="school-address"><dt>Alamat</dt><dd>{{ school.alamat || 'Tidak tercantum' }}<span v-if="address">{{ address }}</span></dd></div>
+          <div><dt>Email</dt><dd>{{ school.email || 'Tidak tercantum' }}</dd></div>
+          <div><dt>Website</dt><dd>{{ school.website || 'Tidak tercantum' }}</dd></div>
+        </dl>
+        <VSkeletonLoader v-else-if="!dashboard" type="paragraph" />
+        <p v-else class="ma-0 pa-4">Data sekolah belum tersedia.</p>
       </VCard>
-    </VCol>
-    <VCol cols="12">
-      <VRow>
-        <VCol cols="12">
-          <VCard title="Data Sekolah" v-if="loadingBody">
-            <VCardText class="text-center">
-              <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
-            </VCardText>
-          </VCard>
-          <VCard title="Data Sekolah" class="mb-10" v-else>
-            <VDivider />
-            <VTable class="school-details">
-              <tbody>
-                <tr>
-                  <td>Nama Sekolah</td>
-                  <td>{{ sekolah.nama }}</td>
-                </tr>
-                <tr>
-                  <td>NPSN</td>
-                  <td>{{ sekolah.npsn }}</td>
-                </tr>
-                <tr>
-                  <td>Alamat</td>
-                  <td>{{ sekolah.alamat }}</td>
-                </tr>
-                <tr>
-                  <td>Kodepos</td>
-                  <td>{{ sekolah.kode_pos }}</td>
-                </tr>
-                <tr>
-                  <td>Desa/Kelurahan</td>
-                  <td>{{ sekolah.desa_kelurahan }}</td>
-                </tr>
-                <tr>
-                  <td>Kecamatan</td>
-                  <td>{{ sekolah.kecamatan }}</td>
-                </tr>
-                <tr>
-                  <td>Kabupaten/Kota</td>
-                  <td>{{ sekolah.kabupaten }}</td>
-                </tr>
-                <tr>
-                  <td>Provinsi</td>
-                  <td>{{ sekolah.provinsi }}</td>
-                </tr>
-                <tr>
-                  <td>Email</td>
-                  <td>{{ sekolah.email }}</td>
-                </tr>
-                <tr>
-                  <td>Website</td>
-                  <td>{{ sekolah.website }}</td>
-                </tr>
-                <tr>
-                  <td>Kepala Sekolah</td>
-                  <td>{{ sekolah.kepala_sekolah?.nama_lengkap }}</td>
-                </tr>
-              </tbody>
-            </VTable>
-          </VCard>
-        </VCol>
-      </VRow>
-    </VCol>
-  </VRow>
+    </div>
+  </div>
 </template>
-<style lang="scss" scoped>
-.logistics-card-statistics {
-  border-block-end: 2px solid;
-  font-variant-numeric: tabular-nums;
-}
 
-.online-indicator {
-  position: relative;
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgb(var(--v-theme-success));
-  box-shadow: 0 0 0 3px rgba(var(--v-theme-success), 0.16);
-}
-
-.online-indicator::after {
-  position: absolute;
-  inset: -4px;
-  border: 2px solid rgba(var(--v-theme-success), 0.35);
-  border-radius: inherit;
-  content: '';
-  animation: online-pulse 2s ease-out infinite;
-}
-
-.online-indicator.is-error {
-  background: rgb(var(--v-theme-warning));
-  box-shadow: 0 0 0 3px rgba(var(--v-theme-warning), 0.16);
-}
-
-.online-indicator.is-error::after {
-  border-color: rgba(var(--v-theme-warning), 0.35);
-  animation: none;
-}
-
-.online-total {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.online-grid {
+<style scoped>
+.school-dashboard {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 0.75rem 1rem;
+  gap: 1.25rem;
+  margin-block-end: 1.5rem;
+  color: rgb(var(--v-theme-on-surface));
 }
-
-.online-person {
+.dashboard-heading, .dashboard-notice {
   display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-inline-size: 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
 }
-
-.online-person__meta {
-  min-inline-size: 0;
+.dashboard-notice { padding: 1rem 1.25rem; }
+.dashboard-period, .school-dashboard dt, .school-address span {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  font-size: 0.8125rem;
+  line-height: 1.45;
 }
-
-.online-person__name,
-.online-person__role {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.school-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: rgba(var(--v-border-color), var(--v-border-opacity));
 }
-
-.online-more {
-  margin-block-start: 0.75rem;
-}
-
-.online-state {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-block: 1rem;
-  text-align: center;
-}
-
-.online-skeleton {
-  border-radius: 0.5rem;
-}
-
-@keyframes online-pulse {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.6);
-  }
-
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .online-indicator::after {
-    animation: none;
-  }
-}
-
-.school-details td:first-child {
-  white-space: nowrap;
-}
-
-.school-details td:last-child {
+.school-summary > div { padding: 0.875rem 1rem; background: rgb(var(--v-theme-surface)); }
+.school-summary dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+.dashboard-panels { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.25rem; }
+.school-panel header { padding: 1.25rem; border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+.school-name { margin: 0.375rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
+.school-details { display: grid; gap: 1rem 1.5rem; margin: 0; padding: 1.25rem; }
+.school-details dd { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+.school-address { grid-column: 1 / -1; }
+.school-address span { display: block; margin-block-start: 0.25rem; }
+@media (min-width: 600px) {
+  .school-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .school-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .school-summary { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dashboard-panels { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
 </style>

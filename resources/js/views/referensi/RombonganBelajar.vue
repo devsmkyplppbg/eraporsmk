@@ -319,11 +319,11 @@ const savePembelajaran = async () => {
                                 </template>
                                 <VListItemTitle>Atur Wali Kelas</VListItemTitle>
                             </VListItem>
-                            <VListItem v-if="props.jenisRombel === 16" @click="hapus(item)">
+                            <VListItem v-if="props.jenisRombel === 16" class="remove-rombel" @click="hapus(item)">
                                 <template #prepend>
-                                    <VIcon icon="tabler-trash" color="error" />
+                                    <VIcon icon="tabler-trash" />
                                 </template>
-                                <VListItemTitle class="text-error">Hapus</VListItemTitle>
+                                <VListItemTitle>Hapus</VListItemTitle>
                             </VListItem>
                         </VList>
                     </VMenu>
@@ -378,3 +378,7 @@ const savePembelajaran = async () => {
         </VSnackbar>
     </VCard>
 </template>
+
+<style scoped>
+.remove-rombel { color: rgb(var(--v-action-error)); }
+</style>

@@ -60,15 +60,13 @@ const hapus = async (pembelajaran_id) => {
   <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" fullscreen :scrim="false"
     transition="dialog-bottom-transition">
     <VCard>
-      <VToolbar color="primary" class="sticky-header">
+      <VToolbar color="surface" class="sticky-header">
         <DialogCloseBtn @click="updateModelValue(false)" />
-        <VToolbarTitle>{{ dialogTitle }}</VToolbarTitle>
-        <VSpacer />
-        <VToolbarItems>
-          <VBtn prepend-icon="tabler-device-floppy" variant="flat" @click="onSubmit">
-            Simpan
-          </VBtn>
-        </VToolbarItems>
+        <VToolbarTitle :title="dialogTitle">{{ dialogTitle }}</VToolbarTitle>
+        <template #append>
+          <VBtn type="button" color="primary" variant="flat" prepend-icon="tabler-device-floppy"
+            :disabled="isLoading || !listData.length" @click="onSubmit">Simpan</VBtn>
+        </template>
       </VToolbar>
       <VTable class="permission-table mb-6">
         <thead>

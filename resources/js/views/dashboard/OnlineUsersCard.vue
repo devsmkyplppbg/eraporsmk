@@ -1,0 +1,159 @@
+<script setup>
+const previewSize = 5
+const presence = shallowRef(null)
+const failed = ref(false)
+const expanded = ref(false)
+const listId = useId()
+const users = computed(() => presence.value?.users ?? [])
+const visibleUsers = computed(() => expanded.value || users.value.length <= previewSize ? users.value : users.value.slice(0, previewSize))
+const loading = computed(() => !presence.value && !failed.value)
+const controller = new AbortController()
+let timer
+let fetching = false
+
+function initials(name) {
+  const parts = (name || '').trim().split(/\s+/)
+  return ((parts[0][0] || '') + (parts.length > 1 ? parts.at(-1)[0] : '')).toLocaleUpperCase('id-ID') || '?'
+}
+
+async function refresh() {
+  if (fetching) return
+  fetching = true
+  try {
+    const data = await $api('/presence', {
+      query: { periode_aktif: $semester.nama, detail: 1 },
+      signal: controller.signal,
+    })
+    presence.value = data
+    failed.value = false
+    if (users.value.length <= previewSize) expanded.value = false
+  } catch {
+    if (!controller.signal.aborted) failed.value = true
+  } finally {
+    fetching = false
+  }
+}
+
+onMounted(() => {
+  refresh()
+  timer = setInterval(refresh, 10000)
+})
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  controller.abort()
+})
+</script>
+
+<template>
+  <VCard tag="section" aria-label="Pengguna Online" class="presence-card">
+    <header class="presence-head">
+      <div>
+        <h2 class="text-h5">Pengguna Online</h2>
+        <p class="presence-caption"><span class="presence-dot" :class="{ live: presence && !failed }" aria-hidden="true" />{{
+          loading ? 'Memuat aktivitas…' : failed ? 'Pembaruan tertunda' : 'Aktif dalam 90 detik terakhir'
+        }}</p>
+      </div>
+      <span v-if="presence" class="presence-count">{{ presence.total }} <small>pengguna</small></span>
+    </header>
+
+    <div :aria-busy="loading" class="presence-body">
+      <div v-if="loading" aria-hidden="true" class="presence-loading">
+        <VSkeletonLoader v-for="n in 2" :key="n" type="list-item-avatar-two-line" />
+      </div>
+      <template v-else-if="visibleUsers.length">
+        <ul :id="listId" class="presence-list" aria-label="Daftar pengguna online">
+          <li v-for="person in visibleUsers" :key="person.user_id" class="presence-person">
+            <VAvatar variant="tonal" color="secondary" size="36" class="presence-initials" aria-hidden="true">{{ initials(person.name) }}</VAvatar>
+            <span class="presence-name">{{ person.name || 'Pengguna tanpa nama' }}</span>
+            <span class="presence-role">{{ person.role || 'Peran tidak tersedia' }}</span>
+          </li>
+        </ul>
+        <VBtn v-if="users.length > previewSize" variant="text" size="small" :aria-expanded="expanded" :aria-controls="listId"
+          :append-icon="expanded ? 'tabler-chevron-up' : 'tabler-chevron-down'" @click="expanded = !expanded">
+          {{ expanded ? 'Tampilkan lebih sedikit' : `Tampilkan ${users.length - previewSize} lainnya` }}
+        </VBtn>
+        <p v-if="(expanded || users.length <= previewSize) && presence.total > users.length" class="presence-note">
+          Menampilkan {{ users.length }} dari {{ presence.total }} pengguna.
+        </p>
+      </template>
+      <p v-else class="presence-message">{{ failed && !presence ? 'Daftar pengguna belum tersedia.' : presence?.total ? 'Rincian pengguna tidak tersedia.' : 'Belum ada pengguna online.' }}</p>
+    </div>
+    <footer class="presence-footer" role="status">{{ failed
+      ? `${presence ? 'Menampilkan data terakhir. ' : ''}Mencoba lagi setiap 10 detik.`
+      : 'Diperbarui otomatis setiap 10 detik' }}</footer>
+  </VCard>
+</template>
+
+<style scoped>
+.presence-card {
+  container-type: inline-size;
+  --presence-inset: 1.25rem;
+}
+.presence-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: var(--presence-inset);
+}
+.presence-caption, .presence-role, .presence-note, .presence-footer {
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.presence-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.375rem 0 0;
+}
+.presence-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.presence-dot.live { background: rgb(var(--v-action-success)); }
+@media (prefers-reduced-motion: no-preference) {
+  .presence-dot.live { animation: presence-pulse 1.4s ease-out 2; }
+  @keyframes presence-pulse { 50% { box-shadow: 0 0 0 0.1875rem rgba(var(--v-theme-success), 0.14); } }
+}
+.presence-count {
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.presence-count small { font-size: 0.8125rem; font-weight: 400; }
+.presence-body {
+  padding-inline: var(--presence-inset);
+  border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+.presence-list { margin: 0; padding: 0; list-style: none; }
+.presence-person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  min-block-size: 3.75rem;
+  padding-block: 0.625rem;
+}
+.presence-person + .presence-person { border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+.presence-initials { font-size: 0.8125rem; font-weight: 600; }
+.presence-name { color: rgb(var(--v-theme-on-surface)); font-weight: 500; overflow-wrap: anywhere; }
+.presence-role { max-inline-size: 9rem; overflow-wrap: anywhere; }
+.presence-message, .presence-note { margin: 0; padding-block: 1rem; }
+.presence-body > .v-btn { margin-block-end: 0.5rem; }
+.presence-footer {
+  padding: 0.75rem var(--presence-inset);
+  border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+@container (max-width: 26rem) {
+  .presence-person { grid-template-columns: auto minmax(0, 1fr); }
+  .presence-initials { grid-row: span 2; }
+  .presence-role { max-inline-size: none; }
+}
+</style>
