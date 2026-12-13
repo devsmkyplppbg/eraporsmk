@@ -14,6 +14,8 @@ const props = defineProps({
   },
 })
 const cardTitleAlt = ref(props.cardTitle)
+const studentCount = item => item.mata_pelajaran_id === 800001000 ? item.pd_pkl_count : item.pd
+const assessedCount = item => item.mata_pelajaran_id === 800001000 ? item.pd_pkl_dinilai : item.pd_dinilai
 onMounted(async () => {
   await fetchData();
 });
@@ -171,56 +173,32 @@ const refreshNilai = () => {
             </div>
           </header>
           <VDivider />
-          <VTable class="text-no-wrap">
+          <VTable class="lesson-table">
             <thead>
               <tr>
-                <th class="text-center">No</th>
-                <th class="text-center">Mata Pelajaran</th>
-                <template v-if="rombel">
-                  <th class="text-center">Guru Mata Pelajaran</th>
-                </template>
-                <template v-else>
-                  <th class="text-center">Rombel</th>
-                  <th class="text-center">Wali Kelas</th>
-                </template>
-                <th class="text-center">Jml PD</th>
-                <th class="text-center">Jml PD Dinilai</th>
-                <th class="text-center">Detil</th>
+                <th scope="col">Mata pelajaran</th>
+                <th scope="col">{{ rombel ? 'Guru mata pelajaran' : 'Rombel dan wali kelas' }}</th>
+                <th scope="col">Siswa dinilai</th>
+                <th scope="col" class="text-end">Rincian</th>
               </tr>
             </thead>
             <tbody>
-              <template v-if="pembelajaran.length">
-                <tr v-for="(item, index) in pembelajaran" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
-                  <td class="text-center">{{ index + 1 }}</td>
-                  <td>{{ item.nama_mata_pelajaran }}</td>
-                  <template v-if="rombel">
-                    <td>{{ item.guru }}</td>
-                  </template>
-                  <template v-else>
-                    <td class="text-center">{{ item.rombel }}</td>
-                    <td>{{ item.wali_kelas }}</td>
-                  </template>
-                  <template v-if="item.mata_pelajaran_id === 800001000">
-                    <td class="text-center">{{ item.pd_pkl_count }}</td>
-                    <td class="text-center">{{ item.pd_pkl_dinilai }}</td>
-                  </template>
-                  <template v-else>
-                    <td class="text-center">{{ item.pd }}</td>
-                    <td class="text-center">{{ item.pd_dinilai }}</td>
-                  </template>
-                  <td class="text-center">
-                    <VBtn prepend-icon="tabler-eye" size="small" variant="text" color="on-surface" @click="detil(item)"
-                      :loading="loadingBtn[item.pembelajaran_id]" :disabled="loadingBtn[item.pembelajaran_id]">
-                      Detil
-                    </VBtn>
-                  </td>
-                </tr>
-              </template>
-              <template v-else>
-                <tr>
-                  <td colspan="7" class="text-center">Tidak ada data untuk ditampilkan</td>
-                </tr>
-              </template>
+              <tr v-for="item in pembelajaran" :key="item.pembelajaran_id" class="lesson-row" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
+                <th scope="row" class="lesson-name">{{ item.nama_mata_pelajaran }}</th>
+                <td class="lesson-class">
+                  <template v-if="rombel">{{ item.guru }}</template>
+                  <template v-else>{{ item.rombel }}<span v-if="item.wali_kelas">Wali kelas: {{ item.wali_kelas }}</span></template>
+                </td>
+                <td class="lesson-assessment">
+                  <span class="lesson-mobile-label">Siswa dinilai: </span>{{ assessedCount(item) ?? '–' }} dari {{ studentCount(item) ?? '–' }}
+                  <progress v-if="studentCount(item) > 0 && assessedCount(item) != null" :value="assessedCount(item)" :max="studentCount(item)" aria-hidden="true" />
+                </td>
+                <td class="lesson-detail">
+                  <VBtn prepend-icon="tabler-eye" size="small" variant="text" color="on-surface" :aria-label="`Detail penilaian ${item.nama_mata_pelajaran}`" @click="detil(item)"
+                    :loading="loadingBtn[item.pembelajaran_id]" :disabled="loadingBtn[item.pembelajaran_id]">Detail</VBtn>
+                </td>
+              </tr>
+              <tr v-if="!pembelajaran.length"><td colspan="4" class="text-center">Tidak ada data untuk ditampilkan</td></tr>
             </tbody>
           </VTable>
         </VCard>
@@ -254,6 +232,22 @@ const refreshNilai = () => {
 }
 .lesson-heading h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; overflow-wrap: anywhere; }
 .lesson-heading h2 .v-icon { color: rgb(var(--lesson-ink)); flex: none; }
+.lesson-class span, .lesson-assessment progress { display: block; }
+.lesson-class span { color: rgb(var(--v-action-muted)); font-size: 0.8125rem; }
+.lesson-assessment { font-variant-numeric: tabular-nums; }
+.lesson-assessment progress { inline-size: min(100%, 7rem); block-size: 0.375rem; margin-block-start: 0.25rem; accent-color: rgb(var(--lesson-ink)); }
+.lesson-detail { text-align: end; }
+.lesson-mobile-label { display: none; }
+.lesson-table .lesson-name { font-weight: 550; text-align: start; }
+@media (max-width: 599.98px) {
+  .lesson-table :deep(thead) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lesson-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.375rem 0.75rem; padding: 0.75rem 1rem; border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+  .lesson-table :deep(tbody > .lesson-row > :is(th, td)) { height: auto; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .lesson-name, .lesson-class { grid-column: 1 / -1; }
+  .lesson-class, .lesson-assessment { font-size: 0.8125rem; }
+  .lesson-mobile-label { display: inline; }
+  .lesson-assessment progress { inline-size: 7rem; max-inline-size: 100%; }
+}
 .lesson-status {
   display: flex;
   align-items: center;

@@ -231,6 +231,7 @@ const saveSso = async () => {
           <VRow>
             <VCol cols="12" md="7">
               <VRow>
+                <VCol cols="12" class="pb-0"><h2 class="settings-section-title text-h6">Periode dan rapor</h2></VCol>
                 <VCol cols="12" md="6">
                   <AppSelect v-model="form.semester_id" :items="data_semester" :rules="[requiredValidator]"
                     placeholder="== Pilih Semester ==" label="Periode Aktif" name="semester_id" item-title="nama"
@@ -255,13 +256,14 @@ const saveSso = async () => {
                 </VCol>
                 <VCol cols="12" md="6">
                   <AppSelect v-model="form.jabatan" :items="jabatan" :rules="[requiredValidator]"
-                    placeholder="== Pilih Semester ==" label="Jabatan Kepala Sekolah" name="jabatan" require />
+                    placeholder="Pilih jabatan" label="Jabatan Kepala Sekolah" name="jabatan" require />
                 </VCol>
                 <VCol cols="12" md="6">
                   <AppSelect v-model="form.rombel_4_tahun" chips multiple closable-chips :items="data_rombel"
                     placeholder="== Pilih Rombel 4 Tahun ==" label="Rombel 4 Tahun" name="rombel_4_tahun"
                     item-title="nama" item-value="rombongan_belajar_id" require />
                 </VCol>
+                <VCol cols="12" class="pb-0"><h2 class="settings-section-title text-h6">Koneksi Dapodik</h2></VCol>
                 <VCol cols="12" md="6">
                   <AppTextField v-model="form.url_dapodik" label="URL Dapodik"
                     placeholder="Contoh: http://localhost:5774 (tanpa garis miring di akhir!)" />
@@ -270,6 +272,7 @@ const saveSso = async () => {
                   <AppTextField v-model="form.token_dapodik" label="Token Web Services Dapodik"
                     placeholder="Token Web Services Dapodik" />
                 </VCol>
+                <VCol cols="12" class="pb-0"><h2 class="settings-section-title text-h6">Tanda tangan kepala sekolah</h2></VCol>
                 <VCol cols="12" md="6">
                   <label class="v-label text-body-2 text-high-emphasis" for="ttd_kepsek">Scan TTD Kepala Sekolah</label>
                   <VFileInput id="ttd_kepsek" v-model="form.ttd_kepsek" :error-messages="errors.ttd_kepsek"
@@ -297,15 +300,11 @@ const saveSso = async () => {
                   <AppTextField v-model="form.ttd_left" label="Minus Margin Kiri Scan TTD Kepala Sekolah"
                     placeholder="Minus Margin Kiri Scan TTD Kepala Sekolah" :error-messages="errors.ttd_left" />
                 </VCol>
-                <VCol cols="12" class="d-flex gap-4">
-                  <VBtn prepend-icon="tabler-device-floppy" type="submit">
-                    Simpan
-                  </VBtn>
-                </VCol>
               </VRow>
             </VCol>
             <VCol cols="12" md="5">
               <VRow>
+                <VCol cols="12" class="pb-0"><h2 class="settings-section-title text-h6">Logo dan latar aplikasi</h2></VCol>
                 <VCol cols="12">
                   <VImg alt="Logo Sekolah" :src="logo_sekolah" contain max-height="160" max-width="220" class="mx-auto mb-6" />
                   <VFileInput v-model="form.photo" :error-messages="errors.photo" accept="image/*"
@@ -324,7 +323,7 @@ const saveSso = async () => {
                     label="Unggah Kustom Background" v-else />
                 </VCol>
                 <VCol cols="12">
-                  <h6 class="text-h6 mb-1">Kop Transkrip Nilai</h6>
+                  <h2 class="settings-section-title text-h6 mb-2">Kop transkrip nilai</h2>
                   <p class="text-body-2 mb-3">
                     Tanpa Gambar Kop, kop dibuat otomatis: Logo Dinas (kiri) &middot; PEMERINTAH PROVINSI &middot;
                     DINAS PENDIDIKAN &middot; nama &amp; alamat sekolah &middot; Logo Sekolah (kanan).
@@ -349,6 +348,9 @@ const saveSso = async () => {
               </VRow>
             </VCol>
           </VRow>
+          <div class="settings-save">
+            <VBtn prepend-icon="tabler-device-floppy" type="submit">Simpan</VBtn>
+          </div>
         </VForm>
       </VCardText>
     </VCard>
@@ -399,3 +401,8 @@ const saveSso = async () => {
       :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmAlert"></AlertDialog>
   </section>
 </template>
+
+<style scoped>
+.settings-section-title { margin: 0; color: rgb(var(--area-ink)); }
+.settings-save { display: flex; justify-content: flex-end; margin-block-start: 1.25rem; padding-block-start: 1rem; border-block-start: thin solid var(--area-line); }
+</style>

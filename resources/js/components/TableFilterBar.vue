@@ -10,10 +10,10 @@ const pageSizes = [10, 25, 50, 100]
 </script>
 
 <template>
-  <VCardText class="table-filter-bar">
+  <VCardText class="table-filter-bar" role="group" aria-label="Filter tabel">
     <AppSelect class="table-filter-bar__size" label="Baris per halaman" :items="pageSizes"
       :model-value="itemsPerPage" @update:model-value="$emit('update:itemsPerPage', $event)" />
-    <AppTextField class="table-filter-bar__search" label="Pencarian" :placeholder="placeholder"
+    <AppTextField class="table-filter-bar__search" label="Pencarian" prepend-inner-icon="tabler-search" :placeholder="placeholder"
       :model-value="searchQuery" @update:model-value="$emit('update:searchQuery', $event)" />
     <slot />
   </VCardText>
@@ -40,12 +40,18 @@ const pageSizes = [10, 25, 50, 100]
 
   @media (max-width: 599.98px) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    gap: 0.75rem;
 
     &__size, &__search, &__filter {
       inline-size: 100%;
       max-inline-size: none;
     }
+    > :nth-child(n + 3) { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 359.98px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

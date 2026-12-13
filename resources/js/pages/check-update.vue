@@ -6,26 +6,19 @@ definePage({
     title: 'Cek Pembaharuan',
   },
 })
-onMounted(async () => {
-  await fetchData();
-});
 const loadingBody = ref(true)
-const data = ref()
-const invert = ref()
-const human = ref()
-const fetchData = async () => {
+const data = shallowRef(null)
+async function fetchData() {
+  loadingBody.value = true
   try {
-    const response = await useApi(createUrl('/setting/check-update'));
-    let getData = response.data.value
-    data.value = getData
-    invert.value = getData?.cekDiff.invert
-    human.value = getData?.cekDiff.human
-  } catch (error) {
-    console.error(error);
+    data.value = await $api('/setting/check-update')
+  } catch {
+    data.value = null
   } finally {
-    loadingBody.value = false;
+    loadingBody.value = false
   }
 }
+onMounted(fetchData)
 </script>
 <template>
   <div>
@@ -34,17 +27,19 @@ const fetchData = async () => {
         <VCardTitle>Cek Pembaharuan Aplikasi</VCardTitle>
       </VCardItem>
       <VDivider />
-      <VCardText v-if="loadingBody">
-        <VProgressLinear indeterminate bg-color="rgba(var(--v-theme-surface), 0.1)" :height="8" class="mb-0 mt-4" />
+      <VCardText v-if="loadingBody" role="status">
+        <VProgressLinear indeterminate aria-label="Memeriksa pembaruan aplikasi" />
       </VCardText>
-      <VCardText v-else-if="data.tersedia">
-        <VAlert color="success" class="mb-4">
-          Pembaharuan tersedia!
-        </VAlert>
+      <VCardText v-else-if="!data" class="update-state" role="alert">
+        Status pembaruan belum dapat dimuat.
+        <VBtn variant="text" prepend-icon="tabler-refresh" @click="fetchData">Coba lagi</VBtn>
+      </VCardText>
+      <VCardText v-else-if="data.tersedia" class="update-guide">
+        <p class="update-state mb-4"><VIcon icon="tabler-download" size="20" />Pembaruan aplikasi tersedia.</p>
         <template v-if="data.win">
-          <ol class="ps-1" type="a">
+          <ol type="a">
             <li><strong>Manual</strong>
-              <ul style="padding-left: 10px;">
+              <ul>
                 <li>Buka Command Prompt (CMD) Run as Administrator</li>
                 <li>Ketik <code>cd C:\eRaporSMK\dataweb</code> [enter]</li>
                 <li>Ketik <code>php artisan app:version --force</code>. Tunggu sampai proses update versi aplikasi
@@ -54,9 +49,8 @@ const fetchData = async () => {
                 <li>Cek kembali aplikasi e-Rapor SMK, jika ada yang gagal silahkan laporkan ke Tim Helpdesk</li>
               </ul>
             </li>
-            <br>
             <li><strong>Menggunakan file .bat</strong>
-              <ul style="padding-left: 10px;">
+              <ul>
                 <li>Silahkan download file <strong>updater e-Rapor SMK v8.0.0.bat</strong> <a
                     href="https://drive.google.com/drive/folders/1gjKuWR0-17xa8m5v2WNvqRvmnMgqDk8a?usp=drive_link"
                     target="_blank">disini</a>.</li>
@@ -82,17 +76,22 @@ const fetchData = async () => {
           </ul>
         </template>
       </VCardText>
-      <VCardText v-else>
-        <VAlert color="error">
-          Pembaharuan belum tersedia!
-        </VAlert>
+      <VCardText v-else-if="!data.cekDiff?.invert" class="update-state" role="status">
+        <VIcon icon="tabler-circle-check" size="20" />Tidak ada pembaruan aplikasi.
       </VCardText>
-      <VCardText v-if="invert">
-        <VAlert color="success" class="mb-4">
-          Pembaharuan github tersedia!
-        </VAlert>
+      <VCardText v-if="!loadingBody && data?.cekDiff?.invert" class="update-guide">
+        <p class="update-state mb-4"><VIcon icon="tabler-brand-github" size="20" />Pembaruan tersedia di GitHub.</p>
         <p>Silahkan lakukan <code>git pull</code> atau <code>php artisan app:version --force</code></p>
       </VCardText>
     </VCard>
   </div>
 </template>
+
+<style scoped>
+.update-state { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.update-state .v-icon { color: rgb(var(--area-ink)); }
+.update-guide { overflow-wrap: anywhere; }
+.update-guide :is(ul, ol) { padding-inline-start: 1.35rem; }
+.update-guide li + li { margin-block-start: 0.375rem; }
+.update-guide a { color: rgb(var(--v-action-primary)); text-decoration: underline; text-underline-offset: 0.15em; }
+</style>

@@ -2,6 +2,8 @@
   [data-area] {
     --area-tone: var(--v-theme-primary);
     --area-ink: var(--v-action-primary);
+    --area-line: rgba(var(--area-tone), 0.22);
+    --area-wash: rgba(var(--area-tone), 0.055);
   }
 
   :is([data-area="referensi"], [data-area="profile"], [data-area="walas"], [data-area="sinkronisasi"]) {
@@ -14,13 +16,18 @@
     --area-ink: var(--v-action-warning);
   }
 
+  :is([data-area="projek"], [data-area="pkl"], [data-area="ukk"]) {
+    --area-tone: var(--v-theme-success);
+    --area-ink: var(--v-action-success);
+  }
+
   [data-area]:not([data-area="beranda"]) .layout-page-content {
     .v-card:not([class*="bg-"]) {
-      border: thin solid rgba(var(--area-tone), 0.19);
+      border: thin solid var(--area-line);
       box-shadow: 0 3px 12px rgba(var(--v-shadow-key-umbra-color), 0.07);
 
       > .v-card-item:first-child, > .v-card-title:first-child {
-        background: linear-gradient(105deg, rgba(var(--area-tone), 0.13), rgba(var(--area-tone), 0.045));
+        background: linear-gradient(105deg, rgba(var(--area-tone), 0.16), var(--area-wash) 75%);
       }
     }
 
@@ -31,7 +38,9 @@
       text-wrap: balance;
     }
 
-    .table-filter-bar { background-color: rgba(var(--area-tone), 0.035); }
+    .table-filter-bar, .table-page-bar { background-color: var(--area-wash); }
+    .table-filter-bar .v-field__prepend-inner .v-icon { color: rgb(var(--area-ink)); }
+    .v-tabs .v-tab--selected { background-color: rgba(var(--area-tone), 0.09); }
     .table-filter-bar .v-field { background-color: rgb(var(--v-theme-surface)); }
 
     :is(.v-form, .table-filter-bar) .v-label:not(.v-field-label) {
@@ -47,13 +56,13 @@
       letter-spacing: 0.025em;
     }
 
-    .v-table tbody tr:focus-within { background-color: rgba(var(--area-tone), 0.055); }
-    .v-expansion-panel-title--active { background-color: rgba(var(--area-tone), 0.075); }
+    .v-table tbody > tr:nth-child(even):not([class*="bg-"], [aria-selected="true"]) {
+      background-color: rgba(var(--area-tone), 0.025);
+    }
+    .v-table tbody > tr:not([class*="bg-"]):focus-within { background-color: rgba(var(--area-tone), 0.085); }
+    .v-expansion-panel-title--active { background-color: rgba(var(--area-tone), 0.10); }
     .v-card-subtitle { color: rgb(var(--v-theme-on-surface)); opacity: var(--v-medium-emphasis-opacity); }
 
-    .unduhan-content :is(h2, h3) { color: rgb(var(--area-ink)); margin-block: 1.25rem 0.625rem; }
-    .unduhan-content :first-child:is(h2, h3) { margin-block-start: 0; }
-    .unduhan-content a { color: rgb(var(--v-action-primary)); text-underline-offset: 0.15em; }
   }
 
   .scrollable-dialog > .v-card > .v-card-item:first-child,

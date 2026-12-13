@@ -25,12 +25,14 @@ const updatePage = value => {
   <div>
     <VDivider />
 
-    <div class="d-flex align-center justify-sm-space-between justify-center flex-wrap gap-3 px-6 py-3">
-      <p class="text-medium-emphasis mb-0">
+    <div class="table-page-bar">
+      <p class="text-body-2 mb-0" role="status">
         {{ paginationMeta({ page, itemsPerPage }, totalItems) }}
       </p>
 
       <VPagination
+        v-if="totalItems > itemsPerPage"
+        aria-label="Navigasi halaman tabel"
         :model-value="page"
         active-color="primary"
         :length="Math.ceil(totalItems / itemsPerPage)"
@@ -40,3 +42,12 @@ const updatePage = value => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.table-page-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 1rem; padding: 0.75rem 1.5rem; }
+.table-page-bar p { font-variant-numeric: tabular-nums; }
+@media (max-width: 599.98px) {
+  .table-page-bar { justify-content: center; padding-inline: 0.75rem; text-align: center; }
+  .table-page-bar p { flex-basis: 100%; }
+}
+</style>
