@@ -17,7 +17,10 @@ class SecurityHeaders
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $response->headers->set('Referrer-Policy', $response->headers->get('Referrer-Policy') ?: 'strict-origin-when-cross-origin');
 
-        if ($request->isSecure()) {
+        // Di balik reverse proxy, isSecure() bisa false walau request aslinya HTTPS.
+        if ($request->isSecure()
+            || $request->header('X-Forwarded-Proto') === 'https'
+            || str_starts_with((string) config('app.url'), 'https://')) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
