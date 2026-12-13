@@ -1,5 +1,11 @@
 <div class="changelog">
-    <h3>Versi 8.0.4</h3>
+    <h3>Versi 8.0.5</h3>
+    <ol>
+        <li><b class="text-success">[Pembaruan]</b> Data rujukan pekerjaan diperbarui mengikuti data Dapodik terbaru saat pembaruan aplikasi dijalankan.</li>
+    </ol>
+    <legend>
+        <h3>Versi 8.0.4</h3>
+    </legend>
     <ol>
         <li><b class="text-success">[Pembaruan]</b> Di desktop, judul kolom tabel nilai tetap terlihat saat daftar siswa digulir.</li>
         <li><b class="text-success">[Pembaruan]</b> Di Beranda Guru, buka daftar siswa yang belum dinilai langsung dari rekap mata pelajaran.</li>
