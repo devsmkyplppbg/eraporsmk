@@ -14,8 +14,11 @@ const props = defineProps({
   },
 })
 const cardTitleAlt = ref(props.cardTitle)
-const studentCount = item => item.mata_pelajaran_id === 800001000 ? item.pd_pkl_count : item.pd
-const assessedCount = item => item.mata_pelajaran_id === 800001000 ? item.pd_pkl_dinilai : item.pd_dinilai
+const isPkl = item => String(item.mata_pelajaran_id) === '800001000'
+const studentCount = item => isPkl(item) ? item.pd_pkl_count : item.pd
+const assessedCount = item => isPkl(item) ? item.pd_pkl_dinilai : item.pd_dinilai
+const pendingCount = item => studentCount(item) != null && assessedCount(item) != null ? studentCount(item) - assessedCount(item) : 0
+const expandedLessonId = ref(null)
 onMounted(async () => {
   await fetchData();
 });
@@ -183,7 +186,8 @@ const refreshNilai = () => {
               </tr>
             </thead>
             <tbody>
-              <tr v-for="item in pembelajaran" :key="item.pembelajaran_id" class="lesson-row" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
+              <template v-for="item in pembelajaran" :key="item.pembelajaran_id">
+              <tr class="lesson-row" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
                 <th scope="row" class="lesson-name">{{ item.nama_mata_pelajaran }}</th>
                 <td class="lesson-class">
                   <template v-if="rombel">{{ item.guru }}</template>
@@ -192,12 +196,26 @@ const refreshNilai = () => {
                 <td class="lesson-assessment">
                   <span class="lesson-mobile-label">Siswa dinilai: </span>{{ assessedCount(item) ?? '–' }} dari {{ studentCount(item) ?? '–' }}
                   <progress v-if="studentCount(item) > 0 && assessedCount(item) != null" :value="assessedCount(item)" :max="studentCount(item)" aria-hidden="true" />
+                  <button v-if="!cardSubTitle && (pendingCount(item) > 0 || expandedLessonId === item.pembelajaran_id)"
+                    type="button" class="lesson-pending" :aria-expanded="expandedLessonId === item.pembelajaran_id"
+                    :aria-controls="expandedLessonId === item.pembelajaran_id ? `belum-${item.pembelajaran_id}` : undefined"
+                    @click="expandedLessonId = expandedLessonId === item.pembelajaran_id ? null : item.pembelajaran_id">
+                    {{ expandedLessonId === item.pembelajaran_id ? 'Tutup daftar' : `Lihat ${pendingCount(item)} siswa yang belum dinilai` }}
+                    <VIcon :icon="expandedLessonId === item.pembelajaran_id ? 'tabler-chevron-up' : 'tabler-chevron-down'" size="16" aria-hidden="true" />
+                  </button>
                 </td>
                 <td class="lesson-detail">
                   <VBtn prepend-icon="tabler-eye" size="small" variant="text" color="on-surface" :aria-label="`Detail penilaian ${item.nama_mata_pelajaran}`" @click="detil(item)"
                     :loading="loadingBtn[item.pembelajaran_id]" :disabled="loadingBtn[item.pembelajaran_id]">Detail</VBtn>
                 </td>
               </tr>
+              <tr v-if="expandedLessonId === item.pembelajaran_id" class="lesson-expanded">
+                <td colspan="4">
+                  <PendingStudents :id="`belum-${item.pembelajaran_id}`" :lesson="item" :semester="$semester"
+                    @count="n => { if (n !== pendingCount(item)) fetchData() }" />
+                </td>
+              </tr>
+              </template>
               <tr v-if="!pembelajaran.length"><td colspan="4" class="text-center">Tidak ada data untuk ditampilkan</td></tr>
             </tbody>
           </VTable>
@@ -236,6 +254,11 @@ const refreshNilai = () => {
 .lesson-class span { color: rgb(var(--v-action-muted)); font-size: 0.8125rem; }
 .lesson-assessment { font-variant-numeric: tabular-nums; }
 .lesson-assessment progress { inline-size: min(100%, 7rem); block-size: 0.375rem; margin-block-start: 0.25rem; accent-color: rgb(var(--lesson-ink)); }
+.lesson-pending { display: inline-flex; align-items: center; gap: 0.25rem; min-block-size: 2.75rem; max-inline-size: 100%; color: rgb(var(--v-action-primary)); font-size: 0.8125rem; text-align: start; }
+.lesson-pending:is(:hover, :focus-visible) { text-decoration: underline; }
+.lesson-pending:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lesson-pending .v-icon { flex: none; }
+.lesson-table :deep(.lesson-expanded > td) { padding: 0; white-space: normal; }
 .lesson-detail { text-align: end; }
 .lesson-mobile-label { display: none; }
 .lesson-table .lesson-name { font-weight: 550; text-align: start; }

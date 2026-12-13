@@ -62,6 +62,7 @@ declare module 'vue' {
     PaymentProvidersDialog: typeof import('./resources/js/components/dialogs/PaymentProvidersDialog.vue')['default']
     PembelajaranDialog: typeof import('./resources/js/components/dialogs/PembelajaranDialog.vue')['default']
     PemilihRombelWalas: typeof import('./resources/js/components/PemilihRombelWalas.vue')['default']
+    PendingStudents: typeof import('./resources/js/components/PendingStudents.vue')['default']
     PricingPlanDialog: typeof import('./resources/js/components/dialogs/PricingPlanDialog.vue')['default']
     ProductDescriptionEditor: typeof import('./resources/js/@core/components/ProductDescriptionEditor.vue')['default']
     ProfilePtk: typeof import('./resources/js/components/ProfilePtk.vue')['default']

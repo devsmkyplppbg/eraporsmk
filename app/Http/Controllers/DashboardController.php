@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\Semester;
 use App\Models\Sekolah;
 use App\Models\StatusPenilaian;
 use App\Models\TujuanPembelajaran;
@@ -223,36 +225,71 @@ class DashboardController extends Controller
         ];
         return $data;
     }
-    private function kondisi(){
-      return function($query){
-         $query->withCount([
-            'anggota_rombel',
-            'pd_pkl',
-            'pd_pkl as pd_pkl_dinilai' => function($query){
-               $query->has('nilai_pkl');
-            }
-          ]);
-          $query->orderBy('mata_pelajaran_id');
-          $query->where('semester_id', request()->semester_id);
-          $query->where('sekolah_id', request()->sekolah_id);
-          $query->where('guru_id', request()->guru_id);
-          $query->whereNotNull('kelompok_id');
-          $query->whereNotNull('no_urut');
-          $query->orWhere('guru_pengajar_id', request()->guru_id);
-          $query->where('semester_id', request()->semester_id);
-          $query->where('sekolah_id', request()->sekolah_id);
-          $query->whereNotNull('kelompok_id');
-          $query->whereNotNull('no_urut');
-      };
+    private function rombelMengajar($semesterId, $pembelajaranId = null)
+    {
+        $user = request()->user();
+        abort_unless($user->guru_id && $user->sekolah_id, 403);
+        $periode = Semester::whereKey($semesterId)->value('nama');
+        abort_unless($periode && $user->hasRole('guru', $periode), 403);
+
+        return RombonganBelajar::where('semester_id', $semesterId)->where('sekolah_id', $user->sekolah_id)
+            ->withWhereHas('pembelajaran', function ($query) use ($user, $semesterId, $pembelajaranId) {
+                $query->where('semester_id', $semesterId)->where('sekolah_id', $user->sekolah_id)
+                    ->where(fn ($q) => $q->where('guru_id', $user->guru_id)->orWhere('guru_pengajar_id', $user->guru_id))
+                    ->whereNotNull('kelompok_id')->whereNotNull('no_urut')->orderBy('mata_pelajaran_id');
+                if ($pembelajaranId !== null) {
+                    $query->where('pembelajaran_id', $pembelajaranId);
+                }
+            });
     }
+
+    private function siswaPenilaian(Pembelajaran $mapel)
+    {
+        $kelas = fn ($q) => $q->where('rombongan_belajar_id', $mapel->rombongan_belajar_id)
+            ->where('semester_id', $mapel->semester_id)->where('sekolah_id', $mapel->sekolah_id);
+        if ((string) $mapel->mata_pelajaran_id === '800001000') {
+            $relasi = 'all_pd_pkl';
+            $anggota = fn ($q) => $q->whereHas('praktik_kerja_lapangan', $kelas);
+            $dinilai = fn ($q) => $anggota($q)->whereHas('nilai_pkl', fn ($n) => $n
+                ->whereColumn('nilai_pkl.pkl_id', 'pd_pkl.pkl_id')->whereNotNull('nilai'));
+        } else {
+            $relasi = 'anggota_rombel';
+            $anggota = $kelas;
+            $dinilai = fn ($q) => $kelas($q)->whereHas('nilai_akhir', fn ($n) => $n
+                ->where('pembelajaran_id', $mapel->pembelajaran_id)->whereNotNull('nilai'));
+        }
+
+        $siswa = PesertaDidik::select('peserta_didik_id', 'nama')->where('sekolah_id', $mapel->sekolah_id)
+            ->whereHas($relasi, $anggota)->withExists(["$relasi as dinilai" => $dinilai]);
+
+        return DB::query()->fromSub($siswa, 'siswa_penilaian');
+    }
+
+    public function siswaBelumDinilai(Request $request)
+    {
+        $data = $request->validate([
+            'semester_id' => ['required', 'digits:5'],
+            'rombongan_belajar_id' => ['required', 'uuid'],
+            'pembelajaran_id' => ['required', 'uuid'],
+        ]);
+        $rombel = $this->rombelMengajar($data['semester_id'], $data['pembelajaran_id'])->findOrFail($data['rombongan_belajar_id']);
+        $siswa = $this->siswaPenilaian($rombel->pembelajaran->firstOrFail())->where('dinilai', false)
+            ->orderBy('nama')->orderBy('peserta_didik_id')->get(['peserta_didik_id', 'nama']);
+
+        return response()->json(['siswa' => $siswa])->header('Cache-Control', 'private, no-store');
+    }
+
     private function dashboard_guru(){
-        $data_rombel = RombonganBelajar::withCount('anggota_rombel')->withWhereHas('pembelajaran', $this->kondisi())->with(['wali_kelas' => function($query){
+        $data_rombel = $this->rombelMengajar(request()->semester_id)->with(['wali_kelas' => function($query){
          $query->select('guru_id', 'nama', 'gelar_depan', 'gelar_belakang');
       }])->orderBy('tingkat')->get();
       $result = [];
       $no = 1;
       foreach($data_rombel as $rombel){
          foreach($rombel->pembelajaran as $pembelajaran){
+            $rekap = $this->siswaPenilaian($pembelajaran)
+                ->selectRaw('count(*) as jumlah, count(case when dinilai then 1 end) as dinilai')->first();
+            $pkl = (string) $pembelajaran->mata_pelajaran_id === '800001000';
             $result[] = [
                'no' => $no++,
                'pembelajaran_id' => $pembelajaran->pembelajaran_id,
@@ -262,13 +299,13 @@ class DashboardController extends Controller
                'nama_mata_pelajaran' => $pembelajaran->nama_mata_pelajaran,
                'rombel' => $rombel->nama,
                'wali_kelas' => ($rombel->wali_kelas) ? $rombel->wali_kelas->nama_lengkap : '-',
-               'pd' => $pembelajaran->anggota_rombel_count,
-               'pd_dinilai' => $this->anggota_dinilai($pembelajaran->pembelajaran_id, $pembelajaran->rombongan_belajar_id),
+               'pd' => (int) $rekap->jumlah,
+               'pd_dinilai' => (int) $rekap->dinilai,
                'kkm' => $pembelajaran->kkm,
                'kelompok_id' => $pembelajaran->kelompok_id,
                'semester_id' => $pembelajaran->semester_id,
-               'pd_pkl_count' => $pembelajaran->pd_pkl_count,
-               'pd_pkl_dinilai' => $pembelajaran->pd_pkl_dinilai,
+               'pd_pkl_count' => $pkl ? (int) $rekap->jumlah : 0,
+               'pd_pkl_dinilai' => $pkl ? (int) $rekap->dinilai : 0,
             ];
          }
       }
