@@ -300,7 +300,7 @@ const confirmDialog = async () => {
           </VAlert>
         </VCardText>
         <template v-if="arrayData.siswa.length">
-          <VTable>
+          <VTable class="grade-table">
             <thead>
               <tr>
                 <th class="text-center" rowspan="2" style="vertical-align:middle">No</th>

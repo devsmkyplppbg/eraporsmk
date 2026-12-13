@@ -164,7 +164,7 @@ const unduhZip = async doc => {
 .student-documents__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
+  gap: 0.5rem;
   margin-block-start: 0.5rem;
 }
 </style>

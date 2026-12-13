@@ -13,7 +13,6 @@ const props = defineProps({
     required: true,
   },
 })
-const cardTitleAlt = ref(props.cardTitle)
 const isPkl = item => String(item.mata_pelajaran_id) === '800001000'
 const studentCount = item => isPkl(item) ? item.pd_pkl_count : item.pd
 const assessedCount = item => isPkl(item) ? item.pd_pkl_dinilai : item.pd_dinilai
@@ -27,9 +26,7 @@ const isDialogVisible = ref(false)
 const titleDetilNilai = ref('')
 const rombel = ref()
 const status_penilaian = ref(false)
-const rombel_pilihan = ref()
 const pembelajaran = ref([])
-const pembelajaran_pilihan = ref([])
 const textDialog = ref('')
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
@@ -49,22 +46,11 @@ const fetchData = async () => {
         sekolah_id: $user.sekolah_id,
         semester_id: $semester.semester_id,
       },
-      onResponse({ request, response, options }) {
-        let getData = response._data
-        rombel.value = getData.rombel
-        if(getData.rombel){
-          if(getData.rombel.jenis_rombel == 1){
-            cardTitleAlt.value = `Wali kelas: ${rombel.value.nama}`
-          } else {
-            cardTitleAlt.value = `Wali kelas (mata pelajaran pilihan): ${rombel.value.nama}`
-          }
-        } else {
-          cardTitleAlt.value = props.cardTitle
-        }
-        status_penilaian.value = rombel.value?.kunci_nilai ? false : true
-        rombel_pilihan.value = getData.rombel_pilihan
-        pembelajaran.value = getData.pembelajaran
-        pembelajaran_pilihan.value = getData.pembelajaran_pilihan
+      onResponse({ response }) {
+        const data = response._data
+        rombel.value = props.cardSubTitle ? data?.rombel : null
+        status_penilaian.value = !rombel.value?.kunci_nilai
+        pembelajaran.value = data?.pembelajaran ?? []
       },
     })
   } catch (error) {
@@ -169,18 +155,19 @@ const refreshNilai = () => {
         <VCard v-else flat class="lesson-panel" :class="{ 'lesson-panel--wali': cardSubTitle }">
           <header class="lesson-heading">
             <h2 class="text-h6">
-              <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="18" aria-hidden="true" />{{ cardTitleAlt }}
+              <VIcon :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'" size="18" aria-hidden="true" />
+              <span>{{ cardTitle }}<template v-if="rombel?.nama?.trim()">: {{ rombel.nama.trim() }}</template></span>
             </h2>
-            <div v-if="cardSubTitle && rombel" class="lesson-status text-body-2">Status penilaian:
+            <div v-if="rombel?.rombongan_belajar_id" class="lesson-status text-body-2">Status penilaian:
               <VSwitch v-model="status_penilaian" :label="status_penilaian ? 'Aktif' : 'Nonaktif'" @update:model-value="changeStatus" />
             </div>
           </header>
           <VDivider />
-          <VTable class="lesson-table">
+          <VTable class="lesson-table grade-table">
             <thead>
               <tr>
                 <th scope="col">Mata pelajaran</th>
-                <th scope="col">{{ rombel ? 'Guru mata pelajaran' : 'Rombel dan wali kelas' }}</th>
+                <th scope="col">{{ cardSubTitle ? 'Guru mata pelajaran' : 'Rombel dan wali kelas' }}</th>
                 <th scope="col">Siswa dinilai</th>
                 <th scope="col" class="text-end">Rincian</th>
               </tr>
@@ -190,7 +177,7 @@ const refreshNilai = () => {
               <tr class="lesson-row" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
                 <th scope="row" class="lesson-name">{{ item.nama_mata_pelajaran }}</th>
                 <td class="lesson-class">
-                  <template v-if="rombel">{{ item.guru }}</template>
+                  <template v-if="cardSubTitle">{{ item.guru }}</template>
                   <template v-else>{{ item.rombel }}<span v-if="item.wali_kelas">Wali kelas: {{ item.wali_kelas }}</span></template>
                 </td>
                 <td class="lesson-assessment">

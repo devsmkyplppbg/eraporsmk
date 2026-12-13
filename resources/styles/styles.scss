@@ -93,6 +93,10 @@
     min-block-size: 44px;
     min-inline-size: 44px;
   }
+
+  :is(.v-table, .student-documents__links) .v-btn :is(.tabler-eye, .tabler-file-type-pdf) {
+    font-size: 1.125rem;
+  }
 }
 
 :is(.layout-page-content, .v-dialog, .auth-wrapper:not(.login-page)) :is(a, button):focus-visible,

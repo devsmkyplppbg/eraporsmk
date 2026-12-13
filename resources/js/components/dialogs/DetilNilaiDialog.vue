@@ -85,7 +85,7 @@ const confirmAlert = () => {
                 <VCardTitle>{{ titleDetilNilai }}</VCardTitle>
             </VCardItem>
             <VDivider />
-            <VTable>
+            <VTable class="grade-table">
                 <thead>
                     <template v-if="merdeka || isPpa">
                         <tr>

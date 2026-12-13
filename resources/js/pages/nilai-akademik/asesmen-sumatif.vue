@@ -408,7 +408,7 @@ const onFileChange = async (val) => {
         </VCardText>
         <VDivider />
         <template v-if="arrayData.siswa.length && !uploading">
-          <VTable class="text-no-wrap">
+          <VTable class="grade-table text-no-wrap">
             <thead>
               <tr>
                 <th class="text-center">Nama Peserta Didik</th>

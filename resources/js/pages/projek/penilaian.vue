@@ -219,7 +219,7 @@ const confirmClose = async () => {
       </VCardText>
       <template v-if="arrayData.aspek.length">
         <VDivider />
-        <VTable class="text-no-wrap">
+        <VTable class="grade-table text-no-wrap">
           <thead>
             <tr>
               <th class="text-center border-right" rowspan="2">Nama Peserta Didik</th>

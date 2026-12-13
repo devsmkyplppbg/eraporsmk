@@ -81,7 +81,7 @@ const nilaiEkskul = (val) => {
       </VCardText>
     </template>
     <template v-else>
-      <VTable>
+      <VTable class="grade-table">
         <thead>
           <tr>
             <th class="text-center">Nama Peserta Didik</th>

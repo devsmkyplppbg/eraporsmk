@@ -43,7 +43,7 @@ const cetakPkl = (peserta_didik_id, pkl_id) => {
       </VCardText>
     </template>
     <template v-if="dataSiswa.length">
-      <VTable>
+      <VTable class="grade-table">
         <thead>
           <tr>
             <th class="text-center">Nama Peserta Didik</th>

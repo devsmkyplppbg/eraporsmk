@@ -196,7 +196,7 @@ const formReset = async () => {
         <VProgressCircular :size="60" indeterminate color="error" />
       </VCardText>
       <template v-if="arrayData.siswa.length">
-        <VTable>
+        <VTable class="grade-table">
           <thead>
             <tr>
               <th>Nama Peserta Didik</th>

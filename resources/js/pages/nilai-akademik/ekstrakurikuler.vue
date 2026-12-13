@@ -292,7 +292,7 @@ const confirmDialog = async () => {
         </template>
         <template v-if="arrayData.siswa.length">
           <VDivider />
-          <VTable class="text-no-wrap">
+          <VTable class="grade-table text-no-wrap">
             <thead>
               <tr>
                 <th class="text-center" width="20%">Nama Peserta Didik</th>

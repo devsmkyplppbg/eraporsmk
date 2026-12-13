@@ -70,7 +70,7 @@ onMounted(fetchData)
     <OnlineUsersCard />
     <VCard v-if="!failed" tag="section" flat aria-label="Data Sekolah" class="school-panel" :aria-busy="!dashboard">
         <header class="school-identity">
-          <span class="school-emblem" aria-hidden="true"><VIcon icon="tabler-school" size="24" /></span>
+          <VIcon class="school-emblem" icon="tabler-school" size="24" aria-hidden="true" />
           <div>
             <h2 class="text-h6">Data Sekolah</h2>
             <p v-if="school" class="school-name">{{ school.nama }}</p>
@@ -130,18 +130,8 @@ onMounted(fetchData)
   gap: 0.875rem;
   padding: var(--home-inset);
   border-block-end: var(--home-line);
-  background: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.13), rgba(var(--v-theme-primary), 0.035));
 }
-.school-emblem {
-  display: grid;
-  place-items: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
-  border-radius: var(--v-border-radius, 6px);
-  color: rgb(var(--v-action-primary));
-  background: rgb(var(--v-theme-surface));
-  border: thin solid rgba(var(--v-theme-primary), 0.2);
-}
+.school-emblem { color: rgb(var(--v-action-primary)); }
 .school-name { margin: 0.25rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
 .school-details { display: grid; gap: 0.875rem 1.5rem; margin: 0; padding: var(--home-inset); }
 .school-details dd { margin: 0.25rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
