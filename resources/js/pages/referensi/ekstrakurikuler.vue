@@ -143,22 +143,7 @@ const reFecthAnggota = async () => {
           {{ item.guru.nama_lengkap }}
         </template>
         <template #item.anggota="{ item }">
-          <VBadge
-            :content="item.rombongan_belajar.anggota_rombel_count"
-            color="success"
-          >
-            <VBtn
-              prepend-icon="tabler-eye"
-              variant="text"
-              color="on-surface"
-              :loading="loadingAnggota[item.rombongan_belajar_id]"
-              :disabled="loadingAnggota[item.rombongan_belajar_id]"
-              size="small"
-              @click="anggota(item.rombongan_belajar_id)"
-            >
-              Detil
-            </VBtn>
-          </VBadge>
+          {{ item.rombongan_belajar.anggota_rombel_count }}
         </template>
         <template #bottom>
           <TablePagination
