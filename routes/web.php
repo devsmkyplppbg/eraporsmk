@@ -6,7 +6,7 @@ use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\TranskripController;
 use App\Http\Controllers\SsoController;
 //http://erapor7.test/downloads/template-sumatif-lingkup-materi/eced7be6-7317-4b77-80cc-a47c76d894cd
-Route::group(['prefix' => 'downloads', 'middleware' => 'auth.file'], function () {
+Route::group(['prefix' => 'downloads', 'middleware' => ['auth.file', 'auth.school']], function () {
     Route::get('/template-tp/{id?}/{rombongan_belajar_id?}/{pembelajaran_id?}', [DownloadController::class, 'template_tp']);
     Route::get('/template-sumatif-lingkup-materi/{pembelajaran_id?}', [DownloadController::class, 'template_sumatif_lingkup_materi'])->name('template-sumatif-lingkup-materi');
     Route::get('/template-sumatif-akhir-semester/{pembelajaran_id?}', [DownloadController::class, 'template_sumatif_akhir_semester'])->name('template-sumatif-akhir-semester');
@@ -18,7 +18,7 @@ Route::group(['prefix' => 'downloads', 'middleware' => 'auth.file'], function ()
     Route::get('/transkrip-nilai-template/{sekolah_id}/{rombongan_belajar_id}/{kunci}', [TranskripController::class, 'template'])->name('unduh-transkrip-template');
     Route::get('/backup/{folder}/{filename}', [DownloadController::class, 'backup'])->middleware('auth.role:admin');
 });
-Route::group(['prefix' => 'cetak', 'middleware' => 'auth.file'], function () {
+Route::group(['prefix' => 'cetak', 'middleware' => ['auth.file', 'auth.school']], function () {
     Route::get('/sertifikat/{anggota_rombel_id}/{rencana_ukk_id}', [CetakController::class, 'sertifikat'])->name('sertifikat');
     Route::get('/rapor-cover/{anggota_rombel_id}/{rombongan_belajar_id?}', [CetakController::class, 'rapor_cover'])->name('rapor-cover');
     Route::get('/rapor-nilai-akhir/{anggota_rombel_id}/{sekolah_id}/{semester_id}', [CetakController::class, 'rapor_nilai_akhir'])->name('rapor-nilai-akhir');

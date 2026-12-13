@@ -2,6 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\EnsureSameSchool;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class FileAccessTest extends TestCase
@@ -19,6 +25,33 @@ class FileAccessTest extends TestCase
             ->get('/up')
             ->assertStatus(301)
             ->assertRedirect('https://localhost/up');
+    }
+
+    public function test_file_routes_are_scoped_to_the_user_school(): void
+    {
+        $user = new User(['sekolah_id' => 'school-a']);
+        $user->user_id = (string) Str::uuid();
+        $request = Request::create('/__school/school-a');
+        $request->setUserResolver(fn () => $user);
+        $route = new Route('GET', '/__school/{sekolah_id}', []);
+        $route->bind($request);
+        $request->setRouteResolver(fn () => $route);
+
+        $response = (new EnsureSameSchool)->handle($request, fn () => response('ok'));
+        $this->assertSame(200, $response->getStatusCode());
+
+        $request = Request::create('/__school/school-b');
+        $request->setUserResolver(fn () => $user);
+        $route = new Route('GET', '/__school/{sekolah_id}', []);
+        $route->bind($request);
+        $request->setRouteResolver(fn () => $route);
+
+        try {
+            (new EnsureSameSchool)->handle($request, fn () => response('ok'));
+            $this->fail('Sekolah lain seharusnya ditolak.');
+        } catch (HttpException $exception) {
+            $this->assertSame(403, $exception->getStatusCode());
+        }
     }
 
     public function test_security_headers_present(): void

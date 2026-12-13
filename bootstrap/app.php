@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'auth.file' => \App\Http\Middleware\AuthenticateFileAccess::class,
             'auth.role' => \App\Http\Middleware\EnsureRole::class,
+            'auth.school' => \App\Http\Middleware\EnsureSameSchool::class,
         ]);
         $middleware->append(SecurityHeaders::class);
         $middleware->remove([\Illuminate\Foundation\Http\Middleware\TrimStrings::class]);
