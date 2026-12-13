@@ -208,7 +208,12 @@ function prepare_send($str){
     return rawurlencode(base64_encode(gzcompress(encryptor(serialize($str)))));
 }
 function prepare_receive($str){
-    return unserialize(decryptor(gzuncompress(base64_decode(rawurldecode($str)))));
+    try {
+        return unserialize(decryptor(gzuncompress(base64_decode(rawurldecode((string) $str)))));
+    } catch (\Throwable $e) {
+        // Payload rusak/terpotong: pemanggil yang memutuskan respons, bukan 500.
+        return NULL;
+    }
 }
 function encryptor($str){
     return $str;

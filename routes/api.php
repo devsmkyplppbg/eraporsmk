@@ -85,9 +85,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::get('/changelog', [SettingController::class, 'changelog']);
         Route::get('/github', [SettingController::class, 'github']);
         Route::get('/check-update', [SettingController::class, 'check_update']);
-        Route::post('/proses-update', [SettingController::class, 'proses_update']);
         Route::post('/proses-backup', [SettingController::class, 'proses_backup']);
-        Route::get('/unduh-backup/{file}', [SettingController::class, 'unduh_backup']);
         Route::post('/upload-restore', [SettingController::class, 'upload_restore']);
         Route::post('/hapus-file', [SettingController::class, 'hapus_file']);
         Route::post('/status-penilaian', [SettingController::class, 'status_penilaian']);
@@ -186,7 +184,6 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::get('/', [WalasController::class, 'index']);
         Route::post('/save', [WalasController::class, 'save']);
         Route::post('/get-data', [WalasController::class, 'get_data']);
-        Route::post('/hapus', [WalasController::class, 'hapus']);
         Route::get('/daftar-rombel', [WalasController::class, 'daftar_rombel']);
         Route::post('/pilih-rombel', [WalasController::class, 'pilih_rombel']);
     });

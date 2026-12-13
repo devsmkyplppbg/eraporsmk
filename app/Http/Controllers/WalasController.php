@@ -452,6 +452,9 @@ class WalasController extends Controller
     }
     public function kenaikan_kelas(){
         $rombel = $this->getRombel();
+        if(!$rombel){
+            return ['data_siswa' => NULL, 'options' => $this->opsi_naik(), 'rombel' => NULL, 'rombel_4_tahun' => [], 'in_array' => FALSE];
+        }
         $options = $this->opsi_naik();
         $rombel_4_tahun = RombelEmpatTahun::with(['rombongan_belajar'])->where('sekolah_id', request()->sekolah_id)->where('semester_id', request()->semester_id)->get();
         if($rombel->tingkat >= 12 || $rombel->tingkat == 12 && !$rombel->rombel_empat_tahun){
@@ -516,6 +519,9 @@ class WalasController extends Controller
     }
     public function cetak_rapor(){
         $rombel = $this->getRombel();
+        if(!$rombel){
+            return ['merdeka' => FALSE, 'data_siswa' => NULL, 'nama_rombel' => NULL, 'rapor_pts' => config('erapor.rapor_pts'), 'is_ppa' => FALSE, 'is_new_ppa' => FALSE];
+        }
         $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query) use ($rombel){
             $query->whereHas('rombongan_belajar', function($query) use ($rombel){
                 $query->where('jenis_rombel', 1);
@@ -536,7 +542,10 @@ class WalasController extends Controller
     }
     public function unduh_legger(){
         $rombel = $this->getRombel();
-        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query){
+        if(!$rombel){
+            return ['merdeka' => FALSE, 'rombel' => NULL, 'data_siswa' => NULL, 'pembelajaran' => NULL, 'is_ppa' => FALSE, 'is_new_ppa' => FALSE];
+        }
+        $data_siswa = PesertaDidik::withWhereHas('anggota_rombel', function($query) use ($rombel){
             $query->with(['absensi']);
             $query->whereHas('rombongan_belajar', function($query) use ($rombel){
                 if(request()->pilihan){
@@ -578,8 +587,8 @@ class WalasController extends Controller
             'rombel' => $rombel,
             'data_siswa' => $data_siswa,
             'pembelajaran' => $pembelajaran,
-            'is_ppa' => is_ppa($rombel->semester_id),
-            'is_new_ppa' => is_new_ppa($rombel->semester_id),
+            'is_ppa' => is_ppa($rombel?->semester_id),
+            'is_new_ppa' => is_new_ppa($rombel?->semester_id),
         ];
         return $data;
     }
@@ -593,7 +602,7 @@ class WalasController extends Controller
             'rombel' => $rombel,
             'merdeka' => ($rombel) ? merdeka($rombel->kurikulum->nama_kurikulum) : FALSE,
             'data_siswa' => $data_siswa,
-            'is_new_ppa' => is_new_ppa($rombel->semester_id),
+            'is_new_ppa' => is_new_ppa($rombel?->semester_id),
         ];
         return $data;
     }
@@ -607,7 +616,7 @@ class WalasController extends Controller
             'rombel' => $rombel,
             'merdeka' => ($rombel) ? merdeka($rombel->kurikulum->nama_kurikulum) : FALSE,
             'data_siswa' => $data_siswa,
-            'is_new_ppa' => is_new_ppa($rombel->semester_id),
+            'is_new_ppa' => is_new_ppa($rombel?->semester_id),
         ];
         return $data;
     }

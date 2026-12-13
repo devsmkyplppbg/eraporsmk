@@ -751,12 +751,18 @@ class SinkronisasiController extends Controller
     }
     public function synchronizer(){
         $items = json_decode(prepare_receive(request()->json));
-        $function = 'simpan_'.str_replace('-', '_', request()->table);
+        $function = 'simpan_'.str_replace('-', '_', (string) request()->table);
+        if(!is_array($items) || !function_exists($function)){
+            // Payload rusak/terpotong dulu memicu 500 (gzuncompress "data error") di sini.
+            return response()->json([
+                'color' => 'error',
+                'title' => 'Gagal!',
+                'text' => 'Data sinkronisasi tidak terbaca.',
+            ], 422);
+        }
         $result = [];
-        if(is_array($items)){
-            foreach($items as $k => $item){
-                $result[] = $function($item);
-            }
+        foreach($items as $item){
+            $result[] = $function($item);
         }
         $data = [
             'json' => $items,
@@ -870,10 +876,20 @@ class SinkronisasiController extends Controller
                 ]
             );
             $semester = Semester::where('periode_aktif', 1)->first();
-            $user = User::create([
+            if(!$semester){
+                return [
+                    'color' => 'error',
+                    'icon' => 'tabler-xbox-x',
+                    'title' => 'Gagal!',
+                    'text' => 'Semester aktif belum disetel',
+                ];
+            }
+            // Sekolah yang didaftarkan ulang tidak boleh gagal karena email adminnya sudah ada.
+            $user = User::firstOrCreate([
+                'email' => $email,
+            ], [
                 'sekolah_id' => $sekolah->sekolah_id,
                 'name' => 'Administrator',
-                'email' => $email,
                 'password' => $password,
                 'last_sync'	=> now(),
             ]);

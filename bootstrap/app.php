@@ -19,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->remove([\Illuminate\Foundation\Http\Middleware\TrimStrings::class]);
         $middleware->api(prepend: [ForceJsonResponse::class]);
+        // Aplikasi tidak punya route bernama "login"; tanpa ini guest diarahkan ke route() yang tidak ada → 500.
+        $middleware->redirectGuestsTo('/login');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

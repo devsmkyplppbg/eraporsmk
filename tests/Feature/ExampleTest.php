@@ -7,13 +7,9 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    // Halaman muka membaca tabel settings; jalur bebas basis data yang layak diuji adalah health check.
+    public function test_health_endpoint_responds(): void
     {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
+        $this->get('/up')->assertStatus(200);
     }
 }
