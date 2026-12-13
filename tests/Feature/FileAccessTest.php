@@ -13,6 +13,14 @@ class FileAccessTest extends TestCase
         $this->get('/downloads/backup/backup/rapor.zip')->assertStatus(401);
     }
 
+    public function test_http_requests_redirect_to_https(): void
+    {
+        $this->withHeader('X-Forwarded-Proto', 'http')
+            ->get('/up')
+            ->assertStatus(301)
+            ->assertRedirect('https://localhost/up');
+    }
+
     public function test_security_headers_present(): void
     {
         $this->get('/up')
