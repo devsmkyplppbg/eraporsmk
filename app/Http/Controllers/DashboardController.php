@@ -312,8 +312,84 @@ class DashboardController extends Controller
       return ['pembelajaran' => $result];
     }
     private function dashboard_siswa(){
-        $data = [];
-        return response()->json($data);
+        $user = auth()->user();
+        $semesterId = request()->semester_id ?: Semester::where('periode_aktif', 1)->value('semester_id');
+        $pd = $user->peserta_didik_id
+            ? PesertaDidik::with(['agama', 'pekerjaan_ayah', 'pekerjaan_ibu', 'pekerjaan_wali'])
+                ->find($user->peserta_didik_id)
+            : null;
+
+        if (! $pd) {
+            return ['siswa' => null];
+        }
+
+        $anggota = AnggotaRombel::with([
+            'rombongan_belajar' => function($query) use ($semesterId){
+                $query->where('semester_id', $semesterId);
+                $query->where('jenis_rombel', 1);
+            },
+            'rombongan_belajar.wali_kelas',
+        ])
+            ->where('peserta_didik_id', $pd->peserta_didik_id)
+            ->where('sekolah_id', $pd->sekolah_id)
+            ->whereHas('rombongan_belajar', function($query) use ($semesterId){
+                $query->where('semester_id', $semesterId);
+                $query->where('jenis_rombel', 1);
+            })
+            ->first();
+
+        $rombel = $anggota?->rombongan_belajar;
+        $sekolah = $pd->sekolah;
+        $alamat = collect([
+            $pd->alamat,
+            $pd->rt ? 'RT '.$pd->rt : null,
+            $pd->rw ? 'RW '.$pd->rw : null,
+            $pd->desa_kelurahan,
+            $pd->kecamatan,
+            $pd->kode_pos,
+        ])->filter()->implode(', ');
+
+        return [
+            'siswa' => [
+                'peserta_didik_id' => $pd->peserta_didik_id,
+                'nama' => $pd->nama,
+                'nisn' => $pd->nisn,
+                'nis' => $pd->no_induk,
+                'nik' => $pd->nik,
+                'jenis_kelamin' => $pd->jenis_kelamin,
+                'jenis_kelamin_str' => $pd->jenis_kelamin_str,
+                'tempat_lahir' => $pd->tempat_lahir,
+                'tanggal_lahir' => $pd->tanggal_lahir_indo,
+                'tempat_tanggal_lahir' => $pd->tempat_tanggal_lahir,
+                'agama' => $pd->agama?->nama,
+                'no_hp' => $pd->no_hp,
+                'no_telp' => $pd->no_telp,
+                'email' => $pd->email,
+                'alamat' => $alamat ?: null,
+                'photo' => $pd->photo,
+                'kelas' => $rombel?->nama,
+                'wali_kelas' => $rombel?->wali_kelas?->nama_lengkap,
+                'sekolah' => $sekolah ? [
+                    'nama' => $sekolah->nama,
+                    'npsn' => $sekolah->npsn,
+                ] : null,
+                'ayah' => [
+                    'nama' => $pd->nama_ayah,
+                    'pekerjaan' => $pd->pekerjaan_ayah?->nama,
+                ],
+                'ibu' => [
+                    'nama' => $pd->nama_ibu,
+                    'pekerjaan' => $pd->pekerjaan_ibu?->nama,
+                ],
+                'wali' => [
+                    'nama' => $pd->nama_wali,
+                    'pekerjaan' => $pd->pekerjaan_wali?->nama,
+                    'telepon' => $pd->telp_wali,
+                ],
+                'diterima' => $pd->diterima,
+                'sekolah_asal' => $pd->sekolah_asal,
+            ],
+        ];
     }
     private function dashboard_user(){
         $data = [];
