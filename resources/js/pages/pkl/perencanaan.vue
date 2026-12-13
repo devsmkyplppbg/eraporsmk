@@ -1,5 +1,6 @@
 <script setup>
-import { Indonesian } from "flatpickr/dist/l10n/id.js";
+import { Indonesian } from "flatpickr/dist/l10n/id.js"
+
 definePage({
   meta: {
     action: 'read',
@@ -7,6 +8,7 @@ definePage({
     title: 'Perencanaan Penilaian PKL',
   },
 })
+
 const options = ref({
   itemsPerPage: 10,
   searchQuery: null,
@@ -15,18 +17,22 @@ const options = ref({
   sortbydesc: 'DESC',
   rombongan_belajar_id: null,
 })
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const items = ref([])
 const total = ref(0)
+
 const loading = ref({
   table: false,
   rombel: false,
   dudi: false,
   akt_pd: false,
 })
+
 const headers = [
   {
     key: 'rombongan_belajar',
@@ -37,13 +43,13 @@ const headers = [
     key: 'dudi',
     title: 'DUDI',
     sortable: false,
-    align: 'center'
+    align: 'center',
   },
   {
     key: 'pks',
     title: 'PKS',
     sortable: false,
-    align: 'center'
+    align: 'center',
   },
   {
     key: 'tanggal_mulai_str',
@@ -70,6 +76,7 @@ const headers = [
     align: 'center',
   },
 ]
+
 onMounted(async () => {
   await fetchData()
 })
@@ -80,8 +87,9 @@ watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
+
 const defaultForm = ref({
   user_id: $user.user_id,
   guru_id: $user.guru_id,
@@ -89,6 +97,7 @@ const defaultForm = ref({
   semester_id: $semester.semester_id,
   periode_aktif: $semester.nama,
 })
+
 const fetchData = async () => {
   loading.value.table = true
   try {
@@ -106,6 +115,7 @@ const fetchData = async () => {
         sortbydesc: options.value.sortbydesc,
       },
     }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
@@ -115,6 +125,7 @@ const fetchData = async () => {
     loading.value.table = false
   }
 }
+
 const form = ref({
   aksi: null,
   pkl_id: null,
@@ -128,6 +139,7 @@ const form = ref({
   nip: null,
   tp_id: [],
 })
+
 const errors = ref({
   tingkat: null,
   rombongan_belajar_id: null,
@@ -137,28 +149,34 @@ const errors = ref({
   tanggal_selesai: null,
   instruktur: null,
 })
+
 const arrayData = ref({
   rombel: [],
   dudi: [],
   akt_pd: [],
   tp: [],
 })
+
 const showTp = ref(false)
 const isDialogVisible = ref(false)
 const isNotifVisible = ref(false)
 const isConfirmDialogVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const dialogTitle = ref()
 const pklID = ref()
+
 const addNewData = () => {
   form.value.aksi = 'add'
   isDialogVisible.value = true
   dialogTitle.value = 'Tambah Perencanaan Penilaian PKL'
 }
+
 const aksi = async (aksi, item) => {
   form.value.aksi = aksi
   form.value.pkl_id = item.pkl_id
@@ -179,6 +197,7 @@ const aksi = async (aksi, item) => {
     dialogTitle.value = 'Detil Perencanaan Penilaian PKL'
   }
 }
+
 const formReset = () => {
   form.value = {
     aksi: null,
@@ -210,9 +229,11 @@ const formReset = () => {
   }
   showTp.value = false
 }
-const saveData = async (val) => {
+
+const saveData = async val => {
   if (val) {
     const mergedForm = { ...defaultForm.value, ...form.value }
+
     await $api('/praktik-kerja-lapangan/save', {
       method: 'POST',
       body: mergedForm,
@@ -232,8 +253,10 @@ const saveData = async (val) => {
     formReset()
   }
 }
-const getData = async (postData) => {
+
+const getData = async postData => {
   const mergedForm = { ...postData, ...defaultForm.value, ...form.value }
+
   await $api("/praktik-kerja-lapangan/get-data", {
     method: "POST",
     body: mergedForm,
@@ -262,7 +285,7 @@ const getData = async (postData) => {
         form.value.nip = getData.nip
         getData.tp_pkl.forEach(tp => {
           form.value.tp_id.push(tp.tp_id)
-        });
+        })
         showTp.value = true
         await changeTingkat(getData.rombongan_belajar.tingkat)
         form.value.rombongan_belajar_id = getData.rombongan_belajar_id
@@ -275,7 +298,8 @@ const getData = async (postData) => {
     },
   })
 }
-const changeTingkat = async (val) => {
+
+const changeTingkat = async val => {
   form.value.rombongan_belajar_id = null
   form.value.dudi_id = null
   form.value.akt_pd_id = null
@@ -292,7 +316,8 @@ const changeTingkat = async (val) => {
     })
   }
 }
-const changeRombel = async (val) => {
+
+const changeRombel = async val => {
   form.value.dudi_id = null
   form.value.akt_pd_id = null
   arrayData.value.dudi = []
@@ -307,7 +332,8 @@ const changeRombel = async (val) => {
     })
   }
 }
-const changeDudi = async (val) => {
+
+const changeDudi = async val => {
   form.value.akt_pd_id = null
   arrayData.value.tp = []
   if (val) {
@@ -320,7 +346,8 @@ const changeDudi = async (val) => {
     })
   }
 }
-const changeAktPd = async (val) => {
+
+const changeAktPd = async val => {
   if (val) {
     loading.value.body = true
     await getData({
@@ -331,12 +358,14 @@ const changeAktPd = async (val) => {
     })
   }
 }
+
 const dateConfig = ref({
   locale: Indonesian,
   altFormat: "j F Y",
   altInput: true,
-});
-const confirmDelete = async (val) => {
+})
+
+const confirmDelete = async val => {
   if (val) {
     await $api('/praktik-kerja-lapangan/save', {
       method: 'POST',
@@ -353,30 +382,45 @@ const confirmDelete = async (val) => {
     })
   }
 }
+
 const confirmClose = async () => {
   await fetchData().then(() => {
     formReset()
-  });
+  })
 }
-const getPembimbing = (pembimbing) => {
+
+const getPembimbing = pembimbing => {
   return pembimbing.map(p => p.nama_lengkap).join('<br>')
 }
 </script>
+
 <template>
   <VCard class="mb-6">
     <VCardItem class="pb-4">
       <VCardTitle>Rencana Penilaian PKL</VCardTitle>
       <template #append>
-        <VBtn prepend-icon="tabler-plus" @click="addNewData">
+        <VBtn
+          prepend-icon="tabler-plus"
+          @click="addNewData"
+        >
           Tambah Data
         </VBtn>
       </template>
     </VCardItem>
     <VDivider />
-    <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
+    <TableFilterBar
+      v-model:items-per-page="options.itemsPerPage"
+      v-model:search-query="options.searchQuery"
+    />
     <VDivider />
-    <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loading.table" @update:sortBy="updateSortBy">
+    <VDataTableServer
+      :items="items"
+      :server-items-length="total"
+      :headers="headers"
+      :options="options"
+      :loading="loading.table"
+      @update:sort-by="updateSortBy"
+    >
       <template #item.rombongan_belajar="{ item }">
         {{ item.rombongan_belajar.nama }}
       </template>
@@ -387,13 +431,24 @@ const getPembimbing = (pembimbing) => {
         {{ item.akt_pd.judul_akt_pd }}
       </template>
       <template #item.actions="{ item }">
-        <IconBtn aria-label="Lihat detail perencanaan PKL" @click="aksi('detil', item)">
-          <VTooltip activator="parent" location="top">
+        <IconBtn
+          aria-label="Lihat detail perencanaan PKL"
+          @click="aksi('detil', item)"
+        >
+          <VTooltip
+            activator="parent"
+            location="top"
+          >
             Detil Data
           </VTooltip>
           <VIcon icon="tabler-search" />
         </IconBtn>
-        <VBtn icon variant="text" color="on-surface" aria-label="Aksi perencanaan PKL lainnya">
+        <VBtn
+          icon
+          variant="text"
+          color="on-surface"
+          aria-label="Aksi perencanaan PKL lainnya"
+        >
           <VIcon icon="tabler-dots-vertical" />
           <VMenu activator="parent">
             <VList>
@@ -414,80 +469,177 @@ const getPembimbing = (pembimbing) => {
         </VBtn>
       </template>
       <template #bottom>
-        <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+        <TablePagination
+          v-model:page="options.page"
+          :items-per-page="options.itemsPerPage"
+          :total-items="total"
+        />
       </template>
     </VDataTableServer>
   </VCard>
-  <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="dialogTitle"
-    :isSubmitBtn="form.aksi == 'add' || form.aksi == 'edit'" :on-decision="saveData">
+  <DefaultDialog
+    v-model:is-dialog-visible="isDialogVisible"
+    :dialog-title="dialogTitle"
+    :is-submit-btn="form.aksi == 'add' || form.aksi == 'edit'"
+    :on-decision="saveData"
+  >
     <template #content>
       <VRow>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="semester_id">Tahun Pelajaran</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="semester_id"
+              >Tahun Pelajaran</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppTextField id="semester_id" :value="$semester.nama" disabled />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppTextField
+                id="semester_id"
+                :value="$semester.nama"
+                disabled
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="tingkat">Tingkat Kelas</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="tingkat"
+              >Tingkat Kelas</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppAutocomplete v-model="form.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas"
-                clearable clear-icon="tabler-x" @update:model-value="changeTingkat" :error-messages="errors.tingkat"
-                :disabled="form.aksi == 'detil'" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppAutocomplete
+                v-model="form.tingkat"
+                placeholder="== Pilih Tingkat kelas =="
+                :items="tingkatKelas"
+                clearable
+                clear-icon="tabler-x"
+                :error-messages="errors.tingkat"
+                :disabled="form.aksi == 'detil'"
+                @update:model-value="changeTingkat"
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="rombongan_belajar_id">Rombongan
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="rombongan_belajar_id"
+              >Rombongan
                 Belajar</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppAutocomplete v-model="form.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
-                :items="arrayData.rombel" clearable clear-icon="tabler-x" @update:model-value="changeRombel"
-                item-value="rombongan_belajar_id" item-title="nama" :loading="loading.rombel"
-                :disabled="loading.rombel || form.aksi == 'detil'" :error-messages="errors.rombongan_belajar_id" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppAutocomplete
+                v-model="form.rombongan_belajar_id"
+                placeholder="== Pilih Rombongan Belajar == "
+                :items="arrayData.rombel"
+                clearable
+                clear-icon="tabler-x"
+                item-value="rombongan_belajar_id"
+                item-title="nama"
+                :loading="loading.rombel"
+                :disabled="loading.rombel || form.aksi == 'detil'"
+                :error-messages="errors.rombongan_belajar_id"
+                @update:model-value="changeRombel"
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="dudi_id">DUDI</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="dudi_id"
+              >DUDI</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppAutocomplete v-model="form.dudi_id" placeholder="== Pilih DUDI == " :items="arrayData.dudi" clearable
-                clear-icon="tabler-x" @update:model-value="changeDudi" item-value="dudi_id" item-title="nama"
-                :loading="loading.dudi" :disabled="loading.dudi || form.aksi == 'detil'"
-                :error-messages="errors.dudi_id" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppAutocomplete
+                v-model="form.dudi_id"
+                placeholder="== Pilih DUDI == "
+                :items="arrayData.dudi"
+                clearable
+                clear-icon="tabler-x"
+                item-value="dudi_id"
+                item-title="nama"
+                :loading="loading.dudi"
+                :disabled="loading.dudi || form.aksi == 'detil'"
+                :error-messages="errors.dudi_id"
+                @update:model-value="changeDudi"
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="akt_pd_id">Perjanjian Kerja Sama
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="akt_pd_id"
+              >Perjanjian Kerja Sama
                 (PKS)</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppAutocomplete v-model="form.akt_pd_id" placeholder="== Pilih Perjanjian Kerja Sama (PKS) == "
-                :items="arrayData.akt_pd" clearable clear-icon="tabler-x" @update:model-value="changeAktPd"
-                item-value="akt_pd_id" item-title="judul_akt_pd" :loading="loading.akt_pd"
-                :disabled="loading.akt_pd || form.aksi == 'detil'" :error-messages="errors.akt_pd_id">
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppAutocomplete
+                v-model="form.akt_pd_id"
+                placeholder="== Pilih Perjanjian Kerja Sama (PKS) == "
+                :items="arrayData.akt_pd"
+                clearable
+                clear-icon="tabler-x"
+                item-value="akt_pd_id"
+                item-title="judul_akt_pd"
+                :loading="loading.akt_pd"
+                :disabled="loading.akt_pd || form.aksi == 'detil'"
+                :error-messages="errors.akt_pd_id"
+                @update:model-value="changeAktPd"
+              >
                 <template #item="{ props: listItemProp, item }">
                   <VListItem v-bind="listItemProp">
-                    <template #subtitle="{ subtitle }">
+                    <template #subtitle>
                       Pembimbing:<br>
                     </template>
-                    <span v-html="getPembimbing(item?.raw?.pembimbing)"></span>
+                    <!-- eslint-disable-next-line vue/no-v-html -- isi dari data server sendiri -->
+                    <span v-html="getPembimbing(item?.raw?.pembimbing)" />
                   </VListItem>
                 </template>
               </AppAutocomplete>
@@ -496,57 +648,133 @@ const getPembimbing = (pembimbing) => {
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="tanggal_mulai">Tanggal Mulai</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="tanggal_mulai"
+              >Tanggal Mulai</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppDateTimePicker v-model="form.tanggal_mulai" placeholder="== Pilih Tanggal Mulai =="
-                :config="dateConfig" :error-messages="errors.tanggal_mulai" :disabled="form.aksi == 'detil'" />
-            </VCol>
-          </VRow>
-        </VCol>
-        <VCol cols="12">
-          <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="tanggal_mulai">Tanggal Selesai</label>
-            </VCol>
-            <VCol cols="12" md="9">
-              <AppDateTimePicker v-model="form.tanggal_selesai" placeholder="== Pilih Tanggal Selesai =="
-                :config="dateConfig" :error-messages="errors.tanggal_selesai" :disabled="form.aksi == 'detil'" />
-            </VCol>
-          </VRow>
-        </VCol>
-        <VCol cols="12">
-          <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="instruktur">Instruktur</label>
-            </VCol>
-            <VCol cols="12" md="9">
-              <AppTextField v-model="form.instruktur" placeholder="Nama Instruktur" :error-messages="errors.instruktur"
-                :disabled="form.aksi == 'detil'" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppDateTimePicker
+                v-model="form.tanggal_mulai"
+                placeholder="== Pilih Tanggal Mulai =="
+                :config="dateConfig"
+                :error-messages="errors.tanggal_mulai"
+                :disabled="form.aksi == 'detil'"
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="nip">NIP</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="tanggal_mulai"
+              >Tanggal Selesai</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppTextField v-model="form.nip" placeholder="NIP Instruktur (Jika ada)"
-                :disabled="form.aksi == 'detil'" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppDateTimePicker
+                v-model="form.tanggal_selesai"
+                placeholder="== Pilih Tanggal Selesai =="
+                :config="dateConfig"
+                :error-messages="errors.tanggal_selesai"
+                :disabled="form.aksi == 'detil'"
+              />
             </VCol>
           </VRow>
         </VCol>
-        <VCol cols="12" v-if="showTp">
+        <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="tp">Tujuan Pembelajaran</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="instruktur"
+              >Instruktur</label>
             </VCol>
-            <VCol cols="12" md="9">
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppTextField
+                v-model="form.instruktur"
+                placeholder="Nama Instruktur"
+                :error-messages="errors.instruktur"
+                :disabled="form.aksi == 'detil'"
+              />
+            </VCol>
+          </VRow>
+        </VCol>
+        <VCol cols="12">
+          <VRow no-gutters>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="nip"
+              >NIP</label>
+            </VCol>
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppTextField
+                v-model="form.nip"
+                placeholder="NIP Instruktur (Jika ada)"
+                :disabled="form.aksi == 'detil'"
+              />
+            </VCol>
+          </VRow>
+        </VCol>
+        <VCol
+          v-if="showTp"
+          cols="12"
+        >
+          <VRow no-gutters>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="tp"
+              >Tujuan Pembelajaran</label>
+            </VCol>
+            <VCol
+              cols="12"
+              md="9"
+            >
               <template v-if="arrayData.tp">
-                <VCheckbox v-for="tp in arrayData.tp" :key="tp.tp_id" v-model="form.tp_id" :label="tp.deskripsi"
-                  :value="tp.tp_id" :disabled="form.aksi == 'detil'" />
+                <VCheckbox
+                  v-for="tp in arrayData.tp"
+                  :key="tp.tp_id"
+                  v-model="form.tp_id"
+                  :label="tp.deskripsi"
+                  :value="tp.tp_id"
+                  :disabled="form.aksi == 'detil'"
+                />
               </template>
             </VCol>
           </VRow>
@@ -554,8 +782,15 @@ const getPembimbing = (pembimbing) => {
       </VRow>
     </template>
   </DefaultDialog>
-  <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-    confirmation-question="Apakah Anda yakin?" confirmation-text="Tindakan ini tidak dapat dikembalikan!"
-    :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete"
-    @close="confirmClose" />
+  <ConfirmDialog
+    v-model:is-dialog-visible="isConfirmDialogVisible"
+    v-model:is-notif-visible="isNotifVisible"
+    confirmation-question="Apakah Anda yakin?"
+    confirmation-text="Tindakan ini tidak dapat dikembalikan!"
+    :confirm-color="notif.color"
+    :confirm-title="notif.title"
+    :confirm-msg="notif.text"
+    @confirm="confirmDelete"
+    @close="confirmClose"
+  />
 </template>

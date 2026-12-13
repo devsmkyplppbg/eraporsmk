@@ -1,5 +1,6 @@
 <script setup>
-import RombonganBelajar from '@/views/referensi/RombonganBelajar.vue';
+import RombonganBelajar from '@/views/referensi/RombonganBelajar.vue'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,6 +9,10 @@ definePage({
   },
 })
 </script>
+
 <template>
-  <RombonganBelajar :jenis-rombel="1" card-title="Data Rombongan Belajar"></RombonganBelajar>
+  <RombonganBelajar
+    :jenis-rombel="1"
+    card-title="Data Rombongan Belajar"
+  />
 </template>

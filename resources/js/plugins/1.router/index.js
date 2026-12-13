@@ -1,6 +1,6 @@
-import { setupLayouts } from 'virtual:generated-layouts';
-import { createRouter, createWebHistory } from 'vue-router/auto';
-import { setupGuards } from './guards';
+import { setupLayouts } from 'virtual:generated-layouts'
+import { createRouter, createWebHistory } from 'vue-router/auto'
+import { setupGuards } from './guards'
 
 function recursiveLayouts(route) {
   if (route.children) {
@@ -27,8 +27,9 @@ const router = createRouter({
     ].map(route => recursiveLayouts(route)),
   ],
 })
+
 setupGuards(router)
-export { router };
+export { router }
 export default function (app) {
   app.use(router)
 }

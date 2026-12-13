@@ -6,6 +6,7 @@ const props = defineProps({
   },
 })
 </script>
+
 <template>
   <VTable>
     <thead>
@@ -18,7 +19,10 @@ const props = defineProps({
       </tr>
     </thead>
     <tbody>
-      <tr v-for="nilai_budaya_kerja_guru in siswa.anggota_rombel.nilai_budaya_kerja_guru">
+      <tr
+        v-for="(nilai_budaya_kerja_guru, index) in siswa.anggota_rombel.nilai_budaya_kerja_guru"
+        :key="index"
+      >
         <td>{{ nilai_budaya_kerja_guru.guru.nama_lengkap }}</td>
         <td>{{ nilai_budaya_kerja_guru.budaya_kerja.aspek }}</td>
         <td>{{ nilai_budaya_kerja_guru.elemen_budaya_kerja.elemen }}</td>

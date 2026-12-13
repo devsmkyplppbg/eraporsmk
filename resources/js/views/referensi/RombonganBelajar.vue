@@ -2,102 +2,110 @@
 import { notifyUser } from '@/utils/notifyUser'
 
 const props = defineProps({
-    cardTitle: {
-        type: String,
-        required: true,
-    },
-    jenisRombel: {
-        type: Number,
-        required: true,
-    },
+  cardTitle: {
+    type: String,
+    required: true,
+  },
+  jenisRombel: {
+    type: Number,
+    required: true,
+  },
 })
+
 const headers = [
-    {
-        title: 'Nama',
-        key: 'nama',
-        sortable: true,
-        nowrap: true,
-    },
-    {
-        title: 'Wali Kelas',
-        key: 'wali_kelas',
-        sortable: false,
-    },
-    {
-        title: 'Tingkat',
-        key: 'tingkat',
-        align: 'center',
-        sortable: true,
-    },
-    {
-        title: 'Program/Kompetensi Keahlian',
-        key: 'jurusan_sp',
-        sortable: false,
-    },
-    {
-        title: 'Kurikulum',
-        key: 'kurikulum',
-        sortable: false,
-    },
-    {
-        title: 'aksi',
-        key: 'aksi',
-        align: 'center',
-        sortable: false,
-    },
+  {
+    title: 'Nama',
+    key: 'nama',
+    sortable: true,
+    nowrap: true,
+  },
+  {
+    title: 'Wali Kelas',
+    key: 'wali_kelas',
+    sortable: false,
+  },
+  {
+    title: 'Tingkat',
+    key: 'tingkat',
+    align: 'center',
+    sortable: true,
+  },
+  {
+    title: 'Program/Kompetensi Keahlian',
+    key: 'jurusan_sp',
+    sortable: false,
+  },
+  {
+    title: 'Kurikulum',
+    key: 'kurikulum',
+    sortable: false,
+  },
+  {
+    title: 'aksi',
+    key: 'aksi',
+    align: 'center',
+    sortable: false,
+  },
 ]
+
 const options = ref({
-    page: 1,
-    itemsPerPage: 10,
-    searchQuery: '',
-    selectedRole: null,
-    sortby: 'tingkat',
-    sortbydesc: 'ASC',
-});
+  page: 1,
+  itemsPerPage: 10,
+  searchQuery: '',
+  selectedRole: null,
+  sortby: 'tingkat',
+  sortbydesc: 'ASC',
+})
+
 const loadingTable = ref(false)
 const items = ref([])
 const total = ref(0)
-const updateSortBy = (val) => {
-    options.value.sortby = val[0]?.key
-    options.value.sortbydesc = val[0]?.order
+
+const updateSortBy = val => {
+  options.value.sortby = val[0]?.key
+  options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-    loadingTable.value = true;
-    try {
-        const response = await useApi(createUrl('/referensi/rombongan-belajar', {
-            query: {
-                jenis_rombel: props.jenisRombel,
-                sekolah_id: $user.sekolah_id,
-                semester_id: $semester.semester_id,
-                periode_aktif: $semester.nama,
-                q: options.value.searchQuery,
-                page: options.value.page,
-                per_page: options.value.itemsPerPage,
-                sortby: options.value.sortby,
-                sortbydesc: options.value.sortbydesc,
-            },
-        }));
-        let getData = response.data.value
-        items.value = getData.data.data
-        total.value = getData.data.total
-    } catch (error) {
-        console.error(error);
-    } finally {
-        loadingTable.value = false;
-    }
-};
+  loadingTable.value = true
+  try {
+    const response = await useApi(createUrl('/referensi/rombongan-belajar', {
+      query: {
+        jenis_rombel: props.jenisRombel,
+        sekolah_id: $user.sekolah_id,
+        semester_id: $semester.semester_id,
+        periode_aktif: $semester.nama,
+        q: options.value.searchQuery,
+        page: options.value.page,
+        per_page: options.value.itemsPerPage,
+        sortby: options.value.sortby,
+        sortbydesc: options.value.sortbydesc,
+      },
+    }))
+
+    let getData = response.data.value
+    items.value = getData.data.data
+    total.value = getData.data.total
+  } catch (error) {
+    console.error(error)
+  } finally {
+    loadingTable.value = false
+  }
+}
+
 onMounted(async () => {
-    await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-    await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
-    () => options.value.searchQuery,
-    () => {
-        options.value.page = 1
-    }
+  () => options.value.searchQuery,
+  () => {
+    options.value.page = 1
+  },
 )
+
 const rombonganBelajarId = ref()
 const showPembelajaran = ref(false)
 const showAnggota = ref(false)
@@ -107,268 +115,361 @@ const anggotaRombel = ref([])
 const guru = ref([])
 const kelompok = ref([])
 const isLoading = ref(false)
-const getAnggota = async (rombongan_belajar_id) => {
-    isLoading.value = true
-    rombonganBelajarId.value = rombongan_belajar_id
-    showAnggota.value = true
-    await $api('/referensi/rombongan-belajar/anggota-rombel', {
-        method: 'POST',
-        body: {
-            rombongan_belajar_id: rombonganBelajarId.value,
-        },
-        onResponse({ request, response, options }) {
-            let getData = response._data
-            dialogTitle.value = `Anggota Rombel Kelas ${getData.rombel.nama}`
-            anggotaRombel.value = getData.data
-            isLoading.value = false
-        }
-    })
+
+const getAnggota = async rombongan_belajar_id => {
+  isLoading.value = true
+  rombonganBelajarId.value = rombongan_belajar_id
+  showAnggota.value = true
+  await $api('/referensi/rombongan-belajar/anggota-rombel', {
+    method: 'POST',
+    body: {
+      rombongan_belajar_id: rombonganBelajarId.value,
+    },
+    onResponse({ request, response, options }) {
+      let getData = response._data
+      dialogTitle.value = `Anggota Rombel Kelas ${getData.rombel.nama}`
+      anggotaRombel.value = getData.data
+      isLoading.value = false
+    },
+  })
 }
+
 const form = ref({
-    pembelajaran_id: {},
-    nama: {},
-    guru_pengajar_id: {},
-    kelompok_id: {},
-    no_urut: {},
+  pembelajaran_id: {},
+  nama: {},
+  guru_pengajar_id: {},
+  kelompok_id: {},
+  no_urut: {},
 })
-const getPembelajaran = async (rombongan_belajar_id) => {
-    isLoading.value = true
-    rombonganBelajarId.value = rombongan_belajar_id
-    showPembelajaran.value = true
-    await $api('/referensi/rombongan-belajar/pembelajaran', {
-        method: 'POST',
-        body: {
-            rombongan_belajar_id: rombonganBelajarId.value,
-            sekolah_id: $sekolah.sekolah_id,
-            semester_id: $semester.semester_id,
-        },
-        onResponse({ request, response, options }) {
-            let getData = response._data
-            dialogTitle.value = `Pembelajaran Kelas ${getData.rombel.nama}`
-            pembelajaran.value = getData.data
-            getData.data.forEach(item => {
-                form.value.pembelajaran_id[item.pembelajaran_id] = item.pembelajaran_id
-                form.value.nama[item.pembelajaran_id] = item.nama_mata_pelajaran
-                form.value.guru_pengajar_id[item.pembelajaran_id] = item.guru_pengajar_id
-                form.value.kelompok_id[item.pembelajaran_id] = item.kelompok_id
-                form.value.no_urut[item.pembelajaran_id] = item.no_urut
-            });
-            guru.value = getData.guru
-            kelompok.value = getData.kelompok
-            isLoading.value = false
-        }
-    })
+
+const getPembelajaran = async rombongan_belajar_id => {
+  isLoading.value = true
+  rombonganBelajarId.value = rombongan_belajar_id
+  showPembelajaran.value = true
+  await $api('/referensi/rombongan-belajar/pembelajaran', {
+    method: 'POST',
+    body: {
+      rombongan_belajar_id: rombonganBelajarId.value,
+      sekolah_id: $sekolah.sekolah_id,
+      semester_id: $semester.semester_id,
+    },
+    onResponse({ request, response, options }) {
+      let getData = response._data
+      dialogTitle.value = `Pembelajaran Kelas ${getData.rombel.nama}`
+      pembelajaran.value = getData.data
+      getData.data.forEach(item => {
+        form.value.pembelajaran_id[item.pembelajaran_id] = item.pembelajaran_id
+        form.value.nama[item.pembelajaran_id] = item.nama_mata_pelajaran
+        form.value.guru_pengajar_id[item.pembelajaran_id] = item.guru_pengajar_id
+        form.value.kelompok_id[item.pembelajaran_id] = item.kelompok_id
+        form.value.no_urut[item.pembelajaran_id] = item.no_urut
+      })
+      guru.value = getData.guru
+      kelompok.value = getData.kelompok
+      isLoading.value = false
+    },
+  })
 }
+
 const reFecthData = async () => {
-    notifyUser('success', 'Pembelajaran dihapus', 'Daftar pembelajaran kelas telah diperbarui.')
-    getPembelajaran(rombonganBelajarId.value)
+  notifyUser('success', 'Pembelajaran dihapus', 'Daftar pembelajaran kelas telah diperbarui.')
+  getPembelajaran(rombonganBelajarId.value)
 }
+
 const reFecthAnggota = async () => {
-    getAnggota(rombonganBelajarId.value)
+  getAnggota(rombonganBelajarId.value)
 }
+
+
 // Hapus rombel Matpel Pilihan (mis. rombel ganda hasil sinkron Dapodik). Server menolak bila bukan admin,
 // bukan matpel pilihan, atau sudah ada nilai — pesannya tampil di dialog notifikasi.
 const isConfirmDialogVisible = ref(false)
 const isAlertDialogVisible = ref(false)
+
 const notif = ref({
-    color: null,
-    title: null,
-    text: null,
+  color: null,
+  title: null,
+  text: null,
 })
+
 const deletedId = ref()
 const deletedNama = ref('')
-const hapus = (item) => {
-    deletedId.value = item.rombongan_belajar_id
-    deletedNama.value = item.nama
-    isConfirmDialogVisible.value = true
+
+const hapus = item => {
+  deletedId.value = item.rombongan_belajar_id
+  deletedNama.value = item.nama
+  isConfirmDialogVisible.value = true
 }
+
 const confirmDelete = async () => {
-    try {
-        await $api('/referensi/rombongan-belajar/hapus', {
-            method: 'POST',
-            body: {
-                rombongan_belajar_id: deletedId.value,
-                semester_id: $semester.semester_id,
-            },
-            onResponse({ response }) {
-                notif.value = response._data?.color ? response._data : {
-                    color: 'error',
-                    title: 'Gagal!',
-                    text: 'Rombel gagal dihapus (kode ' + response.status + ').',
-                }
-                isAlertDialogVisible.value = true
-            },
-        })
-    } catch (error) {
-        console.error(error)
-    }
+  try {
+    await $api('/referensi/rombongan-belajar/hapus', {
+      method: 'POST',
+      body: {
+        rombongan_belajar_id: deletedId.value,
+        semester_id: $semester.semester_id,
+      },
+      onResponse({ response }) {
+        notif.value = response._data?.color ? response._data : {
+          color: 'error',
+          title: 'Gagal!',
+          text: 'Rombel gagal dihapus (kode ' + response.status + ').',
+        }
+        isAlertDialogVisible.value = true
+      },
+    })
+  } catch (error) {
+    console.error(error)
+  }
 }
+
 const confirmClose = async () => {
-    await fetchData()
+  await fetchData()
 }
+
 const showWali = ref(false)
 const guruList = ref([])
 const guruId = ref(null)
 const rombelWali = ref(null)
 const savingWali = ref(false)
-const getGuru = async (item) => {
-    rombelWali.value = item
-    guruId.value = item.guru_id ?? null
-    showWali.value = true
-    await $api('/referensi/rombongan-belajar/daftar-guru', {
-        method: 'POST',
-        body: {
-            sekolah_id: $user.sekolah_id,
-            semester_id: $semester.semester_id,
-        },
-        onResponse({ response }) {
-            guruList.value = response._data.data
-        },
-    })
+
+const getGuru = async item => {
+  rombelWali.value = item
+  guruId.value = item.guru_id ?? null
+  showWali.value = true
+  await $api('/referensi/rombongan-belajar/daftar-guru', {
+    method: 'POST',
+    body: {
+      sekolah_id: $user.sekolah_id,
+      semester_id: $semester.semester_id,
+    },
+    onResponse({ response }) {
+      guruList.value = response._data.data
+    },
+  })
 }
+
 const saveWali = async () => {
-    savingWali.value = true
-    await $api('/referensi/rombongan-belajar/simpan-wali', {
-        method: 'POST',
-        body: {
-            rombongan_belajar_id: rombelWali.value.rombongan_belajar_id,
-            guru_id: guruId.value,
-            semester_id: $semester.semester_id,
-        },
-        onResponse({ response }) {
-            savingWali.value = false
-            const getData = response._data
-            if (getData?.color === 'success') {
-                showWali.value = false
-                notifyUser('success', 'Wali kelas disimpan', getData.text)
-                fetchData()
-            } else {
-                notif.value = getData
-                isAlertDialogVisible.value = true
-            }
-        },
-        onResponseError({ response }) {
-            savingWali.value = false
-            notif.value = response._data ?? { color: 'error', title: 'Gagal!', text: 'Wali kelas gagal disimpan.' }
-            isAlertDialogVisible.value = true
-        },
-    })
+  savingWali.value = true
+  await $api('/referensi/rombongan-belajar/simpan-wali', {
+    method: 'POST',
+    body: {
+      rombongan_belajar_id: rombelWali.value.rombongan_belajar_id,
+      guru_id: guruId.value,
+      semester_id: $semester.semester_id,
+    },
+    onResponse({ response }) {
+      savingWali.value = false
+
+      const getData = response._data
+      if (getData?.color === 'success') {
+        showWali.value = false
+        notifyUser('success', 'Wali kelas disimpan', getData.text)
+        fetchData()
+      } else {
+        notif.value = getData
+        isAlertDialogVisible.value = true
+      }
+    },
+    onResponseError({ response }) {
+      savingWali.value = false
+      notif.value = response._data ?? { color: 'error', title: 'Gagal!', text: 'Wali kelas gagal disimpan.' }
+      isAlertDialogVisible.value = true
+    },
+  })
 }
+
 const savePembelajaran = async () => {
-    await $api('/referensi/rombongan-belajar/simpan-pembelajaran', {
-        method: 'POST',
-        body: form.value,
-        onResponse({ response }) {
-            if (!response.ok) return
-            notifyUser('success', 'Pembelajaran berhasil disimpan', 'Perubahan pada kelas ini telah disimpan.')
-            getPembelajaran(rombonganBelajarId.value)
-        },
-    }).catch(() => {
-        notifyUser('error', 'Pembelajaran belum tersimpan', 'Periksa koneksi Anda, lalu coba simpan lagi.')
-    })
+  await $api('/referensi/rombongan-belajar/simpan-pembelajaran', {
+    method: 'POST',
+    body: form.value,
+    onResponse({ response }) {
+      if (!response.ok) return
+      notifyUser('success', 'Pembelajaran berhasil disimpan', 'Perubahan pada kelas ini telah disimpan.')
+      getPembelajaran(rombonganBelajarId.value)
+    },
+  }).catch(() => {
+    notifyUser('error', 'Pembelajaran belum tersimpan', 'Periksa koneksi Anda, lalu coba simpan lagi.')
+  })
 }
 </script>
+
 <template>
-    <VCard>
+  <VCard>
+    <VCardItem class="pb-4">
+      <VCardTitle>{{ props.cardTitle }}</VCardTitle>
+    </VCardItem>
+    <VDivider />
+    <TableFilterBar
+      v-model:items-per-page="options.itemsPerPage"
+      v-model:search-query="options.searchQuery"
+    />
+    <VDivider />
+    <VDataTableServer
+      v-model:page="options.page"
+      :items-per-page="options.itemsPerPage"
+      :items-per-page-options="[
+        { value: 10, title: '10' },
+        { value: 20, title: '20' },
+        { value: 50, title: '50' },
+      ]"
+      :items="items"
+      :server-items-length="total"
+      :items-length="total"
+      :headers="headers"
+      items-per-page-text="Item"
+      :options="options"
+      :loading="loadingTable"
+      :header-props="{ class: 'text-no-wrap' }"
+      @update:sort-by="updateSortBy"
+    >
+      <template #item.wali_kelas="{ item }">
+        <ProfilePtk :item="item.wali_kelas" />
+      </template>
+      <template #item.jurusan_sp="{ item }">
+        {{ item.jurusan_sp?.nama_jurusan_sp }}
+      </template>
+      <template #item.kurikulum="{ item }">
+        {{ item.kurikulum?.nama_kurikulum }}
+      </template>
+      <template #item.aksi="{ item }">
+        <VBtn
+          icon
+          variant="text"
+          color="on-surface"
+          aria-label="Aksi rombongan belajar"
+        >
+          <VIcon icon="tabler-dots-vertical" />
+          <VMenu activator="parent">
+            <VList>
+              <VListItem @click="getAnggota(item.rombongan_belajar_id)">
+                <template #prepend>
+                  <VIcon icon="tabler-users-group" />
+                </template>
+                <VListItemTitle>Anggota Rombel</VListItemTitle>
+              </VListItem>
+              <VListItem @click="getPembelajaran(item.rombongan_belajar_id)">
+                <template #prepend>
+                  <VIcon icon="tabler-list" />
+                </template>
+                <VListItemTitle>Pembelajaran</VListItemTitle>
+              </VListItem>
+              <VListItem @click="getGuru(item)">
+                <template #prepend>
+                  <VIcon icon="tabler-user-check" />
+                </template>
+                <VListItemTitle>Atur Wali Kelas</VListItemTitle>
+              </VListItem>
+              <VListItem
+                v-if="props.jenisRombel === 16"
+                class="remove-rombel"
+                @click="hapus(item)"
+              >
+                <template #prepend>
+                  <VIcon icon="tabler-trash" />
+                </template>
+                <VListItemTitle>Hapus</VListItemTitle>
+              </VListItem>
+            </VList>
+          </VMenu>
+        </VBtn>
+      </template>
+      <template #bottom>
+        <TablePagination
+          v-model:page="options.page"
+          :items-per-page="options.itemsPerPage"
+          :total-items="total"
+        />
+      </template>
+    </VDataTableServer>
+    <PembelajaranDialog
+      v-model:is-dialog-visible="showPembelajaran"
+      v-model:is-loading="isLoading"
+      v-model:list-data="pembelajaran"
+      v-model:form="form"
+      :dialog-title="dialogTitle"
+      :list-guru="guru"
+      :list-kelompok="kelompok"
+      @save="savePembelajaran"
+      @refresh="reFecthData"
+    />
+    <AnggotaRombelDialog
+      v-model:is-dialog-visible="showAnggota"
+      v-model:is-loading="isLoading"
+      v-model:list-data="anggotaRombel"
+      :dialog-title="dialogTitle"
+      :jenis-rombel="props.jenisRombel"
+      @refresh="reFecthAnggota"
+    />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isAlertDialogVisible"
+      :confirmation-question="`Hapus rombel ${deletedNama}?`"
+      confirmation-text="Rombel yang sudah memiliki nilai tidak bisa dihapus. Bila rombel ini masih ada di Dapodik, sinkron berikutnya akan memunculkannya lagi."
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDelete"
+      @close="confirmClose"
+    />
+    <VDialog
+      v-model="showWali"
+      max-width="520"
+      :persistent="savingWali"
+    >
+      <DialogCloseBtn
+        :disabled="savingWali"
+        @click="showWali = false"
+      />
+      <VCard>
         <VCardItem class="pb-4">
-            <VCardTitle>{{ props.cardTitle }}</VCardTitle>
+          <VCardTitle>Atur Wali Kelas</VCardTitle>
         </VCardItem>
         <VDivider />
-        <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
-        <VDivider />
-        <VDataTableServer v-model:page="options.page" :items-per-page="options.itemsPerPage" :items-per-page-options="[
-            { value: 10, title: '10' },
-            { value: 20, title: '20' },
-            { value: 50, title: '50' },
-        ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers"
-            items-per-page-text="Item" :options="options" :loading="loadingTable"
-            @update:sortBy="updateSortBy" :header-props="{ class: 'text-no-wrap' }">
-            <template #item.wali_kelas="{ item }">
-                <ProfilePtk :item="item.wali_kelas" />
-            </template>
-            <template #item.jurusan_sp="{ item }">
-                {{ item.jurusan_sp?.nama_jurusan_sp }}
-            </template>
-            <template #item.kurikulum="{ item }">
-                {{ item.kurikulum?.nama_kurikulum }}
-            </template>
-            <template #item.aksi="{ item }">
-                <VBtn icon variant="text" color="on-surface" aria-label="Aksi rombongan belajar">
-                    <VIcon icon="tabler-dots-vertical" />
-                    <VMenu activator="parent">
-                        <VList>
-                            <VListItem @click="getAnggota(item.rombongan_belajar_id)">
-                                <template #prepend>
-                                    <VIcon icon="tabler-users-group" />
-                                </template>
-                                <VListItemTitle>Anggota Rombel</VListItemTitle>
-                            </VListItem>
-                            <VListItem @click="getPembelajaran(item.rombongan_belajar_id)">
-                                <template #prepend>
-                                    <VIcon icon="tabler-list" />
-                                </template>
-                                <VListItemTitle>Pembelajaran</VListItemTitle>
-                            </VListItem>
-                            <VListItem @click="getGuru(item)">
-                                <template #prepend>
-                                    <VIcon icon="tabler-user-check" />
-                                </template>
-                                <VListItemTitle>Atur Wali Kelas</VListItemTitle>
-                            </VListItem>
-                            <VListItem v-if="props.jenisRombel === 16" class="remove-rombel" @click="hapus(item)">
-                                <template #prepend>
-                                    <VIcon icon="tabler-trash" />
-                                </template>
-                                <VListItemTitle>Hapus</VListItemTitle>
-                            </VListItem>
-                        </VList>
-                    </VMenu>
-                </VBtn>
-            </template>
-            <template #bottom>
-                <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage"
-                    :total-items="total" />
-            </template>
-        </VDataTableServer>
-        <PembelajaranDialog v-model:isDialogVisible="showPembelajaran" v-model:isLoading="isLoading"
-            :dialog-title="dialogTitle" v-model:listData="pembelajaran" v-model:form="form" :list-guru="guru"
-            :list-kelompok="kelompok" @save="savePembelajaran" @refresh="reFecthData" />
-        <AnggotaRombelDialog v-model:isDialogVisible="showAnggota" v-model:isLoading="isLoading"
-            :dialog-title="dialogTitle" v-model:listData="anggotaRombel" :jenis-rombel="props.jenisRombel"
-            @refresh="reFecthAnggota" />
-        <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isAlertDialogVisible"
-            :confirmation-question="`Hapus rombel ${deletedNama}?`"
-            confirmation-text="Rombel yang sudah memiliki nilai tidak bisa dihapus. Bila rombel ini masih ada di Dapodik, sinkron berikutnya akan memunculkannya lagi."
-            :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete"
-            @close="confirmClose" />
-        <VDialog v-model="showWali" max-width="520" :persistent="savingWali">
-            <DialogCloseBtn :disabled="savingWali" @click="showWali = false" />
-            <VCard>
-                <VCardItem class="pb-4">
-                    <VCardTitle>Atur Wali Kelas</VCardTitle>
-                </VCardItem>
-                <VDivider />
-                <VCardText>
-                    <p class="text-body-2 mb-4">Kelas: <strong>{{ rombelWali?.nama }}</strong></p>
-                    <AppAutocomplete v-model="guruId" :items="guruList" item-title="nama_lengkap"
-                        item-value="guru_id" placeholder="== Pilih Guru ==" clearable clear-icon="tabler-x" />
-                    <VAlert color="info" variant="tonal" class="mt-4">
-                        <span class="text-body-2">Satu guru boleh menjadi wali kelas lebih dari satu kelas. Guru
-                            bertanda Lokal tidak berasal dari Dapodik.</span>
-                    </VAlert>
-                </VCardText>
-                <VCardText class="d-flex justify-end flex-wrap gap-3 pt-0">
-                    <VBtn prepend-icon="tabler-x" variant="flat" color="secondary" :disabled="savingWali" @click="showWali = false">
-                        Batal
-                    </VBtn>
-                    <VBtn prepend-icon="tabler-device-floppy" :disabled="!guruId" :loading="savingWali"
-                        @click="saveWali">
-                        Simpan
-                    </VBtn>
-                </VCardText>
-            </VCard>
-        </VDialog>
-    </VCard>
+        <VCardText>
+          <p class="text-body-2 mb-4">
+            Kelas: <strong>{{ rombelWali?.nama }}</strong>
+          </p>
+          <AppAutocomplete
+            v-model="guruId"
+            :items="guruList"
+            item-title="nama_lengkap"
+            item-value="guru_id"
+            placeholder="== Pilih Guru =="
+            clearable
+            clear-icon="tabler-x"
+          />
+          <VAlert
+            color="info"
+            variant="tonal"
+            class="mt-4"
+          >
+            <span class="text-body-2">Satu guru boleh menjadi wali kelas lebih dari satu kelas. Guru
+              bertanda Lokal tidak berasal dari Dapodik.</span>
+          </VAlert>
+        </VCardText>
+        <VCardText class="d-flex justify-end flex-wrap gap-3 pt-0">
+          <VBtn
+            prepend-icon="tabler-x"
+            variant="flat"
+            color="secondary"
+            :disabled="savingWali"
+            @click="showWali = false"
+          >
+            Batal
+          </VBtn>
+          <VBtn
+            prepend-icon="tabler-device-floppy"
+            :disabled="!guruId"
+            :loading="savingWali"
+            @click="saveWali"
+          >
+            Simpan
+          </VBtn>
+        </VCardText>
+      </VCard>
+    </VDialog>
+  </VCard>
 </template>
 
 <style scoped>

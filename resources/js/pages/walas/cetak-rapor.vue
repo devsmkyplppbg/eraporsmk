@@ -3,15 +3,17 @@ definePage({
   meta: {
     action: 'read',
     subject: 'Wali',
-    title: 'Cetak Rapor'
+    title: 'Cetak Rapor',
   },
 })
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
+
 const loading = ref({
   body: false,
 })
+
 const defaultForm = ref({
   user_id: $user.user_id,
   guru_id: $user.guru_id,
@@ -24,12 +26,14 @@ const defaultForm = ref({
   is_ppa: false,
   is_new_ppa: true,
 })
+
 const arrayData = ref({
   siswa: [],
   namaRombel: '',
 })
+
 const fetchData = async () => {
-  loading.value.body = true;
+  loading.value.body = true
   try {
     const response = await useApi(createUrl('/walas', {
       query: {
@@ -40,7 +44,8 @@ const fetchData = async () => {
         periode_aktif: defaultForm.value.nama,
         aksi: defaultForm.value.aksi,
       },
-    }));
+    }))
+
     let getData = response.data.value
     defaultForm.value.rapor_pts = getData.rapor_pts
     defaultForm.value.merdeka = getData.merdeka
@@ -49,12 +54,13 @@ const fetchData = async () => {
     arrayData.value.siswa = getData.data_siswa
     arrayData.value.namaRombel = getData.nama_rombel || ''
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loading.value.body = false;
+    loading.value.body = false
   }
 }
 </script>
+
 <template>
   <VCard>
     <VCardItem class="pb-4">
@@ -63,9 +69,19 @@ const fetchData = async () => {
     <template v-if="loading.body">
       <VDivider />
       <VCardText class="text-center">
-        <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+        <VProgressCircular
+          :size="60"
+          indeterminate
+          color="error"
+          class="my-10"
+        />
       </VCardText>
     </template>
-    <CetakRaporTabel v-else :siswa="arrayData.siswa" :form="defaultForm" :nama-rombel="arrayData.namaRombel" />
+    <CetakRaporTabel
+      v-else
+      :siswa="arrayData.siswa"
+      :form="defaultForm"
+      :nama-rombel="arrayData.namaRombel"
+    />
   </VCard>
 </template>

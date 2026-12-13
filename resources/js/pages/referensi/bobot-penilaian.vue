@@ -7,12 +7,14 @@ definePage({
   },
 })
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
+
 const items = ref([])
 const loadingBody = ref(false)
+
 const fetchData = async () => {
-  loadingBody.value = true;
+  loadingBody.value = true
   try {
     const response = await useApi(createUrl('/referensi/bobot-penilaian', {
       query: {
@@ -22,23 +24,28 @@ const fetchData = async () => {
         semester_id: $semester.semester_id,
         periode_aktif: $semester.nama,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingBody.value = false;
+    loadingBody.value = false
   }
 }
+
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const loadingBtn = ref()
+
 const onSubmit = async () => {
   loadingBtn.value = true
   await $api('/referensi/bobot-penilaian', {
@@ -49,10 +56,11 @@ const onSubmit = async () => {
       let getData = response._data
       isNotifVisible.value = true
       notif.value = getData
-    }
+    },
   })
 }
 </script>
+
 <template>
   <div>
     <VCard class="mb-6">
@@ -62,26 +70,48 @@ const onSubmit = async () => {
       <VDivider />
       <template v-if="loadingBody">
         <VCardText class="text-center">
-          <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+          <VProgressCircular
+            :size="60"
+            indeterminate
+            color="error"
+            class="my-10"
+          />
         </VCardText>
       </template>
       <template v-else>
         <VTable class="permission-table">
           <thead>
             <tr>
-              <th class="text-center">No</th>
-              <th class="text-center">mata pelajaran</th>
-              <th class="text-center">Rombel</th>
-              <th class="text-center">bobot sumatif materi</th>
-              <th class="text-center">bobot sumatif akhir</th>
+              <th class="text-center">
+                No
+              </th>
+              <th class="text-center">
+                mata pelajaran
+              </th>
+              <th class="text-center">
+                Rombel
+              </th>
+              <th class="text-center">
+                bobot sumatif materi
+              </th>
+              <th class="text-center">
+                bobot sumatif akhir
+              </th>
             </tr>
           </thead>
           <tbody>
             <template v-if="items.length">
-              <tr v-for="(item, index) in items">
-                <td class="text-center">{{ index + 1 }}</td>
+              <tr
+                v-for="(item, index) in items"
+                :key="index"
+              >
+                <td class="text-center">
+                  {{ index + 1 }}
+                </td>
                 <td>{{ item.nama_mata_pelajaran }}</td>
-                <td class="text-center">{{ item.rombongan_belajar.nama }}</td>
+                <td class="text-center">
+                  {{ item.rombongan_belajar.nama }}
+                </td>
                 <td>
                   <AppTextField v-model="item.bobot_sumatif_materi" />
                 </td>
@@ -92,21 +122,40 @@ const onSubmit = async () => {
             </template>
             <template v-else>
               <tr>
-                <td class="text-center" colspan="5">Tidak ada data untuk ditampilkan</td>
+                <td
+                  class="text-center"
+                  colspan="5"
+                >
+                  Tidak ada data untuk ditampilkan
+                </td>
               </tr>
             </template>
           </tbody>
         </VTable>
         <VCardText class="d-flex justify-end gap-3 flex-wrap">
-          <VBtn prepend-icon="tabler-device-floppy" @click="onSubmit" :loading="loadingBtn" :disabled="loadingBtn">Simpan</VBtn>
+          <VBtn
+            prepend-icon="tabler-device-floppy"
+            :loading="loadingBtn"
+            :disabled="loadingBtn"
+            @click="onSubmit"
+          >
+            Simpan
+          </VBtn>
         </VCardText>
       </template>
     </VCard>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" confirmation-text="confirmationText" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      confirmation-text="confirmationText"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+    />
   </div>
 </template>
+
 <style lang="scss">
 .permission-table {
   td {

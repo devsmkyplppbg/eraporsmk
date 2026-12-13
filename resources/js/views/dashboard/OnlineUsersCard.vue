@@ -13,6 +13,7 @@ let fetching = false
 
 function initials(name) {
   const parts = (name || '').trim().split(/\s+/)
+  
   return ((parts[0][0] || '') + (parts.length > 1 ? parts.at(-1)[0] : '')).toLocaleUpperCase('id-ID') || '?'
 }
 
@@ -24,6 +25,7 @@ async function refresh() {
       query: { periode_aktif: $semester.nama, detail: 1 },
       signal: controller.signal,
     })
+
     presence.value = data
     failed.value = false
     if (users.value.length <= previewSize) expanded.value = false
@@ -45,128 +47,205 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <VCard tag="section" flat aria-label="Pengguna Online" class="presence-card"
-    :class="{ 'has-activity': presence?.total > 0 && !failed, 'is-stale': failed }">
+  <VCard
+    tag="section"
+    flat
+    aria-label="Pengguna Online"
+    class="presence-card"
+    :class="{ 'has-activity': presence?.total > 0 && !failed, 'is-stale': failed }"
+  >
     <header class="presence-head">
       <div>
-        <h2 class="text-h6">Pengguna Online</h2>
-        <p class="presence-caption"><span class="presence-dot" aria-hidden="true" />{{
-          loading ? 'Memuat aktivitas…' : failed ? 'Pembaruan tertunda' : 'Aktif dalam 90 detik terakhir'
-        }}</p>
+        <h2 class="text-h6">
+          Pengguna Online
+        </h2>
+        <p class="presence-caption">
+          <span
+            class="presence-dot"
+            aria-hidden="true"
+          />{{
+            loading ? 'Memuat aktivitas…' : failed ? 'Pembaruan tertunda' : 'Aktif dalam 90 detik terakhir'
+          }}
+        </p>
       </div>
-      <span v-if="presence" class="presence-count">{{ presence.total }} <small>pengguna</small></span>
+      <span
+        v-if="presence"
+        class="presence-count"
+      >{{ presence.total }} <small>pengguna</small></span>
     </header>
 
-    <div :aria-busy="loading" class="presence-body">
-      <div v-if="loading" aria-hidden="true" class="presence-loading">
-        <VSkeletonLoader v-for="n in 2" :key="n" type="list-item-avatar-two-line" />
+    <div
+      :aria-busy="loading"
+      class="presence-body"
+    >
+      <div
+        v-if="loading"
+        aria-hidden="true"
+        class="presence-loading"
+      >
+        <VSkeletonLoader
+          v-for="n in 2"
+          :key="n"
+          type="list-item-avatar-two-line"
+        />
       </div>
       <template v-else-if="visibleUsers.length">
-        <ul :id="listId" class="presence-list" aria-label="Daftar pengguna online">
-          <li v-for="person in visibleUsers" :key="person.user_id" class="presence-person">
-            <span class="presence-initials" aria-hidden="true">{{ initials(person.name) }}</span>
+        <ul
+          :id="listId"
+          class="presence-list"
+          aria-label="Daftar pengguna online"
+        >
+          <li
+            v-for="person in visibleUsers"
+            :key="person.user_id"
+            class="presence-person"
+          >
+            <span
+              class="presence-initials"
+              aria-hidden="true"
+            >{{ initials(person.name) }}</span>
             <span class="presence-name">{{ person.name || 'Pengguna tanpa nama' }}</span>
             <span class="presence-role">{{ person.role || 'Peran tidak tersedia' }}</span>
           </li>
         </ul>
-        <VBtn v-if="users.length > previewSize" variant="text" size="small" :aria-expanded="expanded" :aria-controls="listId"
-          :append-icon="expanded ? 'tabler-chevron-up' : 'tabler-chevron-down'" @click="expanded = !expanded">
+        <VBtn
+          v-if="users.length > previewSize"
+          variant="text"
+          size="small"
+          :aria-expanded="expanded"
+          :aria-controls="listId"
+          :append-icon="expanded ? 'tabler-chevron-up' : 'tabler-chevron-down'"
+          @click="expanded = !expanded"
+        >
           {{ expanded ? 'Tampilkan lebih sedikit' : `Tampilkan ${users.length - previewSize} lainnya` }}
         </VBtn>
-        <p v-if="(expanded || users.length <= previewSize) && presence.total > users.length" class="presence-note">
+        <p
+          v-if="(expanded || users.length <= previewSize) && presence.total > users.length"
+          class="presence-note"
+        >
           Menampilkan {{ users.length }} dari {{ presence.total }} pengguna.
         </p>
       </template>
-      <p v-else class="presence-message">{{ failed && !presence ? 'Daftar pengguna belum tersedia.' : presence?.total ? 'Rincian pengguna tidak tersedia.' : 'Belum ada pengguna online.' }}</p>
+      <p
+        v-else
+        class="presence-message"
+      >
+        {{ failed && !presence ? 'Daftar pengguna belum tersedia.' : presence?.total ? 'Rincian pengguna tidak tersedia.' : 'Belum ada pengguna online.' }}
+      </p>
     </div>
-    <footer class="presence-footer" role="status">{{ failed
-      ? `${presence ? 'Menampilkan data terakhir. ' : ''}Mencoba lagi setiap 10 detik.`
-      : 'Diperbarui otomatis setiap 10 detik' }}</footer>
+    <footer
+      class="presence-footer"
+      role="status"
+    >
+      {{ failed
+        ? `${presence ? 'Menampilkan data terakhir. ' : ''}Mencoba lagi setiap 10 detik.`
+        : 'Diperbarui otomatis setiap 10 detik' }}
+    </footer>
   </VCard>
 </template>
 
 <style scoped>
 .presence-card {
+  border: var(--home-line, thin solid rgba(var(--v-border-color), var(--v-border-opacity)));
   container-type: inline-size;
+
   --presence-inset: var(--home-inset, 1.25rem);
   --status-tone: var(--v-theme-secondary);
   --status-ink: var(--v-action-secondary);
-  border: var(--home-line, thin solid rgba(var(--v-border-color), var(--v-border-opacity)));
 }
 .has-activity { --status-tone: var(--v-theme-success); --status-ink: var(--v-action-success); }
 .is-stale { --status-tone: var(--v-theme-warning); --status-ink: var(--v-action-warning); }
+
 .presence-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
   padding: var(--presence-inset);
   background-color: rgba(var(--status-tone), 0.065);
+  gap: 0.5rem 1rem;
 }
-.presence-caption, .presence-role, .presence-note, .presence-footer {
+
+.presence-caption,
+ .presence-role,
+ .presence-note,
+ .presence-footer {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
   font-size: 0.8125rem;
   line-height: 1.4;
 }
+
 .presence-caption {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0.375rem 0 0;
+  margin-block: 0.375rem 0;
+  margin-inline: 0;
 }
+
 .presence-dot {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
   flex: none;
   border-radius: 50%;
   background: rgb(var(--status-ink));
+  block-size: 0.5rem;
+  inline-size: 0.5rem;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .has-activity .presence-dot { animation: presence-pulse 1.4s ease-out 2; }
+
   @keyframes presence-pulse { 50% { box-shadow: 0 0 0 0.1875rem rgba(var(--v-theme-success), 0.14); } }
 }
+
 .presence-count {
   color: rgb(var(--status-ink));
   font-size: 1rem;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
   white-space: nowrap;
 }
 .presence-count small { font-size: 0.8125rem; font-weight: 400; }
+
 .presence-body {
-  padding-inline: var(--presence-inset);
   border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+  padding-inline: var(--presence-inset);
 }
-.presence-list { margin: 0; padding: 0; list-style: none; }
+.presence-list { padding: 0; margin: 0; list-style: none; }
+
 .presence-person {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   min-block-size: 3.25rem;
   padding-block: 0.625rem;
 }
 .presence-person + .presence-person { border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
+
 .presence-initials {
   display: grid;
-  place-items: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
   border-radius: 50%;
-  background: rgba(var(--v-theme-info), 0.10);
+  background: rgba(var(--v-theme-info), 0.1);
+  block-size: 2.25rem;
   color: rgb(var(--v-action-info));
   font-size: 0.8125rem;
   font-weight: 600;
+  inline-size: 2.25rem;
+  place-items: center;
 }
 .presence-name { color: rgb(var(--v-theme-on-surface)); font-weight: 500; overflow-wrap: anywhere; }
 .presence-role { max-inline-size: 9rem; overflow-wrap: anywhere; }
-.presence-message, .presence-note { margin: 0; padding-block: 1rem; }
+
+.presence-message,
+ .presence-note { margin: 0; padding-block: 1rem; }
 .presence-body > .v-btn { margin-block-end: 0.5rem; }
+
 .presence-footer {
-  padding: 0.75rem var(--presence-inset);
   border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+  padding-block: 0.75rem;
+  padding-inline: var(--presence-inset);
 }
+
 @container (max-width: 26rem) {
   .presence-person { grid-template-columns: auto minmax(0, 1fr); }
   .presence-initials { grid-row: span 2; }

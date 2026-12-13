@@ -11,6 +11,7 @@ const props = defineProps({
 
 const failedPhoto = ref('')
 const src = computed(() => avatarSource(props.photo, props.sex, failedPhoto.value))
+
 const onPhotoError = event => {
   const failed = event.currentTarget.getAttribute('src')
   if (failed === props.photo?.trim()) failedPhoto.value = failed
@@ -18,8 +19,18 @@ const onPhotoError = event => {
 </script>
 
 <template>
-  <VAvatar :size="size" :rounded="rounded" class="person-avatar">
-    <img :key="src" :src="src" :alt="name || ''" decoding="async" @error="onPhotoError">
+  <VAvatar
+    :size="size"
+    :rounded="rounded"
+    class="person-avatar"
+  >
+    <img
+      :key="src"
+      :src="src"
+      :alt="name || ''"
+      decoding="async"
+      @error="onPhotoError"
+    >
     <slot />
   </VAvatar>
 </template>
@@ -33,8 +44,8 @@ const onPhotoError = event => {
 
 .person-avatar img {
   display: block;
-  inline-size: 100%;
   block-size: 100%;
+  inline-size: 100%;
   object-fit: cover;
 }
 </style>

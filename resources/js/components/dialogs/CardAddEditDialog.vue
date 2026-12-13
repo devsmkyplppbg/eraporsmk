@@ -115,14 +115,16 @@ const dialogModelValueUpdate = val => {
               cols="12"
               class="text-center"
             >
-              <VBtn prepend-icon="tabler-device-floppy"
+              <VBtn
+                prepend-icon="tabler-device-floppy"
                 class="me-4"
                 type="submit"
                 @click="formSubmit"
               >
                 Submit
               </VBtn>
-              <VBtn prepend-icon="tabler-x"
+              <VBtn
+                prepend-icon="tabler-x"
                 color="secondary"
                 variant="flat"
                 @click="$emit('update:isDialogVisible', false)"

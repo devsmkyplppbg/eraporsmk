@@ -14,7 +14,8 @@ const options = ref({
   selectedRole: null,
   sortby: 'nama_ekskul',
   sortbydesc: 'ASC',
-});
+})
+
 const headers = [
   {
     title: 'Nama Ekstrakurikuler',
@@ -36,27 +37,31 @@ const headers = [
     sortable: false,
   },
 ]
+
 const items = ref([])
 const total = ref(0)
 const loadingTable = ref(false)
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/referensi/ekstrakurikuler', {
       query: {
@@ -68,23 +73,26 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
+
 const showAnggota = ref(false)
 const isLoading = ref(false)
 const dialogTitle = ref('')
 const anggotaRombel = ref([])
 const rombonganBelajarId = ref()
 const loadingAnggota = ref([])
-const anggota = async (rombongan_belajar_id) => {
+
+const anggota = async rombongan_belajar_id => {
   rombonganBelajarId.value = rombongan_belajar_id
   loadingAnggota.value[rombongan_belajar_id] = true
   isLoading.value = true
@@ -101,13 +109,15 @@ const anggota = async (rombongan_belajar_id) => {
       anggotaRombel.value = getData.data
       isLoading.value = false
       loadingAnggota.value[rombongan_belajar_id] = false
-    }
+    },
   })
 }
+
 const reFecthAnggota = async () => {
   await anggota(rombonganBelajarId.value)
 }
 </script>
+
 <template>
   <section>
     <VCard class="mb-6">
@@ -115,28 +125,57 @@ const reFecthAnggota = async () => {
         <VCardTitle>Data Ekstrakurikuler</VCardTitle>
       </VCardItem>
       <VDivider />
-      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
+      <TableFilterBar
+        v-model:items-per-page="options.itemsPerPage"
+        v-model:search-query="options.searchQuery"
+      />
       <VDivider />
-      <VDataTableServer class="text-no-wrap" :items="items" :server-items-length="total" :headers="headers"
-        :options="options" :loading="loadingTable" @update:sortBy="updateSortBy">
+      <VDataTableServer
+        class="text-no-wrap"
+        :items="items"
+        :server-items-length="total"
+        :headers="headers"
+        :options="options"
+        :loading="loadingTable"
+        @update:sort-by="updateSortBy"
+      >
         <template #item.guru="{ item }">
           {{ item.guru.nama_lengkap }}
         </template>
         <template #item.anggota="{ item }">
-          <VBadge :content="item.rombongan_belajar.anggota_rombel_count" color="success">
-            <VBtn prepend-icon="tabler-eye" variant="text" color="on-surface" :loading="loadingAnggota[item.rombongan_belajar_id]"
-              :disabled="loadingAnggota[item.rombongan_belajar_id]" @click="anggota(item.rombongan_belajar_id)"
-              size="small">
+          <VBadge
+            :content="item.rombongan_belajar.anggota_rombel_count"
+            color="success"
+          >
+            <VBtn
+              prepend-icon="tabler-eye"
+              variant="text"
+              color="on-surface"
+              :loading="loadingAnggota[item.rombongan_belajar_id]"
+              :disabled="loadingAnggota[item.rombongan_belajar_id]"
+              size="small"
+              @click="anggota(item.rombongan_belajar_id)"
+            >
               Detil
             </VBtn>
           </VBadge>
         </template>
         <template #bottom>
-          <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+          <TablePagination
+            v-model:page="options.page"
+            :items-per-page="options.itemsPerPage"
+            :total-items="total"
+          />
         </template>
       </VDataTableServer>
     </VCard>
-    <AnggotaRombelDialog v-model:isDialogVisible="showAnggota" v-model:isLoading="isLoading" :dialog-title="dialogTitle"
-      v-model:listData="anggotaRombel" rombel-asal @refresh="reFecthAnggota" />
+    <AnggotaRombelDialog
+      v-model:is-dialog-visible="showAnggota"
+      v-model:is-loading="isLoading"
+      v-model:list-data="anggotaRombel"
+      :dialog-title="dialogTitle"
+      rombel-asal
+      @refresh="reFecthAnggota"
+    />
   </section>
 </template>

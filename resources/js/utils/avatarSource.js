@@ -5,7 +5,8 @@ export function avatarSource(photo, sex, failedPhoto = '') {
     return src
 
   const value = sex?.trim().toLowerCase()
-  if (/^(l|m|pria|male|laki[\s-]*laki)$/.test(value)) return '/images/avatars/potret-l.svg'
-  if (/^(p|f|w|wanita|female|perempuan)$/.test(value)) return '/images/avatars/potret-p.svg'
+  if (/^(?:l|m|pria|male|laki[\s-]*laki)$/.test(value)) return '/images/avatars/potret-l.svg'
+  if (/^(?:[pfw]|wanita|female|perempuan)$/.test(value)) return '/images/avatars/potret-p.svg'
+  
   return '/images/avatars/potret-netral.svg'
 }

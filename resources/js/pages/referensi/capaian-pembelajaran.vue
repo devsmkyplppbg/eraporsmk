@@ -3,9 +3,10 @@ definePage({
   meta: {
     action: 'read',
     subject: 'Guru',
-    title: 'Ref. Capaian Pembelajaran'
+    title: 'Ref. Capaian Pembelajaran',
   },
 })
+
 const options = ref({
   tingkat: null,
   rombongan_belajar_id: null,
@@ -15,7 +16,8 @@ const options = ref({
   searchQuery: '',
   sortby: 'updated_at',
   sortbydesc: 'DESC',
-});
+})
+
 const headers = [
   {
     key: 'mata_pelajaran_id',
@@ -56,29 +58,33 @@ const headers = [
     nowrap: true,
   },
 ]
+
 const items = ref([])
 const total = ref(0)
 const data_rombel = ref([])
 const data_mapel = ref([])
 const loadingTable = ref(false)
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/referensi/capaian-pembelajaran', {
       query: {
@@ -95,24 +101,28 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
+
 const filter = ref({
   tingkat: null,
   rombongan_belajar_id: null,
   pembelajaran_id: null,
 })
+
 const loadingRombel = ref(false)
 const loadingMapel = ref(false)
-const changeTingkat = async (val) => {
+
+const changeTingkat = async val => {
   loadingRombel.value = true
   data_rombel.value = []
   data_mapel.value = []
@@ -136,13 +146,14 @@ const changeTingkat = async (val) => {
         let getData = response._data
         loadingRombel.value = false
         data_rombel.value = getData
-      }
+      },
     })
   } else {
     loadingRombel.value = false
   }
 }
-const changeRombel = async (val) => {
+
+const changeRombel = async val => {
   data_mapel.value = []
   loadingMapel.value = true
   filter.value.pembelajaran_id = null
@@ -163,21 +174,24 @@ const changeRombel = async (val) => {
         let getData = response._data
         loadingMapel.value = false
         data_mapel.value = getData.mapel
-      }
+      },
     })
   } else {
     loadingMapel.value = false
   }
 }
-const changeMapel = async (val) => {
+
+const changeMapel = async val => {
   options.value.pembelajaran_id = val
 }
+
 const defaultForm = {
   semester_id: $semester.semester_id,
   user_id: $user.user_id,
   guru_id: $user.guru_id,
-  sekolah_id: $user.sekolah_id
+  sekolah_id: $user.sekolah_id,
 }
+
 const form = ref({
   tingkat: null,
   rombongan_belajar_id: null,
@@ -185,6 +199,7 @@ const form = ref({
   elemen: null,
   capaian_pembelajaran: null,
 })
+
 const errors = ref({
   tingkat: null,
   rombongan_belajar_id: null,
@@ -192,27 +207,34 @@ const errors = ref({
   elemen: null,
   capaian_pembelajaran: null,
 })
+
 const dataRombel = ref([])
 const dataMapel = ref([])
 const isDialogVisible = ref(false)
+
 const addNewData = () => {
   isDialogVisible.value = true
 }
+
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const confirmationText = ref()
 const getItem = ref({})
+
 const changeStatus = async (cp_id, aktif) => {
   getItem.value = { cp_id: cp_id, aktif: aktif }
   isConfirmDialogVisible.value = true
   confirmationText.value = (aktif) ? 'Tindakan ini akan menonaktifkan data Capaian Pembelajaran!' : 'Tindakan ini akan mengaktifkan data Capaian Pembelajaran!'
 }
-const confirmDelete = async (val) => {
+
+const confirmDelete = async val => {
   if (val) {
     await $api('/referensi/capaian-pembelajaran/update', {
       method: 'POST',
@@ -227,11 +249,14 @@ const confirmDelete = async (val) => {
     })
   }
 }
+
 const confirmClose = async () => {
-  await fetchData();
+  await fetchData()
 }
+
 const postData = async () => {
-  const mergedForm = { ...defaultForm, ...form.value };
+  const mergedForm = { ...defaultForm, ...form.value }
+
   await $api('/referensi/capaian-pembelajaran/save', {
     method: 'POST',
     body: mergedForm,
@@ -261,16 +286,20 @@ const postData = async () => {
     },
   })
 }
-const saveData = async (val) => {
+
+const saveData = async val => {
   if (val) {
     await postData()
   }
 }
-const changeFormTingkat = async (val) => {
+
+const changeFormTingkat = async val => {
   if (val) {
     loadingRombel.value = true
-    const newForm = { data: 'rombel' };
-    const mergedForm = { ...newForm, ...defaultForm, ...form.value };
+
+    const newForm = { data: 'rombel' }
+    const mergedForm = { ...newForm, ...defaultForm, ...form.value }
+
     await $api('/referensi/get-data', {
       method: 'POST',
       body: mergedForm,
@@ -278,15 +307,18 @@ const changeFormTingkat = async (val) => {
         let getData = response._data
         dataRombel.value = getData
         loadingRombel.value = false
-      }
+      },
     })
   }
 }
-const changeFormRombel = async (val) => {
+
+const changeFormRombel = async val => {
   if (val) {
     loadingMapel.value = true
-    const newForm = { data: 'mapel' };
-    const mergedForm = { ...newForm, ...defaultForm, ...form.value };
+
+    const newForm = { data: 'mapel' }
+    const mergedForm = { ...newForm, ...defaultForm, ...form.value }
+
     await $api('/referensi/get-data', {
       method: 'POST',
       body: mergedForm,
@@ -294,11 +326,12 @@ const changeFormRombel = async (val) => {
         let getData = response._data
         dataMapel.value = getData.mapel
         loadingMapel.value = false
-      }
+      },
     })
   }
 }
 </script>
+
 <template>
   <div>
     <VCard class="mb-6">
@@ -308,134 +341,312 @@ const changeFormRombel = async (val) => {
       <VDivider />
       <VCardText>
         <VRow>
-          <VCol cols="12" sm="4">
-            <AppSelect v-model="filter.tingkat" placeholder="== Filter Tingkat ==" :items="tingkatKelas" clearable
-              clear-icon="tabler-x" @update:model-value="changeTingkat" />
+          <VCol
+            cols="12"
+            sm="4"
+          >
+            <AppSelect
+              v-model="filter.tingkat"
+              placeholder="== Filter Tingkat =="
+              :items="tingkatKelas"
+              clearable
+              clear-icon="tabler-x"
+              @update:model-value="changeTingkat"
+            />
           </VCol>
-          <VCol cols="12" sm="4">
-            <AppSelect v-model="filter.rombongan_belajar_id" placeholder="== Filter Rombel == " :items="data_rombel"
-              clearable clear-icon="tabler-x" @update:model-value="changeRombel" item-value="rombongan_belajar_id"
-              item-title="nama" :loading="loadingRombel" :disabled="loadingRombel" />
+          <VCol
+            cols="12"
+            sm="4"
+          >
+            <AppSelect
+              v-model="filter.rombongan_belajar_id"
+              placeholder="== Filter Rombel == "
+              :items="data_rombel"
+              clearable
+              clear-icon="tabler-x"
+              item-value="rombongan_belajar_id"
+              item-title="nama"
+              :loading="loadingRombel"
+              :disabled="loadingRombel"
+              @update:model-value="changeRombel"
+            />
           </VCol>
-          <VCol cols="12" sm="4">
-            <AppSelect v-model="filter.pembelajaran_id" placeholder="== Filter Mapel ==" :items="data_mapel" clearable
-              clear-icon="tabler-x" @update:model-value="changeMapel" item-value="pembelajaran_id"
-              item-title="nama_mata_pelajaran" :loading="loadingMapel" :disabled="loadingMapel" />
+          <VCol
+            cols="12"
+            sm="4"
+          >
+            <AppSelect
+              v-model="filter.pembelajaran_id"
+              placeholder="== Filter Mapel =="
+              :items="data_mapel"
+              clearable
+              clear-icon="tabler-x"
+              item-value="pembelajaran_id"
+              item-title="nama_mata_pelajaran"
+              :loading="loadingMapel"
+              :disabled="loadingMapel"
+              @update:model-value="changeMapel"
+            />
           </VCol>
         </VRow>
       </VCardText>
-      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery">
-        <VBtn prepend-icon="tabler-plus" @click="addNewData">
+      <TableFilterBar
+        v-model:items-per-page="options.itemsPerPage"
+        v-model:search-query="options.searchQuery"
+      >
+        <VBtn
+          prepend-icon="tabler-plus"
+          @click="addNewData"
+        >
           Tambah Data
         </VBtn>
       </TableFilterBar>
       <VDivider />
-      <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" @update:sortBy="updateSortBy">
+      <VDataTableServer
+        :items="items"
+        :server-items-length="total"
+        :headers="headers"
+        :options="options"
+        :loading="loadingTable"
+        @update:sort-by="updateSortBy"
+      >
         <template #item.mata_pelajaran_id="{ item }">
           {{ item.mata_pelajaran.nama }}
         </template>
         <template #item.status="{ item }">
-          <VChip size="x-small" color="success" variant="elevated" v-if="item.aktif">
+          <VChip
+            v-if="item.aktif"
+            size="x-small"
+            color="success"
+            variant="elevated"
+          >
             Aktif
           </VChip>
-          <VChip size="x-small" color="error" variant="elevated" v-else>
+          <VChip
+            v-else
+            size="x-small"
+            color="error"
+            variant="elevated"
+          >
             Non Aktif
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <VBtn icon variant="text" :color="item.aktif ? 'error' : 'on-surface'" :aria-label="item.aktif ? 'Nonaktifkan capaian pembelajaran' : 'Aktifkan capaian pembelajaran'" @click="changeStatus(item.cp_id, item.aktif)">
+          <VBtn
+            icon
+            variant="text"
+            :color="item.aktif ? 'error' : 'on-surface'"
+            :aria-label="item.aktif ? 'Nonaktifkan capaian pembelajaran' : 'Aktifkan capaian pembelajaran'"
+            @click="changeStatus(item.cp_id, item.aktif)"
+          >
             <VIcon :icon="item.aktif ? 'tabler-x' : 'tabler-check'" />
-            <VTooltip location="top" activator="parent" transition="scale-transition">
+            <VTooltip
+              location="top"
+              activator="parent"
+              transition="scale-transition"
+            >
               <span v-if="item.aktif">Non Aktifkan</span>
               <span v-else>Aktifkan</span>
             </VTooltip>
           </VBtn>
         </template>
         <template #bottom>
-          <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+          <TablePagination
+            v-model:page="options.page"
+            :items-per-page="options.itemsPerPage"
+            :total-items="total"
+          />
         </template>
       </VDataTableServer>
     </VCard>
-    <DefaultDialog v-model:isDialogVisible="isDialogVisible" :dialog-title="`Tambah Data Capaian Pembelajaran`" :on-decision="saveData">
+    <DefaultDialog
+      v-model:is-dialog-visible="isDialogVisible"
+      dialog-title="Tambah Data Capaian Pembelajaran"
+      :on-decision="saveData"
+    >
       <template #content>
         <VRow>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="semester_id">Tahun Pelajaran</label>
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="semester_id"
+                >Tahun Pelajaran</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppTextField id="semester_id" :value="$semester.nama" disabled />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppTextField
+                  id="semester_id"
+                  :value="$semester.nama"
+                  disabled
+                />
               </VCol>
             </VRow>
           </VCol>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="tingkat">Tingkat Kelas</label>
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="tingkat"
+                >Tingkat Kelas</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppSelect v-model="form.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas"
-                  clearable clear-icon="tabler-x" @update:model-value="changeFormTingkat"
-                  :error-messages="errors.tingkat" />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppSelect
+                  v-model="form.tingkat"
+                  placeholder="== Pilih Tingkat kelas =="
+                  :items="tingkatKelas"
+                  clearable
+                  clear-icon="tabler-x"
+                  :error-messages="errors.tingkat"
+                  @update:model-value="changeFormTingkat"
+                />
               </VCol>
             </VRow>
           </VCol>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="rombongan_belajar_id">Rombongan
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="rombongan_belajar_id"
+                >Rombongan
                   Belajar</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppSelect v-model="form.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
-                  :items="dataRombel" clearable clear-icon="tabler-x" @update:model-value="changeFormRombel"
-                  item-value="rombongan_belajar_id" item-title="nama" :loading="loadingRombel" :disabled="loadingRombel"
-                  :error-messages="errors.rombongan_belajar_id" />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppSelect
+                  v-model="form.rombongan_belajar_id"
+                  placeholder="== Pilih Rombongan Belajar == "
+                  :items="dataRombel"
+                  clearable
+                  clear-icon="tabler-x"
+                  item-value="rombongan_belajar_id"
+                  item-title="nama"
+                  :loading="loadingRombel"
+                  :disabled="loadingRombel"
+                  :error-messages="errors.rombongan_belajar_id"
+                  @update:model-value="changeFormRombel"
+                />
               </VCol>
             </VRow>
           </VCol>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="mata_pelajaran_id">Mata Pelajaran</label>
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="mata_pelajaran_id"
+                >Mata Pelajaran</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppSelect v-model="form.mata_pelajaran_id" placeholder="== Pilih Mata Pelajaran ==" :items="dataMapel"
-                  clearable clear-icon="tabler-x" item-value="mata_pelajaran_id" item-title="nama_mata_pelajaran"
-                  :loading="loadingMapel" :disabled="loadingMapel" :error-messages="errors.mata_pelajaran_id" />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppSelect
+                  v-model="form.mata_pelajaran_id"
+                  placeholder="== Pilih Mata Pelajaran =="
+                  :items="dataMapel"
+                  clearable
+                  clear-icon="tabler-x"
+                  item-value="mata_pelajaran_id"
+                  item-title="nama_mata_pelajaran"
+                  :loading="loadingMapel"
+                  :disabled="loadingMapel"
+                  :error-messages="errors.mata_pelajaran_id"
+                />
               </VCol>
             </VRow>
           </VCol>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="elemen">Elemen</label>
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="elemen"
+                >Elemen</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppTextField id="elemen" v-model="form.elemen" placeholder="Elemen" persistent-placeholder
-                  :error-messages="errors.elemen" />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppTextField
+                  id="elemen"
+                  v-model="form.elemen"
+                  placeholder="Elemen"
+                  persistent-placeholder
+                  :error-messages="errors.elemen"
+                />
               </VCol>
             </VRow>
           </VCol>
           <VCol cols="12">
             <VRow no-gutters>
-              <VCol cols="12" md="3" class="d-flex align-items-center">
-                <label class="v-label text-body-2 text-high-emphasis" for="capaian_pembelajaran">Deskripsi Capaian
+              <VCol
+                cols="12"
+                md="3"
+                class="d-flex align-items-center"
+              >
+                <label
+                  class="v-label text-body-2 text-high-emphasis"
+                  for="capaian_pembelajaran"
+                >Deskripsi Capaian
                   Pembelajaran</label>
               </VCol>
-              <VCol cols="12" md="9">
-                <AppTextarea v-model="form.capaian_pembelajaran" placeholder="Deskripsi Capaian Pembelajaran" auto-grow
-                  :error-messages="errors.capaian_pembelajaran" />
+              <VCol
+                cols="12"
+                md="9"
+              >
+                <AppTextarea
+                  v-model="form.capaian_pembelajaran"
+                  placeholder="Deskripsi Capaian Pembelajaran"
+                  auto-grow
+                  :error-messages="errors.capaian_pembelajaran"
+                />
               </VCol>
             </VRow>
           </VCol>
         </VRow>
       </template>
     </DefaultDialog>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" :confirmation-text="confirmationText" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete" @close="confirmClose" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      :confirmation-text="confirmationText"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDelete"
+      @close="confirmClose"
+    />
   </div>
 </template>

@@ -37,7 +37,7 @@ export default [
             action: 'read',
             subject: 'Ref_Guru',
           },
-        ]
+        ],
       },
       {
         title: 'Rombongan Belajar',
@@ -59,7 +59,7 @@ export default [
             action: 'read',
             subject: 'Ref_Rombel',
           },
-        ]
+        ],
       },
       {
         title: 'Peserta Didik',
@@ -88,7 +88,7 @@ export default [
             subject: 'Password_pd',
             color: 'error',
           },
-        ]
+        ],
       },
       {
         title: 'Mata Pelajaran',

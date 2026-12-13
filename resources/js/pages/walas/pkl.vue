@@ -3,16 +3,18 @@ definePage({
   meta: {
     action: 'read',
     subject: 'Wali',
-    title: 'Praktik Kerja Lapangan'
+    title: 'Praktik Kerja Lapangan',
   },
 })
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
+
 const loading = ref({
   body: false,
   table: false,
 })
+
 const defaultForm = ref({
   user_id: $user.user_id,
   guru_id: $user.guru_id,
@@ -21,6 +23,7 @@ const defaultForm = ref({
   periode_aktif: $semester.nama,
   aksi: 'praktik-kerja-lapangan',
 })
+
 const form = ref({
   merdeka: false,
   allowed: false,
@@ -32,23 +35,28 @@ const form = ref({
   lama_prakerin: {},
   keterangan_prakerin: {},
 })
+
 const arrayData = ref({
   dudi: [],
   siswa: [],
 })
+
 const confirmed = ref(false)
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const errors = ref({
   dudi_id: null,
 })
+
 const fetchData = async () => {
-  loading.value.body = true;
+  loading.value.body = true
   try {
     const response = await useApi(createUrl('/walas', {
       query: {
@@ -59,26 +67,30 @@ const fetchData = async () => {
         periode_aktif: defaultForm.value.nama,
         aksi: defaultForm.value.aksi,
       },
-    }));
+    }))
+
     let getData = response.data.value
     form.value.merdeka = getData.merdeka
     form.value.informasi = getData.notif
     form.value.allowed = getData.allowed
     arrayData.value.dudi = getData.data_dudi
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loading.value.body = false;
+    loading.value.body = false
   }
 }
+
 const onSubmit = async () => {
   confirmed.value = true
-  const mergedForm = { ...defaultForm.value, ...form.value };
+
+  const mergedForm = { ...defaultForm.value, ...form.value }
+
   await $api("/walas/save", {
     method: "POST",
     body: mergedForm,
     onResponseError({ response }) {
-      console.log('ERROR:', response._data.errors);
+      console.log('ERROR:', response._data.errors)
       confirmed.value = false
     },
     onResponse({ response }) {
@@ -88,18 +100,20 @@ const onSubmit = async () => {
         isNotifVisible.value = true
         notif.value = getData
       }
-    }
+    },
   })
 }
-const getData = async (postData) => {
+
+const getData = async postData => {
   const mergedForm = { ...postData, ...defaultForm.value, ...form.value }
+
   await $api("/walas/get-data", {
     method: "POST",
     body: mergedForm,
     onResponse({ response }) {
       let getData = response._data
       arrayData.value.siswa = getData.data_siswa
-      getData.data_siswa.forEach((siswa) => {
+      getData.data_siswa.forEach(siswa => {
         form.value.prakerin_id[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.single_prakerin?.prakerin_id
         form.value.lokasi_prakerin[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.single_prakerin?.lokasi_prakerin ?? getData.dudi.alamat_jalan
         form.value.skala[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.single_prakerin?.skala
@@ -110,7 +124,8 @@ const getData = async (postData) => {
     },
   })
 }
-const changeDudi = async (val) => {
+
+const changeDudi = async val => {
   form.value.prakerin_id = {}
   form.value.lokasi_prakerin = {}
   form.value.skala = {}
@@ -123,6 +138,7 @@ const changeDudi = async (val) => {
   }
 }
 </script>
+
 <template>
   <VCard>
     <VCardItem class="pb-4">
@@ -131,7 +147,12 @@ const changeDudi = async (val) => {
     <VDivider />
     <template v-if="loading.body">
       <VCardText class="text-center">
-        <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+        <VProgressCircular
+          :size="60"
+          indeterminate
+          color="error"
+          class="my-10"
+        />
       </VCardText>
     </template>
     <template v-else>
@@ -141,33 +162,72 @@ const changeDudi = async (val) => {
             <VRow>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="dudi_id">DUDI</label>
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
+                    <label
+                      class="v-label text-body-2 text-high-emphasis"
+                      for="dudi_id"
+                    >DUDI</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppAutocomplete v-model="form.dudi_id" placeholder="== Pilih DUDI ==" :items="arrayData.dudi"
-                      clearable clear-icon="tabler-x" @update:model-value="changeDudi" :error-messages="errors.dudi_id"
-                      item-value="dudi_id" item-title="nama" />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppAutocomplete
+                      v-model="form.dudi_id"
+                      placeholder="== Pilih DUDI =="
+                      :items="arrayData.dudi"
+                      clearable
+                      clear-icon="tabler-x"
+                      :error-messages="errors.dudi_id"
+                      item-value="dudi_id"
+                      item-title="nama"
+                      @update:model-value="changeDudi"
+                    />
                   </VCol>
                 </VRow>
               </VCol>
             </VRow>
-            <div class="text-center" v-if="loading.table">
-              <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+            <div
+              v-if="loading.table"
+              class="text-center"
+            >
+              <VProgressCircular
+                :size="60"
+                indeterminate
+                color="error"
+                class="my-10"
+              />
             </div>
           </VCardText>
           <VTable v-if="arrayData.siswa.length">
             <thead>
               <tr>
-                <th class="text-center">Nama Peserta Didik</th>
-                <th class="text-center">Alamat DUDI</th>
-                <th class="text-center">Skala Kesesuaian dengan Kompetensi Keahlian <br>(1-10)</th>
-                <th class="text-center">Lamanya (bulan)</th>
-                <th class="text-center">Keterangan</th>
+                <th class="text-center">
+                  Nama Peserta Didik
+                </th>
+                <th class="text-center">
+                  Alamat DUDI
+                </th>
+                <th class="text-center">
+                  Skala Kesesuaian dengan Kompetensi Keahlian <br>(1-10)
+                </th>
+                <th class="text-center">
+                  Lamanya (bulan)
+                </th>
+                <th class="text-center">
+                  Keterangan
+                </th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="item in arrayData.siswa">
+              <tr
+                v-for="(item, index) in arrayData.siswa"
+                :key="index"
+              >
                 <td>
                   <ProfileSiswa :item="item" />
                 </td>
@@ -175,9 +235,13 @@ const changeDudi = async (val) => {
                   <AppTextField v-model="form.lokasi_prakerin[item.anggota_rombel.anggota_rombel_id]" />
                 </td>
                 <td>
-                  <AppSelect v-model="form.skala[item.anggota_rombel.anggota_rombel_id]" placeholder="== Pilih Skala =="
-                    :items="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]" clearable clear-icon="tabler-x">
-                  </AppSelect>
+                  <AppSelect
+                    v-model="form.skala[item.anggota_rombel.anggota_rombel_id]"
+                    placeholder="== Pilih Skala =="
+                    :items="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+                    clearable
+                    clear-icon="tabler-x"
+                  />
                 </td>
                 <td>
                   <AppTextField v-model="form.lama_prakerin[item.anggota_rombel.anggota_rombel_id]" />
@@ -188,8 +252,17 @@ const changeDudi = async (val) => {
               </tr>
             </tbody>
           </VTable>
-          <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="arrayData.siswa.length">
-            <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+          <VCardText
+            v-if="arrayData.siswa.length"
+            class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible"
+          >
+            <VBtn
+              prepend-icon="tabler-device-floppy"
+              variant="elevated"
+              type="submit"
+              :loading="confirmed"
+              :disabled="confirmed"
+            >
               Simpan
             </VBtn>
           </VCardText>
@@ -197,15 +270,28 @@ const changeDudi = async (val) => {
       </template>
       <template v-else>
         <VCardText>
-          <VAlert color="error" class="my-4" variant="tonal">
-            <h2 class="mt-4 mb-4 text-center">Akses ditutup!</h2>
-            <p v-html="form.informasi"></p>
+          <VAlert
+            color="error"
+            class="my-4"
+            variant="tonal"
+          >
+            <h2 class="mt-4 mb-4 text-center">
+              Akses ditutup!
+            </h2>
+            <!-- eslint-disable-next-line vue/no-v-html -- isi dari data server sendiri -->
+            <p v-html="form.informasi" />
           </VAlert>
         </VCardText>
       </template>
     </template>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" confirmation-text="Tindakan ini tidak dapat dikembalikan!"
-      :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      confirmation-text="Tindakan ini tidak dapat dikembalikan!"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+    />
   </VCard>
 </template>

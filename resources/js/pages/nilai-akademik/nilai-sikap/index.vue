@@ -14,7 +14,8 @@ const options = ref({
   selectedRole: null,
   sortby: 'updated_at',
   sortbydesc: 'DESC',
-});
+})
+
 const headers = [
   {
     title: 'Nama PD',
@@ -57,28 +58,33 @@ const headers = [
     nowrap: true,
   },
 ]
+
 const items = ref([])
 const total = ref(0)
 const loadingTable = ref(false)
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const isKurtilas = ref()
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/penilaian/nilai-sikap', {
       query: {
@@ -92,25 +98,30 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
     isKurtilas.value = getData.value.kurtilas
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
+
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: '',
   title: '',
   text: '',
 })
+
 const deletedId = ref()
+
 const aksi = (id, aksi) => {
   if (aksi == 'hapus') {
     deletedId.value = id
@@ -118,8 +129,9 @@ const aksi = (id, aksi) => {
   } else {
     //
   }
-  console.log(aksi, id);
+  console.log(aksi, id)
 }
+
 const confirmDelete = async () => {
   await $api("/penilaian/destroy", {
     method: "POST",
@@ -128,17 +140,19 @@ const confirmDelete = async () => {
       id: deletedId.value,
     },
     onResponse({ response }) {
-      let getData = response._data;
+      let getData = response._data
       deletedId.value = undefined
       isNotifVisible.value = true
       notif.value = getData
     },
-  });
+  })
 }
+
 const confirmClose = async () => {
-  await fetchData();
+  await fetchData()
 }
 </script>
+
 <template>
   <section>
     <VCard class="mb-6">
@@ -147,21 +161,37 @@ const confirmClose = async () => {
       </VCardItem>
       <VDivider />
       <template v-if="isKurtilas">
-        <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery">
-          <VBtn prepend-icon="tabler-plus" :to="{ name: 'nilai-akademik-nilai-sikap-input-nilai' }">
+        <TableFilterBar
+          v-model:items-per-page="options.itemsPerPage"
+          v-model:search-query="options.searchQuery"
+        >
+          <VBtn
+            prepend-icon="tabler-plus"
+            :to="{ name: 'nilai-akademik-nilai-sikap-input-nilai' }"
+          >
             Input Nilai
           </VBtn>
         </TableFilterBar>
         <VDivider />
-        <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-          :loading="loadingTable" @update:sortBy="updateSortBy">
+        <VDataTableServer
+          :items="items"
+          :server-items-length="total"
+          :headers="headers"
+          :options="options"
+          :loading="loadingTable"
+          @update:sort-by="updateSortBy"
+        >
           <template #item.nama_pd="{ item }">
             <div class="d-flex align-center gap-x-4">
-              <AppAvatar :photo="item.anggota_rombel.peserta_didik.photo"
+              <AppAvatar
+                :photo="item.anggota_rombel.peserta_didik.photo"
                 :name="item.anggota_rombel.peserta_didik.nama"
-                :sex="item.anggota_rombel.peserta_didik.jenis_kelamin" />
+                :sex="item.anggota_rombel.peserta_didik.jenis_kelamin"
+              />
               <div class="d-flex flex-column">
-                <h6 class="text-base">{{ item.anggota_rombel.peserta_didik.nama }}</h6>
+                <h6 class="text-base">
+                  {{ item.anggota_rombel.peserta_didik.nama }}
+                </h6>
                 <div class="text-sm">
                   {{ item.anggota_rombel.peserta_didik.nisn }}
                 </div>
@@ -183,36 +213,63 @@ const confirmClose = async () => {
             </VChip>
           </template>
           <template #item.aksi="{ item }">
-            <IconBtn aria-label="Ubah nilai sikap" :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }">
-              <VTooltip activator="parent" location="top">
+            <IconBtn
+              aria-label="Ubah nilai sikap"
+              :to="{ name: 'nilai-akademik-nilai-sikap-id', params: { id: item.nilai_budaya_kerja_id } }"
+            >
+              <VTooltip
+                activator="parent"
+                location="top"
+              >
                 Ubah Data
               </VTooltip>
               <VIcon icon="tabler-pencil" />
             </IconBtn>
 
-            <IconBtn color="error" aria-label="Hapus nilai sikap" @click="aksi(item.nilai_budaya_kerja_id, 'hapus')">
-              <VTooltip activator="parent" location="top">
+            <IconBtn
+              color="error"
+              aria-label="Hapus nilai sikap"
+              @click="aksi(item.nilai_budaya_kerja_id, 'hapus')"
+            >
+              <VTooltip
+                activator="parent"
+                location="top"
+              >
                 Hapus Data
               </VTooltip>
               <VIcon icon="tabler-trash" />
             </IconBtn>
           </template>
           <template #bottom>
-            <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+            <TablePagination
+              v-model:page="options.page"
+              :items-per-page="options.itemsPerPage"
+              :total-items="total"
+            />
           </template>
         </VDataTableServer>
       </template>
       <template v-else>
         <VCardText>
-          <VAlert color="error" variant="tonal">
+          <VAlert
+            color="error"
+            variant="tonal"
+          >
             Penilaian Sikap hanya bagi Satuan Pendidikan yang memiliki Rombongan Belajar Kurikulum 2013!
           </VAlert>
         </VCardText>
       </template>
     </VCard>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" confirmation-text="Tindakan ini tidak dapat dikembalikan!"
-      :confirm-color="notif.color" :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete"
-      @close="confirmClose" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      confirmation-text="Tindakan ini tidak dapat dikembalikan!"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDelete"
+      @close="confirmClose"
+    />
   </section>
 </template>

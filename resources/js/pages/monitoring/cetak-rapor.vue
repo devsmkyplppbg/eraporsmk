@@ -6,6 +6,7 @@ definePage({
     title: 'Monitoring \u00bb Cetak Rapor',
   },
 })
+
 const form = ref({
   tingkat: null,
   rombongan_belajar_id: null,
@@ -18,24 +19,29 @@ const form = ref({
   is_ppa: false,
   is_new_ppa: true,
 })
+
 const arrayData = ref({
   rombel: [],
   siswa: [],
 })
+
 const loading = ref({
   rombel: false,
   body: false,
 })
+
 const namaRombel = computed(() => arrayData.value.rombel.find(r => r.rombongan_belajar_id === form.value.rombongan_belajar_id)?.nama || '')
-const getData = async (postData) => {
-  const mergedForm = { ...postData, ...form.value };
+
+const getData = async postData => {
+  const mergedForm = { ...postData, ...form.value }
+
   await $api("/monitoring/get-data", {
     method: "POST",
     body: mergedForm,
     onResponse({ response }) {
-      let getData = response._data;
+      let getData = response._data
       if (postData.data == "rombel") {
-        arrayData.value.rombel = getData;
+        arrayData.value.rombel = getData
       }
       if (postData.data == "siswa") {
         arrayData.value.siswa = getData.data_siswa
@@ -45,33 +51,36 @@ const getData = async (postData) => {
         form.value.is_new_ppa = getData.is_new_ppa
       }
     },
-  });
+  })
 }
-const changeTingkat = async (val) => {
-  form.value.rombongan_belajar_id = null;
+
+const changeTingkat = async val => {
+  form.value.rombongan_belajar_id = null
   arrayData.value.rombel = []
   arrayData.value.siswa = []
   if (val) {
-    loading.value.rombel = true;
+    loading.value.rombel = true
     await getData({
       data: "rombel",
     }).then(() => {
-      loading.value.rombel = false;
-    });
+      loading.value.rombel = false
+    })
   }
 }
-const changeRombel = async (val) => {
+
+const changeRombel = async val => {
   arrayData.value.siswa = []
   if (val) {
-    loading.value.body = true;
+    loading.value.body = true
     await getData({
       data: "siswa",
     }).then(() => {
-      loading.value.body = false;
-    });
+      loading.value.body = false
+    })
   }
 }
 </script>
+
 <template>
   <VCard class="mb-6">
     <VCardItem class="pb-4">
@@ -82,36 +91,86 @@ const changeRombel = async (val) => {
       <VRow>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="app-text-field-semester_id">Tahun Pelajaran</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="app-text-field-semester_id"
+              >Tahun Pelajaran</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppTextField id="semester_id" :value="$semester.nama" disabled />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppTextField
+                id="semester_id"
+                :value="$semester.nama"
+                disabled
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="app-select-tingkat">Tingkat Kelas</label>
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="app-select-tingkat"
+              >Tingkat Kelas</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppSelect id="tingkat" v-model="form.tingkat" placeholder="== Pilih Tingkat kelas ==" :items="tingkatKelas" clearable
-                clear-icon="tabler-x" @update:model-value="changeTingkat" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppSelect
+                id="tingkat"
+                v-model="form.tingkat"
+                placeholder="== Pilih Tingkat kelas =="
+                :items="tingkatKelas"
+                clearable
+                clear-icon="tabler-x"
+                @update:model-value="changeTingkat"
+              />
             </VCol>
           </VRow>
         </VCol>
         <VCol cols="12">
           <VRow no-gutters>
-            <VCol cols="12" md="3" class="d-flex align-items-center">
-              <label class="v-label text-body-2 text-high-emphasis" for="app-select-rombonganBelajarId">Rombongan
+            <VCol
+              cols="12"
+              md="3"
+              class="d-flex align-items-center"
+            >
+              <label
+                class="v-label text-body-2 text-high-emphasis"
+                for="app-select-rombonganBelajarId"
+              >Rombongan
                 Belajar</label>
             </VCol>
-            <VCol cols="12" md="9">
-              <AppSelect id="rombonganBelajarId" v-model="form.rombongan_belajar_id" placeholder="== Pilih Rombongan Belajar == "
-                :items="arrayData.rombel" clearable clear-icon="tabler-x" @update:model-value="changeRombel"
-                item-value="rombongan_belajar_id" item-title="nama" :loading="loading.rombel"
-                :disabled="loading.rombel" />
+            <VCol
+              cols="12"
+              md="9"
+            >
+              <AppSelect
+                id="rombonganBelajarId"
+                v-model="form.rombongan_belajar_id"
+                placeholder="== Pilih Rombongan Belajar == "
+                :items="arrayData.rombel"
+                clearable
+                clear-icon="tabler-x"
+                item-value="rombongan_belajar_id"
+                item-title="nama"
+                :loading="loading.rombel"
+                :disabled="loading.rombel"
+                @update:model-value="changeRombel"
+              />
             </VCol>
           </VRow>
         </VCol>
@@ -120,10 +179,20 @@ const changeRombel = async (val) => {
     <template v-if="loading.body">
       <VDivider />
       <VCardText class="text-center">
-        <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+        <VProgressCircular
+          :size="60"
+          indeterminate
+          color="error"
+          class="my-10"
+        />
       </VCardText>
     </template>
-    <CetakRaporTabel v-else-if="form.rombongan_belajar_id" :key="form.rombongan_belajar_id" :siswa="arrayData.siswa"
-      :form="form" :nama-rombel="namaRombel" />
+    <CetakRaporTabel
+      v-else-if="form.rombongan_belajar_id"
+      :key="form.rombongan_belajar_id"
+      :siswa="arrayData.siswa"
+      :form="form"
+      :nama-rombel="namaRombel"
+    />
   </VCard>
 </template>

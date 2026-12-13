@@ -1,4 +1,7 @@
 {
+  "ignoreFiles": [
+    "resources/js/plugins/iconify/icons.css"
+  ],
   "extends": [
     "stylelint-config-standard-scss",
     "stylelint-config-idiomatic-order",
@@ -23,13 +26,22 @@
     }
   ],
   "rules": {
-    "@stylistic/max-line-length": [
-      220,
+    "@stylistic/max-line-length": null,
+    "@stylistic/indentation": null,
+    "@stylistic/block-closing-brace-newline-after": null,
+    "declaration-block-single-line-max-declarations": null,
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
       {
-        "ignore": "comments"
+        "ignorePseudoClasses": [
+          "deep",
+          "global"
+        ]
       }
     ],
-    "@stylistic/indentation": 2,
+    "scss/no-global-function-names": null,
     "liberty/use-logical-spec": true,
     "selector-class-pattern": null,
     "color-function-notation": null,

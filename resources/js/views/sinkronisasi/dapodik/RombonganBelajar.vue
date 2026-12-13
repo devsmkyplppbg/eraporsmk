@@ -11,8 +11,9 @@ const props = defineProps({
   tokenDapodik: {
     type: String,
     default: '',
-  }
+  },
 })
+
 const headers = [
   {
     title: 'Kelas',
@@ -49,6 +50,7 @@ const headers = [
     sortable: false,
   },
 ]
+
 const options = ref({
   page: 1,
   itemsPerPage: 10,
@@ -56,18 +58,21 @@ const options = ref({
   selectedRole: null,
   sortby: 'nama',
   sortbydesc: 'ASC',
-});
+})
+
 const loadingTable = ref(false)
 const items = ref([])
 const total = ref(0)
 const url_dapodik = ref()
 const token_dapodik = ref()
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/sinkronisasi/rombongan-belajar', {
       query: {
@@ -79,34 +84,41 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data.value
     items.value = getData.data.data
     total.value = getData.data.total
     url_dapodik.value = getData.url_dapodik
     token_dapodik.value = getData.token_dapodik
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
+
 const isAlertDialogVisible = ref(false)
 const isLoadingDialogVisible = ref(false)
+
 const notif = ref({
   color: '',
   title: '',
   text: '',
 })
+
 const aksi = ref()
+
 const handleMatev = (rombongan_belajar_id, nama_kelas) => {
   isLoadingDialogVisible.value = true
   matevRapor(rombongan_belajar_id, nama_kelas)
 }
+
 const handleKirim = (rombongan_belajar_id, nama_kelas) => {
   isLoadingDialogVisible.value = true
   kirimNilai(rombongan_belajar_id, nama_kelas)
 }
+
 const matevRapor = async (rombongan_belajar_id, nama_kelas) => {
   await $api('/sinkronisasi/matev-rapor', {
     method: 'POST',
@@ -119,9 +131,10 @@ const matevRapor = async (rombongan_belajar_id, nama_kelas) => {
       notif.value = getData
       isLoadingDialogVisible.value = false
       isAlertDialogVisible.value = true
-    }
+    },
   })
 }
+
 const kirimNilai = async (rombongan_belajar_id, nama_kelas) => {
   await $api('/sinkronisasi/kirim-nilai', {
     method: 'POST',
@@ -138,25 +151,27 @@ const kirimNilai = async (rombongan_belajar_id, nama_kelas) => {
       notif.value = getData
       isLoadingDialogVisible.value = false
       isAlertDialogVisible.value = true
-    }
+    },
   })
 }
+
 const confirmDialog = async () => {
   await fetchData()
 }
+
 onMounted(async () => {
   if (props.isTabActive == 'Rombongan Belajar') {
-    await fetchData();
+    await fetchData()
   }
-});
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
 watch(props, async () => {
   if (props.isTabActive == 'Rombongan Belajar') {
@@ -164,31 +179,56 @@ watch(props, async () => {
   }
 }, { deep: true })
 </script>
+
 <template>
   <div>
-    <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
+    <TableFilterBar
+      v-model:items-per-page="options.itemsPerPage"
+      v-model:search-query="options.searchQuery"
+    />
     <VDivider />
-    <VDataTableServer v-model:page="options.page" :items-per-page="options.itemsPerPage" :items-per-page-options="[
-      { value: 10, title: '10' },
-      { value: 20, title: '20' },
-      { value: 50, title: '50' },
-      { value: 100, title: '100' },
-    ]" :items="items" :server-items-length="total" :items-length="total" :headers="headers" items-per-page-text="Item"
-      class="text-no-wrap" :options="options" :loading="loadingTable"
-      @update:sortBy="updateSortBy">
+    <VDataTableServer
+      v-model:page="options.page"
+      :items-per-page="options.itemsPerPage"
+      :items-per-page-options="[
+        { value: 10, title: '10' },
+        { value: 20, title: '20' },
+        { value: 50, title: '50' },
+        { value: 100, title: '100' },
+      ]"
+      :items="items"
+      :server-items-length="total"
+      :items-length="total"
+      :headers="headers"
+      items-per-page-text="Item"
+      class="text-no-wrap"
+      :options="options"
+      :loading="loadingTable"
+      @update:sort-by="updateSortBy"
+    >
       <template #item.wali_kelas="{ item }">
         {{ item.wali_kelas.nama_lengkap }}
       </template>
       <template #item.generate_matev="{ item }">
         <template v-if="item.pembelajaran_count">
-          <VBtn prepend-icon="tabler-file-export" color="on-surface" variant="text" size="small" @click="handleMatev(item.rombongan_belajar_id, item.nama)">
+          <VBtn
+            prepend-icon="tabler-file-export"
+            color="on-surface"
+            variant="text"
+            size="small"
+            @click="handleMatev(item.rombongan_belajar_id, item.nama)"
+          >
             Generate
           </VBtn>
         </template>
         <template v-else>
           <VTooltip location="top">
             <template #activator="{ props }">
-              <VIcon v-bind="props" size="30" icon="tabler-help" />
+              <VIcon
+                v-bind="props"
+                size="30"
+                icon="tabler-help"
+              />
             </template>
             <span>Kelas {{ item.nama }} belum memiliki Pembelajaran termapping!</span>
           </VTooltip>
@@ -196,29 +236,55 @@ watch(props, async () => {
       </template>
       <template #item.nilai="{ item }">
         <template v-if="item.matev">
-          <VBtn prepend-icon="tabler-send" color="primary" size="small" @click="handleKirim(item.rombongan_belajar_id, item.nama)">
+          <VBtn
+            prepend-icon="tabler-send"
+            color="primary"
+            size="small"
+            @click="handleKirim(item.rombongan_belajar_id, item.nama)"
+          >
             Kirim Data
           </VBtn>
         </template>
         <template v-else>
           <VTooltip location="top">
             <template #activator="{ props }">
-              <VIcon v-bind="props" size="30" icon="tabler-help" />
+              <VIcon
+                v-bind="props"
+                size="30"
+                icon="tabler-help"
+              />
             </template>
             <span>Kelas {{ item.nama }} belum memiliki Mata Evaluasi!</span>
           </VTooltip>
         </template>
       </template>
     </VDataTableServer>
-    <VDialog v-model="isLoadingDialogVisible" width="300" persistent>
+    <VDialog
+      v-model="isLoadingDialogVisible"
+      width="300"
+      persistent
+    >
       <VCard color="primary">
-        <VCardText class="pt-3" role="status">
+        <VCardText
+          class="pt-3"
+          role="status"
+        >
           Mohon menunggu...
-          <VProgressLinear indeterminate bg-color="rgba(var(--v-theme-surface), 0.1)" :height="8" class="mb-0 mt-4" />
+          <VProgressLinear
+            indeterminate
+            bg-color="rgba(var(--v-theme-surface), 0.1)"
+            :height="8"
+            class="mb-0 mt-4"
+          />
         </VCardText>
       </VCard>
     </VDialog>
-    <AlertDialog v-model:isDialogVisible="isAlertDialogVisible" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" />
+    <AlertDialog
+      v-model:is-dialog-visible="isAlertDialogVisible"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDialog"
+    />
   </div>
 </template>

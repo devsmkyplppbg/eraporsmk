@@ -3,45 +3,52 @@ definePage({
   meta: {
     action: 'read',
     subject: 'Ekskul',
-    title: 'Nilai Ekstrakurikuler'
+    title: 'Nilai Ekstrakurikuler',
   },
 })
-const removeEmptyValues = (obj) => {
+
+const removeEmptyValues = obj => {
   Object.keys(obj).forEach(key => {
     if (obj[key] && typeof obj[key] === 'object') {
-      removeEmptyValues(obj[key]);
+      removeEmptyValues(obj[key])
       if (Object.keys(obj[key]).length === 0) {
-        delete obj[key];
+        delete obj[key]
       }
     } else if (obj[key] === '' || obj[key] === null || obj[key] === undefined) {
-      delete obj[key];
+      delete obj[key]
     }
-  });
-  return obj;
+  })
+  
+  return obj
 }
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
+
 const loading = ref({
   ekskul: false,
   rombel: false,
-  body: false
+  body: false,
 })
+
 const fetchData = async () => {
-  loading.value.ekskul = true;
+  loading.value.ekskul = true
   await getData({
     data: "ekstrakurikuler",
   }).then(() => {
-    loading.value.ekskul = false;
-  });
+    loading.value.ekskul = false
+  })
 }
-const getData = async (postData) => {
-  const mergedForm = { ...postData, ...form.value };
+
+const getData = async postData => {
+  const mergedForm = { ...postData, ...form.value }
+
   await $api("/referensi/get-data", {
     method: "POST",
     body: mergedForm,
     onResponse({ response }) {
-      let getData = response._data;
+      let getData = response._data
       if (postData.data == "ekstrakurikuler") {
         arrayData.value.ekstrakurikuler = getData.data_ekskul
         arrayData.value.data_nilai = getData.data_nilai
@@ -54,7 +61,7 @@ const getData = async (postData) => {
       if (postData.data == "kelas") {
         var nilai_ekskul = {}
         var deskripsi_ekskul = {}
-        getData.siswa.forEach((siswa) => {
+        getData.siswa.forEach(siswa => {
           nilai_ekskul[siswa.anggota_ekskul.anggota_rombel_id] = siswa.anggota_ekskul.single_nilai_ekstrakurikuler?.nilai
           deskripsi_ekskul[siswa.anggota_ekskul.anggota_rombel_id] = siswa.anggota_ekskul.single_nilai_ekstrakurikuler?.deskripsi_ekskul
         })
@@ -66,8 +73,9 @@ const getData = async (postData) => {
         showBtn.value = true
       }
     },
-  });
+  })
 }
+
 const form = ref({
   semester_id: $semester.semester_id,
   user_id: $user.user_id,
@@ -79,40 +87,49 @@ const form = ref({
   nilai_ekskul: {},
   deskripsi_ekskul: {},
 })
+
 const errors = ref({
   rombongan_belajar_id: null,
 })
+
 const arrayData = ref({
   ekstrakurikuler: [],
   rombel: [],
   siswa: [],
   data_nilai: [],
 })
+
 const showBtn = ref(false)
 const confirmed = ref(false)
-const isConfirmDialogVisible = ref(false);
-const isNotifVisible = ref(false);
-const confirmationText = ref("");
+const isConfirmDialogVisible = ref(false)
+const isNotifVisible = ref(false)
+const confirmationText = ref("")
+
 const notif = ref({
   color: "",
   title: "",
   text: "",
-});
+})
+
 const namaEkskul = ref()
 const namaRombel = ref()
 const isReset = ref(false)
+
 const onSubmit = async () => {
-  confirmed.value = true;
+  confirmed.value = true
+
   const newForm = {
-    opsi: 'nilai-ekskul'
+    opsi: 'nilai-ekskul',
   }
-  const mergedForm = { ...newForm, ...form.value };
+
+  const mergedForm = { ...newForm, ...form.value }
+
   await $api("/penilaian/simpan", {
     method: "POST",
     body: mergedForm,
     onResponse({ response }) {
-      let getData = response._data;
-      confirmed.value = false;
+      let getData = response._data
+      confirmed.value = false
       arrayData.value = {
         ekstrakurikuler: [],
         rombel: [],
@@ -120,35 +137,38 @@ const onSubmit = async () => {
         data_nilai: [],
       }
       if (getData.errors) {
-        errors.value = getData.errors;
+        errors.value = getData.errors
       } else {
-        isNotifVisible.value = true;
-        notif.value = getData;
+        isNotifVisible.value = true
+        notif.value = getData
       }
     },
-  });
+  })
 }
-const changeEkskul = async (val) => {
+
+const changeEkskul = async val => {
   if (val) {
-    loading.value.rombel = true;
+    loading.value.rombel = true
     await getData({
       data: "reguler",
     }).then(() => {
-      loading.value.rombel = false;
-    });
+      loading.value.rombel = false
+    })
   }
 }
-const changeRombel = async (val) => {
+
+const changeRombel = async val => {
   if (val) {
     isReset.value = false
-    loading.value.body = true;
+    loading.value.body = true
     await getData({
       data: "kelas",
     }).then(() => {
-      loading.value.body = false;
-    });
+      loading.value.body = false
+    })
   }
 }
+
 const changeNilai = (val, anggota_rombel_id) => {
   var template_desk = {
     1: 'Sangat Aktif',
@@ -158,11 +178,12 @@ const changeNilai = (val, anggota_rombel_id) => {
   }
   form.value.deskripsi_ekskul[anggota_rombel_id] = (val) ? `${template_desk[val]} dalam kegiatan ${namaEkskul.value}` : ''
 }
+
 const confirmClose = () => {
   loading.value = {
     ekskul: false,
     rombel: false,
-    body: false
+    body: false,
   }
   form.value = {
     semester_id: $semester.semester_id,
@@ -199,27 +220,32 @@ const confirmClose = () => {
   isReset.value = false
   fetchData()
 }
+
 const resetNilai = async () => {
   isConfirmDialogVisible.value = true
   confirmationText.value = `Seluruh Nilai ${namaEkskul.value} di Kelas ${namaRombel.value} akan dihapus!`
-  console.log('resetNilai');
+  console.log('resetNilai')
 }
+
 const confirmDialog = async () => {
   const newForm = {
-    data: 'nilai-ekskul'
+    data: 'nilai-ekskul',
   }
-  const mergedForm = { ...newForm, ...form.value };
+
+  const mergedForm = { ...newForm, ...form.value }
+
   await $api("/penilaian/destroy", {
     method: "POST",
     body: mergedForm,
     onResponse({ response }) {
-      let getData = response._data;
+      let getData = response._data
       isNotifVisible.value = true
       notif.value = getData
     },
-  });
+  })
 }
 </script>
+
 <template>
   <div>
     <VCard class="mb-6">
@@ -232,52 +258,117 @@ const confirmDialog = async () => {
           <VRow>
             <VCol cols="12">
               <VRow no-gutters>
-                <VCol cols="12" md="3" class="d-flex align-items-center">
-                  <label class="v-label text-body-2 text-high-emphasis" for="semester_id">Tahun
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="semester_id"
+                  >Tahun
                     Pelajaran</label>
                 </VCol>
-                <VCol cols="12" md="9">
-                  <AppTextField id="semester_id" :value="$semester.nama" disabled />
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppTextField
+                    id="semester_id"
+                    :value="$semester.nama"
+                    disabled
+                  />
                 </VCol>
               </VRow>
             </VCol>
             <VCol cols="12">
               <VRow no-gutters>
-                <VCol cols="12" md="3" class="d-flex align-items-center">
-                  <label class="v-label text-body-2 text-high-emphasis"
-                    for="rombongan_belajar_id">Ekstrakurikuler</label>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="rombongan_belajar_id"
+                  >Ekstrakurikuler</label>
                 </VCol>
-                <VCol cols="12" md="9">
-                  <AppAutocomplete id="rombongan_belajar_id" v-model="form.rombongan_belajar_id"
-                    placeholder="== Pilih Ekstrakurikuler ==" :items="arrayData.ekstrakurikuler" clearable
-                    clear-icon="tabler-x" @update:model-value="changeEkskul" item-value="rombongan_belajar_id"
-                    item-title="nama_ekskul" :error-messages="errors.rombongan_belajar_id" :loading="loading.ekskul"
-                    :disabled="loading.ekskul" />
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppAutocomplete
+                    id="rombongan_belajar_id"
+                    v-model="form.rombongan_belajar_id"
+                    placeholder="== Pilih Ekstrakurikuler =="
+                    :items="arrayData.ekstrakurikuler"
+                    clearable
+                    clear-icon="tabler-x"
+                    item-value="rombongan_belajar_id"
+                    item-title="nama_ekskul"
+                    :error-messages="errors.rombongan_belajar_id"
+                    :loading="loading.ekskul"
+                    :disabled="loading.ekskul"
+                    @update:model-value="changeEkskul"
+                  />
                 </VCol>
               </VRow>
             </VCol>
             <VCol cols="12">
               <VRow no-gutters>
-                <VCol cols="12" md="3" class="d-flex align-items-center">
-                  <label class="v-label text-body-2 text-high-emphasis" for="rombel_id_reguler">Rombongan
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="rombel_id_reguler"
+                  >Rombongan
                     Belajar</label>
                 </VCol>
-                <VCol cols="12" md="9">
-                  <AppAutocomplete id="rombel_id_reguler" v-model="form.rombel_id_reguler"
-                    placeholder="== Pilih Rombongan Belajar ==" :items="arrayData.rombel" clearable
-                    clear-icon="tabler-x" @update:model-value="changeRombel" item-value="rombongan_belajar_id"
-                    item-title="nama" :error-messages="errors.rombel_id_reguler" :loading="loading.rombel"
-                    :disabled="loading.rombel" />
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppAutocomplete
+                    id="rombel_id_reguler"
+                    v-model="form.rombel_id_reguler"
+                    placeholder="== Pilih Rombongan Belajar =="
+                    :items="arrayData.rombel"
+                    clearable
+                    clear-icon="tabler-x"
+                    item-value="rombongan_belajar_id"
+                    item-title="nama"
+                    :error-messages="errors.rombel_id_reguler"
+                    :loading="loading.rombel"
+                    :disabled="loading.rombel"
+                    @update:model-value="changeRombel"
+                  />
                 </VCol>
               </VRow>
             </VCol>
-            <VCol cols="12" v-if="isReset">
+            <VCol
+              v-if="isReset"
+              cols="12"
+            >
               <VRow no-gutters>
-                <VCol cols="12" md="3" class="d-flex align-items-center">
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
                   <label class="v-label text-body-2 text-high-emphasis">Reset Nilai Ekstrakurikuler</label>
                 </VCol>
-                <VCol cols="12" md="9">
-                  <VBtn @click="resetNilai" color="error" variant="flat">
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <VBtn
+                    color="error"
+                    variant="flat"
+                    @click="resetNilai"
+                  >
                     {{ `Reset Nilai ${namaEkskul} kelas ${namaRombel}` }}
                   </VBtn>
                 </VCol>
@@ -287,7 +378,12 @@ const confirmDialog = async () => {
         </VCardText>
         <template v-if="loading.body">
           <VCardText class="text-center">
-            <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+            <VProgressCircular
+              :size="60"
+              indeterminate
+              color="error"
+              class="my-10"
+            />
           </VCardText>
         </template>
         <template v-if="arrayData.siswa.length">
@@ -295,22 +391,52 @@ const confirmDialog = async () => {
           <VTable class="grade-table text-no-wrap">
             <thead>
               <tr>
-                <th class="text-center" width="20%">Nama Peserta Didik</th>
-                <th class="text-center" width="10%">Kelas</th>
-                <th class="text-center" width="20%">Predikat</th>
-                <th class="text-center" width="50%">Deskripsi</th>
+                <th
+                  class="text-center"
+                  width="20%"
+                >
+                  Nama Peserta Didik
+                </th>
+                <th
+                  class="text-center"
+                  width="10%"
+                >
+                  Kelas
+                </th>
+                <th
+                  class="text-center"
+                  width="20%"
+                >
+                  Predikat
+                </th>
+                <th
+                  class="text-center"
+                  width="50%"
+                >
+                  Deskripsi
+                </th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="siswa in arrayData.siswa">
+              <tr
+                v-for="(siswa, index) in arrayData.siswa"
+                :key="index"
+              >
                 <td>
                   <ProfileSiswa :item="siswa" />
                 </td>
-                <td class="text-center">{{ siswa.kelas?.nama }}</td>
+                <td class="text-center">
+                  {{ siswa.kelas?.nama }}
+                </td>
                 <td>
-                  <AppSelect v-model="form.nilai_ekskul[siswa.anggota_ekskul.anggota_rombel_id]"
-                    placeholder="== Pilih Predikat ==" :items="arrayData.data_nilai" clearable clear-icon="tabler-x"
-                    @update:model-value="changeNilai(form.nilai_ekskul[siswa.anggota_ekskul.anggota_rombel_id], siswa.anggota_ekskul.anggota_rombel_id)" />
+                  <AppSelect
+                    v-model="form.nilai_ekskul[siswa.anggota_ekskul.anggota_rombel_id]"
+                    placeholder="== Pilih Predikat =="
+                    :items="arrayData.data_nilai"
+                    clearable
+                    clear-icon="tabler-x"
+                    @update:model-value="changeNilai(form.nilai_ekskul[siswa.anggota_ekskul.anggota_rombel_id], siswa.anggota_ekskul.anggota_rombel_id)"
+                  />
                 </td>
                 <td>
                   <AppTextField v-model="form.deskripsi_ekskul[siswa.anggota_ekskul.anggota_rombel_id]" />
@@ -320,15 +446,32 @@ const confirmDialog = async () => {
           </VTable>
         </template>
         <VDivider />
-        <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible" v-if="showBtn">
-          <VBtn prepend-icon="tabler-device-floppy" variant="elevated" type="submit" :loading="confirmed" :disabled="confirmed">
+        <VCardText
+          v-if="showBtn"
+          class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible"
+        >
+          <VBtn
+            prepend-icon="tabler-device-floppy"
+            variant="elevated"
+            type="submit"
+            :loading="confirmed"
+            :disabled="confirmed"
+          >
             Simpan
           </VBtn>
         </VCardText>
       </VForm>
     </VCard>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" :confirmation-text="confirmationText" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDialog" @close="confirmClose" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      :confirmation-text="confirmationText"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDialog"
+      @close="confirmClose"
+    />
   </div>
 </template>

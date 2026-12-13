@@ -1,15 +1,15 @@
 .layout-wrapper.layout-nav-type-horizontal {
   .layout-navbar-and-nav-container {
     .app-logo {
-      min-width: 0;
       flex-wrap: nowrap;
+      min-inline-size: 0;
 
       .app-title {
-        min-width: 0;
         overflow: hidden;
         font-size: 1rem;
         font-weight: 700;
         line-height: 1.5rem;
+        min-inline-size: 0;
         text-overflow: ellipsis;
         white-space: nowrap;
       }

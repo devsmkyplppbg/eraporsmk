@@ -6,13 +6,15 @@ definePage({
     title: 'Ref. Uji Kompetensi Keahlian',
   },
 })
+
 const options = ref({
   page: 1,
   itemsPerPage: 10,
   searchQuery: '',
   sortby: 'name',
   sortbydesc: 'ASC',
-});
+})
+
 const headers = [
   {
     title: 'Kompetensi Keahlian',
@@ -49,27 +51,31 @@ const headers = [
     nowrap: true,
   },
 ]
+
 const items = ref([])
 const total = ref(0)
 const loadingTable = ref(false)
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/referensi/ukk', {
       query: {
@@ -82,28 +88,33 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
+
 const isDialogVisible = ref(false)
 const dialogTitle = ref()
+
 const errors = ref({
   jurusan_id: null,
   kurikulum_id: null,
 })
+
 const defaultForm = {
   semester_id: $semester.semester_id,
   user_id: $user.user_id,
   guru_id: $user.guru_id,
-  sekolah_id: $user.sekolah_id
+  sekolah_id: $user.sekolah_id,
 }
+
 const form = ref({
   jurusan_id: null,
   kurikulum_id: null,
@@ -113,22 +124,26 @@ const form = ref({
   status: {},
   kode_unit: {},
   nama_unit_id: {},
-  nama_unit_en: {}
+  nama_unit_en: {},
 })
+
 const dataJurusan = ref([])
 const dataKurikulum = ref([])
 const loadingJurusan = ref(false)
 const loadingKurikulum = ref(false)
-const ambilData = async (data) => {
+
+const ambilData = async data => {
   const newForm = {
     data: data,
     user_id: $user.user_id,
     guru_id: $user.guru_id,
     sekolah_id: $user.sekolah_id,
     semester_id: $semester.semester_id,
-    periode_aktif: $semester.nama
-  };
-  const mergedForm = { ...newForm, ...form.value };
+    periode_aktif: $semester.nama,
+  }
+
+  const mergedForm = { ...newForm, ...form.value }
+
   await $api('/referensi/get-data', {
     method: 'POST',
     body: mergedForm,
@@ -142,10 +157,12 @@ const ambilData = async (data) => {
       if (data == 'kurikulum') {
         dataKurikulum.value = getData
       }
-    }
+    },
   })
 }
+
 const getAksi = ref()
+
 const addNew = async () => {
   getItem.value = { data: 'add' }
   getAksi.value = 'add'
@@ -153,32 +170,39 @@ const addNew = async () => {
   loadingKurikulum.value = true
   isDialogVisible.value = true
   dialogTitle.value = 'Tambah Data UKK'
-  await ambilData('jurusan');
+  await ambilData('jurusan')
 }
-const changeJurusan = async (val) => {
+
+const changeJurusan = async val => {
   console.log('changeJurusan', val)
   await ambilData('kurikulum')
 }
-const changeKurikulum = async (val) => {
+
+const changeKurikulum = async val => {
   console.log('changeKurikulum', val)
 }
+
 const getItem = ref()
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const isSubmitBtn = ref()
 const confirmationText = ref()
+
 const changeStatus = async (item, status) => {
   getItem.value = { data: 'status', paket_ukk_id: item.paket_ukk_id, status: status }
   isConfirmDialogVisible.value = true
   confirmationText.value = (status) ? 'Tindakan ini akan menonaktifkan data Paket UKK!' : 'Tindakan ini akan mengaktifkan data Paket UKK!'
 }
+
 const aksi = async (aksi, item) => {
-  console.log('aksi: ', aksi);
+  console.log('aksi: ', aksi)
 
   getAksi.value = aksi
   getItem.value = { data: aksi, ...item }
@@ -206,7 +230,8 @@ const aksi = async (aksi, item) => {
     isDialogVisible.value = true
   }
 }
-const confirmDelete = async (val) => {
+
+const confirmDelete = async val => {
   if (val) {
     await $api('/referensi/ukk/update', {
       method: 'POST',
@@ -221,11 +246,14 @@ const confirmDelete = async (val) => {
     })
   }
 }
+
 const confirmClose = async () => {
-  await fetchData();
+  await fetchData()
 }
+
 const postData = async () => {
-  const mergedForm = { ...defaultForm, ...form.value, ...getItem.value };
+  const mergedForm = { ...defaultForm, ...form.value, ...getItem.value }
+
   await $api('/referensi/ukk/save', {
     method: 'POST',
     body: mergedForm,
@@ -246,7 +274,7 @@ const postData = async () => {
           status: {},
           kode_unit: {},
           nama_unit_id: {},
-          nama_unit_en: {}
+          nama_unit_en: {},
         }
         errors.value = {
           jurusan_id: null,
@@ -256,12 +284,14 @@ const postData = async () => {
     },
   })
 }
-const saveData = async (val) => {
+
+const saveData = async val => {
   if (val) {
     await postData()
   }
 }
 </script>
+
 <template>
   <div>
     <VCard class="mb-6">
@@ -269,33 +299,66 @@ const saveData = async (val) => {
         <VCardTitle>Referensi Uji Kompetensi Keahlian</VCardTitle>
       </VCardItem>
       <VDivider />
-      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery">
-        <VBtn prepend-icon="tabler-plus" @click="addNew">
+      <TableFilterBar
+        v-model:items-per-page="options.itemsPerPage"
+        v-model:search-query="options.searchQuery"
+      >
+        <VBtn
+          prepend-icon="tabler-plus"
+          @click="addNew"
+        >
           Tambah Data
         </VBtn>
       </TableFilterBar>
       <VDivider />
-      <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-        :loading="loadingTable" @update:sortBy="updateSortBy">
+      <VDataTableServer
+        :items="items"
+        :server-items-length="total"
+        :headers="headers"
+        :options="options"
+        :loading="loadingTable"
+        @update:sort-by="updateSortBy"
+      >
         <template #item.jurusan="{ item }">
           {{ item.jurusan.nama_jurusan }}
         </template>
         <template #item.status="{ item }">
-          <VChip size="x-small" color="success" variant="elevated" v-if="item.status">
+          <VChip
+            v-if="item.status"
+            size="x-small"
+            color="success"
+            variant="elevated"
+          >
             Aktif
           </VChip>
-          <VChip size="x-small" color="error" variant="elevated" v-else>
+          <VChip
+            v-else
+            size="x-small"
+            color="error"
+            variant="elevated"
+          >
             Non Aktif
           </VChip>
         </template>
         <template #item.actions="{ item }">
-          <IconBtn aria-label="Tambah unit UKK" @click="aksi('add_unit', item)">
-            <VTooltip activator="parent" location="top">
+          <IconBtn
+            aria-label="Tambah unit UKK"
+            @click="aksi('add_unit', item)"
+          >
+            <VTooltip
+              activator="parent"
+              location="top"
+            >
               Tambah Unit
             </VTooltip>
             <VIcon icon="tabler-plus" />
           </IconBtn>
-          <VBtn icon variant="text" color="on-surface" aria-label="Aksi UKK lainnya">
+          <VBtn
+            icon
+            variant="text"
+            color="on-surface"
+            aria-label="Aksi UKK lainnya"
+          >
             <VIcon icon="tabler-dots-vertical" />
             <VMenu activator="parent">
               <VList>
@@ -307,11 +370,21 @@ const saveData = async (val) => {
                 </VListItem>
                 <VListItem @click="changeStatus(item, item.status)">
                   <template #prepend>
-                    <VIcon icon="tabler-x" v-if="item.status" />
-                    <VIcon icon="tabler-check" v-else />
+                    <VIcon
+                      v-if="item.status"
+                      icon="tabler-x"
+                    />
+                    <VIcon
+                      v-else
+                      icon="tabler-check"
+                    />
                   </template>
-                  <VListItemTitle v-if="item.status">Non Aktifkan</VListItemTitle>
-                  <VListItemTitle v-else>Aktifkan</VListItemTitle>
+                  <VListItemTitle v-if="item.status">
+                    Non Aktifkan
+                  </VListItemTitle>
+                  <VListItemTitle v-else>
+                    Aktifkan
+                  </VListItemTitle>
                 </VListItem>
                 <VListItem @click="aksi('edit', item)">
                   <template #prepend>
@@ -330,37 +403,83 @@ const saveData = async (val) => {
           </VBtn>
         </template>
         <template #bottom>
-          <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+          <TablePagination
+            v-model:page="options.page"
+            :items-per-page="options.itemsPerPage"
+            :total-items="total"
+          />
         </template>
       </VDataTableServer>
-      <DefaultDialog v-model:isDialogVisible="isDialogVisible" v-model:isSubmitBtn="isSubmitBtn"
-        :dialog-title="dialogTitle" :on-decision="saveData">
+      <DefaultDialog
+        v-model:is-dialog-visible="isDialogVisible"
+        v-model:is-submit-btn="isSubmitBtn"
+        :dialog-title="dialogTitle"
+        :on-decision="saveData"
+      >
         <template #content>
           <template v-if="getAksi == 'add'">
             <VRow>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="jurusan_id">Kompetensi Keahlian</label>
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
+                    <label
+                      class="v-label text-body-2 text-high-emphasis"
+                      for="jurusan_id"
+                    >Kompetensi Keahlian</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppSelect v-model="form.jurusan_id" placeholder="== Pilih Kompetensi Keahlian == "
-                      :items="dataJurusan" clearable clear-icon="tabler-x" @update:model-value="changeJurusan"
-                      item-value="jurusan_id" item-title="nama_jurusan_sp" :loading="loadingJurusan"
-                      :disabled="loadingJurusan" :error-messages="errors.jurusan_id" />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppSelect
+                      v-model="form.jurusan_id"
+                      placeholder="== Pilih Kompetensi Keahlian == "
+                      :items="dataJurusan"
+                      clearable
+                      clear-icon="tabler-x"
+                      item-value="jurusan_id"
+                      item-title="nama_jurusan_sp"
+                      :loading="loadingJurusan"
+                      :disabled="loadingJurusan"
+                      :error-messages="errors.jurusan_id"
+                      @update:model-value="changeJurusan"
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="kurikulum_id">Kurikulum</label>
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
+                    <label
+                      class="v-label text-body-2 text-high-emphasis"
+                      for="kurikulum_id"
+                    >Kurikulum</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppSelect v-model="form.kurikulum_id" placeholder="== Pilih Kurikulum ==" :items="dataKurikulum"
-                      clearable clear-icon="tabler-x" @update:model-value="changeKurikulum" item-value="kurikulum_id"
-                      item-title="nama_kurikulum" :loading="loadingKurikulum" :disabled="loadingKurikulum"
-                      :error-messages="errors.kurikulum_id" />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppSelect
+                      v-model="form.kurikulum_id"
+                      placeholder="== Pilih Kurikulum =="
+                      :items="dataKurikulum"
+                      clearable
+                      clear-icon="tabler-x"
+                      item-value="kurikulum_id"
+                      item-title="nama_kurikulum"
+                      :loading="loadingKurikulum"
+                      :disabled="loadingKurikulum"
+                      :error-messages="errors.kurikulum_id"
+                      @update:model-value="changeKurikulum"
+                    />
                   </VCol>
                 </VRow>
               </VCol>
@@ -370,41 +489,84 @@ const saveData = async (val) => {
             <VRow>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="jurusan_id">Kompetensi Keahlian</label>
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
+                    <label
+                      class="v-label text-body-2 text-high-emphasis"
+                      for="jurusan_id"
+                    >Kompetensi Keahlian</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.jurusan.nama_jurusan" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.jurusan.nama_jurusan"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Kode Kompetensi</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.kode_kompetensi" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.kode_kompetensi"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Nomor Paket</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.nomor_paket" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.nomor_paket"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Judul Paket</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.nama_paket_id" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.nama_paket_id"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
@@ -414,65 +576,119 @@ const saveData = async (val) => {
             <VRow>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="jurusan_id">Kompetensi Keahlian</label>
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
+                    <label
+                      class="v-label text-body-2 text-high-emphasis"
+                      for="jurusan_id"
+                    >Kompetensi Keahlian</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.jurusan.nama_jurusan" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.jurusan.nama_jurusan"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Kode Kompetensi</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppTextField v-model="getItem.kode_kompetensi" disabled />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppTextField
+                      v-model="getItem.kode_kompetensi"
+                      disabled
+                    />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Nomor Paket</label>
                   </VCol>
-                  <VCol cols="12" md="9">
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
                     <AppTextField v-model="getItem.nomor_paket" />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Judul Paket (ID)</label>
                   </VCol>
-                  <VCol cols="12" md="9">
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
                     <AppTextField v-model="getItem.nama_paket_id" />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Judul Paket (EN)</label>
                   </VCol>
-                  <VCol cols="12" md="9">
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
                     <AppTextField v-model="getItem.nama_paket_en" />
                   </VCol>
                 </VRow>
               </VCol>
               <VCol cols="12">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
+                  <VCol
+                    cols="12"
+                    md="3"
+                    class="d-flex align-items-center"
+                  >
                     <label class="v-label text-body-2 text-high-emphasis">Status</label>
                   </VCol>
-                  <VCol cols="12" md="9">
-                    <AppSelect v-model="getItem.status" :items="[
-                      { value: null, title: '== Pilih Status ==' },
-                      { value: 1, title: 'Aktif' },
-                      { value: 0, title: 'Tidak Aktif' },
-                    ]" />
+                  <VCol
+                    cols="12"
+                    md="9"
+                  >
+                    <AppSelect
+                      v-model="getItem.status"
+                      :items="[
+                        { value: null, title: '== Pilih Status ==' },
+                        { value: 1, title: 'Aktif' },
+                        { value: 0, title: 'Tidak Aktif' },
+                      ]"
+                    />
                   </VCol>
                 </VRow>
               </VCol>
@@ -484,14 +700,25 @@ const saveData = async (val) => {
             <VTable>
               <thead>
                 <tr>
-                  <th class="text-center">Nomor Paket</th>
-                  <th class="text-center">Judul Paket (ID)</th>
-                  <th class="text-center">Judul Paket (EN)</th>
-                  <th class="text-center">Status</th>
+                  <th class="text-center">
+                    Nomor Paket
+                  </th>
+                  <th class="text-center">
+                    Judul Paket (ID)
+                  </th>
+                  <th class="text-center">
+                    Judul Paket (EN)
+                  </th>
+                  <th class="text-center">
+                    Status
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="i in 10">
+                <tr
+                  v-for="(i, index) in 10"
+                  :key="index"
+                >
                   <td>
                     <AppTextField v-model="form.nomor_paket[i]" />
                   </td>
@@ -502,11 +729,14 @@ const saveData = async (val) => {
                     <AppTextField v-model="form.nama_paket_en[i]" />
                   </td>
                   <td>
-                    <AppSelect v-model="form.status[i]" :items="[
-                      { value: null, title: '== Pilih Status ==' },
-                      { value: 1, title: 'Aktif' },
-                      { value: 0, title: 'Tidak Aktif' },
-                    ]" />
+                    <AppSelect
+                      v-model="form.status[i]"
+                      :items="[
+                        { value: null, title: '== Pilih Status ==' },
+                        { value: 1, title: 'Aktif' },
+                        { value: 0, title: 'Tidak Aktif' },
+                      ]"
+                    />
                   </td>
                 </tr>
               </tbody>
@@ -516,16 +746,33 @@ const saveData = async (val) => {
             <VTable>
               <thead>
                 <tr>
-                  <th class="text-center" rowspan="2">Kode Unit</th>
-                  <th class="text-center" colspan="2">Nama Unit Kompetensi</th>
+                  <th
+                    class="text-center"
+                    rowspan="2"
+                  >
+                    Kode Unit
+                  </th>
+                  <th
+                    class="text-center"
+                    colspan="2"
+                  >
+                    Nama Unit Kompetensi
+                  </th>
                 </tr>
                 <tr>
-                  <th class="text-center">Bahasa Indonesia</th>
-                  <th class="text-center">Bahasa Inggris</th>
+                  <th class="text-center">
+                    Bahasa Indonesia
+                  </th>
+                  <th class="text-center">
+                    Bahasa Inggris
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="i in 10">
+                <tr
+                  v-for="(i, index) in 10"
+                  :key="index"
+                >
                   <td>
                     <AppTextField v-model="form.kode_unit[i]" />
                   </td>
@@ -543,17 +790,39 @@ const saveData = async (val) => {
             <VTable>
               <thead>
                 <tr>
-                  <th class="text-center" rowspan="2">Kode Unit</th>
-                  <th class="text-center" colspan="2">Nama Unit Kompetensi</th>
-                  <th class="text-center" rowspan="2">#</th>
+                  <th
+                    class="text-center"
+                    rowspan="2"
+                  >
+                    Kode Unit
+                  </th>
+                  <th
+                    class="text-center"
+                    colspan="2"
+                  >
+                    Nama Unit Kompetensi
+                  </th>
+                  <th
+                    class="text-center"
+                    rowspan="2"
+                  >
+                    #
+                  </th>
                 </tr>
                 <tr>
-                  <th class="text-center">Bahasa Indonesia</th>
-                  <th class="text-center">Bahasa Inggris</th>
+                  <th class="text-center">
+                    Bahasa Indonesia
+                  </th>
+                  <th class="text-center">
+                    Bahasa Inggris
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="(unit_ukk, index) in getItem.unit_ukk">
+                <tr
+                  v-for="(unit_ukk, index) in getItem.unit_ukk"
+                  :key="index"
+                >
                   <td>
                     <AppTextField v-model="unit_ukk.kode_unit" />
                   </td>
@@ -564,8 +833,15 @@ const saveData = async (val) => {
                     <AppTextField v-model="unit_ukk.nama_unit_en" />
                   </td>
                   <td class="text-center">
-                    <IconBtn color="error" aria-label="Hapus unit UKK" @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })">
-                      <VTooltip activator="parent" location="top">
+                    <IconBtn
+                      color="error"
+                      aria-label="Hapus unit UKK"
+                      @click="aksi('hapus', { unit_ukk_id: unit_ukk.unit_ukk_id })"
+                    >
+                      <VTooltip
+                        activator="parent"
+                        location="top"
+                      >
                         Hapus Unit
                       </VTooltip>
                       <VIcon icon="tabler-trash" />
@@ -600,11 +876,22 @@ const saveData = async (val) => {
                 </tr>
                 <tr>
                   <td>Status</td>
-                  <td>:
-                    <VChip size="x-small" color="success" variant="elevated" v-if="getItem.status">
+                  <td>
+                    :
+                    <VChip
+                      v-if="getItem.status"
+                      size="x-small"
+                      color="success"
+                      variant="elevated"
+                    >
                       Aktif
                     </VChip>
-                    <VChip size="x-small" color="error" variant="elevated" v-else>
+                    <VChip
+                      v-else
+                      size="x-small"
+                      color="error"
+                      variant="elevated"
+                    >
                       Non Aktif
                     </VChip>
                   </td>
@@ -612,35 +899,63 @@ const saveData = async (val) => {
                 <tr>
                   <td>Unit UKK ({{ getItem.unit_ukk_count }})</td>
                   <td>
-                    <VTable density="compact" v-if="getItem.unit_ukk_count">
+                    <VTable
+                      v-if="getItem.unit_ukk_count"
+                      density="compact"
+                    >
                       <thead>
                         <tr>
-                          <th rowspan="2" class="text-center align-middle">Kode Unit</th>
-                          <th colspan="2" class="text-center">Nama Unit Kompetensi</th>
+                          <th
+                            rowspan="2"
+                            class="text-center align-middle"
+                          >
+                            Kode Unit
+                          </th>
+                          <th
+                            colspan="2"
+                            class="text-center"
+                          >
+                            Nama Unit Kompetensi
+                          </th>
                         </tr>
                         <tr>
-                          <th class="text-center">Bahasa Indonesia</th>
-                          <th class="text-center">Bahasa Inggris</th>
+                          <th class="text-center">
+                            Bahasa Indonesia
+                          </th>
+                          <th class="text-center">
+                            Bahasa Inggris
+                          </th>
                         </tr>
                       </thead>
-              <tbody>
-                <tr v-for="(unit_ukk, index) in getItem.unit_ukk">
-                  <td>{{ unit_ukk.kode_unit }}</td>
-                  <td>{{ unit_ukk.nama_unit_id }}</td>
-                  <td>{{ unit_ukk.nama_unit_en }}</td>
+                      <tbody>
+                        <tr
+                          v-for="(unit_ukk, index) in getItem.unit_ukk"
+                          :key="index"
+                        >
+                          <td>{{ unit_ukk.kode_unit }}</td>
+                          <td>{{ unit_ukk.nama_unit_id }}</td>
+                          <td>{{ unit_ukk.nama_unit_en }}</td>
+                        </tr>
+                      </tbody>
+                    </VTable>
+                  </td>
                 </tr>
               </tbody>
-            </VTable>
-            </td>
-            </tr>
-            </tbody>
             </VTable>
           </template>
         </template>
       </DefaultDialog>
     </VCard>
-    <ConfirmDialog v-model:isDialogVisible="isConfirmDialogVisible" v-model:isNotifVisible="isNotifVisible"
-      confirmation-question="Apakah Anda yakin?" :confirmation-text="confirmationText" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="confirmDelete" @close="confirmClose" />
+    <ConfirmDialog
+      v-model:is-dialog-visible="isConfirmDialogVisible"
+      v-model:is-notif-visible="isNotifVisible"
+      confirmation-question="Apakah Anda yakin?"
+      :confirmation-text="confirmationText"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="confirmDelete"
+      @close="confirmClose"
+    />
   </div>
 </template>

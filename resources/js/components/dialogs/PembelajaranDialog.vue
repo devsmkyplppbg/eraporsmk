@@ -31,24 +31,29 @@ const props = defineProps({
     required: true,
   },
 })
-const updateModelValue = val => {
-  emit('update:isDialogVisible', val)
-}
+
 const emit = defineEmits([
   'update:isDialogVisible',
   'save',
-  'refresh'
+  'refresh',
 ])
+
+const updateModelValue = val => {
+  emit('update:isDialogVisible', val)
+}
+
 const onSubmit = async () => {
   emit('save')
 }
+
 const loadings = ref([])
-const hapus = async (pembelajaran_id) => {
+
+const hapus = async pembelajaran_id => {
   loadings.value[pembelajaran_id] = true
   await $api('/referensi/rombongan-belajar/hapus-pembelajaran', {
     method: 'POST',
     body: {
-      pembelajaran_id: pembelajaran_id
+      pembelajaran_id: pembelajaran_id,
     },
     onResponse({ response }) {
       if (response.ok) emit('refresh')
@@ -60,69 +65,152 @@ const hapus = async (pembelajaran_id) => {
 </script>
 
 <template>
-  <VDialog :model-value="props.isDialogVisible" @update:model-value="updateModelValue" fullscreen :scrim="false"
-    transition="dialog-bottom-transition">
+  <VDialog
+    :model-value="props.isDialogVisible"
+    fullscreen
+    :scrim="false"
+    transition="dialog-bottom-transition"
+    @update:model-value="updateModelValue"
+  >
     <VCard>
-      <VToolbar color="surface" class="sticky-header">
+      <VToolbar
+        color="surface"
+        class="sticky-header"
+      >
         <DialogCloseBtn @click="updateModelValue(false)" />
-        <VToolbarTitle :title="dialogTitle">{{ dialogTitle }}</VToolbarTitle>
+        <VToolbarTitle :title="dialogTitle">
+          {{ dialogTitle }}
+        </VToolbarTitle>
         <template #append>
-          <VBtn type="button" color="primary" variant="flat" prepend-icon="tabler-device-floppy"
-            :disabled="isLoading || !listData.length" @click="onSubmit">Simpan</VBtn>
+          <VBtn
+            type="button"
+            color="primary"
+            variant="flat"
+            prepend-icon="tabler-device-floppy"
+            :disabled="isLoading || !listData.length"
+            @click="onSubmit"
+          >
+            Simpan
+          </VBtn>
         </template>
       </VToolbar>
       <VTable class="permission-table mb-6">
         <thead>
           <tr>
-            <th class="text-center">No</th>
-            <th class="text-center">Mata Pelajaran</th>
-            <th class="text-center">ID Mapel</th>
-            <th class="text-center">Guru Mapel (Dapodik)</th>
-            <th class="text-center">Guru Pengajar</th>
-            <th class="text-center">Kelompok</th>
-            <th class="text-center">Nomor Urut</th>
-            <th class="text-center">Reset</th>
+            <th class="text-center">
+              No
+            </th>
+            <th class="text-center">
+              Mata Pelajaran
+            </th>
+            <th class="text-center">
+              ID Mapel
+            </th>
+            <th class="text-center">
+              Guru Mapel (Dapodik)
+            </th>
+            <th class="text-center">
+              Guru Pengajar
+            </th>
+            <th class="text-center">
+              Kelompok
+            </th>
+            <th class="text-center">
+              Nomor Urut
+            </th>
+            <th class="text-center">
+              Reset
+            </th>
           </tr>
         </thead>
         <tbody>
           <template v-if="isLoading">
             <tr>
-              <td class="text-center" colspan="8">
-                <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+              <td
+                class="text-center"
+                colspan="8"
+              >
+                <VProgressCircular
+                  :size="60"
+                  indeterminate
+                  color="error"
+                  class="my-10"
+                />
               </td>
             </tr>
           </template>
           <template v-else-if="listData.length">
-            <tr v-for="(item, index) in listData" :key="item.pembelajaran_id" :class="{ 'bg-light-warning': item.induk_pembelajaran_id }">
-              <td class="text-center">{{ index + 1 }}</td>
-              <td>
-                <AppTextField style="inline-size: 15.5rem;" v-model="form.nama[item.pembelajaran_id]" />
+            <tr
+              v-for="(item, index) in listData"
+              :key="item.pembelajaran_id"
+              :class="{ 'bg-light-warning': item.induk_pembelajaran_id }"
+            >
+              <td class="text-center">
+                {{ index + 1 }}
               </td>
               <td>
-                <AppTextField style="inline-size: 7rem;" v-model="item.mata_pelajaran_id" disabled />
+                <AppTextField
+                  v-model="form.nama[item.pembelajaran_id]"
+                  style="inline-size: 15.5rem;"
+                />
+              </td>
+              <td>
+                <AppTextField
+                  v-model="item.mata_pelajaran_id"
+                  style="inline-size: 7rem;"
+                  disabled
+                />
               </td>
               <td>{{ item.guru?.nama_lengkap || 'Tidak tercantum' }}</td>
               <td>
-                <AppAutocomplete style="inline-size: 15.5rem;" :items="listGuru" placeholder="== Pilih Guru Pengajar =="
-                  item-title="nama_lengkap" item-value="guru_id" v-model="form.guru_pengajar_id[item.pembelajaran_id]"
-                  clearable />
+                <AppAutocomplete
+                  v-model="form.guru_pengajar_id[item.pembelajaran_id]"
+                  style="inline-size: 15.5rem;"
+                  :items="listGuru"
+                  placeholder="== Pilih Guru Pengajar =="
+                  item-title="nama_lengkap"
+                  item-value="guru_id"
+                  clearable
+                />
               </td>
               <td>
-                <AppAutocomplete :items="listKelompok" placeholder="== Pilih Kelompok ==" item-title="nama_kelompok"
-                  item-value="kelompok_id" v-model="form.kelompok_id[item.pembelajaran_id]" clearable />
+                <AppAutocomplete
+                  v-model="form.kelompok_id[item.pembelajaran_id]"
+                  :items="listKelompok"
+                  placeholder="== Pilih Kelompok =="
+                  item-title="nama_kelompok"
+                  item-value="kelompok_id"
+                  clearable
+                />
               </td>
               <td class="text-center">
-                <AppTextField style="inline-size: 4rem;" v-model="form.no_urut[item.pembelajaran_id]" />
+                <AppTextField
+                  v-model="form.no_urut[item.pembelajaran_id]"
+                  style="inline-size: 4rem;"
+                />
               </td>
               <td class="text-center">
-                <VBtn :loading="loadings[item.pembelajaran_id]" :disabled="loadings[item.pembelajaran_id]" color="error"
-                  variant="text" icon="tabler-trash" aria-label="Hapus pembelajaran" @click="hapus(item.pembelajaran_id)" v-if="item.kelompok_id && item.no_urut" />
+                <VBtn
+                  v-if="item.kelompok_id && item.no_urut"
+                  :loading="loadings[item.pembelajaran_id]"
+                  :disabled="loadings[item.pembelajaran_id]"
+                  color="error"
+                  variant="text"
+                  icon="tabler-trash"
+                  aria-label="Hapus pembelajaran"
+                  @click="hapus(item.pembelajaran_id)"
+                />
               </td>
             </tr>
           </template>
           <template v-else>
             <tr>
-              <td class="text-center" colspan="8">Tidak ada untuk ditampilkan</td>
+              <td
+                class="text-center"
+                colspan="8"
+              >
+                Tidak ada untuk ditampilkan
+              </td>
             </tr>
           </template>
         </tbody>
@@ -130,6 +218,7 @@ const hapus = async (pembelajaran_id) => {
     </VCard>
   </VDialog>
 </template>
+
 <style lang="scss">
 .permission-table {
   td {
@@ -145,5 +234,4 @@ const hapus = async (pembelajaran_id) => {
     }
   }
 }
-
 </style>

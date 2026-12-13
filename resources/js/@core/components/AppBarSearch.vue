@@ -114,8 +114,17 @@ watch(() => props.isDialogVisible, () => {
           </template>
 
           <template #append-inner>
-            <IconBtn size="44" type="button" aria-label="Tutup pencarian" title="Tutup" @click="clearSearchAndCloseDialog">
-              <VIcon icon="tabler-x" size="24" />
+            <IconBtn
+              size="44"
+              type="button"
+              aria-label="Tutup pencarian"
+              title="Tutup"
+              @click="clearSearchAndCloseDialog"
+            >
+              <VIcon
+                icon="tabler-x"
+                size="24"
+              />
             </IconBtn>
           </template>
         </VTextField>

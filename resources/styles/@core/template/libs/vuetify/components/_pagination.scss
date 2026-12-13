@@ -46,7 +46,6 @@
         }
       }
 
-
       &.v-btn--size-large {
         font-size: 0.9375rem;
       }
@@ -76,7 +75,7 @@
               color: rgb(var(--v-action-#{$color-name}));
 
               .v-btn__overlay {
-                background-color: currentColor;
+                background-color: currentcolor;
               }
             }
           }

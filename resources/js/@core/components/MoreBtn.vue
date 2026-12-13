@@ -21,7 +21,10 @@ const props = defineProps({
 </script>
 
 <template>
-  <IconBtn :class="props.class" aria-label="Aksi lainnya">
+  <IconBtn
+    :class="props.class"
+    aria-label="Aksi lainnya"
+  >
     <VIcon
       :size="iconSize"
       icon="tabler-dots-vertical"

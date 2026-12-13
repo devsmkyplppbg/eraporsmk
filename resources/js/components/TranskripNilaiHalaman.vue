@@ -19,16 +19,20 @@ const namaRombel = ref('')
 const pilih = ref({ semester_id: null, rombongan_belajar_id: null })
 const loading = ref({ awal: true, rombel: false, siswa: false, setelan: false })
 const setelan = ref({ nomor: '', tanggal: null, desimal: 2, kertas: 'A4' })
+
 const pilihanKertas = [
   { value: 'A4', title: 'A4 (210 × 297 mm)' },
   { value: 'F4', title: 'F4 / Folio (215 × 330 mm)' },
 ]
+
 const notif = ref({ color: '', title: '', text: '' })
 const isAlertDialogVisible = ref(false)
+
 const pilihanDesimal = [
   { value: 2, title: '2 angka desimal (mis. 85,33)' },
   { value: 0, title: 'Dibulatkan (mis. 85)' },
 ]
+
 const dateConfig = { locale: Indonesian, altFormat: 'j F Y', altInput: true }
 
 // Halaman Kelas XII: hanya tahun pelajaran yang punya rombel XII/XIII dan rombel tingkat >= 12
@@ -38,9 +42,11 @@ const rombelTampil = computed(() => props.khususXii ? daftarRombel.value.filter(
 onMounted(async () => {
   try {
     const { data } = await useApi(createUrl('/transkrip'))
+
     daftarSemester.value = data.value?.semester ?? []
     if (data.value?.setelan) setelan.value = { ...data.value.setelan }
     const aktif = semesterTampil.value.find(s => s.semester_id == $semester.semester_id)
+
     pilih.value.semester_id = aktif ? aktif.semester_id : semesterTampil.value[0]?.semester_id ?? null
     if (pilih.value.semester_id) await muatRombel()
   } finally {
@@ -56,6 +62,7 @@ const muatRombel = async () => {
   loading.value.rombel = true
   try {
     const { data } = await useApi(createUrl('/transkrip/rombel', { query: { semester_id: pilih.value.semester_id } }))
+
     daftarRombel.value = data.value ?? []
   } finally {
     loading.value.rombel = false
@@ -69,6 +76,7 @@ const muatSiswa = async () => {
   loading.value.siswa = true
   try {
     const { data } = await useApi(createUrl('/transkrip/siswa', { query: { rombongan_belajar_id: pilih.value.rombongan_belajar_id } }))
+
     siswa.value = data.value?.siswa ?? []
     namaRombel.value = data.value?.nama_rombel ?? ''
   } finally {
@@ -88,6 +96,7 @@ const simpanSetelan = async () => {
     },
     onResponse({ response }) {
       const res = response._data
+
       loading.value.setelan = false
       if (res?.setelan) setelan.value = { ...res.setelan }
       notif.value = {
@@ -113,12 +122,15 @@ const unduhZip = async () => {
   const daftar = siswa.value
   if (!daftar.length || zip.value.jalan) return
   zip.value = { jalan: true, selesai: 0, total: daftar.length, sekarang: '', gagal: [] }
+
   const berkas = new Array(daftar.length)
   let antre = 0
+
   const pekerja = async () => {
     while (antre < daftar.length) {
       const i = antre++
       const item = daftar[i]
+
       zip.value.sekarang = item.nama
       try {
         const res = await fetch(urlPdf(item), { credentials: 'same-origin' })
@@ -134,10 +146,13 @@ const unduhZip = async () => {
       }
     }
   }
+
   await Promise.all([pekerja(), pekerja(), pekerja()])
+
   const ada = berkas.filter(Boolean)
   if (ada.length) {
     const tautan = document.createElement('a')
+
     tautan.href = URL.createObjectURL(buatZipPdf(ada))
     tautan.download = `Transkrip Nilai - ${bersihkanNama(namaRombel.value) || 'Kelas'}.zip`
     document.body.appendChild(tautan)
@@ -164,29 +179,39 @@ const tampilkanNotif = (ok, res, cadangan) => {
 
 // ── Edit Nilai satu siswa: nilai rapor + isian Admin per kolom (isian kosong = pakai nilai rapor) ──
 const edit = ref({ tampil: false, memuat: false, menyimpan: false, pd: null, nama: '', kolom: [], mapel: [], isian: {} })
+
 const kelasEdit = computed(() => {
   const grup = []
+
   edit.value.kolom.forEach(k => {
     const akhir = grup[grup.length - 1]
     if (akhir && akhir.kelas === k.kelas) akhir.jumlah++
     else grup.push({ kelas: k.kelas, jumlah: 1 })
   })
+  
   return grup
 })
+
+
 // Mapel dikelompokkan per kelompok (urutan dari server sudah kelompok → no urut); nomor berlanjut.
 const grupEdit = computed(() => {
   const grup = []
+
   edit.value.mapel.forEach((m, i) => {
     let g = grup[grup.length - 1]
     if (!g || g.kelompok !== m.kelompok) grup.push(g = { kelompok: m.kelompok, baris: [] })
     g.baris.push({ m, no: i + 1 })
   })
+  
   return grup
 })
+
 const nilaiAwal = (m, kunci) => m.manual?.[kunci] ?? m.rapor?.[kunci] ?? null
+
 const keAngka = v => {
   if (v === null || v === undefined || String(v).trim() === '') return null
   const n = Number(String(v).replace(',', '.'))
+  
   return Number.isFinite(n) ? n : NaN
 }
 
@@ -195,11 +220,14 @@ const muatEdit = async pd => {
   try {
     const { data } = await useApi(createUrl('/transkrip/nilai', { query: { peserta_didik_id: pd } }))
     const d = data.value ?? {}
+
     const isian = {}
+
     ;(d.mapel ?? []).forEach(m => {
       isian[m.mata_pelajaran_id] = {}
       ;(d.kolom ?? []).forEach(k => {
         const v = nilaiAwal(m, k.kunci)
+
         isian[m.mata_pelajaran_id][k.kunci] = v === null ? '' : String(v)
       })
     })
@@ -220,6 +248,7 @@ const kelasSel = (m, kunci) => {
   const rapor = m.rapor?.[kunci] ?? null
   if (v !== null && (rapor === null || Math.abs(v - rapor) >= 0.005)) return 'sel-isian'
   if (v === null && m.diharapkan?.[kunci]) return 'sel-kosong'
+  
   return ''
 }
 
@@ -230,6 +259,7 @@ const simpanEdit = async () => {
       const v = keAngka(edit.value.isian[m.mata_pelajaran_id]?.[k.kunci])
       if (Number.isNaN(v) || (v !== null && (v < 0 || v > 100))) {
         tampilkanNotif(false, { text: `Nilai ${m.nama} (Kelas ${k.kelas} Smt ${k.semester}) harus angka 0–100.` })
+        
         return
       }
       const awal = nilaiAwal(m, k.kunci)
@@ -238,6 +268,7 @@ const simpanEdit = async () => {
   }
   if (!kirim.length) {
     edit.value.tampil = false
+    
     return
   }
   edit.value.menyimpan = true
@@ -254,6 +285,7 @@ const simpanEdit = async () => {
 
 // ── Impor Excel satu kelas: pilih kolom → unduh template (sudah berisi nilai sekarang) → isi → unggah ──
 const impor = ref({ tampil: false, kunci: null, berkas: null, memuat: false, kesalahan: [] })
+
 const kolomImpor = computed(() => {
   const maks = Math.max(12, ...daftarRombel.value.map(r => Number(r.tingkat) || 0))
   const romawi = { 10: 'X', 11: 'XI', 12: 'XII', 13: 'XIII' }
@@ -261,17 +293,22 @@ const kolomImpor = computed(() => {
   for (let t = 10; t <= maks; t++) {
     [1, 2].forEach(s => hasil.push({ value: `${t}-${s}`, title: `Kelas ${romawi[t] ?? t} Semester ${s}` }))
   }
+  
   return hasil
 })
+
 const urlTemplate = computed(() => impor.value.kunci
   ? `/downloads/transkrip-nilai-template/${sekolahId}/${pilih.value.rombongan_belajar_id}/${impor.value.kunci}` : null)
+
 const bukaImpor = () => {
   impor.value = { tampil: true, kunci: impor.value.kunci, berkas: null, memuat: false, kesalahan: [] }
 }
+
 const unggahImpor = async () => {
   const berkas = Array.isArray(impor.value.berkas) ? impor.value.berkas[0] : impor.value.berkas
   if (!berkas) return
   const form = new FormData()
+
   form.append('rombongan_belajar_id', pilih.value.rombongan_belajar_id)
   form.append('berkas', berkas)
   impor.value.memuat = true
@@ -281,6 +318,7 @@ const unggahImpor = async () => {
     body: form,
     onResponse({ response }) {
       const res = response._data
+
       impor.value.memuat = false
       impor.value.kesalahan = res?.kesalahan ?? Object.values(res?.errors ?? {}).flat()
       if (response.ok && !impor.value.kesalahan.length) impor.value.tampil = false
@@ -303,34 +341,83 @@ const unggahImpor = async () => {
         </VCardSubtitle>
       </VCardItem>
       <VDivider />
-      <VCardText v-if="loading.awal" class="text-center">
-        <VProgressCircular :size="60" indeterminate color="error" class="my-6" />
+      <VCardText
+        v-if="loading.awal"
+        class="text-center"
+      >
+        <VProgressCircular
+          :size="60"
+          indeterminate
+          color="error"
+          class="my-6"
+        />
       </VCardText>
       <VCardText v-else>
         <VExpansionPanels class="mb-6">
           <VExpansionPanel>
             <VExpansionPanelTitle>
-              <VIcon icon="tabler-settings" class="me-2" /> Pengaturan Transkrip
+              <VIcon
+                icon="tabler-settings"
+                class="me-2"
+              /> Pengaturan Transkrip
             </VExpansionPanelTitle>
             <VExpansionPanelText>
               <VRow>
-                <VCol cols="12" md="6">
-                  <AppTextField v-model="setelan.nomor" label="Format Nomor Surat"
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppTextField
+                    v-model="setelan.nomor"
+                    label="Format Nomor Surat"
                     placeholder="mis. 421.5/{nis}/SMK-BU1/{tahun}"
-                    hint="Kosong = baris Nomor tidak tampil. {nis}, {nisn}, {tahun} diganti otomatis." persistent-hint />
+                    hint="Kosong = baris Nomor tidak tampil. {nis}, {nisn}, {tahun} diganti otomatis."
+                    persistent-hint
+                  />
                 </VCol>
-                <VCol cols="12" md="6">
-                  <AppDateTimePicker v-model="setelan.tanggal" label="Tanggal Transkrip"
-                    placeholder="Kosong = tanggal hari ini" :config="dateConfig" />
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppDateTimePicker
+                    v-model="setelan.tanggal"
+                    label="Tanggal Transkrip"
+                    placeholder="Kosong = tanggal hari ini"
+                    :config="dateConfig"
+                  />
                 </VCol>
-                <VCol cols="12" md="6">
-                  <AppSelect v-model="setelan.desimal" :items="pilihanDesimal" label="Kolom Rata-rata" />
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppSelect
+                    v-model="setelan.desimal"
+                    :items="pilihanDesimal"
+                    label="Kolom Rata-rata"
+                  />
                 </VCol>
-                <VCol cols="12" md="6">
-                  <AppSelect v-model="setelan.kertas" :items="pilihanKertas" label="Ukuran Kertas" />
+                <VCol
+                  cols="12"
+                  md="6"
+                >
+                  <AppSelect
+                    v-model="setelan.kertas"
+                    :items="pilihanKertas"
+                    label="Ukuran Kertas"
+                  />
                 </VCol>
-                <VCol cols="12" class="d-flex align-center gap-4 flex-wrap">
-                  <VBtn prepend-icon="tabler-device-floppy" :loading="loading.setelan" :disabled="loading.setelan" @click="simpanSetelan">Simpan Pengaturan</VBtn>
+                <VCol
+                  cols="12"
+                  class="d-flex align-center gap-4 flex-wrap"
+                >
+                  <VBtn
+                    prepend-icon="tabler-device-floppy"
+                    :loading="loading.setelan"
+                    :disabled="loading.setelan"
+                    @click="simpanSetelan"
+                  >
+                    Simpan Pengaturan
+                  </VBtn>
                   <span class="text-body-2">Logo Dinas &amp; Gambar Kop diatur di <RouterLink :to="{ name: 'pengaturan-umum' }">Pengaturan Umum</RouterLink>.</span>
                 </VCol>
               </VRow>
@@ -339,15 +426,37 @@ const unggahImpor = async () => {
         </VExpansionPanels>
 
         <VRow>
-          <VCol cols="12" md="6">
-            <AppSelect v-model="pilih.semester_id" :items="semesterTampil" item-title="nama" item-value="semester_id"
-              label="Tahun Pelajaran" placeholder="== Pilih Tahun Pelajaran ==" @update:model-value="muatRombel" />
+          <VCol
+            cols="12"
+            md="6"
+          >
+            <AppSelect
+              v-model="pilih.semester_id"
+              :items="semesterTampil"
+              item-title="nama"
+              item-value="semester_id"
+              label="Tahun Pelajaran"
+              placeholder="== Pilih Tahun Pelajaran =="
+              @update:model-value="muatRombel"
+            />
           </VCol>
-          <VCol cols="12" md="6">
-            <AppSelect v-model="pilih.rombongan_belajar_id" :items="rombelTampil" item-title="nama"
-              item-value="rombongan_belajar_id" label="Rombongan Belajar" placeholder="== Pilih Rombongan Belajar =="
-              :loading="loading.rombel" :disabled="loading.rombel || !rombelTampil.length" clearable
-              clear-icon="tabler-x" @update:model-value="muatSiswa" />
+          <VCol
+            cols="12"
+            md="6"
+          >
+            <AppSelect
+              v-model="pilih.rombongan_belajar_id"
+              :items="rombelTampil"
+              item-title="nama"
+              item-value="rombongan_belajar_id"
+              label="Rombongan Belajar"
+              placeholder="== Pilih Rombongan Belajar =="
+              :loading="loading.rombel"
+              :disabled="loading.rombel || !rombelTampil.length"
+              clearable
+              clear-icon="tabler-x"
+              @update:model-value="muatSiswa"
+            />
           </VCol>
         </VRow>
       </VCardText>
@@ -355,28 +464,59 @@ const unggahImpor = async () => {
       <template v-if="loading.siswa">
         <VDivider />
         <VCardText class="text-center">
-          <VProgressCircular :size="60" indeterminate color="error" class="my-6" />
+          <VProgressCircular
+            :size="60"
+            indeterminate
+            color="error"
+            class="my-6"
+          />
         </VCardText>
       </template>
       <template v-else-if="siswa.length">
         <VDivider />
         <VCardText>
           <div class="d-flex flex-wrap gap-2">
-            <VBtn color="on-surface" variant="outlined" prepend-icon="tabler-file-zip" :loading="zip.jalan" :disabled="zip.jalan"
-              @click="unduhZip">
+            <VBtn
+              color="on-surface"
+              variant="outlined"
+              prepend-icon="tabler-file-zip"
+              :loading="zip.jalan"
+              :disabled="zip.jalan"
+              @click="unduhZip"
+            >
               PDF Semua Siswa (ZIP)
             </VBtn>
-            <VBtn color="on-surface" variant="outlined" prepend-icon="tabler-file-spreadsheet" :href="urlExcelKelas"
-              target="_blank" :disabled="zip.jalan">
+            <VBtn
+              color="on-surface"
+              variant="outlined"
+              prepend-icon="tabler-file-spreadsheet"
+              :href="urlExcelKelas"
+              target="_blank"
+              :disabled="zip.jalan"
+              rel="noopener noreferrer"
+            >
               Excel Satu Kelas
             </VBtn>
-            <VBtn color="primary" variant="flat" prepend-icon="tabler-file-upload" :disabled="zip.jalan" @click="bukaImpor">
+            <VBtn
+              color="primary"
+              variant="flat"
+              prepend-icon="tabler-file-upload"
+              :disabled="zip.jalan"
+              @click="bukaImpor"
+            >
               Isi Nilai via Excel
             </VBtn>
           </div>
-          <div v-if="zip.jalan" class="mt-3">
-            <VProgressLinear :model-value="zip.total ? (zip.selesai / zip.total) * 100 : 0" color="primary" height="8"
-              rounded />
+          <div
+            v-if="zip.jalan"
+            class="mt-3"
+          >
+            <VProgressLinear
+              :model-value="zip.total ? (zip.selesai / zip.total) * 100 : 0"
+              color="primary"
+              height="8"
+              rounded
+            />
             <div class="text-caption mt-1">
               Menyiapkan transkrip: {{ zip.selesai }} / {{ zip.total }} — {{ zip.sekarang }}. Jangan tutup halaman ini.
             </div>
@@ -386,57 +526,119 @@ const unggahImpor = async () => {
           <thead>
             <tr>
               <th>Peserta Didik</th>
-              <th class="text-center">Nilai</th>
-              <th class="text-center">PDF</th>
-              <th class="text-center">Excel</th>
+              <th class="text-center">
+                Nilai
+              </th>
+              <th class="text-center">
+                PDF
+              </th>
+              <th class="text-center">
+                Excel
+              </th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="item in siswa" :key="item.peserta_didik_id">
+            <tr
+              v-for="item in siswa"
+              :key="item.peserta_didik_id"
+            >
               <td>
                 <ProfileSiswa :item="item" />
               </td>
               <td class="text-center">
-                <VBtn icon="tabler-pencil" color="on-surface" variant="text" :aria-label="`Ubah nilai ${item.nama}`" title="Ubah nilai" @click="bukaEdit(item)" />
+                <VBtn
+                  icon="tabler-pencil"
+                  color="on-surface"
+                  variant="text"
+                  :aria-label="`Ubah nilai ${item.nama}`"
+                  title="Ubah nilai"
+                  @click="bukaEdit(item)"
+                />
               </td>
               <td class="text-center">
-                <VBtn icon="tabler-file-type-pdf" color="on-surface" variant="text" :aria-label="`Buka PDF transkrip ${item.nama} (tab baru)`"
-                  title="Buka PDF transkrip" :href="urlPdf(item)" target="_blank" rel="noopener" />
+                <VBtn
+                  icon="tabler-file-type-pdf"
+                  color="on-surface"
+                  variant="text"
+                  :aria-label="`Buka PDF transkrip ${item.nama} (tab baru)`"
+                  title="Buka PDF transkrip"
+                  :href="urlPdf(item)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
               </td>
               <td class="text-center">
-                <VBtn icon="tabler-file-spreadsheet" color="on-surface" variant="text" :aria-label="`Unduh Excel transkrip ${item.nama}`"
-                  title="Unduh Excel transkrip" :href="urlExcelSiswa(item)" target="_blank" rel="noopener" />
+                <VBtn
+                  icon="tabler-file-spreadsheet"
+                  color="on-surface"
+                  variant="text"
+                  :aria-label="`Unduh Excel transkrip ${item.nama}`"
+                  title="Unduh Excel transkrip"
+                  :href="urlExcelSiswa(item)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
               </td>
             </tr>
           </tbody>
         </VTable>
       </template>
-      <VCardText v-else-if="pilih.rombongan_belajar_id" class="text-center">
+      <VCardText
+        v-else-if="pilih.rombongan_belajar_id"
+        class="text-center"
+      >
         Belum ada anggota di rombongan belajar ini.
       </VCardText>
     </VCard>
 
-    <VDialog v-model="hasilZip.tampil" max-width="480">
+    <VDialog
+      v-model="hasilZip.tampil"
+      max-width="480"
+    >
       <DialogCloseBtn @click="hasilZip.tampil = false" />
       <VCard>
-        <VCardTitle class="pt-4">Unduh ZIP</VCardTitle>
+        <VCardTitle class="pt-4">
+          Unduh ZIP
+        </VCardTitle>
         <VCardText>
           <div>{{ hasilZip.pesan }}</div>
-          <div v-if="hasilZip.gagal.length" class="mt-3 text-error">
+          <div
+            v-if="hasilZip.gagal.length"
+            class="mt-3 text-error"
+          >
             Gagal dibuat ({{ hasilZip.gagal.length }}) — unduh satu per satu dari tabel:
             <ul class="mt-1 ms-4">
-              <li v-for="nama in hasilZip.gagal" :key="nama">{{ nama }}</li>
+              <li
+                v-for="nama in hasilZip.gagal"
+                :key="nama"
+              >
+                {{ nama }}
+              </li>
             </ul>
           </div>
         </VCardText>
         <VCardActions>
           <VSpacer />
-          <VBtn prepend-icon="tabler-x" color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
+          <VBtn
+            prepend-icon="tabler-x"
+            color="primary"
+            @click="hasilZip.tampil = false"
+          >
+            Tutup
+          </VBtn>
         </VCardActions>
       </VCard>
     </VDialog>
-    <VDialog v-model="edit.tampil" max-width="1200" scrollable :persistent="edit.menyimpan">
-      <DialogCloseBtn :disabled="edit.menyimpan" @click="edit.tampil = false" />
+    <VDialog
+      v-model="edit.tampil"
+      max-width="1200"
+      scrollable
+      :persistent="edit.menyimpan"
+    >
+      <DialogCloseBtn
+        :disabled="edit.menyimpan"
+        @click="edit.tampil = false"
+      />
       <VCard>
         <VCardItem class="pb-2">
           <VCardTitle>Edit Nilai Transkrip — {{ edit.nama }}</VCardTitle>
@@ -450,38 +652,95 @@ const unggahImpor = async () => {
           </div>
         </VCardItem>
         <VDivider />
-        <VCardText v-if="edit.memuat" class="text-center">
-          <VProgressCircular :size="60" indeterminate color="error" class="my-6" />
+        <VCardText
+          v-if="edit.memuat"
+          class="text-center"
+        >
+          <VProgressCircular
+            :size="60"
+            indeterminate
+            color="error"
+            class="my-6"
+          />
         </VCardText>
-        <VCardText v-else-if="!edit.mapel.length" class="text-center">
+        <VCardText
+          v-else-if="!edit.mapel.length"
+          class="text-center"
+        >
           Siswa ini belum punya mata pelajaran di rapor mana pun.
         </VCardText>
-        <VCardText v-else class="pa-0">
+        <VCardText
+          v-else
+          class="pa-0"
+        >
           <div class="tabel-edit-wadah">
             <table class="tabel-edit">
               <thead>
                 <tr>
-                  <th rowspan="2" class="kol-no">No</th>
-                  <th rowspan="2" class="kol-mapel">Mata Pelajaran</th>
-                  <th v-for="g in kelasEdit" :key="g.kelas" :colspan="g.jumlah">Kelas {{ g.kelas }}</th>
+                  <th
+                    rowspan="2"
+                    class="kol-no"
+                  >
+                    No
+                  </th>
+                  <th
+                    rowspan="2"
+                    class="kol-mapel"
+                  >
+                    Mata Pelajaran
+                  </th>
+                  <th
+                    v-for="g in kelasEdit"
+                    :key="g.kelas"
+                    :colspan="g.jumlah"
+                  >
+                    Kelas {{ g.kelas }}
+                  </th>
                 </tr>
                 <tr>
-                  <th v-for="k in edit.kolom" :key="k.kunci" class="baris-2">Smt {{ k.semester }}</th>
+                  <th
+                    v-for="k in edit.kolom"
+                    :key="k.kunci"
+                    class="baris-2"
+                  >
+                    Smt {{ k.semester }}
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <template v-for="g in grupEdit" :key="g.kelompok">
+                <template
+                  v-for="g in grupEdit"
+                  :key="g.kelompok"
+                >
                   <tr class="baris-kelompok">
-                    <td :colspan="2 + edit.kolom.length">{{ g.kelompok }}</td>
+                    <td :colspan="2 + edit.kolom.length">
+                      {{ g.kelompok }}
+                    </td>
                   </tr>
-                  <tr v-for="b in g.baris" :key="b.m.mata_pelajaran_id">
-                    <td class="kol-no">{{ b.no }}</td>
-                    <td class="kol-mapel">{{ b.m.nama }}</td>
-                    <td v-for="k in edit.kolom" :key="k.kunci" class="sel"
-                      :title="b.m.rapor?.[k.kunci] != null ? `Nilai rapor: ${b.m.rapor[k.kunci]}` : 'Tidak ada nilai rapor'">
-                      <input v-model="edit.isian[b.m.mata_pelajaran_id][k.kunci]"
-                        :class="['input-nilai', kelasSel(b.m, k.kunci)]" :aria-label="`Nilai ${b.m.nama}, kelas ${k.kelas}, semester ${k.semester}`"
-                        inputmode="decimal" maxlength="6">
+                  <tr
+                    v-for="b in g.baris"
+                    :key="b.m.mata_pelajaran_id"
+                  >
+                    <td class="kol-no">
+                      {{ b.no }}
+                    </td>
+                    <td class="kol-mapel">
+                      {{ b.m.nama }}
+                    </td>
+                    <td
+                      v-for="k in edit.kolom"
+                      :key="k.kunci"
+                      class="sel"
+                      :title="b.m.rapor?.[k.kunci] != null ? `Nilai rapor: ${b.m.rapor[k.kunci]}` : 'Tidak ada nilai rapor'"
+                    >
+                      <input
+                        v-model="edit.isian[b.m.mata_pelajaran_id][k.kunci]"
+                        class="input-nilai"
+                        :class="[kelasSel(b.m, k.kunci)]"
+                        :aria-label="`Nilai ${b.m.nama}, kelas ${k.kelas}, semester ${k.semester}`"
+                        inputmode="decimal"
+                        maxlength="6"
+                      >
                     </td>
                   </tr>
                 </template>
@@ -492,69 +751,141 @@ const unggahImpor = async () => {
         <VDivider />
         <VCardActions>
           <VSpacer />
-          <VBtn prepend-icon="tabler-x" color="secondary" :disabled="edit.menyimpan" @click="edit.tampil = false">Batal</VBtn>
-          <VBtn prepend-icon="tabler-device-floppy" color="primary" variant="elevated" :loading="edit.menyimpan" :disabled="edit.memuat || edit.menyimpan"
-            @click="simpanEdit">Simpan</VBtn>
+          <VBtn
+            prepend-icon="tabler-x"
+            color="secondary"
+            :disabled="edit.menyimpan"
+            @click="edit.tampil = false"
+          >
+            Batal
+          </VBtn>
+          <VBtn
+            prepend-icon="tabler-device-floppy"
+            color="primary"
+            variant="elevated"
+            :loading="edit.menyimpan"
+            :disabled="edit.memuat || edit.menyimpan"
+            @click="simpanEdit"
+          >
+            Simpan
+          </VBtn>
         </VCardActions>
       </VCard>
     </VDialog>
 
-    <VDialog v-model="impor.tampil" max-width="620" :persistent="impor.memuat">
-      <DialogCloseBtn :disabled="impor.memuat" @click="impor.tampil = false" />
+    <VDialog
+      v-model="impor.tampil"
+      max-width="620"
+      :persistent="impor.memuat"
+    >
+      <DialogCloseBtn
+        :disabled="impor.memuat"
+        @click="impor.tampil = false"
+      />
       <VCard>
-        <VCardTitle class="pt-4">Isi Nilai Transkrip via Excel — {{ namaRombel }}</VCardTitle>
+        <VCardTitle class="pt-4">
+          Isi Nilai Transkrip via Excel — {{ namaRombel }}
+        </VCardTitle>
         <VCardText>
           <ol class="ms-4 mb-4 text-body-2">
             <li>Pilih kolom semester yang akan diisi (mis. Kelas XI Semester 1).</li>
             <li>Unduh template — sudah berisi nilai yang ada sekarang.</li>
             <li>Isi/ubah nilai (0–100), simpan, lalu unggah kembali di sini.</li>
           </ol>
-          <AppSelect v-model="impor.kunci" :items="kolomImpor" label="Kolom Semester" placeholder="== Pilih Kolom ==" />
-          <VBtn class="mt-3" color="on-surface" variant="outlined" prepend-icon="tabler-download" :href="urlTemplate"
-            target="_blank" :disabled="!urlTemplate">
+          <AppSelect
+            v-model="impor.kunci"
+            :items="kolomImpor"
+            label="Kolom Semester"
+            placeholder="== Pilih Kolom =="
+          />
+          <VBtn
+            class="mt-3"
+            color="on-surface"
+            variant="outlined"
+            prepend-icon="tabler-download"
+            :href="urlTemplate"
+            target="_blank"
+            :disabled="!urlTemplate"
+            rel="noopener noreferrer"
+          >
             Unduh Template
           </VBtn>
-          <VFileInput v-model="impor.berkas" class="mt-5" label="Berkas template yang sudah diisi (.xlsx)"
-            accept=".xlsx,.xls" prepend-icon="tabler-file-spreadsheet" show-size />
-          <div v-if="impor.kesalahan.length" class="mt-3 text-error text-body-2">
+          <VFileInput
+            v-model="impor.berkas"
+            class="mt-5"
+            label="Berkas template yang sudah diisi (.xlsx)"
+            accept=".xlsx,.xls"
+            prepend-icon="tabler-file-spreadsheet"
+            show-size
+          />
+          <div
+            v-if="impor.kesalahan.length"
+            class="mt-3 text-error text-body-2"
+          >
             Ada {{ impor.kesalahan.length }} sel yang tidak disimpan:
             <ul class="ms-4 mt-1">
-              <li v-for="(k, i) in impor.kesalahan" :key="i">{{ k }}</li>
+              <li
+                v-for="(k, i) in impor.kesalahan"
+                :key="i"
+              >
+                {{ k }}
+              </li>
             </ul>
           </div>
         </VCardText>
         <VCardActions>
           <VSpacer />
-          <VBtn prepend-icon="tabler-x" color="secondary" :disabled="impor.memuat" @click="impor.tampil = false">Tutup</VBtn>
-          <VBtn prepend-icon="tabler-upload" color="primary" variant="elevated" :loading="impor.memuat" :disabled="!impor.berkas || impor.memuat"
-            @click="unggahImpor">Impor</VBtn>
+          <VBtn
+            prepend-icon="tabler-x"
+            color="secondary"
+            :disabled="impor.memuat"
+            @click="impor.tampil = false"
+          >
+            Tutup
+          </VBtn>
+          <VBtn
+            prepend-icon="tabler-upload"
+            color="primary"
+            variant="elevated"
+            :loading="impor.memuat"
+            :disabled="!impor.berkas || impor.memuat"
+            @click="unggahImpor"
+          >
+            Impor
+          </VBtn>
         </VCardActions>
       </VCard>
     </VDialog>
 
-    <AlertDialog v-model:isDialogVisible="isAlertDialogVisible" :confirm-color="notif.color"
-      :confirm-title="notif.title" :confirm-msg="notif.text" @confirm="isAlertDialogVisible = false" />
+    <AlertDialog
+      v-model:is-dialog-visible="isAlertDialogVisible"
+      :confirm-color="notif.color"
+      :confirm-title="notif.title"
+      :confirm-msg="notif.text"
+      @confirm="isAlertDialogVisible = false"
+    />
   </section>
 </template>
 
 <style scoped>
 .tabel-edit-wadah {
-  max-height: 62vh;
   overflow: auto;
+  max-block-size: 62vh;
 }
 
 .tabel-edit {
-  width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.875rem;
+  inline-size: 100%;
 }
 
 .tabel-edit th,
 .tabel-edit td {
   border-block-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
   border-inline-end: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  padding: 4px 8px;
+  padding-block: 4px;
+  padding-inline: 8px;
 }
 
 .tabel-edit thead th {
@@ -592,7 +923,8 @@ const unggahImpor = async () => {
 
 .tabel-edit .sel {
   min-inline-size: 72px;
-  padding: 3px 6px;
+  padding-block: 3px;
+  padding-inline: 6px;
 }
 
 .input-nilai {

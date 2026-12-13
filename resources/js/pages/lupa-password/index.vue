@@ -30,13 +30,43 @@ async function sendLink() {
 </script>
 
 <template>
-  <AccountRecoveryPanel :title="sentTo ? 'Periksa email Anda' : 'Lupa Password'"
-    :description="sentTo ? `Tautan pemulihan dikirim ke ${sentTo}.` : ''">
-    <VForm v-if="!sentTo" ref="recoveryForm" validate-on="submit" @submit.prevent="sendLink">
-      <AppTextField v-model.trim="email" type="email" label="Email akun" prepend-inner-icon="tabler-mail" autocomplete="email" aria-required="true"
-        :rules="[emailValidator]" :error-messages="emailErrors" @update:model-value="emailErrors = []" />
-      <VBtn block type="submit" prepend-icon="tabler-send" :loading="busy" :disabled="busy || !email?.trim()">Kirim tautan pemulihan</VBtn>
+  <AccountRecoveryPanel
+    :title="sentTo ? 'Periksa email Anda' : 'Lupa Password'"
+    :description="sentTo ? `Tautan pemulihan dikirim ke ${sentTo}.` : ''"
+  >
+    <VForm
+      v-if="!sentTo"
+      ref="recoveryForm"
+      validate-on="submit"
+      @submit.prevent="sendLink"
+    >
+      <AppTextField
+        v-model.trim="email"
+        type="email"
+        label="Email akun"
+        prepend-inner-icon="tabler-mail"
+        autocomplete="email"
+        aria-required="true"
+        :rules="[emailValidator]"
+        :error-messages="emailErrors"
+        @update:model-value="emailErrors = []"
+      />
+      <VBtn
+        block
+        type="submit"
+        prepend-icon="tabler-send"
+        :loading="busy"
+        :disabled="busy || !email?.trim()"
+      >
+        Kirim tautan pemulihan
+      </VBtn>
     </VForm>
-    <VBtn v-else variant="text" @click="sentTo = ''; email = ''">Gunakan email lain</VBtn>
+    <VBtn
+      v-else
+      variant="text"
+      @click="sentTo = ''; email = ''"
+    >
+      Gunakan email lain
+    </VBtn>
   </AccountRecoveryPanel>
 </template>

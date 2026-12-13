@@ -79,7 +79,7 @@ export default [
         action: 'read',
         subject: 'Pilihan',
       },
-    ]
+    ],
   },
   {
     // Admin saja: Cetak Rapor kelas mana pun (isi sama dengan Wali Kelas → Cetak Rapor, termasuk ZIP)

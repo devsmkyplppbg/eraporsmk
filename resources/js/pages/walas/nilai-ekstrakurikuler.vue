@@ -3,16 +3,18 @@ definePage({
   meta: {
     action: 'read',
     subject: 'Wali',
-    title: 'Nilai Ekstrakurikuler'
+    title: 'Nilai Ekstrakurikuler',
   },
 })
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
+
 const loading = ref({
   body: false,
   table: false,
 })
+
 const defaultForm = ref({
   user_id: $user.user_id,
   guru_id: $user.guru_id,
@@ -21,22 +23,27 @@ const defaultForm = ref({
   periode_aktif: $semester.nama,
   aksi: 'nilai-ekskul',
 })
+
 const arrayData = ref({
   siswa: [],
 })
+
 const confirmed = ref(false)
 const isConfirmDialogVisible = ref(false)
 const isNotifVisible = ref(false)
+
 const notif = ref({
   color: null,
   title: null,
   text: null,
 })
+
 const errors = ref({
   dudi_id: null,
 })
+
 const fetchData = async () => {
-  loading.value.body = true;
+  loading.value.body = true
   try {
     const response = await useApi(createUrl('/walas', {
       query: {
@@ -47,16 +54,18 @@ const fetchData = async () => {
         periode_aktif: defaultForm.value.nama,
         aksi: defaultForm.value.aksi,
       },
-    }));
+    }))
+
     let getData = response.data.value
     arrayData.value.siswa = getData.data_siswa
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loading.value.body = false;
+    loading.value.body = false
   }
 }
-const nilaiEkskul = (val) => {
+
+const nilaiEkskul = val => {
   if (val) {
     var predikat = {
       1: 'Sangat Baik',
@@ -64,11 +73,14 @@ const nilaiEkskul = (val) => {
       3: 'Cukup',
       4: 'Kurang',
     }
-    return predikat[val];
+    
+    return predikat[val]
   }
-  return '-';
+  
+  return '-'
 }
 </script>
+
 <template>
   <VCard>
     <VCardItem class="pb-4">
@@ -77,28 +89,52 @@ const nilaiEkskul = (val) => {
     <template v-if="loading.body">
       <VDivider />
       <VCardText class="text-center">
-        <VProgressCircular :size="60" indeterminate color="error" class="my-10" />
+        <VProgressCircular
+          :size="60"
+          indeterminate
+          color="error"
+          class="my-10"
+        />
       </VCardText>
     </template>
     <template v-else>
       <VTable class="grade-table">
         <thead>
           <tr>
-            <th class="text-center">Nama Peserta Didik</th>
-            <th class="text-center">Nama Eskul</th>
-            <th class="text-center">Pembina</th>
-            <th class="text-center">Predikat</th>
-            <th class="text-center">Deskripsi</th>
+            <th class="text-center">
+              Nama Peserta Didik
+            </th>
+            <th class="text-center">
+              Nama Eskul
+            </th>
+            <th class="text-center">
+              Pembina
+            </th>
+            <th class="text-center">
+              Predikat
+            </th>
+            <th class="text-center">
+              Deskripsi
+            </th>
           </tr>
         </thead>
         <tbody>
-          <template v-for="item in arrayData.siswa">
+          <template
+            v-for="(item, index) in arrayData.siswa"
+            :key="index"
+          >
             <tr>
-              <td :rowspan="item.anggota_rombel.anggota_ekskul.length + 1" class="border-right">
+              <td
+                :rowspan="item.anggota_rombel.anggota_ekskul.length + 1"
+                class="border-right"
+              >
                 <ProfileSiswa :item="item" />
               </td>
             </tr>
-            <template v-for="anggota_ekskul in item.anggota_rombel.anggota_ekskul">
+            <template
+              v-for="(anggota_ekskul, index) in item.anggota_rombel.anggota_ekskul"
+              :key="index"
+            >
               <tr>
                 <td>{{ anggota_ekskul.rombongan_belajar.kelas_ekskul.nama_ekskul }}</td>
                 <td>{{ anggota_ekskul.rombongan_belajar.kelas_ekskul.guru.nama_lengkap }}</td>

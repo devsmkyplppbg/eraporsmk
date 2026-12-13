@@ -43,7 +43,6 @@ body,
   }
 }
 
-
 @if variables.$vuetify-reduce-default-compact-button-icon-size {
   .v-btn--density-compact.v-btn--size-default {
     .v-btn__content > svg {
@@ -53,7 +52,6 @@ body,
     }
   }
 }
-
 
 // Removes padding-top for immediately placed v-card-text after itself
 .v-card-text {

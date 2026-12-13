@@ -1,7 +1,8 @@
 <script setup>
 import {
   Layout,
-} from '@core/enums';
+} from '@core/enums'
+
 const shortcuts = [
   {
     icon: 'tabler-device-mobile',

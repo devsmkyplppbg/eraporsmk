@@ -14,7 +14,8 @@ const options = ref({
   selectedRole: null,
   sortby: 'mata_pelajaran_id',
   sortbydesc: 'ASC',
-});
+})
+
 const headers = [
   {
     title: 'ID Mapel',
@@ -25,27 +26,31 @@ const headers = [
     key: 'nama',
   },
 ]
+
 const items = ref([])
 const total = ref(0)
 const loadingTable = ref(false)
+
 onMounted(async () => {
-  await fetchData();
-});
+  await fetchData()
+})
 watch(options, async () => {
-  await fetchData();
-}, { deep: true });
+  await fetchData()
+}, { deep: true })
 watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const fetchData = async () => {
-  loadingTable.value = true;
+  loadingTable.value = true
   try {
     const response = await useApi(createUrl('/referensi/mata-pelajaran', {
       query: {
@@ -57,14 +62,15 @@ const fetchData = async () => {
         sortby: options.value.sortby,
         sortbydesc: options.value.sortbydesc,
       },
-    }));
+    }))
+
     let getData = response.data
     items.value = getData.value.data.data
     total.value = getData.value.data.total
   } catch (error) {
-    console.error(error);
+    console.error(error)
   } finally {
-    loadingTable.value = false;
+    loadingTable.value = false
   }
 }
 </script>
@@ -76,13 +82,27 @@ const fetchData = async () => {
         <VCardTitle>Data Mata Pelajaran</VCardTitle>
       </VCardItem>
       <VDivider />
-      <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
+      <TableFilterBar
+        v-model:items-per-page="options.itemsPerPage"
+        v-model:search-query="options.searchQuery"
+      />
       <VDivider />
 
-      <VDataTableServer class="text-no-wrap" :items="items" :server-items-length="total" :headers="headers"
-        :options="options" :loading="loadingTable" @update:sortBy="updateSortBy">
+      <VDataTableServer
+        class="text-no-wrap"
+        :items="items"
+        :server-items-length="total"
+        :headers="headers"
+        :options="options"
+        :loading="loadingTable"
+        @update:sort-by="updateSortBy"
+      >
         <template #bottom>
-          <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+          <TablePagination
+            v-model:page="options.page"
+            :items-per-page="options.itemsPerPage"
+            :total-items="total"
+          />
         </template>
       </VDataTableServer>
     </VCard>

@@ -1,6 +1,7 @@
 <script setup>
-import Administrator from '@/views/dashboard/Administrator.vue';
-import Guru from '@/views/dashboard/Guru.vue';
+import Administrator from '@/views/dashboard/Administrator.vue'
+import Guru from '@/views/dashboard/Guru.vue'
+
 definePage({
   meta: {
     action: 'read',
@@ -12,17 +13,24 @@ definePage({
 
 <template>
   <div class="home-page">
-    <h1 class="d-sr-only">Beranda</h1>
+    <h1 class="d-sr-only">
+      Beranda
+    </h1>
     <template v-if="$can('read', 'Administrator') || $can('read', 'TataUsaha')">
       <Administrator />
     </template>
     <template v-if="$can('read', 'Guru')">
       <Guru />
     </template>
-    <p v-if="$semester?.nama" class="ma-0 text-body-2 text-medium-emphasis">Semester: {{ $semester.nama }}</p>
+    <p
+      v-if="$semester?.nama"
+      class="ma-0 text-body-2 text-medium-emphasis"
+    >
+      Semester: {{ $semester.nama }}
+    </p>
   </div>
 </template>
 
 <style scoped>
-.home-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.home-page { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 </style>

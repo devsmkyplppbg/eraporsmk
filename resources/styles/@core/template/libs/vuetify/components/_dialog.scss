@@ -5,10 +5,10 @@
 
   .v-dialog-close-btn {
     flex: none;
-    min-block-size: var(--dialog-close-size);
-    min-inline-size: var(--dialog-close-size);
     border: thin solid rgba(var(--v-theme-on-surface), 0.28);
     border-radius: 0.375rem;
+    min-block-size: var(--dialog-close-size);
+    min-inline-size: var(--dialog-close-size);
   }
 
   > .v-overlay__content > .v-dialog-close-btn {
@@ -19,7 +19,8 @@
   }
 
   > .v-overlay__content:has(> .v-dialog-close-btn) {
-    > .v-card, > form > .v-card {
+    > .v-card,
+ > form > .v-card {
       overscroll-behavior: contain;
 
       > :is(.v-card-item, .v-card-title):first-child {
@@ -36,6 +37,7 @@
     inset-block-start: 0;
 
     .v-toolbar-title { min-inline-size: 0; }
+
     .v-toolbar__append {
       flex: none;
       margin-inline-end: var(--dialog-inset);
@@ -44,12 +46,13 @@
     @media (max-width: 599.98px) {
       .v-toolbar__append > .v-btn { min-block-size: 44px; }
       .v-toolbar-title { margin-inline: var(--dialog-inset); }
+
       .v-toolbar-title__placeholder {
         display: -webkit-box;
         overflow: hidden;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
         font-size: 1rem;
+        -webkit-line-clamp: 2;
         line-height: 1.25;
         overflow-wrap: anywhere;
         white-space: normal;
@@ -68,7 +71,7 @@
   @media (max-width: 599.98px) {
     margin: 0.75rem;
     inline-size: calc(100% - 1.5rem);
-    max-inline-size: calc(100% - 1.5rem);
     max-block-size: calc(100dvh - 1.5rem);
+    max-inline-size: calc(100% - 1.5rem);
   }
 }

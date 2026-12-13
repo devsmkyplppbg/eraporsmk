@@ -54,7 +54,8 @@ const codeSnippet = highlighter.codeToHtml(props.code[preferredCodeLanguage.valu
         <IconBtn
           size="small"
           :color="isCodeShown ? 'primary' : 'default'"
-          aria-label="Tampilkan kode" :aria-pressed="isCodeShown"
+          aria-label="Tampilkan kode"
+          :aria-pressed="isCodeShown"
           @click="isCodeShown = !isCodeShown"
         >
           <VIcon
@@ -85,9 +86,7 @@ const codeSnippet = highlighter.codeToHtml(props.code[preferredCodeLanguage.valu
                 :variant="preferredCodeLanguage === 'ts' ? 'tonal' : 'text'"
                 :color="preferredCodeLanguage === 'ts' ? 'primary' : ''"
               >
-                <VIcon
-                  icon="mdi-language-typescript"
-                />
+                <VIcon icon="mdi-language-typescript" />
               </VBtn>
 
               <VBtn
@@ -96,9 +95,7 @@ const codeSnippet = highlighter.codeToHtml(props.code[preferredCodeLanguage.valu
                 :variant="preferredCodeLanguage === 'js' ? 'tonal' : 'text'"
                 :color="preferredCodeLanguage === 'js' ? 'primary' : ''"
               >
-                <VIcon
-                  icon="mdi-language-javascript"
-                />
+                <VIcon icon="mdi-language-javascript" />
               </VBtn>
             </VBtnToggle>
           </div>
@@ -113,7 +110,9 @@ const codeSnippet = highlighter.codeToHtml(props.code[preferredCodeLanguage.valu
             </PerfectScrollbar>
             <IconBtn
               class="position-absolute app-card-code-copy-icon"
-              color="surface" variant="flat" aria-label="Salin kode"
+              color="surface"
+              variant="flat"
+              aria-label="Salin kode"
               @click="() => { copy() }"
             >
               <VIcon

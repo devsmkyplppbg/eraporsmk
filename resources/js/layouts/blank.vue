@@ -21,13 +21,20 @@ watch([
 <template>
   <AppLoadingIndicator ref="refLoadingIndicator" />
 
-  <div class="layout-wrapper layout-blank" data-allow-mismatch>
+  <div
+    class="layout-wrapper layout-blank"
+    data-allow-mismatch
+  >
     <RouterView #="{ Component }">
-      <transition name="zoom-fade">
-        <Suspense :timeout="0" @fallback="isFallbackStateActive = true" @resolve="isFallbackStateActive = false">
+      <Transition name="zoom-fade">
+        <Suspense
+          :timeout="0"
+          @fallback="isFallbackStateActive = true"
+          @resolve="isFallbackStateActive = false"
+        >
           <Component :is="Component" />
         </Suspense>
-      </transition>
+      </Transition>
     </RouterView>
   </div>
 </template>
@@ -43,12 +50,12 @@ watch([
 }
 
 .zoom-fade-enter {
-  transform: scale(0.97);
   opacity: 0;
+  transform: scale(0.97);
 }
 
 .zoom-fade-leave-to {
-  transform: scale(1.03);
   opacity: 0;
+  transform: scale(1.03);
 }
 </style>

@@ -59,7 +59,8 @@ useDropZone(dropZoneRef, onDrop)
           </h4>
           <span class="text-disabled">or</span>
 
-          <VBtn prepend-icon="tabler-photo"
+          <VBtn
+            prepend-icon="tabler-photo"
             variant="flat"
             size="small"
           >
@@ -101,7 +102,8 @@ useDropZone(dropZoneRef, onDrop)
                     </div>
                   </VCardText>
                   <VCardActions>
-                    <VBtn prepend-icon="tabler-trash"
+                    <VBtn
+                      prepend-icon="tabler-trash"
                       variant="flat"
                       block
                       @click.stop="fileData.splice(index, 1)"

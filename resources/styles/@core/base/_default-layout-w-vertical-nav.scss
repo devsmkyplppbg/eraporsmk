@@ -42,9 +42,7 @@ $header: ".layout-navbar";
         }
       }
     }
-  }
-
-  @else if  variables.$vertical-nav-navbar-style == "floating" {
+  } @else if variables.$vertical-nav-navbar-style == "floating" {
     &:not(.layout-navbar-sticky) {
       #{$header} {
         margin-block-start: variables.$vertical-nav-floating-navbar-top;
@@ -65,7 +63,6 @@ $header: ".layout-navbar";
       @extend %blurry-bg;
     }
   }
-
 
   .layout-footer {
     $ele-layout-footer: &;

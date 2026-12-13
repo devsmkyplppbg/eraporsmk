@@ -47,6 +47,6 @@ export const useApi = createFetch({
         useCookie("profilePhotoPath").value = null
         window.location.replace('/login')
       }
-    }
+    },
   },
 })

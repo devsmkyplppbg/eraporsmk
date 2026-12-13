@@ -20,6 +20,7 @@ const heartbeat = async () => {
     console.error('heartbeat', error)
   }
 }
+
 let heartbeatTimer
 onMounted(() => {
   heartbeat()
@@ -34,7 +35,9 @@ onMounted(() => {
   if (!welcome)
     return
   sessionStorage.removeItem('loginWelcome')
+
   const { nama, role } = JSON.parse(welcome)
+
   notifyUser('success', `Selamat datang, ${nama}`, `Anda masuk sebagai ${role}.`)
 })
 
@@ -53,18 +56,25 @@ watch([
 </script>
 
 <template>
-  <Component v-bind="layoutAttrs" :data-area="$route.path.split('/')[1] || 'beranda'"
-    :is="configStore.appContentLayoutNav === AppContentLayoutNav.Vertical ? DefaultLayoutWithVerticalNav : DefaultLayoutWithHorizontalNav">
+  <Component
+    v-bind="layoutAttrs"
+    :is="configStore.appContentLayoutNav === AppContentLayoutNav.Vertical ? DefaultLayoutWithVerticalNav : DefaultLayoutWithHorizontalNav"
+    :data-area="$route.path.split('/')[1] || 'beranda'"
+  >
     <AppLoadingIndicator ref="refLoadingIndicator" />
 
     <PemilihRombelWalas />
 
     <RouterView v-slot="{ Component }">
-      <transition name="zoom-fade">
-        <Suspense :timeout="0" @fallback="isFallbackStateActive = true" @resolve="isFallbackStateActive = false">
+      <Transition name="zoom-fade">
+        <Suspense
+          :timeout="0"
+          @fallback="isFallbackStateActive = true"
+          @resolve="isFallbackStateActive = false"
+        >
           <Component :is="Component" />
         </Suspense>
-      </transition>
+      </Transition>
     </RouterView>
   </Component>
 </template>
@@ -79,12 +89,12 @@ watch([
 }
 
 .zoom-fade-enter {
-  transform: scale(0.97);
   opacity: 0;
+  transform: scale(0.97);
 }
 
 .zoom-fade-leave-to {
-  transform: scale(1.03);
   opacity: 0;
+  transform: scale(1.03);
 }
 </style>

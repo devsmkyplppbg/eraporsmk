@@ -1,5 +1,6 @@
 <script setup>
-import Ptk from '@/views/referensi/Ptk.vue';
+import Ptk from '@/views/referensi/Ptk.vue'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,6 +9,10 @@ definePage({
   },
 })
 </script>
+
 <template>
-  <Ptk :data="'tendik'" :titleCard="'Data Tenaga Kependidikan'"></Ptk>
+  <Ptk
+    data="tendik"
+    title-card="Data Tenaga Kependidikan"
+  />
 </template>

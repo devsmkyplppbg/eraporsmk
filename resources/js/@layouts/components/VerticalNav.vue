@@ -65,32 +65,67 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
 </script>
 
 <template>
-  <Component :is="props.tag" ref="refNav" data-allow-mismatch class="layout-vertical-nav" :class="[
-    {
-      'overlay-nav': configStore.isLessThanOverlayNavBreakpoint,
-      'hovered': isHovered,
-      'visible': isOverlayNavActive,
-      'scrolled': isVerticalNavScrolled,
-    },
-  ]">
+  <Component
+    :is="props.tag"
+    ref="refNav"
+    data-allow-mismatch
+    class="layout-vertical-nav"
+    :class="[
+      {
+        'overlay-nav': configStore.isLessThanOverlayNavBreakpoint,
+        'hovered': isHovered,
+        'visible': isOverlayNavActive,
+        'scrolled': isVerticalNavScrolled,
+      },
+    ]"
+  >
     <div class="nav-header">
       <slot name="nav-header">
-        <RouterLink to="/" class="app-logo app-title-wrapper" :aria-label="`${layoutConfig.app.title}, beranda`">
-          <img :src="layoutConfig.app.logo" alt="" height="24" />
+        <RouterLink
+          to="/"
+          class="app-logo app-title-wrapper"
+          :aria-label="`${layoutConfig.app.title}, beranda`"
+        >
+          <img
+            :src="layoutConfig.app.logo"
+            alt=""
+            height="24"
+          >
           <Transition name="vertical-nav-app-title">
-            <h1 v-show="!hideTitleAndIcon" class="app-logo-title">
+            <h1
+              v-show="!hideTitleAndIcon"
+              class="app-logo-title"
+            >
               {{ layoutConfig.app.title }}
             </h1>
           </Transition>
         </RouterLink>
         <div class="header-action">
-          <IconBtn class="d-none d-lg-inline-flex" size="small" type="button" aria-label="Sematkan menu navigasi"
-            :aria-pressed="!configStore.isVerticalNavCollapsed" @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed">
-            <Component :is="layoutConfig.app.iconRenderer || 'div'"
-              v-bind="configStore.isVerticalNavCollapsed ? layoutConfig.icons.verticalNavUnPinned : layoutConfig.icons.verticalNavPinned" />
+          <IconBtn
+            class="d-none d-lg-inline-flex"
+            size="small"
+            type="button"
+            aria-label="Sematkan menu navigasi"
+            :aria-pressed="!configStore.isVerticalNavCollapsed"
+            @click="configStore.isVerticalNavCollapsed = !configStore.isVerticalNavCollapsed"
+          >
+            <Component
+              :is="layoutConfig.app.iconRenderer || 'div'"
+              v-bind="configStore.isVerticalNavCollapsed ? layoutConfig.icons.verticalNavUnPinned : layoutConfig.icons.verticalNavPinned"
+            />
           </IconBtn>
-          <IconBtn class="d-lg-none" size="44" type="button" aria-label="Tutup menu navigasi" title="Tutup" @click="toggleIsOverlayNavActive(false)">
-            <VIcon icon="tabler-x" size="24" />
+          <IconBtn
+            class="d-lg-none"
+            size="44"
+            type="button"
+            aria-label="Tutup menu navigasi"
+            title="Tutup"
+            @click="toggleIsOverlayNavActive(false)"
+          >
+            <VIcon
+              icon="tabler-x"
+              size="24"
+            />
           </IconBtn>
         </div>
       </slot>
@@ -98,10 +133,23 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
     <slot name="before-nav-items">
       <div class="vertical-nav-items-shadow" />
     </slot>
-    <slot name="nav-items" :update-is-vertical-nav-scrolled="updateIsVerticalNavScrolled">
-      <PerfectScrollbar :key="configStore.isAppRTL" tag="ul" class="nav-items" :options="{ wheelPropagation: false }"
-        @ps-scroll-y="handleNavScroll">
-        <Component :is="resolveNavItemComponent(item)" v-for="(item, index) in navItems" :key="index" :item="item" />
+    <slot
+      name="nav-items"
+      :update-is-vertical-nav-scrolled="updateIsVerticalNavScrolled"
+    >
+      <PerfectScrollbar
+        :key="configStore.isAppRTL"
+        tag="ul"
+        class="nav-items"
+        :options="{ wheelPropagation: false }"
+        @ps-scroll-y="handleNavScroll"
+      >
+        <Component
+          :is="resolveNavItemComponent(item)"
+          v-for="(item, index) in navItems"
+          :key="index"
+          :item="item"
+        />
       </PerfectScrollbar>
     </slot>
     <slot name="after-nav-items" />
@@ -143,7 +191,6 @@ const hideTitleAndIcon = configStore.isVerticalNavMini(isHovered)
   .nav-header {
     display: flex;
     align-items: center;
-
   }
 
   .app-title-wrapper {

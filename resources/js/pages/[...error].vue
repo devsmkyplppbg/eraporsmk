@@ -23,7 +23,8 @@ definePage({
       description="Kami tidak dapat menemukan halaman yang Anda cari."
     />
 
-    <VBtn prepend-icon="tabler-arrow-left"
+    <VBtn
+      prepend-icon="tabler-arrow-left"
       to="/"
       class="mb-11"
     >
@@ -49,5 +50,5 @@ definePage({
 </template>
 
 <style lang="scss">
-@use "@core-scss/template/pages/misc.scss";
+@use "@core-scss/template/pages/misc";
 </style>

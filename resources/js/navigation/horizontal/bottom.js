@@ -31,6 +31,6 @@ export default [
         subject: 'Administrator',
         action: 'read',
       },
-    ]
-  }
+    ],
+  },
 ]

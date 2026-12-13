@@ -24,6 +24,7 @@ export const useLayoutConfigStore = defineStore('layoutConfig', () => {
   const savedNav = cookieRef('appContentLayoutNav', null)
   const roles = useCookie('roles')
   const isLessThanOverlayNavBreakpoint = useMediaQuery(`(max-width: ${layoutConfig.app.overlayNavFromBreakpoint}px)`)
+
   const appContentLayoutNav = computed({
     get: () => resolveNavLayout(savedNav.value, roles.value, isLessThanOverlayNavBreakpoint.value, layoutConfig.app.contentLayoutNav),
     set(value) { savedNav.value = value },

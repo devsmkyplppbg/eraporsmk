@@ -234,11 +234,15 @@ const onReset = () => {
           </VTable>
 
           <div class="d-flex align-center justify-center gap-4">
-            <VBtn prepend-icon="tabler-device-floppy" @click="onSubmit">
+            <VBtn
+              prepend-icon="tabler-device-floppy"
+              @click="onSubmit"
+            >
               Submit
             </VBtn>
 
-            <VBtn prepend-icon="tabler-x"
+            <VBtn
+              prepend-icon="tabler-x"
               color="secondary"
               variant="flat"
               @click="onReset"

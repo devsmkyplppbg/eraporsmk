@@ -8,12 +8,14 @@ const TABEL_CRC = (() => {
     for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1
     t[n] = c >>> 0
   }
+  
   return t
 })()
 
 const crc32 = isi => {
   let c = 0xFFFFFFFF
   for (let i = 0; i < isi.length; i++) c = TABEL_CRC[(c ^ isi[i]) & 0xFF] ^ (c >>> 8)
+  
   return (c ^ 0xFFFFFFFF) >>> 0
 }
 
@@ -35,6 +37,7 @@ export function buatZipPdf(berkas) {
     const crc = crc32(isi)
 
     const lokal = new DataView(new ArrayBuffer(30))
+
     lokal.setUint32(0, 0x04034B50, true)
     lokal.setUint16(4, 20, true)
     lokal.setUint16(6, 0x0800, true) // nama UTF-8
@@ -47,6 +50,7 @@ export function buatZipPdf(berkas) {
     isiZip.push(lokal, namaB, isi)
 
     const p = new DataView(new ArrayBuffer(46))
+
     p.setUint32(0, 0x02014B50, true)
     p.setUint16(4, 20, true)
     p.setUint16(6, 20, true)
@@ -65,6 +69,7 @@ export function buatZipPdf(berkas) {
 
   const ukuranPusat = pusat.reduce((n, b) => n + b.byteLength, 0)
   const akhir = new DataView(new ArrayBuffer(22))
+
   akhir.setUint32(0, 0x06054B50, true)
   akhir.setUint16(8, berkas.length, true)
   akhir.setUint16(10, berkas.length, true)

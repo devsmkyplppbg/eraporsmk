@@ -190,11 +190,15 @@ const dialogModelValueUpdate = val => {
               cols="12"
               class="d-flex flex-wrap justify-center gap-4"
             >
-              <VBtn prepend-icon="tabler-device-floppy" type="submit">
+              <VBtn
+                prepend-icon="tabler-device-floppy"
+                type="submit"
+              >
                 Submit
               </VBtn>
 
-              <VBtn prepend-icon="tabler-x"
+              <VBtn
+                prepend-icon="tabler-x"
                 color="secondary"
                 variant="flat"
                 @click="onFormReset"

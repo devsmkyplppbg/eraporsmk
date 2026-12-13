@@ -197,7 +197,8 @@ const toggleReadUnread = (isSeen, Id) => {
           v-show="props.notifications.length"
           class="pa-4"
         >
-          <VBtn prepend-icon="tabler-bell"
+          <VBtn
+            prepend-icon="tabler-bell"
             block
             size="small"
           >

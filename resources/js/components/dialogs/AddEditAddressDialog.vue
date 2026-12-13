@@ -197,14 +197,16 @@ const addressTypes = [
               cols="12"
               class="text-center"
             >
-              <VBtn prepend-icon="tabler-device-floppy"
+              <VBtn
+                prepend-icon="tabler-device-floppy"
                 type="submit"
                 class="me-3"
               >
                 submit
               </VBtn>
 
-              <VBtn prepend-icon="tabler-x"
+              <VBtn
+                prepend-icon="tabler-x"
                 variant="flat"
                 color="secondary"
                 @click="resetForm"

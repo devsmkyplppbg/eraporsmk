@@ -1,18 +1,25 @@
 <script setup>
-import navItems from '@/navigation/horizontal';
-import { themeConfig } from '@themeConfig';
-import Footer from '@/layouts/components/Footer.vue';
-import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue';
-import NavbarThemeSwitcher from '@/layouts/components/NavbarThemeSwitcher.vue';
-import UserProfile from '@/layouts/components/UserProfile.vue';
-import { HorizontalNavLayout } from '@layouts';
+import navItems from '@/navigation/horizontal'
+import { themeConfig } from '@themeConfig'
+import Footer from '@/layouts/components/Footer.vue'
+import NavbarShortcuts from '@/layouts/components/NavbarShortcuts.vue'
+import NavbarThemeSwitcher from '@/layouts/components/NavbarThemeSwitcher.vue'
+import UserProfile from '@/layouts/components/UserProfile.vue'
+import { HorizontalNavLayout } from '@layouts'
 </script>
 
 <template>
   <HorizontalNavLayout :nav-items="navItems">
     <template #navbar>
-      <RouterLink to="/" class="app-logo d-flex align-center gap-x-3">
-        <img :src="themeConfig.app.logo" alt="" height="24" />
+      <RouterLink
+        to="/"
+        class="app-logo d-flex align-center gap-x-3"
+      >
+        <img
+          :src="themeConfig.app.logo"
+          alt=""
+          height="24"
+        >
         <h1 class="app-title text-truncate">
           {{ themeConfig.app.title }}
         </h1>

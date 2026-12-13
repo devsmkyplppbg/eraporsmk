@@ -26,7 +26,8 @@
       border: thin solid var(--area-line);
       box-shadow: 0 3px 12px rgba(var(--v-shadow-key-umbra-color), 0.07);
 
-      > .v-card-item:first-child, > .v-card-title:first-child {
+      > .v-card-item:first-child,
+ > .v-card-title:first-child {
         background: linear-gradient(105deg, rgba(var(--area-tone), 0.16), var(--area-wash) 75%);
       }
     }
@@ -38,7 +39,8 @@
       text-wrap: balance;
     }
 
-    .table-filter-bar, .table-page-bar { background-color: var(--area-wash); }
+    .table-filter-bar,
+ .table-page-bar { background-color: var(--area-wash); }
     .table-filter-bar .v-field__prepend-inner .v-icon { color: rgb(var(--area-ink)); }
     .v-tabs .v-tab--selected { background-color: rgba(var(--area-tone), 0.09); }
     .table-filter-bar .v-field { background-color: rgb(var(--v-theme-surface)); }
@@ -49,6 +51,7 @@
     }
 
     .v-table__wrapper { font-variant-numeric: tabular-nums; }
+
     .v-table__wrapper > table > thead > tr > th:not([class*="bg-"]) {
       background-color: rgb(var(--v-theme-surface));
       background-image: linear-gradient(rgba(var(--area-tone), 0.085), rgba(var(--area-tone), 0.085));
@@ -60,9 +63,8 @@
       background-color: rgba(var(--area-tone), 0.025);
     }
     .v-table tbody > tr:not([class*="bg-"]):focus-within { background-color: rgba(var(--area-tone), 0.085); }
-    .v-expansion-panel-title--active { background-color: rgba(var(--area-tone), 0.10); }
+    .v-expansion-panel-title--active { background-color: rgba(var(--area-tone), 0.1); }
     .v-card-subtitle { color: rgb(var(--v-theme-on-surface)); opacity: var(--v-medium-emphasis-opacity); }
-
   }
 
   @media (min-width: 960px) {
@@ -76,16 +78,16 @@
 
       > table > thead {
         position: sticky;
-        inset-block-start: 0;
         z-index: 1;
         background-color: rgb(var(--v-theme-surface));
+        inset-block-start: 0;
       }
     }
   }
 
   .scrollable-dialog > .v-card > .v-card-item:first-child,
   .v-dialog--fullscreen .sticky-header .v-toolbar__content {
-    background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.10), rgba(var(--v-theme-primary), 0.035));
+    background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.1), rgba(var(--v-theme-primary), 0.035));
   }
 
   .layout-blank .misc-wrapper .misc-avatar { background-color: rgba(var(--v-theme-primary), 0.04); }

@@ -6,6 +6,7 @@ definePage({
     title: 'Monitoring \u00bb Penilaian Ekstrakurikuler',
   },
 })
+
 const options = ref({
   itemsPerPage: 10,
   searchQuery: null,
@@ -14,14 +15,17 @@ const options = ref({
   sortbydesc: 'DESC',
   rombongan_belajar_id: null,
 })
-const updateSortBy = (val) => {
+
+const updateSortBy = val => {
   options.value.sortby = val[0]?.key
   options.value.sortbydesc = val[0]?.order
 }
+
 const dataRombel = ref([])
 const items = ref([])
 const total = ref(0)
 const loadingTable = ref(false)
+
 const headers = [
   {
     key: 'nama_ekskul',
@@ -46,6 +50,7 @@ const headers = [
     align: 'center',
   },
 ]
+
 onMounted(async () => {
   await fetchData()
 })
@@ -56,8 +61,9 @@ watch(
   () => options.value.searchQuery,
   () => {
     options.value.page = 1
-  }
+  },
 )
+
 const defaultForm = ref({
   user_id: $user.user_id,
   guru_id: $user.guru_id,
@@ -66,6 +72,7 @@ const defaultForm = ref({
   periode_aktif: $semester.nama,
   data: 'nilai-ekskul',
 })
+
 const fetchData = async () => {
   loadingTable.value = true
   try {
@@ -85,6 +92,7 @@ const fetchData = async () => {
         rombongan_belajar_id: options.value.rombongan_belajar_id,
       },
     }))
+
     let getData = response.data.value
     items.value = getData.data
     total.value = getData.total
@@ -95,15 +103,25 @@ const fetchData = async () => {
   }
 }
 </script>
+
 <template>
   <VCard class="mb-6">
     <VCardItem class="pb-4">
       <VCardTitle>Monitoring &raquo; Penilaian Ekstrakurikuler</VCardTitle>
     </VCardItem>
     <VDivider />
-    <TableFilterBar v-model:items-per-page="options.itemsPerPage" v-model:search-query="options.searchQuery" />
-    <VDataTableServer :items="items" :server-items-length="total" :headers="headers" :options="options"
-      :loading="loadingTable" @update:sortBy="updateSortBy">
+    <TableFilterBar
+      v-model:items-per-page="options.itemsPerPage"
+      v-model:search-query="options.searchQuery"
+    />
+    <VDataTableServer
+      :items="items"
+      :server-items-length="total"
+      :headers="headers"
+      :options="options"
+      :loading="loadingTable"
+      @update:sort-by="updateSortBy"
+    >
       <template #item.nama_ekskul="{ item }">
         {{ item.nama }}
       </template>
@@ -111,7 +129,11 @@ const fetchData = async () => {
         <ProfilePtk :item="item.wali_kelas" />
       </template>
       <template #bottom>
-        <TablePagination v-model:page="options.page" :items-per-page="options.itemsPerPage" :total-items="total" />
+        <TablePagination
+          v-model:page="options.page"
+          :items-per-page="options.itemsPerPage"
+          :total-items="total"
+        />
       </template>
     </VDataTableServer>
   </VCard>

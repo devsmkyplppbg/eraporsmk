@@ -1,9 +1,10 @@
 <script setup>
 import AddNewUserDrawer from '@/views/apps/user/list/AddNewUserDrawer.vue'
 
+const emit = defineEmits(['roles'])
 const searchQuery = ref('')
 const selectedRole = ref()
-const emit = defineEmits(['roles'])
+
 // Data table options
 const itemsPerPage = ref(10)
 const page = ref(1)
@@ -59,17 +60,19 @@ const {
     orderBy,
   },
 }))
+
 const users = computed(() => usersData.value.users.data)
 const totalUsers = computed(() => usersData.value.users.total)
 const roles = computed(() => usersData.value.roles)
+
 emit('roles', roles.value)
 
 const resolveUserRoleVariant = role => {
   if(!role)
-  return {
-    color: 'primary',
-    icon: 'tabler-user',
-  }
+    return {
+      color: 'primary',
+      icon: 'tabler-user',
+    }
   const roleLowerCase = role.toLowerCase()
   if (roleLowerCase === 'administrator')
     return {
@@ -184,10 +187,14 @@ const deleteUser = async id => {
       >
         <template #item.user="{ item }">
           <div class="d-flex align-center gap-x-4">
-            <AppAvatar :photo="item.avatar" :name="item.name" :sex="item.jenis_kelamin" />
+            <AppAvatar
+              :photo="item.avatar"
+              :name="item.name"
+              :sex="item.jenis_kelamin"
+            />
             <div class="d-flex flex-column">
               <h6 class="text-base">
-                {{item.name}}
+                {{ item.name }}
               </h6>
               <div class="text-sm">
                 {{ item.email }}
@@ -198,8 +205,15 @@ const deleteUser = async id => {
 
         <template #item.roles="{ item }">
           <div class="d-flex align-center gap-x-2">
-            <template v-for="role in item.roles">
-              <VIcon :size="22" :icon="resolveUserRoleVariant(role.name).icon" :color="resolveUserRoleVariant(role.name).color" />
+            <template
+              v-for="(role, index) in item.roles"
+              :key="index"
+            >
+              <VIcon
+                :size="22"
+                :icon="resolveUserRoleVariant(role.name).icon"
+                :color="resolveUserRoleVariant(role.name).color"
+              />
               <div class="text-capitalize text-high-emphasis text-body-1">
                 {{ role.display_name }}
               </div>
@@ -261,7 +275,7 @@ const deleteUser = async id => {
     </VCard>
 
     <AddNewUserDrawer
-      v-model:isDrawerOpen="isAddNewUserDrawerVisible"
+      v-model:is-drawer-open="isAddNewUserDrawerVisible"
       @user-data="addNewUser"
     />
   </section>

@@ -1,5 +1,6 @@
 <script setup>
-import PesertaDidik from '@/views/referensi/PesertaDidik.vue';
+import PesertaDidik from '@/views/referensi/PesertaDidik.vue'
+
 definePage({
   meta: {
     action: 'read',
@@ -8,6 +9,10 @@ definePage({
   },
 })
 </script>
+
 <template>
-  <PesertaDidik :status="'keluar'" :title-card="'Peserta Didik Keluar'" />
+  <PesertaDidik
+    status="keluar"
+    title-card="Peserta Didik Keluar"
+  />
 </template>

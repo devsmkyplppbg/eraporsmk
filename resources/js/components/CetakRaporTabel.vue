@@ -36,6 +36,7 @@ const unduhZip = async doc => {
   const siswa = props.siswa
   if (!siswa.length || zip.value.jalan) return
   zip.value = { jalan: true, label: doc.label, selesai: 0, total: siswa.length, sekarang: '', gagal: [] }
+
   const berkas = new Array(siswa.length)
   let antre = 0
 
@@ -44,6 +45,7 @@ const unduhZip = async doc => {
     while (antre < siswa.length) {
       const i = antre++
       const item = siswa[i]
+
       zip.value.sekarang = item.nama
       try {
         const res = await fetch(doc.url(item), { credentials: 'same-origin' })
@@ -60,11 +62,13 @@ const unduhZip = async doc => {
       }
     }
   }
+
   await Promise.all([pekerja(), pekerja(), pekerja()])
 
   const ada = berkas.filter(Boolean)
   if (ada.length) {
     const tautan = document.createElement('a')
+
     tautan.href = URL.createObjectURL(buatZipPdf(ada))
     tautan.download = `${doc.label} - ${bersihkanNama(props.namaRombel) || 'Kelas'}.zip`
     document.body.appendChild(tautan)
@@ -82,18 +86,41 @@ const unduhZip = async doc => {
   zip.value.jalan = false
 }
 </script>
+
 <template>
   <template v-if="siswa.length">
     <VCardText class="pt-0">
-      <p class="text-body-2 mb-2">Unduh PDF satu kelas berdasarkan jenis dokumen:</p>
-      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Unduh satu kelas">
-        <VBtn v-for="doc in dokumen" :key="doc.kunci" variant="outlined" color="on-surface" prepend-icon="tabler-file-zip"
-          :disabled="zip.jalan" :loading="zip.jalan && zip.label === doc.label" @click="unduhZip(doc)">
+      <p class="text-body-2 mb-2">
+        Unduh PDF satu kelas berdasarkan jenis dokumen:
+      </p>
+      <div
+        class="d-flex flex-wrap gap-2"
+        role="group"
+        aria-label="Unduh satu kelas"
+      >
+        <VBtn
+          v-for="doc in dokumen"
+          :key="doc.kunci"
+          variant="outlined"
+          color="on-surface"
+          prepend-icon="tabler-file-zip"
+          :disabled="zip.jalan"
+          :loading="zip.jalan && zip.label === doc.label"
+          @click="unduhZip(doc)"
+        >
           {{ doc.label }} (ZIP)
         </VBtn>
       </div>
-      <div v-if="zip.jalan" class="mt-3">
-        <VProgressLinear :model-value="zip.total ? (zip.selesai / zip.total) * 100 : 0" color="primary" height="8" rounded />
+      <div
+        v-if="zip.jalan"
+        class="mt-3"
+      >
+        <VProgressLinear
+          :model-value="zip.total ? (zip.selesai / zip.total) * 100 : 0"
+          color="primary"
+          height="8"
+          rounded
+        />
         <div class="text-caption mt-1">
           Menyiapkan {{ zip.label }}: {{ zip.selesai }} / {{ zip.total }} ({{ zip.sekarang }}). Jangan tutup halaman ini.
         </div>
@@ -102,50 +129,115 @@ const unduhZip = async doc => {
     <VTable v-if="$vuetify.display.smAndUp">
       <thead>
         <tr>
-          <th scope="col">Peserta Didik</th>
-          <th v-for="doc in dokumen" :key="doc.kunci" scope="col" class="text-center">{{ doc.label }}</th>
+          <th scope="col">
+            Peserta Didik
+          </th>
+          <th
+            v-for="doc in dokumen"
+            :key="doc.kunci"
+            scope="col"
+            class="text-center"
+          >
+            {{ doc.label }}
+          </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="item in siswa" :key="item.peserta_didik_id">
+        <tr
+          v-for="item in siswa"
+          :key="item.peserta_didik_id"
+        >
           <td>
             <ProfileSiswa :item="item" />
           </td>
-          <td class="text-center" v-for="doc in dokumen" :key="doc.kunci">
-            <VBtn icon="tabler-file-type-pdf" variant="text" color="on-surface" :aria-label="labelPdf(doc, item)"
-              :title="labelPdf(doc, item)" :href="doc.url(item)" target="_blank" rel="noopener" />
+          <td
+            v-for="doc in dokumen"
+            :key="doc.kunci"
+            class="text-center"
+          >
+            <VBtn
+              icon="tabler-file-type-pdf"
+              variant="text"
+              color="on-surface"
+              :aria-label="labelPdf(doc, item)"
+              :title="labelPdf(doc, item)"
+              :href="doc.url(item)"
+              target="_blank"
+              rel="noopener noreferrer"
+            />
           </td>
         </tr>
       </tbody>
     </VTable>
-    <ul v-else class="student-documents">
-      <li v-for="item in siswa" :key="item.peserta_didik_id">
+    <ul
+      v-else
+      class="student-documents"
+    >
+      <li
+        v-for="item in siswa"
+        :key="item.peserta_didik_id"
+      >
         <ProfileSiswa :item="item" />
         <div class="student-documents__links">
-          <VBtn v-for="doc in dokumen" :key="doc.kunci" variant="text" color="on-surface" size="small"
-            prepend-icon="tabler-file-type-pdf" :aria-label="labelPdf(doc, item)" :href="doc.url(item)"
-            target="_blank" rel="noopener">{{ doc.label }}</VBtn>
+          <VBtn
+            v-for="doc in dokumen"
+            :key="doc.kunci"
+            variant="text"
+            color="on-surface"
+            size="small"
+            prepend-icon="tabler-file-type-pdf"
+            :aria-label="labelPdf(doc, item)"
+            :href="doc.url(item)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ doc.label }}
+          </VBtn>
         </div>
       </li>
     </ul>
   </template>
-  <VCardText v-else class="text-medium-emphasis">Tidak ada rapor untuk ditampilkan.</VCardText>
-  <VDialog v-model="hasilZip.tampil" max-width="480">
+  <VCardText
+    v-else
+    class="text-medium-emphasis"
+  >
+    Tidak ada rapor untuk ditampilkan.
+  </VCardText>
+  <VDialog
+    v-model="hasilZip.tampil"
+    max-width="480"
+  >
     <DialogCloseBtn @click="hasilZip.tampil = false" />
     <VCard>
-      <VCardTitle class="pt-4">Unduh ZIP</VCardTitle>
+      <VCardTitle class="pt-4">
+        Unduh ZIP
+      </VCardTitle>
       <VCardText>
         <div>{{ hasilZip.pesan }}</div>
-        <div v-if="hasilZip.gagal.length" class="mt-3 text-error">
+        <div
+          v-if="hasilZip.gagal.length"
+          class="mt-3 text-error"
+        >
           {{ hasilZip.gagal.length }} PDF gagal dibuat. Buka PDF siswa berikut satu per satu:
           <ul class="mt-1 ms-4">
-            <li v-for="nama in hasilZip.gagal" :key="nama">{{ nama }}</li>
+            <li
+              v-for="nama in hasilZip.gagal"
+              :key="nama"
+            >
+              {{ nama }}
+            </li>
           </ul>
         </div>
       </VCardText>
       <VCardActions>
         <VSpacer />
-        <VBtn prepend-icon="tabler-x" color="primary" @click="hasilZip.tampil = false">Tutup</VBtn>
+        <VBtn
+          prepend-icon="tabler-x"
+          color="primary"
+          @click="hasilZip.tampil = false"
+        >
+          Tutup
+        </VBtn>
       </VCardActions>
     </VCard>
   </VDialog>
@@ -153,8 +245,8 @@ const unduhZip = async doc => {
 
 <style scoped>
 .student-documents {
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 

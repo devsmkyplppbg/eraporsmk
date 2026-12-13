@@ -95,10 +95,14 @@ const openSelectedMethodDialog = () => {
         </div>
 
         <div class="d-flex gap-4 justify-center">
-          <VBtn prepend-icon="tabler-device-floppy" @click="openSelectedMethodDialog">
+          <VBtn
+            prepend-icon="tabler-device-floppy"
+            @click="openSelectedMethodDialog"
+          >
             submit
           </VBtn>
-          <VBtn prepend-icon="tabler-x"
+          <VBtn
+            prepend-icon="tabler-x"
             color="secondary"
             variant="flat"
             @click="$emit('update:isDialogVisible', false)"

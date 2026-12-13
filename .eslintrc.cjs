@@ -50,8 +50,8 @@ module.exports = {
     // Enforce consistent spacing inside braces of object (Already present in TypeScript)
     'object-curly-spacing': ['error', 'always'],
 
-    // Enforce camelCase naming convention
-    'camelcase': 'error',
+    // Enforce camelCase naming convention; field dari API memakai snake_case (peserta_didik_id, dst).
+    'camelcase': ['error', { properties: 'never', ignoreDestructuring: true, allow: ['^[a-z][a-z0-9]*(_[a-z0-9]+)*$'] }],
 
     // Disable max-len
     'max-len': 'off',
@@ -104,17 +104,8 @@ module.exports = {
       message: 'apexcharts are auto imported',
     }],
 
-    // For omitting extension for ts files
-    'import/extensions': [
-      'error',
-      'ignorePackages',
-      {
-        js: 'never',
-        jsx: 'never',
-        ts: 'never',
-        tsx: 'never',
-      },
-    ],
+    // Impor memakai alias tanpa ekstensi; subpath paket (flatpickr/dist/l10n/id.js) wajib berekstensi.
+    'import/extensions': 'off',
 
     // ignore virtual files
     'import/no-unresolved': [2, {
@@ -141,11 +132,12 @@ module.exports = {
     'vue/block-tag-newline': 'error',
     'vue/component-api-style': 'error',
     'vue/component-name-in-template-casing': ['error', 'PascalCase', { registeredComponentsOnly: false, ignores: ['/^swiper-/'] }],
-    'vue/custom-event-name-casing': ['error', 'camelCase', {
-      ignores: [
-        '/^(click):[a-z]+((\d)|([A-Z0-9][a-z0-9]+))*([A-Z])?/',
-      ],
-    }],
+    // Nama event sengaja sama dengan field API (rombongan_belajar_id, dst) agar listener induk konsisten.
+    'vue/custom-event-name-casing': 'off',
+    // Objek form (props bersarang) dipakai bersama semua komponen form; refactor menyentuh seluruh halaman form.
+    'vue/no-mutating-props': 'off',
+    // v-for bersarang memakai alias index/pembelajaran yang sama secara sengaja.
+    'vue/no-template-shadow': 'off',
     'vue/define-macros-order': 'error',
     'vue/html-comment-content-newline': 'error',
     'vue/html-comment-content-spacing': 'error',

@@ -175,13 +175,15 @@ const handleDrawerModelValueUpdate = val => {
               </VCol>
 
               <VCol cols="12">
-                <VBtn prepend-icon="tabler-device-floppy"
+                <VBtn
+                  prepend-icon="tabler-device-floppy"
                   type="submit"
                   class="me-3"
                 >
                   Submit
                 </VBtn>
-                <VBtn prepend-icon="tabler-x"
+                <VBtn
+                  prepend-icon="tabler-x"
                   type="reset"
                   variant="flat"
                   color="error"
