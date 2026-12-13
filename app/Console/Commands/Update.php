@@ -101,7 +101,7 @@ class Update extends Command
         $this->call('config:cache');
         $this->call('route:cache');
         $this->info('Menambah Referensi Pekerjaan');
-        $this->call('db:seed', ['--class' => 'PekerjaanSeeder']);
+        $this->call('db:seed', ['--class' => 'PekerjaanSeeder', '--force' => true]);
         Setting::updateOrCreate(
             [
                 'key' => 'app_version',
