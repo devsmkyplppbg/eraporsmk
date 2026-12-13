@@ -26,12 +26,6 @@ definePage({
     <template v-if="$can('read', 'Siswa')">
       <Siswa />
     </template>
-    <p
-      v-if="$semester?.nama"
-      class="ma-0 text-body-2 text-medium-emphasis"
-    >
-      Semester: {{ $semester.nama }}
-    </p>
   </div>
 </template>
 
