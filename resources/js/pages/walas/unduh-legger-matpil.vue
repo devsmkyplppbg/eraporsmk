@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -63,9 +65,9 @@ const fetchData = async () => {
 const unduhLegger = () => {
   if (defaultForm.value.rombongan_belajar_id) {
     if (defaultForm.value.merdeka || defaultForm.value.is_ppa) {
-      var url = `/downloads/leger-nilai-kurmer/${defaultForm.value.rombongan_belajar_id}/${defaultForm.value.sekolah_id}/${defaultForm.value.semester_id}`
+      var url = fileUrl(`/downloads/leger-nilai-kurmer/${defaultForm.value.rombongan_belajar_id}/${defaultForm.value.sekolah_id}/${defaultForm.value.semester_id}`)
     } else {
-      var url = `/downloads/leger-nilai-rapor/${defaultForm.value.rombongan_belajar_id}`
+      var url = fileUrl(`/downloads/leger-nilai-rapor/${defaultForm.value.rombongan_belajar_id}`)
     }
     window.open(url, '_blank').focus()
   }

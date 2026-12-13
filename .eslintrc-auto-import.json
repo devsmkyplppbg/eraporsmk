@@ -374,6 +374,7 @@
     "buatZipPdf": true,
     "avatarSource": true,
     "groupRolesByPeriod": true,
-    "notifyUser": true
+    "notifyUser": true,
+    "fileUrl": true
   }
 }

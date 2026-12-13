@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -511,12 +513,12 @@ const changeFormMapel = async val => {
 
 const changeCp = () => {
   showUpload.value = true
-  linkTemplateTp.value = '/downloads/template-tp/' + form.value.cp_id + '/' + form.value.rombongan_belajar_id + '/' + pembelajaranId.value
+  linkTemplateTp.value = fileUrl('/downloads/template-tp/' + form.value.cp_id + '/' + form.value.rombongan_belajar_id + '/' + pembelajaranId.value)
 }
 
 const changeKd = () => {
   showUpload.value = true
-  linkTemplateTp.value = '/downloads/template-tp/' + form.value.kompetensi_dasar_id + '/' + form.value.rombongan_belajar_id + '/' + pembelajaranId.value
+  linkTemplateTp.value = fileUrl('/downloads/template-tp/' + form.value.kompetensi_dasar_id + '/' + form.value.rombongan_belajar_id + '/' + pembelajaranId.value)
 }
 
 const getRombel = tp_mapel => {

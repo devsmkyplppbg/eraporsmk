@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Models\RombonganBelajar;
 use App\Models\Pembelajaran;
@@ -211,5 +212,19 @@ class DownloadController extends Controller
 			$output[] = $result;
 		}
 		return (new FastExcel($output))->download('pengguna-'.$data.'.xlsx');
+	}
+
+	public function backup(string $folder, string $filename)
+	{
+		abort_unless(
+			preg_match('/^[A-Za-z0-9._-]+$/', $folder)
+			&& preg_match('/^[A-Za-z0-9._-]+$/', $filename)
+			&& ! str_contains($folder, '..')
+			&& ! str_contains($filename, '..'),
+			404
+		);
+		abort_unless(Storage::disk('local')->exists($folder.'/'.$filename), 404);
+
+		return Storage::disk('local')->download($folder.'/'.$filename);
 	}
 }

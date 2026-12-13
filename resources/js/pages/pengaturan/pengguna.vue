@@ -1,4 +1,5 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
 import { groupRolesByPeriod } from '@/utils/groupRolesByPeriod'
 
 definePage({
@@ -267,7 +268,7 @@ const confirmGenerate = async (val, jenis = null) => {
     }).finally(() => { loading.value = false })
   } else {
     generateUserDialog.value = false
-    window.open(`/downloads/pengguna/${val}/${$user.sekolah_id}/${$semester.semester_id}`, `_blank`)
+    window.open(fileUrl(`/downloads/pengguna/${val}/${$user.sekolah_id}/${$semester.semester_id}`), `_blank`)
   }
 }
 

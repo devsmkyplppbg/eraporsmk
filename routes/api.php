@@ -36,7 +36,7 @@ Route::group(['prefix' => 'auth'], function () {
 });
 Route::group(['prefix' => 'sinkronisasi'], function () {
     Route::post('/synchronizer', [SinkronisasiController::class, 'synchronizer'])->middleware('auth.apikey');
-    Route::post('/register', [SinkronisasiController::class, 'register']);
+    Route::post('/register', [SinkronisasiController::class, 'register'])->middleware('auth.apikey');
 });
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::group(['prefix' => 'dashboard'], function () {
@@ -67,27 +67,27 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post('/cek-koneksi', [SinkronisasiController::class, 'cek_koneksi']);
     });
     Route::group(['prefix' => 'setting'], function () {
-        Route::get('/', [SettingController::class, 'index']);
-        Route::get('sso', [SettingController::class, 'sso']);
-        Route::post('sso', [SettingController::class, 'sso_update']);
-        Route::post('/update', [SettingController::class, 'update']);
-        Route::get('users', [SettingController::class, 'users']);
-        Route::post('detil-user', [SettingController::class, 'detil_user']);
-        Route::post('update-user', [SettingController::class, 'update_user']);
-        Route::post('update-akses', [SettingController::class, 'update_akses']);
-        Route::post('generate-pengguna', [SettingController::class, 'generate_pengguna']);
-        Route::post('tautkan-sso', [SettingController::class, 'tautkan_sso']);
-        Route::post('putuskan-sso', [SettingController::class, 'putuskan_sso']);
-        Route::post('login-sebagai', [SettingController::class, 'login_sebagai']);
-        Route::post('password-ptk', [SettingController::class, 'password_ptk']);
-        Route::post('reset-setting', [SettingController::class, 'reset_setting']);
+        Route::get('/', [SettingController::class, 'index'])->middleware('auth.role:admin');
+        Route::get('sso', [SettingController::class, 'sso'])->middleware('auth.role:admin');
+        Route::post('sso', [SettingController::class, 'sso_update'])->middleware('auth.role:admin');
+        Route::post('/update', [SettingController::class, 'update'])->middleware('auth.role:admin');
+        Route::get('users', [SettingController::class, 'users'])->middleware('auth.role:admin');
+        Route::post('detil-user', [SettingController::class, 'detil_user'])->middleware('auth.role:admin');
+        Route::post('update-user', [SettingController::class, 'update_user'])->middleware('auth.role:admin');
+        Route::post('update-akses', [SettingController::class, 'update_akses'])->middleware('auth.role:admin');
+        Route::post('generate-pengguna', [SettingController::class, 'generate_pengguna'])->middleware('auth.role:admin');
+        Route::post('tautkan-sso', [SettingController::class, 'tautkan_sso'])->middleware('auth.role:admin');
+        Route::post('putuskan-sso', [SettingController::class, 'putuskan_sso'])->middleware('auth.role:admin');
+        Route::post('login-sebagai', [SettingController::class, 'login_sebagai'])->middleware('auth.role:admin');
+        Route::post('password-ptk', [SettingController::class, 'password_ptk'])->middleware('auth.role:admin');
+        Route::post('reset-setting', [SettingController::class, 'reset_setting'])->middleware('auth.role:admin');
         Route::get('/unduhan', [SettingController::class, 'unduhan']);
         Route::get('/changelog', [SettingController::class, 'changelog']);
         Route::get('/github', [SettingController::class, 'github']);
         Route::get('/check-update', [SettingController::class, 'check_update']);
-        Route::post('/proses-backup', [SettingController::class, 'proses_backup']);
-        Route::post('/upload-restore', [SettingController::class, 'upload_restore']);
-        Route::post('/hapus-file', [SettingController::class, 'hapus_file']);
+        Route::post('/proses-backup', [SettingController::class, 'proses_backup'])->middleware('auth.role:admin');
+        Route::post('/upload-restore', [SettingController::class, 'upload_restore'])->middleware('auth.role:admin');
+        Route::post('/hapus-file', [SettingController::class, 'hapus_file'])->middleware('auth.role:admin');
         Route::post('/status-penilaian', [SettingController::class, 'status_penilaian']);
     });
     Route::group(['prefix' => 'referensi'], function () {

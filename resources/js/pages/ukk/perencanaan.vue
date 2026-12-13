@@ -1,5 +1,6 @@
 <script setup>
 import { Indonesian } from "flatpickr/dist/l10n/id.js"
+import { fileUrl } from "@/utils/fileUrl"
 
 const dateConfig = ref({
   locale: Indonesian,
@@ -397,7 +398,7 @@ const kesimpulanUkk = item => {
 const generateLink = item => {
   var link_cetak = null
   if (item.nilai_ukk.nilai) {
-    link_cetak = `/cetak/sertifikat/${item.nilai_ukk.anggota_rombel_id}/${item.nilai_ukk.rencana_ukk_id}`
+    link_cetak = fileUrl(`/cetak/sertifikat/${item.nilai_ukk.anggota_rombel_id}/${item.nilai_ukk.rencana_ukk_id}`)
   }
   
   return link_cetak

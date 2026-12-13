@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -31,7 +33,7 @@ onMounted(async () => {
 })
 
 const cetakPkl = (peserta_didik_id, pkl_id) => {
-  window.open(`/cetak/rapor-pkl/${peserta_didik_id}/${pkl_id}/${$user.guru_id}/${$semester.semester_id}`, `_blank`)
+  window.open(fileUrl(`/cetak/rapor-pkl/${peserta_didik_id}/${pkl_id}/${$user.guru_id}/${$semester.semester_id}`), `_blank`)
 }
 </script>
 

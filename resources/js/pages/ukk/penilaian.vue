@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -122,7 +124,7 @@ const kesimpulanUkk = item => {
 const generateLink = item => {
   var link_cetak = null
   if (item.nilai_ukk.nilai) {
-    link_cetak = `/cetak/sertifikat/${item.nilai_ukk.anggota_rombel_id}/${item.nilai_ukk.rencana_ukk_id}`
+    link_cetak = fileUrl(`/cetak/sertifikat/${item.nilai_ukk.anggota_rombel_id}/${item.nilai_ukk.rencana_ukk_id}`)
   }
   
   return link_cetak

@@ -1,5 +1,6 @@
 <script setup>
 import { buatZipPdf } from '@/utils/zipPdf'
+import { fileUrl } from '@/utils/fileUrl'
 
 const props = defineProps({
   siswa: { type: Array, default: () => [] },
@@ -12,16 +13,16 @@ const dokumen = computed(() => {
 
   // Kurikulum lama tanpa rapor semester di server: jangan tawarkan tautan yang 404.
   const akademik = f.is_new_ppa
-    ? item => `/cetak/rapor-akademik/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}`
+    ? item => fileUrl(`/cetak/rapor-akademik/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}`)
     : (f.merdeka || f.is_ppa)
-      ? item => `/cetak/rapor-nilai-akhir/${item.anggota_rombel.anggota_rombel_id}/${f.sekolah_id}/${f.semester_id}`
+      ? item => fileUrl(`/cetak/rapor-nilai-akhir/${item.anggota_rombel.anggota_rombel_id}/${f.sekolah_id}/${f.semester_id}`)
       : null
 
   return [
-    { kunci: 'depan', label: 'Halaman Depan', url: item => `/cetak/rapor-cover/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}` },
+    { kunci: 'depan', label: 'Halaman Depan', url: item => fileUrl(`/cetak/rapor-cover/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}`) },
     akademik && { kunci: 'akademik', label: 'Rapor Akademik', url: akademik },
-    f.merdeka && !f.is_new_ppa && { kunci: 'p5', label: 'Rapor P5', url: item => `/cetak/rapor-p5/${item.anggota_rombel.anggota_rombel_id}/${f.semester_id}` },
-    { kunci: 'pendukung', label: 'Dokumen Pendukung', url: item => `/cetak/rapor-pelengkap/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}` },
+    f.merdeka && !f.is_new_ppa && { kunci: 'p5', label: 'Rapor P5', url: item => fileUrl(`/cetak/rapor-p5/${item.anggota_rombel.anggota_rombel_id}/${f.semester_id}`) },
+    { kunci: 'pendukung', label: 'Dokumen Pendukung', url: item => fileUrl(`/cetak/rapor-pelengkap/${item.peserta_didik_id}/${f.sekolah_id}/${f.semester_id}`) },
   ].filter(Boolean)
 })
 

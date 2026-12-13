@@ -1,6 +1,7 @@
 <script setup>
 import { Indonesian } from 'flatpickr/dist/l10n/id.js'
 import { buatZipPdf } from '@/utils/zipPdf'
+import { fileUrl } from '@/utils/fileUrl'
 
 // Transkrip Nilai (Admin): Kelas X–XII per semester dari nilai akhir rapor — siswa aktif maupun alumni
 // (pilih tahun pelajaran lama). PDF per siswa / ZIP satu kelas (dirakit di browser), Excel per siswa / per kelas.
@@ -109,9 +110,9 @@ const simpanSetelan = async () => {
   }).catch(() => { loading.value.setelan = false })
 }
 
-const urlPdf = item => `/cetak/transkrip-nilai/${item.peserta_didik_id}/${sekolahId}`
-const urlExcelSiswa = item => `/downloads/transkrip-nilai-siswa/${sekolahId}/${item.peserta_didik_id}`
-const urlExcelKelas = computed(() => `/downloads/transkrip-nilai/${sekolahId}/${pilih.value.rombongan_belajar_id}`)
+const urlPdf = item => fileUrl(`/cetak/transkrip-nilai/${item.peserta_didik_id}/${sekolahId}`)
+const urlExcelSiswa = item => fileUrl(`/downloads/transkrip-nilai-siswa/${sekolahId}/${item.peserta_didik_id}`)
+const urlExcelKelas = computed(() => fileUrl(`/downloads/transkrip-nilai/${sekolahId}/${pilih.value.rombongan_belajar_id}`))
 
 // ── PDF semua siswa → satu ZIP (PDF tetap per siswa), 3 unduhan sekaligus; server tidak kena batas waktu ──
 const zip = ref({ jalan: false, selesai: 0, total: 0, sekarang: '', gagal: [] })
@@ -298,7 +299,7 @@ const kolomImpor = computed(() => {
 })
 
 const urlTemplate = computed(() => impor.value.kunci
-  ? `/downloads/transkrip-nilai-template/${sekolahId}/${pilih.value.rombongan_belajar_id}/${impor.value.kunci}` : null)
+  ? fileUrl(`/downloads/transkrip-nilai-template/${sekolahId}/${pilih.value.rombongan_belajar_id}/${impor.value.kunci}`) : null)
 
 const bukaImpor = () => {
   impor.value = { tampil: true, kunci: impor.value.kunci, berkas: null, memuat: false, kesalahan: [] }

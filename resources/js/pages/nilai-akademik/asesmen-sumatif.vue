@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: "read",
@@ -285,7 +287,7 @@ const changeTeknik = async val => {
             }
           }
         })
-        linkTemplateTp.value = `/downloads/template-${defaultForm.opsi}/${form.value.pembelajaran_id}`
+        linkTemplateTp.value = fileUrl(`/downloads/template-${defaultForm.opsi}/${form.value.pembelajaran_id}`)
         loading.value.body = false
       },
     })

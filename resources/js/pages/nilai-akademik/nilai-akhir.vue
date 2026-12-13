@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: "read",
@@ -254,7 +256,7 @@ const changeTeknik = async val => {
           isDisabled.value = true
         } else {
           isDisabled.value = false
-          linkTemplateTp.value = `/downloads/template-nilai-akhir/${form.value.pembelajaran_id}`
+          linkTemplateTp.value = fileUrl(`/downloads/template-nilai-akhir/${form.value.pembelajaran_id}`)
         }
         getData.data_siswa.forEach(siswa => {
           if (form.value.bentuk_penilaian == 'asesmen') {

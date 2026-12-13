@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -79,9 +81,9 @@ const changeRombel = async val => {
 const unduhLegger = () => {
   if (form.value.rombongan_belajar_id) {
     if (form.value.merdeka || form.value.is_ppa) {
-      var url = `/downloads/leger-nilai-kurmer/${form.value.rombongan_belajar_id}/${form.value.sekolah_id}/${form.value.semester_id}`
+      var url = fileUrl(`/downloads/leger-nilai-kurmer/${form.value.rombongan_belajar_id}/${form.value.sekolah_id}/${form.value.semester_id}`)
     } else {
-      var url = `/downloads/leger-nilai-rapor/${form.value.rombongan_belajar_id}`
+      var url = fileUrl(`/downloads/leger-nilai-rapor/${form.value.rombongan_belajar_id}`)
     }
     window.open(url, '_blank').focus()
   }

@@ -1,4 +1,6 @@
 <script setup>
+import { fileUrl } from '@/utils/fileUrl'
+
 definePage({
   meta: {
     action: 'read',
@@ -205,7 +207,7 @@ const confirmClose = async () => {
                     size="small"
                     variant="text"
                     color="on-surface"
-                    :href="`/downloads/backup/${item.fileName}`"
+                    :href="fileUrl(`/downloads/backup/${item.fileName}`)"
                     class="me-2"
                   >
                     Unduh
