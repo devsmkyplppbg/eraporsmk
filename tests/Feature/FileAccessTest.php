@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\AuthenticateFileAccess;
 use App\Http\Middleware\EnsureSameSchool;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
@@ -51,6 +53,27 @@ class FileAccessTest extends TestCase
             $this->fail('Sekolah lain seharusnya ditolak.');
         } catch (HttpException $exception) {
             $this->assertSame(403, $exception->getStatusCode());
+        }
+    }
+
+    public function test_file_access_middleware_handles_binary_downloads(): void
+    {
+        $user = new User(['sekolah_id' => 'school-a']);
+        $user->user_id = (string) Str::uuid();
+        $request = Request::create('/');
+        $request->setUserResolver(fn () => $user);
+
+        $file = tempnam(sys_get_temp_dir(), 'erapor');
+        file_put_contents($file, 'x');
+
+        try {
+            $response = (new AuthenticateFileAccess)->handle(
+                $request,
+                fn () => new BinaryFileResponse($file)
+            );
+            $this->assertSame('no-referrer', $response->headers->get('Referrer-Policy'));
+        } finally {
+            @unlink($file);
         }
     }
 

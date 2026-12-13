@@ -26,6 +26,9 @@ class AuthenticateFileAccess
             auth()->setUser($token->tokenable);
         }
 
-        return $next($request)->header('Referrer-Policy', 'no-referrer');
+        $response = $next($request);
+        $response->headers->set('Referrer-Policy', 'no-referrer');
+
+        return $response;
     }
 }
