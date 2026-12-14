@@ -236,10 +236,10 @@ class DashboardController extends Controller
             ->withWhereHas('pembelajaran', function ($query) use ($user, $semesterId, $pembelajaranId) {
                 $query->where('semester_id', $semesterId)->where('sekolah_id', $user->sekolah_id)
                     // guru pengajar (diatur manual) menang atas guru dapodik.
-                    ->where(function ($q) {
-                        $q->where(function ($q) {
+                    ->where(function ($q) use ($user) {
+                        $q->where(function ($q) use ($user) {
                             $q->whereNotNull('guru_pengajar_id')->where('guru_pengajar_id', $user->guru_id);
-                        })->orWhere(function ($q) {
+                        })->orWhere(function ($q) use ($user) {
                             $q->whereNull('guru_pengajar_id')->where('guru_id', $user->guru_id);
                         });
                     })
