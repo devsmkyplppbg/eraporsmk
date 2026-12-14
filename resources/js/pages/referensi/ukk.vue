@@ -704,108 +704,119 @@ const saveData = async val => {
         </template>
         <template #table>
           <template v-if="getAksi == 'add'">
-            <VTable density="compact">
-              <thead>
-                <tr>
-                  <th class="text-center">
-                    Nomor Paket
-                  </th>
-                  <th class="text-center">
-                    Judul Paket (ID)
-                  </th>
-                  <th class="text-center">
-                    Judul Paket (EN)
-                  </th>
-                  <th class="text-center">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(i, index) in 10"
-                  :key="index"
-                >
-                  <td>
-                    <AppTextField
-                      v-model="form.nomor_paket[i]"
-                      density="compact"
-                      hide-details
-                    />
-                  </td>
-                  <td>
-                    <AppTextField
-                      v-model="form.nama_paket_id[i]"
-                      density="compact"
-                      hide-details
-                    />
-                  </td>
-                  <td>
-                    <AppTextField
-                      v-model="form.nama_paket_en[i]"
-                      density="compact"
-                      hide-details
-                    />
-                  </td>
-                  <td>
-                    <AppSelect
-                      v-model="form.status[i]"
-                      density="compact"
-                      hide-details
-                      :items="[
-                        { value: null, title: '== Pilih Status ==' },
-                        { value: 1, title: 'Aktif' },
-                        { value: 0, title: 'Tidak Aktif' },
-                      ]"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </VTable>
+            <div class="px-4 pb-2">
+              <VTable>
+                <thead>
+                  <tr>
+                    <th class="text-center w-px">
+                      No.
+                    </th>
+                    <th class="text-center">
+                      Nomor Paket
+                    </th>
+                    <th class="text-center">
+                      Judul Paket (ID)
+                    </th>
+                    <th class="text-center">
+                      Judul Paket (EN)
+                    </th>
+                    <th class="text-center w-px">
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="i in 10"
+                    :key="i"
+                  >
+                    <td class="text-center text-medium-emphasis">
+                      {{ i }}
+                    </td>
+                    <td class="py-2 pe-2">
+                      <AppTextField
+                        v-model="form.nomor_paket[i]"
+                        hide-details
+                      />
+                    </td>
+                    <td class="py-2 pe-2">
+                      <AppTextField
+                        v-model="form.nama_paket_id[i]"
+                        hide-details
+                      />
+                    </td>
+                    <td class="py-2 pe-2">
+                      <AppTextField
+                        v-model="form.nama_paket_en[i]"
+                        hide-details
+                      />
+                    </td>
+                    <td class="py-2">
+                      <AppSelect
+                        v-model="form.status[i]"
+                        hide-details
+                        :items="[
+                          { value: null, title: '== Pilih ==' },
+                          { value: 1, title: 'Aktif' },
+                          { value: 0, title: 'Tidak Aktif' },
+                        ]"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </VTable>
+            </div>
           </template>
           <template v-if="getAksi == 'add_unit'">
-            <VTable>
-              <thead>
-                <tr>
-                  <th
-                    class="text-center"
-                    rowspan="2"
+            <div class="px-4 pb-2">
+              <VTable>
+                <thead>
+                  <tr>
+                    <th class="text-center w-px">
+                      No.
+                    </th>
+                    <th class="text-center">
+                      Kode Unit
+                    </th>
+                    <th
+                      class="text-center"
+                      colspan="2"
+                    >
+                      Nama Unit Kompetensi
+                    </th>
+                  </tr>
+                  <tr>
+                    <th />
+                    <th />
+                    <th class="text-center">
+                      Bahasa Indonesia
+                    </th>
+                    <th class="text-center">
+                      Bahasa Inggris
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="i in 10"
+                    :key="i"
                   >
-                    Kode Unit
-                  </th>
-                  <th
-                    class="text-center"
-                    colspan="2"
-                  >
-                    Nama Unit Kompetensi
-                  </th>
-                </tr>
-                <tr>
-                  <th class="text-center">
-                    Bahasa Indonesia
-                  </th>
-                  <th class="text-center">
-                    Bahasa Inggris
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(i, index) in 10"
-                  :key="index"
-                >
-                  <td>
-                    <AppTextField v-model="form.kode_unit[i]" />
-                  </td>
-                  <td>
-                    <AppTextField v-model="form.nama_unit_id[i]" />
-                  </td>
-                  <td>
-                    <AppTextField v-model="form.nama_unit_en[i]" />
-                  </td>
-                </tr>
-              </tbody>
-            </VTable>
+                    <td class="text-center text-medium-emphasis">
+                      {{ i }}
+                    </td>
+                    <td class="py-2 pe-2">
+                      <AppTextField v-model="form.kode_unit[i]" />
+                    </td>
+                    <td class="py-2 pe-2">
+                      <AppTextField v-model="form.nama_unit_id[i]" />
+                    </td>
+                    <td class="py-2">
+                      <AppTextField v-model="form.nama_unit_en[i]" />
+                    </td>
+                  </tr>
+                </tbody>
+              </VTable>
+            </div>
           </template>
           <template v-if="getAksi == 'edit'">
             <VTable>
