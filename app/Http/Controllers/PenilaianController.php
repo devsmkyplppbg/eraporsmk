@@ -352,20 +352,23 @@ class PenilaianController extends Controller
     }
     private function kondisiPembelajaran(){
         return function($query){
-            $query->where('guru_id', request()->guru_id);
-            if(request()->rombongan_belajar_id){
-                $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-            }
+            // guru pengajar (diatur manual) menang atas guru dapodik: bila terisi, dapodik diabaikan.
+            $query->where(function($query){
+                $query->where(function($query){
+                    $query->whereNotNull('guru_pengajar_id');
+                    $query->where('guru_pengajar_id', request()->guru_id);
+                });
+                $query->orWhere(function($query){
+                    $query->whereNull('guru_pengajar_id');
+                    $query->where('guru_id', request()->guru_id);
+                });
+            });
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
             $query->where('mata_pelajaran_id', '<>', '800001000');
-            $query->orWhere('guru_pengajar_id', request()->guru_id);
             if(request()->rombongan_belajar_id){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
             }
-            $query->whereNotNull('kelompok_id');
-            $query->whereNotNull('no_urut');
-            $query->where('mata_pelajaran_id', '<>', '800001000');
         };
     }
     public function get_nilai_akhir(){

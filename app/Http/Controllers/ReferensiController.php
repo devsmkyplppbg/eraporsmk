@@ -127,24 +127,38 @@ class ReferensiController extends Controller
     }
     private function kondisiPembelajaranPenilaian(){
         return function($query){
-            $query->where('guru_id', request()->guru_id);
-            if(request()->rombongan_belajar_id){
-                $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-            }
+            // guru pengajar (diatur manual) menang atas guru dapodik: bila terisi, dapodik diabaikan.
+            $query->where(function($query){
+                $query->where(function($query){
+                    $query->whereNotNull('guru_pengajar_id');
+                    $query->where('guru_pengajar_id', request()->guru_id);
+                });
+                $query->orWhere(function($query){
+                    $query->whereNull('guru_pengajar_id');
+                    $query->where('guru_id', request()->guru_id);
+                });
+            });
             $query->whereNotNull('kelompok_id');
             $query->whereNotNull('no_urut');
             $query->where('mata_pelajaran_id', '<>', '800001000');
-            $query->orWhere('guru_pengajar_id', request()->guru_id);
             if(request()->rombongan_belajar_id){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
             }
-            $query->whereNotNull('kelompok_id');
-            $query->whereNotNull('no_urut');
-            $query->where('mata_pelajaran_id', '<>', '800001000');
         };
     }
     private function kondisiPembelajaran($mata_pelajaran_id = NULL){
         return function($query) use ($mata_pelajaran_id){
+            // guru pengajar (diatur manual) menang atas guru dapodik: bila terisi, dapodik diabaikan.
+            $query->where(function($query){
+                $query->where(function($query){
+                    $query->whereNotNull('guru_pengajar_id');
+                    $query->where('guru_pengajar_id', request()->guru_id);
+                });
+                $query->orWhere(function($query){
+                    $query->whereNull('guru_pengajar_id');
+                    $query->where('guru_id', request()->guru_id);
+                });
+            });
             $query->where('sekolah_id', request()->sekolah_id);
             $query->where('semester_id', request()->semester_id);
             if($mata_pelajaran_id){
@@ -156,87 +170,25 @@ class ReferensiController extends Controller
             if(request()->rombongan_belajar_id){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
             }
-            if(hasRole('pembimbing', request()->periode_aktif)){
-                $query->where('guru_id', request()->guru_id);
-                $query->where('mata_pelajaran_id', '800001000');
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
-                $query->orWhere('guru_id', request()->guru_id);
-                $query->whereNotNull('kelompok_id');
-                $query->whereNotNull('no_urut');
-                if(request()->add_kd){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%REV%');
+            if(request()->add_kd || request()->add_cp){
+                $query->where(function($query){
+                    $query->where('mata_pelajaran_id', '800001000');
+                    $query->orWhere(function($query){
+                        $query->whereHas('rombongan_belajar', function($query){
+                            $query->whereHas('kurikulum', function($query){
+                                if(request()->add_kd){
+                                    $query->orWhere('nama_kurikulum', 'ILIKE', '%REV%');
+                                }
+                                if(request()->add_cp){
+                                    $query->orWhere('nama_kurikulum', 'ILIKE', '%Merdeka%');
+                                }
+                            });
                         });
                     });
-                }
-                if(request()->add_cp){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%Merdeka%');
-                        });
-                    });
-                }
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
-                $query->orWhere('guru_pengajar_id', request()->guru_id);
-                $query->whereNotNull('kelompok_id');
-                $query->whereNotNull('no_urut');
-                if(request()->add_kd){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%REV%');
-                        });
-                    });
-                } 
-                if(request()->add_cp){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%Merdeka%');
-                        });
-                    });
-                }
-            } else {
-                $query->where('guru_id', request()->guru_id);
-                $query->whereNotNull('kelompok_id');
-                $query->whereNotNull('no_urut');
-                if(request()->add_kd && !request()->rombongan_belajar_id){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%REV%');
-                        });
-                    });
-                }
-                if(request()->add_cp && !request()->rombongan_belajar_id){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%Merdeka%');
-                        });
-                    });
-                }
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
-                $query->orWhere('guru_pengajar_id', request()->guru_id);
-                $query->whereNotNull('kelompok_id');
-                $query->whereNotNull('no_urut');
-                if(request()->add_kd && !request()->rombongan_belajar_id){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%REV%');
-                        });
-                    });
-                }
-                if(request()->add_cp && !request()->rombongan_belajar_id){
-                    $query->whereHas('rombongan_belajar', function($query){
-                        $query->whereHas('kurikulum', function($query){
-                            $query->where('nama_kurikulum', 'ILIKE', '%Merdeka%');
-                        });
-                    });
-                }
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
+                });
             }
+            $query->where('sekolah_id', request()->sekolah_id);
+            $query->where('semester_id', request()->semester_id);
         };
     }
     public function kompetensi_dasar(){
@@ -262,18 +214,7 @@ class ReferensiController extends Controller
             $query->where('kelas_'.request()->tingkat, '1');
         })
         ->when(request()->rombongan_belajar_id, function($query) {
-            $query->whereHas('pembelajaran', function($query){
-                $query->where('guru_id', request()->guru_id);
-                $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-                $query->whereNotNull('kelompok_id');
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
-                $query->orWhere('guru_pengajar_id', request()->guru_id);
-                $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-                $query->whereNotNull('kelompok_id');
-                $query->where('sekolah_id', request()->sekolah_id);
-                $query->where('semester_id', request()->semester_id);
-            });
+            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
         })
         ->when(request()->pembelajaran_id, function($query) {
             $query->whereHas('pembelajaran', function($query){
@@ -285,20 +226,23 @@ class ReferensiController extends Controller
     }
     private function cariPembelajaran(){
         return function($query){
-            $query->where('guru_id', request()->guru_id);
-            if(request()->rombongan_belajar_id){
-                $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-            }
+            // guru pengajar (diatur manual) menang atas guru dapodik: bila terisi, dapodik diabaikan.
+            $query->where(function($query){
+                $query->where(function($query){
+                    $query->whereNotNull('guru_pengajar_id');
+                    $query->where('guru_pengajar_id', request()->guru_id);
+                });
+                $query->orWhere(function($query){
+                    $query->whereNull('guru_pengajar_id');
+                    $query->where('guru_id', request()->guru_id);
+                });
+            });
             $query->whereNotNull('kelompok_id');
             $query->where('sekolah_id', request()->sekolah_id);
             $query->where('semester_id', request()->semester_id);
-            $query->orWhere('guru_pengajar_id', request()->guru_id);
             if(request()->rombongan_belajar_id){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
             }
-            $query->whereNotNull('kelompok_id');
-            $query->where('sekolah_id', request()->sekolah_id);
-            $query->where('semester_id', request()->semester_id);
         };
     }
     public function get_data(){
@@ -380,16 +324,7 @@ class ReferensiController extends Controller
                 if(request()->add_kd || request()->add_cp){
                     $data = [
                         'rombel' => $rombel,
-                        'mapel' => Pembelajaran::where(function($query){
-                            $query->where('guru_id', request()->guru_id);
-                            $query->where('sekolah_id', request()->sekolah_id);
-                            $query->where('semester_id', request()->semester_id);
-                            $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-                            $query->orWhere('guru_pengajar_id', request()->guru_id);
-                            $query->where('sekolah_id', request()->sekolah_id);
-                            $query->where('semester_id', request()->semester_id);
-                            $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
-                        })->orderBy('nama_mata_pelajaran')->get(),
+                        'mapel' => Pembelajaran::where($this->kondisiPembelajaran())->orderBy('nama_mata_pelajaran')->get(),
                         'merdeka' => $merdeka,
                     ];  
                 } else {
@@ -941,7 +876,11 @@ class ReferensiController extends Controller
     private function kondisiTp(){
         $callback = function($query){
             $query->whereHas('cp', function($query){
-                if(request()->tingkat){
+                if(request()->pembelajaran_id){
+                    // Fase CP mengikuti rombel pada pembelajaran terpilih, bukan tebak-tebakan dari tingkat filter:
+                    // rombel X (fase E) dan XI/XII (fase F) bisa dipilih di halaman yang sama.
+                    $query->where('fase', fase(Pembelajaran::find(request()->pembelajaran_id)?->rombongan_belajar?->tingkat));
+                } elseif(request()->tingkat){
                     if(request()->tingkat == 10){
                         $query->where('fase', 'E');
                     } else {
@@ -1023,12 +962,17 @@ class ReferensiController extends Controller
                 $pembelajaran_id = [];
                 foreach(request()->rombongan_belajar_id as $rombongan_belajar_id){
                     $pembelajaran = Pembelajaran::where(function($query) use ($rombongan_belajar_id, $mata_pelajaran_id){
-                        $query->where('guru_id', request()->guru_id);
-                        $query->where('semester_id', request()->semester_id);
-                        $query->where('sekolah_id', request()->sekolah_id);
-                        $query->where('mata_pelajaran_id', $mata_pelajaran_id);
-                        $query->where('rombongan_belajar_id', $rombongan_belajar_id);
-                        $query->orWhere('guru_pengajar_id', request()->guru_id);
+                        // guru pengajar (diatur manual) menang atas guru dapodik.
+                        $query->where(function($query){
+                            $query->where(function($query){
+                                $query->whereNotNull('guru_pengajar_id');
+                                $query->where('guru_pengajar_id', request()->guru_id);
+                            });
+                            $query->orWhere(function($query){
+                                $query->whereNull('guru_pengajar_id');
+                                $query->where('guru_id', request()->guru_id);
+                            });
+                        });
                         $query->where('semester_id', request()->semester_id);
                         $query->where('sekolah_id', request()->sekolah_id);
                         $query->where('mata_pelajaran_id', $mata_pelajaran_id);
@@ -1047,16 +991,20 @@ class ReferensiController extends Controller
                 }
             } else {
                 $insert = TpMapel::whereHas('pembelajaran', function($query) use ($mata_pelajaran_id){
-                    $query->where(function($query) use ($mata_pelajaran_id){
-                        $query->where('guru_id', request()->guru_id);
-                        $query->where('semester_id', request()->semester_id);
-                        $query->where('sekolah_id', request()->sekolah_id);
-                        $query->where('mata_pelajaran_id', $mata_pelajaran_id);
-                        $query->orWhere('guru_pengajar_id', request()->guru_id);
-                        $query->where('semester_id', request()->semester_id);
-                        $query->where('sekolah_id', request()->sekolah_id);
-                        $query->where('mata_pelajaran_id', $mata_pelajaran_id);
+                    // guru pengajar (diatur manual) menang atas guru dapodik.
+                    $query->where(function($query){
+                        $query->where(function($query){
+                            $query->whereNotNull('guru_pengajar_id');
+                            $query->where('guru_pengajar_id', request()->guru_id);
+                        });
+                        $query->orWhere(function($query){
+                            $query->whereNull('guru_pengajar_id');
+                            $query->where('guru_id', request()->guru_id);
+                        });
                     });
+                    $query->where('semester_id', request()->semester_id);
+                    $query->where('sekolah_id', request()->sekolah_id);
+                    $query->where('mata_pelajaran_id', $mata_pelajaran_id);
                 })->where('tp_id', request()->tp_id)->delete();
             }
             if($insert){

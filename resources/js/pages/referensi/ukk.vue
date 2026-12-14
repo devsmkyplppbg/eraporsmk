@@ -414,16 +414,20 @@ const saveData = async val => {
         v-model:is-dialog-visible="isDialogVisible"
         v-model:is-submit-btn="isSubmitBtn"
         :dialog-title="dialogTitle"
+        :dialog-with="getAksi == 'add' ? '900px' : '90%'"
         :on-decision="saveData"
       >
         <template #content>
           <template v-if="getAksi == 'add'">
             <VRow>
-              <VCol cols="12">
+              <VCol
+                cols="12"
+                md="6"
+              >
                 <VRow no-gutters>
                   <VCol
                     cols="12"
-                    md="3"
+                    md="4"
                     class="d-flex align-items-center"
                   >
                     <label
@@ -433,11 +437,11 @@ const saveData = async val => {
                   </VCol>
                   <VCol
                     cols="12"
-                    md="9"
+                    md="8"
                   >
                     <AppSelect
                       v-model="form.jurusan_id"
-                      placeholder="== Pilih Kompetensi Keahlian == "
+                      placeholder="== Pilih Kompetensi Keahlian =="
                       :items="dataJurusan"
                       clearable
                       clear-icon="tabler-x"
@@ -451,7 +455,10 @@ const saveData = async val => {
                   </VCol>
                 </VRow>
               </VCol>
-              <VCol cols="12">
+              <VCol
+                cols="12"
+                md="6"
+              >
                 <VRow no-gutters>
                   <VCol
                     cols="12"
@@ -697,7 +704,7 @@ const saveData = async val => {
         </template>
         <template #table>
           <template v-if="getAksi == 'add'">
-            <VTable>
+            <VTable density="compact">
               <thead>
                 <tr>
                   <th class="text-center">
@@ -720,17 +727,31 @@ const saveData = async val => {
                   :key="index"
                 >
                   <td>
-                    <AppTextField v-model="form.nomor_paket[i]" />
+                    <AppTextField
+                      v-model="form.nomor_paket[i]"
+                      density="compact"
+                      hide-details
+                    />
                   </td>
                   <td>
-                    <AppTextField v-model="form.nama_paket_id[i]" />
+                    <AppTextField
+                      v-model="form.nama_paket_id[i]"
+                      density="compact"
+                      hide-details
+                    />
                   </td>
                   <td>
-                    <AppTextField v-model="form.nama_paket_en[i]" />
+                    <AppTextField
+                      v-model="form.nama_paket_en[i]"
+                      density="compact"
+                      hide-details
+                    />
                   </td>
                   <td>
                     <AppSelect
                       v-model="form.status[i]"
+                      density="compact"
+                      hide-details
                       :items="[
                         { value: null, title: '== Pilih Status ==' },
                         { value: 1, title: 'Aktif' },

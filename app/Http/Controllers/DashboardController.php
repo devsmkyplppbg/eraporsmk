@@ -235,7 +235,14 @@ class DashboardController extends Controller
         return RombonganBelajar::where('semester_id', $semesterId)->where('sekolah_id', $user->sekolah_id)
             ->withWhereHas('pembelajaran', function ($query) use ($user, $semesterId, $pembelajaranId) {
                 $query->where('semester_id', $semesterId)->where('sekolah_id', $user->sekolah_id)
-                    ->where(fn ($q) => $q->where('guru_id', $user->guru_id)->orWhere('guru_pengajar_id', $user->guru_id))
+                    // guru pengajar (diatur manual) menang atas guru dapodik.
+                    ->where(function ($q) {
+                        $q->where(function ($q) {
+                            $q->whereNotNull('guru_pengajar_id')->where('guru_pengajar_id', $user->guru_id);
+                        })->orWhere(function ($q) {
+                            $q->whereNull('guru_pengajar_id')->where('guru_id', $user->guru_id);
+                        });
+                    })
                     ->whereNotNull('kelompok_id')->whereNotNull('no_urut')->orderBy('mata_pelajaran_id');
                 if ($pembelajaranId !== null) {
                     $query->where('pembelajaran_id', $pembelajaranId);

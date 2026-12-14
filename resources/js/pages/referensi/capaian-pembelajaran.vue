@@ -95,6 +95,7 @@ const fetchData = async () => {
         periode_aktif: $semester.nama,
         tingkat: options.value.tingkat,
         rombongan_belajar_id: options.value.rombongan_belajar_id,
+        pembelajaran_id: options.value.pembelajaran_id,
         q: options.value.searchQuery,
         page: options.value.page,
         per_page: options.value.itemsPerPage,

@@ -19,8 +19,17 @@ class ProjekController extends Controller
             $query->where('sekolah_id', request()->sekolah_id);
 			$query->where('semester_id', request()->semester_id);
             $query->whereHas('induk', function($query){
-                $query->where('guru_id', request()->guru_id);
-                $query->orWhere('guru_pengajar_id', request()->guru_id);
+                // guru pengajar (diatur manual) menang atas guru dapodik.
+                $query->where(function($query){
+                    $query->where(function($query){
+                        $query->whereNotNull('guru_pengajar_id');
+                        $query->where('guru_pengajar_id', request()->guru_id);
+                    });
+                    $query->orWhere(function($query){
+                        $query->whereNull('guru_pengajar_id');
+                        $query->where('guru_id', request()->guru_id);
+                    });
+                });
             });
         })
         ->withCount('aspek_budaya_kerja')
