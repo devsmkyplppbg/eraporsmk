@@ -82,9 +82,15 @@ watch(() => props.isDialogVisible, () => { gagal.value = false })
         </VAlert>
         <slot name="content" />
       </VCardText>
-      <slot name="table" />
+      <VCardText
+        v-if="$slots.table"
+        class="pt-0"
+        style="max-height: 55vh; overflow-y: auto;"
+      >
+        <slot name="table" />
+      </VCardText>
       <VDivider />
-      <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+      <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5">
         <VBtn
           prepend-icon="tabler-x"
           color="secondary"

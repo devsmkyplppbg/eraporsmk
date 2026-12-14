@@ -212,8 +212,26 @@ const errors = ref({
 const dataRombel = ref([])
 const dataMapel = ref([])
 const isDialogVisible = ref(false)
+const dialogTitle = ref('Tambah Data Capaian Pembelajaran')
+const isEdit = ref(false)
 
 const addNewData = () => {
+  isEdit.value = false
+  dialogTitle.value = 'Tambah Data Capaian Pembelajaran'
+  isDialogVisible.value = true
+}
+
+const editData = item => {
+  isEdit.value = true
+  dialogTitle.value = 'Ubah Data Capaian Pembelajaran'
+  form.value = {
+    tingkat: item.fase === 'E' ? 10 : 11,
+    rombongan_belajar_id: item.pembelajaran?.rombongan_belajar_id ?? null,
+    mata_pelajaran_id: item.mata_pelajaran_id,
+    elemen: item.elemen,
+    capaian_pembelajaran: item.deskripsi,
+  }
+  getItem.value = { cp_id: item.cp_id }
   isDialogVisible.value = true
 }
 
@@ -258,6 +276,25 @@ const confirmClose = async () => {
 const postData = async () => {
   const mergedForm = { ...defaultForm, ...form.value }
 
+  if (isEdit.value) {
+    await $api('/referensi/capaian-pembelajaran/update', {
+      method: 'POST',
+      body: { ...getItem.value, ...mergedForm },
+      onResponse({ response }) {
+        const getData = response._data
+        if (getData.errors) {
+          errors.value = getData.errors
+        } else {
+          isDialogVisible.value = false
+          isNotifVisible.value = true
+          notif.value = getData
+        }
+      },
+    })
+    
+    return
+  }
+
   await $api('/referensi/capaian-pembelajaran/save', {
     method: 'POST',
     body: mergedForm,
@@ -298,7 +335,7 @@ const changeFormTingkat = async val => {
   if (val) {
     loadingRombel.value = true
 
-    const newForm = { data: 'rombel' }
+    const newForm = { data: 'rombel', add_cp: 1 }
     const mergedForm = { ...newForm, ...defaultForm, ...form.value }
 
     await $api('/referensi/get-data', {
@@ -317,7 +354,7 @@ const changeFormRombel = async val => {
   if (val) {
     loadingMapel.value = true
 
-    const newForm = { data: 'mapel' }
+    const newForm = { data: 'mapel', rombongan_belajar_id: val }
     const mergedForm = { ...newForm, ...defaultForm, ...form.value }
 
     await $api('/referensi/get-data', {
@@ -436,6 +473,22 @@ const changeFormRombel = async val => {
           <VBtn
             icon
             variant="text"
+            color="on-surface"
+            aria-label="Ubah data capaian pembelajaran"
+            @click="editData(item)"
+          >
+            <VIcon icon="tabler-pencil" />
+            <VTooltip
+              location="top"
+              activator="parent"
+              transition="scale-transition"
+            >
+              <span>Ubah Data</span>
+            </VTooltip>
+          </VBtn>
+          <VBtn
+            icon
+            variant="text"
             :color="item.aktif ? 'error' : 'on-surface'"
             :aria-label="item.aktif ? 'Nonaktifkan capaian pembelajaran' : 'Aktifkan capaian pembelajaran'"
             @click="changeStatus(item.cp_id, item.aktif)"
@@ -462,7 +515,7 @@ const changeFormRombel = async val => {
     </VCard>
     <DefaultDialog
       v-model:is-dialog-visible="isDialogVisible"
-      dialog-title="Tambah Data Capaian Pembelajaran"
+      :dialog-title="dialogTitle"
       :on-decision="saveData"
     >
       <template #content>

@@ -356,25 +356,27 @@ class ReferensiController extends Controller
                 });
             })->first();*/
             $pembelajaran = Pembelajaran::find(request()->pembelajaran_id);
+            // tanpa pembelajaran (TP belum dipetakan), pakai mapel dari request agar dialog Ubah Data tetap dapat opsi
+            $mata_pelajaran_id = $pembelajaran ? $pembelajaran->mata_pelajaran_id : request()->mata_pelajaran_id;
             $fase = (request()->tingkat == 10) ? 'E' : 'F';
             $data_cp = [];
             $data_kd = [];
-            if(request()->merdeka){
-                $data_cp = CapaianPembelajaran::where(function($query) use ($fase, $pembelajaran){
-                    $query->where('mata_pelajaran_id', $pembelajaran->mata_pelajaran_id);
+            if($mata_pelajaran_id && request()->merdeka){
+                $data_cp = CapaianPembelajaran::where(function($query) use ($fase, $mata_pelajaran_id){
+                    $query->where('mata_pelajaran_id', $mata_pelajaran_id);
                     $query->where('fase', $fase);
                     $query->where('aktif', 1);
                 })->orderBy('cp_id')->get();
-            } else {
-                $data_kd = KompetensiDasar::where(function($query) use ($pembelajaran){
-                    $query->where('mata_pelajaran_id', $pembelajaran->mata_pelajaran_id);
+            } elseif($mata_pelajaran_id) {
+                $data_kd = KompetensiDasar::where(function($query) use ($mata_pelajaran_id){
+                    $query->where('mata_pelajaran_id', $mata_pelajaran_id);
                     $query->where('kelas_'.request()->tingkat, 1);
                     $query->whereIn('kompetensi_id', [1, 2]);
                     $query->where('aktif', 1);
                 })->orderBy('id_kompetensi')->get();
             }
             $data = [
-                'mata_pelajaran_id' => ($pembelajaran) ? $pembelajaran->mata_pelajaran_id : request()->mata_pelajaran_id,
+                'mata_pelajaran_id' => $mata_pelajaran_id,
                 'pembelajaran_id' => request()->pembelajaran_id,
                 'cp' => $data_cp,
                 'kd' => $data_kd,
@@ -737,7 +739,7 @@ class ReferensiController extends Controller
         return response()->json($data);
     }
     public function capaian_pembelajaran(){
-        $data = CapaianPembelajaran::with(['mata_pelajaran'])->withCount('tp')->where(function($query){
+        $data = CapaianPembelajaran::with(['mata_pelajaran', 'pembelajaran.rombongan_belajar'])->withCount('tp')->where(function($query){
             $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
         })
         ->orderBy(request()->sortby, request()->sortbydesc)
@@ -826,9 +828,30 @@ class ReferensiController extends Controller
         return $insert;
     }
     public function update_cp(){
+        request()->validate(
+            ['cp_id' => 'required|exists:ref.capaian_pembelajaran,cp_id'],
+            ['cp_id.required' => 'Capaian Pembelajaran tidak ditemukan!!', 'cp_id.exists' => 'Capaian Pembelajaran tidak ditemukan!!']
+        );
         $find = CapaianPembelajaran::find(request()->cp_id);
-        $find->aktif = (request()->aktif) ? 0 : 1;
-        $text = (request()->aktif) ? 'Data CP berhasil di non aktifkan!' : 'Data CP berhasil di aktifkan!';
+        if(request()->filled('elemen') || request()->filled('capaian_pembelajaran')){
+            // ubah data (typo elemen/deskripsi), bukan toggle aktif
+            request()->validate(
+                [
+                    'elemen' => 'required',
+                    'capaian_pembelajaran' => 'required',
+                ],
+                [
+                    'elemen.required' => 'Elemen tidak boleh kosong!!',
+                    'capaian_pembelajaran.required' => 'Capaian Pembelajaran tidak boleh kosong!!',
+                ]
+            );
+            $find->elemen = request()->elemen;
+            $find->deskripsi = request()->capaian_pembelajaran;
+            $text = 'Data Capaian Kompetensi berhasil diperbaharui';
+        } else {
+            $find->aktif = (request()->aktif) ? 0 : 1;
+            $text = (request()->aktif) ? 'Data CP berhasil di non aktifkan!' : 'Data CP berhasil di aktifkan!';
+        }
         if($find->save()){
             $data = [
                 'color' => 'success',

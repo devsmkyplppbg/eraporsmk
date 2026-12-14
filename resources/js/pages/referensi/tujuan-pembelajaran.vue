@@ -243,6 +243,12 @@ const aksi = async (aksi, item) => {
   if (aksi == 'mapping') {
     isDialogVisible.value = true
     dialogTitle.value = 'Petakan TP ke Rombongan Belajar'
+
+    // isi tingkat + rombel dari pemetaan TP ini supaya daftar rombel tidak "No data"
+    form.value.tingkat = item.cp ? (item.cp.fase === 'E' ? 10 : 11) : (item.kd ? (item.kd.kelas_10 ? 10 : 11) : null)
+    form.value.rombongan_belajar_id = (item.tp_mapel ?? []).map(x => x.rombongan_belajar?.rombongan_belajar_id ?? x.rombongan_belajar_id).filter(Boolean)
+    form.value.mata_pelajaran_id = item.cp ? item.cp.mata_pelajaran_id : (item.kd ? item.kd.mata_pelajaran_id : null)
+    if (form.value.tingkat) await changeFormTingkat(form.value.tingkat)
   } else if (aksi == 'edit') {
     isDialogVisible.value = true
     form.value.deskripsi = item.deskripsi
@@ -259,7 +265,7 @@ const aksi = async (aksi, item) => {
     pembelajaranId.value = item.tp_mapel?.[0]?.pembelajaran_id ?? null
     await $api('/referensi/get-data', {
       method: 'POST',
-      body: { ...defaultForm, ...form.value, pembelajaran_id: pembelajaranId.value, data: 'cp_kd' },
+      body: { ...defaultForm, ...form.value, pembelajaran_id: pembelajaranId.value, data: 'cp_kd', merdeka: item.kd ? 0 : 1 },
       onResponse({ response }) {
         const getData = response._data
 
@@ -267,11 +273,11 @@ const aksi = async (aksi, item) => {
         dataKd.value = getData.kd ?? []
         form.value.merdeka = getData.merdeka ?? false
 
-        const current = item.cp || item.kd
-        const list = form.value.merdeka ? dataCp.value : dataKd.value
+        // opsi terpakai masuk list sesuai jenisnya (CP ke CP, KD ke KD) walau tak lolos filter
         const currentId = item.cp ? item.cp.cp_id : item.kd?.kompetensi_dasar_id
-        if (current && currentId && !list.some(x => (form.value.merdeka ? x.cp_id : x.kompetensi_dasar_id) === currentId)) {
-          list.push(current)
+        const list = item.cp ? dataCp.value : dataKd.value
+        if (currentId && !list.some(x => (item.cp ? x.cp_id : x.kompetensi_dasar_id) === currentId)) {
+          list.push(item.cp || item.kd)
         }
       },
     })
