@@ -1035,13 +1035,13 @@ function simpan_dudi($data){
                         if($find){
                             $create_anggota_akt_pd = AnggotaAktPd::withTrashed()->updateOrCreate(
                                 [
-                                    'anggota_akt_pd_id' => $anggota_akt_pd->id_ang_akt_pd,
-                                ],
-                                [
-                                    'id_ang_akt_pd' => $anggota_akt_pd->id_ang_akt_pd,
-                                    'sekolah_id'		=> request()->sekolah_id,
                                     'akt_pd_id'			=> $akt_pd->id_akt_pd,
                                     'peserta_didik_id'	=> $anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id,
+                                ],
+                                [
+                                    'anggota_akt_pd_id' => $anggota_akt_pd->id_ang_akt_pd,
+                                    'id_ang_akt_pd' => $anggota_akt_pd->id_ang_akt_pd,
+                                    'sekolah_id'		=> request()->sekolah_id,
                                     'nm_pd'				=> $anggota_akt_pd->nm_pd,
                                     'nipd'				=> $anggota_akt_pd->nipd,
                                     'jns_peran_pd'		=> $anggota_akt_pd->jns_peran_pd,
