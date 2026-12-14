@@ -143,7 +143,18 @@ const reFecthAnggota = async () => {
           {{ item.guru.nama_lengkap }}
         </template>
         <template #item.anggota="{ item }">
-          {{ item.rombongan_belajar.anggota_rombel_count }}
+          <span class="member-count">{{ item.rombongan_belajar.anggota_rombel_count }}</span>
+          <VBtn
+            prepend-icon="tabler-eye"
+            variant="text"
+            color="on-surface"
+            :loading="loadingAnggota[item.rombongan_belajar_id]"
+            :disabled="loadingAnggota[item.rombongan_belajar_id]"
+            size="small"
+            @click="anggota(item.rombongan_belajar_id)"
+          >
+            Detil
+          </VBtn>
         </template>
         <template #bottom>
           <TablePagination
@@ -164,3 +175,9 @@ const reFecthAnggota = async () => {
     />
   </section>
 </template>
+
+<style scoped>
+.member-count {
+  margin-inline-end: 0.5rem;
+}
+</style>
