@@ -117,6 +117,41 @@ const getRerata = (nilai_p, nilai_k, rasio_p, rasio_k) => {
 const getRasio = rasio => {
   return rasio ?? 50
 }
+
+const getNilaiMapel = (pembelajaran, item) => {
+  const anggota_id = pembelajaran.rombongan_belajar.jenis_rombel == '1'
+    ? item.anggota_rombel?.anggota_rombel_id
+    : item.anggota_pilihan?.anggota_rombel_id
+  if (!anggota_id) return null
+  const nilai_akhir = pembelajaran.all_nilai_akhir_kurmer.find(item => item.anggota_rombel_id === anggota_id)
+  return nilai_akhir?.nilai ?? null
+}
+
+const rerataSiswa = item => {
+  const nilai_list = arrayData.value.pembelajaran
+    .map(pembelajaran => getNilaiMapel(pembelajaran, item))
+    .filter(nilai => nilai !== null)
+  return nilai_list.length ? nilai_list.reduce((a, b) => a + b, 0) / nilai_list.length : null
+}
+
+const ranking = computed(() => {
+  const berharga = arrayData.value.siswa
+    .map(item => ({ id: item.peserta_didik_id, rata: rerataSiswa(item) }))
+    .filter(item => item.rata !== null)
+    .sort((a, b) => b.rata - a.rata)
+  const hasil = {}
+  let posisi = 0
+  let rata_sebelumnya = null
+  let peringkat_sebelumnya = null
+  for (const item of berharga) {
+    posisi++
+    const peringkat = (rata_sebelumnya !== null && item.rata === rata_sebelumnya) ? peringkat_sebelumnya : posisi
+    hasil[item.id] = peringkat
+    rata_sebelumnya = item.rata
+    peringkat_sebelumnya = peringkat
+  }
+  return hasil
+})
 </script>
 
 <template>
@@ -287,6 +322,18 @@ const getRasio = rasio => {
               >
                 A
               </th>
+              <th
+                class="text-center align-middle"
+                rowspan="3"
+              >
+                Rata-rata
+              </th>
+              <th
+                class="text-center align-middle"
+                rowspan="3"
+              >
+                Ranking
+              </th>
             </tr>
           </template>
           <template v-else>
@@ -408,6 +455,12 @@ const getRasio = rasio => {
             </td>
             <td class="text-center">
               {{ item.anggota_rombel.absensi?.alpa ?? '-' }}
+            </td>
+            <td class="text-center">
+              {{ rerataSiswa(item) !== null ? rerataSiswa(item).toFixed(2) : '-' }}
+            </td>
+            <td class="text-center">
+              {{ ranking[item.peserta_didik_id] ?? '-' }}
             </td>
           </tr>
         </tbody>
