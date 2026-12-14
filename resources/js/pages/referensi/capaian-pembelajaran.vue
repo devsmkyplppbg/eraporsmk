@@ -221,7 +221,7 @@ const addNewData = () => {
   isDialogVisible.value = true
 }
 
-const editData = item => {
+const editData = async item => {
   isEdit.value = true
   dialogTitle.value = 'Ubah Data Capaian Pembelajaran'
   form.value = {
@@ -233,6 +233,12 @@ const editData = item => {
   }
   getItem.value = { cp_id: item.cp_id }
   isDialogVisible.value = true
+
+  // isi dropdown rombel & mapel agar nilai terpilih tampil nama, bukan kode
+  if (form.value.tingkat) {
+    await changeFormTingkat(form.value.tingkat)
+    if (form.value.rombongan_belajar_id) await changeFormRombel(form.value.rombongan_belajar_id)
+  }
 }
 
 const isConfirmDialogVisible = ref(false)
