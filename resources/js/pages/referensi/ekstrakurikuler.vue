@@ -143,7 +143,6 @@ const reFecthAnggota = async () => {
           {{ item.guru.nama_lengkap }}
         </template>
         <template #item.anggota="{ item }">
-          <span class="member-count">{{ item.rombongan_belajar.anggota_rombel_count }}</span>
           <VBtn
             prepend-icon="tabler-eye"
             variant="text"
@@ -176,8 +175,3 @@ const reFecthAnggota = async () => {
   </section>
 </template>
 
-<style scoped>
-.member-count {
-  margin-inline-end: 0.5rem;
-}
-</style>
