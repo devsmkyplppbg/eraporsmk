@@ -32,6 +32,8 @@
             <th>S</th>
             <th>I</th>
             <th>A</th>
+            <th>Rata-rata</th>
+            <th>Ranking</th>
         </tr>
     </thead>
     <tbody>
@@ -66,6 +68,8 @@
                 <td>{{ $siswa->anggota_rombel->absensi ? $siswa->anggota_rombel->absensi->sakit : '-' }}</td>
                 <td>{{ $siswa->anggota_rombel->absensi ? $siswa->anggota_rombel->absensi->izin : '-' }}</td>
                 <td>{{ $siswa->anggota_rombel->absensi ? $siswa->anggota_rombel->absensi->alpa : '-' }}</td>
+                <td>{{ isset($rata_rata[$siswa->peserta_didik_id]) ? round($rata_rata[$siswa->peserta_didik_id], 2) : '-' }}</td>
+                <td>{{ $ranking[$siswa->peserta_didik_id] ?? '-' }}</td>
             </tr>
         @endforeach
     </tbody>
