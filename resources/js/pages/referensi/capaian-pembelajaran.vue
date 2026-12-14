@@ -224,9 +224,12 @@ const addNewData = () => {
 const editData = async item => {
   isEdit.value = true
   dialogTitle.value = 'Ubah Data Capaian Pembelajaran'
+
+  const preRombel = item.pembelajaran?.rombongan_belajar_id ?? null
+
   form.value = {
     tingkat: item.fase === 'E' ? 10 : 11,
-    rombongan_belajar_id: item.pembelajaran?.rombongan_belajar_id ?? null,
+    rombongan_belajar_id: null,
     mata_pelajaran_id: item.mata_pelajaran_id,
     elemen: item.elemen,
     capaian_pembelajaran: item.deskripsi,
@@ -234,15 +237,16 @@ const editData = async item => {
   getItem.value = { cp_id: item.cp_id }
   isDialogVisible.value = true
 
-  // isi dropdown rombel & mapel agar nilai terpilih tampil nama, bukan kode
+  // isi dropdown rombel & mapel agar nilai terpilih tampil nama, bukan kode.
+  // rombel dikosongkan dulu agar fetch daftar tidak difilter ke rombel preselect yang belum pasti valid
   if (form.value.tingkat) {
     await changeFormTingkat(form.value.tingkat)
 
-    // preselect rombel hanya bila masih ada di daftar; jika tidak, kosongkan agar tidak tampil sebagai kode
-    if (form.value.rombongan_belajar_id && !dataRombel.value.some(x => x.rombongan_belajar_id === form.value.rombongan_belajar_id)) {
-      form.value.rombongan_belajar_id = null
+    // preselect rombel hanya bila masih ada di daftar
+    if (preRombel && dataRombel.value.some(x => x.rombongan_belajar_id === preRombel)) {
+      form.value.rombongan_belajar_id = preRombel
+      await changeFormRombel(preRombel)
     }
-    if (form.value.rombongan_belajar_id) await changeFormRombel(form.value.rombongan_belajar_id)
 
     // sama untuk mapel
     if (form.value.mata_pelajaran_id && !dataMapel.value.some(x => x.mata_pelajaran_id === form.value.mata_pelajaran_id)) {
