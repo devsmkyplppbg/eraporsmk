@@ -237,7 +237,17 @@ const editData = async item => {
   // isi dropdown rombel & mapel agar nilai terpilih tampil nama, bukan kode
   if (form.value.tingkat) {
     await changeFormTingkat(form.value.tingkat)
+
+    // preselect rombel hanya bila masih ada di daftar; jika tidak, kosongkan agar tidak tampil sebagai kode
+    if (form.value.rombongan_belajar_id && !dataRombel.value.some(x => x.rombongan_belajar_id === form.value.rombongan_belajar_id)) {
+      form.value.rombongan_belajar_id = null
+    }
     if (form.value.rombongan_belajar_id) await changeFormRombel(form.value.rombongan_belajar_id)
+
+    // sama untuk mapel
+    if (form.value.mata_pelajaran_id && !dataMapel.value.some(x => x.mata_pelajaran_id === form.value.mata_pelajaran_id)) {
+      form.value.mata_pelajaran_id = null
+    }
   }
 }
 
