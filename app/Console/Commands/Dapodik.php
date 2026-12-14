@@ -311,7 +311,7 @@ class Dapodik extends Command
                 ],
                 [
                     'mata_pelajaran_id' => $data->mata_pelajaran_id,
-                    'fase' => $data->fase,
+                    'fase' => trim($data->fase),
                     'elemen' => $data->elemen,
                     'deskripsi' => $data->deskripsi,
                     'created_at' => $data->created_at,
