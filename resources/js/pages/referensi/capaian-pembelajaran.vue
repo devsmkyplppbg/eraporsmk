@@ -355,6 +355,10 @@ const changeFormTingkat = async val => {
   if (val) {
     loadingRombel.value = true
 
+    // tingkat ganti: pilihan rombel/mapel lama tidak berlagu, jangan ikut menyaring daftar baru
+    form.value.rombongan_belajar_id = null
+    dataMapel.value = []
+
     const newForm = { data: 'rombel', add_cp: 1 }
     const mergedForm = { ...newForm, ...defaultForm, ...form.value }
 
