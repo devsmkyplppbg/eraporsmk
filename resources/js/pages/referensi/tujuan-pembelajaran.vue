@@ -246,7 +246,11 @@ const aksi = async (aksi, item) => {
   } else if (aksi == 'edit') {
     isDialogVisible.value = true
     form.value.deskripsi = item.deskripsi
-    dialogTitle.value = 'Ubah Deskripsi Kompetensi Dasar'
+    form.value.cp_id = item.cp ? item.cp.cp_id : null
+    form.value.kompetensi_dasar_id = item.kd ? item.kd.kompetensi_dasar_id : null
+    dataCp.value = item.cp ? [item.cp] : []
+    dataKd.value = item.kd ? [item.kd] : []
+    dialogTitle.value = 'Ubah Data Tujuan Pembelajaran'
   } else {
     isConfirmDialogVisible.value = true
     confirmationText.value = 'Tindakan ini tidak dapat dikembalikan!'
@@ -712,6 +716,70 @@ const getRombel = tp_mapel => {
       <template #content>
         <VRow>
           <template v-if="getAksi == 'edit'">
+            <VCol
+              v-if="form.cp_id || dataCp.length"
+              cols="12"
+            >
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="cp_id"
+                  >Capaian Pembelajaran (CP)</label>
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppSelect
+                    v-model="form.cp_id"
+                    placeholder="== Pilih Capaian Pembelajaran (CP) =="
+                    :items="dataCp"
+                    clearable
+                    clear-icon="tabler-x"
+                    item-value="cp_id"
+                    item-title="deskripsi"
+                    :error-messages="errors.cp_id"
+                  />
+                </VCol>
+              </VRow>
+            </VCol>
+            <VCol
+              v-if="form.kompetensi_dasar_id || dataKd.length"
+              cols="12"
+            >
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="kompetensi_dasar_id"
+                  >Kompetensi Dasar (KD)</label>
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppSelect
+                    v-model="form.kompetensi_dasar_id"
+                    placeholder="== Pilih Kompetensi Dasar (KD) =="
+                    :items="dataKd"
+                    clearable
+                    clear-icon="tabler-x"
+                    item-value="kompetensi_dasar_id"
+                    item-title="kompetensi_dasar"
+                    :error-messages="errors.kompetensi_dasar_id"
+                  />
+                </VCol>
+              </VRow>
+            </VCol>
             <VCol cols="12">
               <VRow no-gutters>
                 <VCol

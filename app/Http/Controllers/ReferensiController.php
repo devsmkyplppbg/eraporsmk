@@ -1066,13 +1066,20 @@ class ReferensiController extends Controller
             request()->validate(
                 [
                     'deskripsi' => 'required',
+                    'cp_id' => 'nullable|exists:ref.capaian_pembelajaran,cp_id',
+                    'kompetensi_dasar_id' => 'nullable|exists:ref.kompetensi_dasar,kompetensi_dasar_id',
                 ],
                 [
                     'deskripsi.required' => 'Deskripsi Tujuan Pembelajaran tidak boleh kosong!!',
+                    'cp_id.exists' => 'Capaian Pembelajaran tidak ditemukan!!',
+                    'kompetensi_dasar_id.exists' => 'Kompetensi Dasar tidak ditemukan!!',
                 ]
             );
             $find = TujuanPembelajaran::find(request()->tp_id);
             $find->deskripsi = request()->deskripsi;
+            // ubah CP/KD boleh dari dialog Ubah Data; bila kosong, nilai lama dipertahankan
+            if(request()->filled('cp_id')){ $find->cp_id = request()->cp_id; }
+            if(request()->filled('kompetensi_dasar_id')){ $find->kd_id = request()->kompetensi_dasar_id; }
             if($find->save()){
                 $data = [
                     'color' => 'success',
