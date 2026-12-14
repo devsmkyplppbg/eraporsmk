@@ -248,8 +248,33 @@ const aksi = async (aksi, item) => {
     form.value.deskripsi = item.deskripsi
     form.value.cp_id = item.cp ? item.cp.cp_id : null
     form.value.kompetensi_dasar_id = item.kd ? item.kd.kompetensi_dasar_id : null
+
+    // opsi CP/KD dari rombel-mapel TP ini; opsi saat ini tetap ada walau tak lolos filter
     dataCp.value = item.cp ? [item.cp] : []
     dataKd.value = item.kd ? [item.kd] : []
+    form.value.mata_pelajaran_id = item.cp ? item.cp.mata_pelajaran_id : (item.kd ? item.kd.mata_pelajaran_id : null)
+    form.value.tingkat = item.cp ? (item.cp.fase === 'E' ? 10 : 11) : (item.kd ? (item.kd.kelas_10 ? 10 : 11) : null)
+
+    // daftar CP/KD dari mapel rombel TP ini (pembelajaran pertama hasil pemetaan); opsi terpakai tetap ada walau tak lolos filter fase
+    pembelajaranId.value = item.tp_mapel?.[0]?.pembelajaran_id ?? null
+    await $api('/referensi/get-data', {
+      method: 'POST',
+      body: { ...defaultForm, ...form.value, pembelajaran_id: pembelajaranId.value, data: 'cp_kd' },
+      onResponse({ response }) {
+        const getData = response._data
+
+        dataCp.value = getData.cp ?? []
+        dataKd.value = getData.kd ?? []
+        form.value.merdeka = getData.merdeka ?? false
+
+        const current = item.cp || item.kd
+        const list = form.value.merdeka ? dataCp.value : dataKd.value
+        const currentId = item.cp ? item.cp.cp_id : item.kd?.kompetensi_dasar_id
+        if (current && currentId && !list.some(x => (form.value.merdeka ? x.cp_id : x.kompetensi_dasar_id) === currentId)) {
+          list.push(current)
+        }
+      },
+    })
     dialogTitle.value = 'Ubah Data Tujuan Pembelajaran'
   } else {
     isConfirmDialogVisible.value = true

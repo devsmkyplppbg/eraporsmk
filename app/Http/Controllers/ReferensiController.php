@@ -379,6 +379,7 @@ class ReferensiController extends Controller
                 'cp' => $data_cp,
                 'kd' => $data_kd,
                 'pembelajaran' => $pembelajaran,
+                'merdeka' => $pembelajaran ? (merdeka($pembelajaran->rombongan_belajar->kurikulum->nama_kurikulum) ? TRUE : FALSE) : FALSE,
             ];
         }
         if(request()->data == 'jurusan'){
