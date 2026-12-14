@@ -829,7 +829,7 @@ class ReferensiController extends Controller
     }
     public function update_cp(){
         request()->validate(
-            ['cp_id' => 'required|exists:ref.capaian_pembelajaran,cp_id'],
+            ['cp_id' => 'required|exists:pgsql.ref.capaian_pembelajaran,cp_id'],
             ['cp_id.required' => 'Capaian Pembelajaran tidak ditemukan!!', 'cp_id.exists' => 'Capaian Pembelajaran tidak ditemukan!!']
         );
         $find = CapaianPembelajaran::find(request()->cp_id);
@@ -1090,8 +1090,8 @@ class ReferensiController extends Controller
             request()->validate(
                 [
                     'deskripsi' => 'required',
-                    'cp_id' => 'nullable|exists:ref.capaian_pembelajaran,cp_id',
-                    'kompetensi_dasar_id' => 'nullable|exists:ref.kompetensi_dasar,kompetensi_dasar_id',
+                    'cp_id' => 'nullable|exists:pgsql.ref.capaian_pembelajaran,cp_id',
+                    'kompetensi_dasar_id' => 'nullable|exists:pgsql.ref.kompetensi_dasar,kompetensi_dasar_id',
                 ],
                 [
                     'deskripsi.required' => 'Deskripsi Tujuan Pembelajaran tidak boleh kosong!!',
