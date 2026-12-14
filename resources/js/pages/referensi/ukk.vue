@@ -424,71 +424,45 @@ const saveData = async val => {
                 cols="12"
                 md="6"
               >
-                <VRow no-gutters>
-                  <VCol
-                    cols="12"
-                    md="4"
-                    class="d-flex align-items-center"
-                  >
-                    <label
-                      class="v-label text-body-2 text-high-emphasis"
-                      for="jurusan_id"
-                    >Kompetensi Keahlian</label>
-                  </VCol>
-                  <VCol
-                    cols="12"
-                    md="8"
-                  >
-                    <AppSelect
-                      v-model="form.jurusan_id"
-                      placeholder="== Pilih Kompetensi Keahlian =="
-                      :items="dataJurusan"
-                      clearable
-                      clear-icon="tabler-x"
-                      item-value="jurusan_id"
-                      item-title="nama_jurusan_sp"
-                      :loading="loadingJurusan"
-                      :disabled="loadingJurusan"
-                      :error-messages="errors.jurusan_id"
-                      @update:model-value="changeJurusan"
-                    />
-                  </VCol>
-                </VRow>
+                <label
+                  class="v-label text-body-2 text-high-emphasis mb-1 d-block"
+                  for="jurusan_id"
+                >Kompetensi Keahlian</label>
+                <AppSelect
+                  v-model="form.jurusan_id"
+                  placeholder="== Pilih Kompetensi Keahlian =="
+                  :items="dataJurusan"
+                  clearable
+                  clear-icon="tabler-x"
+                  item-value="jurusan_id"
+                  item-title="nama_jurusan_sp"
+                  :loading="loadingJurusan"
+                  :disabled="loadingJurusan"
+                  :error-messages="errors.jurusan_id"
+                  @update:model-value="changeJurusan"
+                />
               </VCol>
               <VCol
                 cols="12"
                 md="6"
               >
-                <VRow no-gutters>
-                  <VCol
-                    cols="12"
-                    md="3"
-                    class="d-flex align-items-center"
-                  >
-                    <label
-                      class="v-label text-body-2 text-high-emphasis"
-                      for="kurikulum_id"
-                    >Kurikulum</label>
-                  </VCol>
-                  <VCol
-                    cols="12"
-                    md="9"
-                  >
-                    <AppSelect
-                      v-model="form.kurikulum_id"
-                      placeholder="== Pilih Kurikulum =="
-                      :items="dataKurikulum"
-                      clearable
-                      clear-icon="tabler-x"
-                      item-value="kurikulum_id"
-                      item-title="nama_kurikulum"
-                      :loading="loadingKurikulum"
-                      :disabled="loadingKurikulum"
-                      :error-messages="errors.kurikulum_id"
-                      @update:model-value="changeKurikulum"
-                    />
-                  </VCol>
-                </VRow>
+                <label
+                  class="v-label text-body-2 text-high-emphasis mb-1 d-block"
+                  for="kurikulum_id"
+                >Kurikulum</label>
+                <AppSelect
+                  v-model="form.kurikulum_id"
+                  placeholder="== Pilih Kurikulum =="
+                  :items="dataKurikulum"
+                  clearable
+                  clear-icon="tabler-x"
+                  item-value="kurikulum_id"
+                  item-title="nama_kurikulum"
+                  :loading="loadingKurikulum"
+                  :disabled="loadingKurikulum"
+                  :error-messages="errors.kurikulum_id"
+                  @update:model-value="changeKurikulum"
+                />
               </VCol>
             </VRow>
           </template>
