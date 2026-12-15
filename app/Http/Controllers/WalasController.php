@@ -178,9 +178,10 @@ class WalasController extends Controller
         $merdeka = FALSE;
         $notif = NULL;
         if($rombel){
-            $merdeka = merdeka($rombel->kurikulum->nama_kurikulum);
+            $merdeka = merdeka($rombel?->kurikulum?->nama_kurikulum ?? '');
             $tingkat = $rombel->tingkat;
-            if(Str::contains($rombel->kurikulum->nama_kurikulum, '2013')){
+            if(Str::contains($rombel->kurikulum?->nama_kurikulum ?? '', '2013')){
+
                 $tingkat_allowed = 11;
             } elseif($merdeka){
                 $tingkat_allowed = 12;

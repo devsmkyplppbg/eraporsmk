@@ -376,6 +376,7 @@
     "groupRolesByPeriod": true,
     "notifyUser": true,
     "fileUrl": true,
-    "labelRombel": true
+    "labelRombel": true,
+    "unikMapel": true
   }
 }

@@ -250,7 +250,7 @@ class MonitoringController extends Controller
             $query->whereNull('induk_pembelajaran_id');
         })->orderBy('kelompok_id', 'asc')->orderBy('no_urut', 'asc')->get();
         $data = [
-            'merdeka' => ($rombel) ? merdeka($rombel->kurikulum->nama_kurikulum) : FALSE,
+            'merdeka' => ($rombel) ? merdeka($rombel->kurikulum?->nama_kurikulum ?? '') : FALSE,
             'rombel' => $rombel,
             'data_siswa' => $data_siswa,
             'pembelajaran' => $pembelajaran,

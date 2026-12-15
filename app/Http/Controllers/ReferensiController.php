@@ -188,8 +188,6 @@ class ReferensiController extends Controller
                     });
                 });
             }
-            $query->where('sekolah_id', request()->sekolah_id);
-            $query->where('semester_id', request()->semester_id);
         };
     }
     public function kompetensi_dasar(){
@@ -199,24 +197,21 @@ class ReferensiController extends Controller
         })
         ->orderBy(request()->sortby, request()->sortbydesc)
         ->when(request()->q, function($query) {
-            $query->where('id_kompetensi', 'ilike', '%'.request()->q.'%');
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-            $query->orWhere('kompetensi_dasar', 'ilike', '%'.request()->q.'%');
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-            $query->orWhere('kurikulum', 'ilike', '%'.request()->q.'%');
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-            $query->orWhereHas('mata_pelajaran', function($query){ 
-                $query->where('mata_pelajaran_id', 'ilike', '%'.request()->q.'%');
-                $query->orWhere('nama', 'ilike', '%'.request()->q.'%');
+            // pencarian teks: id KD ATAU deskripsi ATAU kurikulum ATAU mapel (AND dengan filter guru/rombel di luar blok ini)
+            $query->where(function($query){
+                $query->where('id_kompetensi', 'ilike', '%'.request()->q.'%');
+                $query->orWhere('kompetensi_dasar', 'ilike', '%'.request()->q.'%');
+                $query->orWhere('kurikulum', 'ilike', '%'.request()->q.'%');
+                $query->orWhereHas('mata_pelajaran', function($query){
+                    $query->where('mata_pelajaran_id', 'ilike', '%'.request()->q.'%');
+                    $query->orWhere('nama', 'ilike', '%'.request()->q.'%');
+                });
             });
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
         })
         ->when(request()->tingkat, function($query) {
             $query->where('kelas_'.request()->tingkat, '1');
         })
-        ->when(request()->rombongan_belajar_id, function($query) {
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-        })
+        // rombel sudah disaring oleh kondisiPembelajaran() di atas, tidak perlu EXISTS kedua
         ->when(request()->pembelajaran_id, function($query) {
             $query->whereHas('pembelajaran', function($query){
                 $query->where('pembelajaran_id', request()->pembelajaran_id);
@@ -306,7 +301,7 @@ class ReferensiController extends Controller
         }
         if(request()->data == 'mapel'){
             $rombel = RombonganBelajar::find(request()->rombongan_belajar_id);
-            $merdeka = (merdeka($rombel->kurikulum->nama_kurikulum)) ? TRUE : FALSE;
+            $merdeka = (merdeka($rombel?->kurikulum?->nama_kurikulum ?? '')) ? TRUE : FALSE;
             if(request()->aksi){
                 if(request()->aksi == 'tema'){
                     $data = [
@@ -382,7 +377,7 @@ class ReferensiController extends Controller
                 'cp' => $data_cp,
                 'kd' => $data_kd,
                 'pembelajaran' => $pembelajaran,
-                'merdeka' => $pembelajaran ? (merdeka($pembelajaran->rombongan_belajar->kurikulum->nama_kurikulum) ? TRUE : FALSE) : FALSE,
+                'merdeka' => $pembelajaran ? (merdeka($pembelajaran->rombongan_belajar?->kurikulum?->nama_kurikulum ?? '') ? TRUE : FALSE) : FALSE,
             ];
         }
         if(request()->data == 'jurusan'){
@@ -745,22 +740,16 @@ class ReferensiController extends Controller
         })
         ->orderBy(request()->sortby, request()->sortbydesc)
         ->when(request()->q, function($query) {
-            $query->where('elemen', 'ILIKE', '%' . request()->q . '%');
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-            $query->where('capaian_pembelajaran', 'ILIKE', '%' . request()->q . '%');
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
+            // pencarian teks: elemen ATAU deskripsi (AND dengan filter rombel di luar blok ini)
+            $query->where(function($query){
+                $query->where('elemen', 'ILIKE', '%' . request()->q . '%');
+                $query->orWhere('deskripsi', 'ILIKE', '%' . request()->q . '%');
+            });
         })
         ->when(request()->tingkat, function($query) {
-            if(request()->tingkat == 10){
-                $query->where('fase', 'E');
-            } else {
-                $query->where('fase', 'F');
-            }
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
+            $query->where('fase', request()->tingkat == 10 ? 'E' : 'F');
         })
-        ->when(request()->rombongan_belajar_id, function($query) {
-            $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
-        })
+        // rombel sudah disaring oleh kondisiPembelajaran() di atas, tidak perlu EXISTS kedua
         ->when(request()->pembelajaran_id, function($query) {
             $query->whereHas('pembelajaran', function($query){
                 $query->where('pembelajaran_id', request()->pembelajaran_id);
@@ -896,15 +885,8 @@ class ReferensiController extends Controller
         ->when(request()->q, function($query){
             $query->where('deskripsi', 'ILIKE', '%' . request()->q . '%');
         })
-        ->when(request()->tingkat, function($query) {
-            $query->where($this->kondisiTp());
-            
-        })
-        ->when(request()->rombongan_belajar_id, function($query) {
-            $query->where($this->kondisiTp());
-        })
+        // kondisiTp() sudah diterapkan di atas, filter di sini hanya yang menambah batasan
         ->when(request()->mata_pelajaran_id, function($query) {
-            $query->where($this->kondisiTp());
             $query->whereHas('cp', function($query){
                 $query->where('mata_pelajaran_id', request()->mata_pelajaran_id);
             });
@@ -913,21 +895,23 @@ class ReferensiController extends Controller
         return response()->json(['status' => 'success', 'data' => $data]);
     }
     private function kondisiTp(){
-        $callback = function($query){
-            $query->whereHas('cp', function($query){
-                if(request()->pembelajaran_id){
-                    // Fase CP mengikuti rombel pada pembelajaran terpilih, bukan tebak-tebakan dari tingkat filter:
-                    // rombel X (fase E) dan XI/XII (fase F) bisa dipilih di halaman yang sama.
-                    $query->where('fase', fase(Pembelajaran::find(request()->pembelajaran_id)?->rombongan_belajar?->tingkat));
-                } elseif(request()->tingkat){
-                    if(request()->tingkat == 10){
-                        $query->where('fase', 'E');
-                    } else {
-                        $query->where('fase', 'F');
-                    }
+        // Fase dihitung sekali per request, bukan satu query per baris hasil.
+        // Fase CP mengikuti rombel pada pembelajaran terpilih, bukan tebak-tebakan dari tingkat filter:
+        // rombel X (fase E) dan XI/XII (fase F) bisa dipilih di halaman yang sama.
+        $fase = NULL;
+        if(request()->pembelajaran_id){
+            $fase = fase(Pembelajaran::find(request()->pembelajaran_id)?->rombongan_belajar?->tingkat);
+        } elseif(request()->tingkat){
+            $fase = (request()->tingkat == 10) ? 'E' : 'F';
+        }
+        $callback = function($query) use ($fase){
+            $query->whereHas('cp', function($query) use ($fase){
+                if($fase){
+                    $query->where('fase', $fase);
                 }
                 $query->whereHas('pembelajaran', $this->kondisiPembelajaran());
             });
+            // kurikulum 2013: TP boleh ber-kd tanpa cp
             $query->orWhereHas('kd', function($query){
                 if(request()->tingkat){
                     $query->where('kelas_'.request()->tingkat, '1');

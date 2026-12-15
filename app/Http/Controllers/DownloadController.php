@@ -120,7 +120,7 @@ class DownloadController extends Controller
 					}]);
 				},
 			])->find(request()->route('pembelajaran_id'));
-			$merdeka = merdeka($pembelajaran->rombongan_belajar->kurikulum->nama_kurikulum);
+			$merdeka = merdeka($pembelajaran->rombongan_belajar?->kurikulum?->nama_kurikulum ?? '');
 			$kompetensi_id = ($merdeka) ? 4 : 1;
 			if($pembelajaran->mata_pelajaran_id !='800001000'){
 				$sub_mapel = Pembelajaran::where(function($query) use ($pembelajaran){
@@ -177,7 +177,8 @@ class DownloadController extends Controller
 	}
 	public function unduh_leger_nilai_kurmer(){
         $rombongan_belajar = RombonganBelajar::find(request()->route('rombongan_belajar_id'));
-		$merdeka = merdeka($rombongan_belajar->kurikulum->nama_kurikulum);
+		$merdeka = merdeka($rombongan_belajar?->kurikulum?->nama_kurikulum ?? '');
+
 		$nama_file = 'Leger Nilai Akhir Kelas ' . $rombongan_belajar->nama;
 		$nama_file = clean($nama_file);
 		$nama_file = $nama_file . '.xlsx';

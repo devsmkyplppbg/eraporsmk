@@ -632,7 +632,8 @@ class DashboardController extends Controller
         return response()->json([
             'pembelajaran' => $pembelajaran,
             'data_siswa' => $data_siswa,
-            'merdeka' => merdeka($pembelajaran->rombongan_belajar->kurikulum->nama_kurikulum),
+            'merdeka' => merdeka($pembelajaran->rombongan_belajar?->kurikulum?->nama_kurikulum ?? ''),
+
             'title' => 'Detil Penilaian Mata Pelajaran '.$pembelajaran->nama_mata_pelajaran,
             'is_ppa' => is_ppa($pembelajaran->semester_id),
         ]);

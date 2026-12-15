@@ -1,5 +1,6 @@
 <script setup>
 import { labelRombel } from '@/utils/rombel'
+import { unikMapel } from '@/utils/mapel'
 
 const props = defineProps({
   resetForm: {
@@ -119,6 +120,10 @@ const rombelItems = computed(() => (props.arrayData.rombel ?? []).map(item => ({
   ...item,
   title: labelRombel(item),
 })))
+
+// Satu mapel bisa punya beberapa baris pembelajaran dalam satu rombel (PKL: induk + satu per guru
+// pembimbing). Dropdown hanya butuh satu entri per mapel.
+const mapelItems = computed(() => unikMapel(props.arrayData.mapel ?? []))
 
 watch(() => props.resetForm, (newValue, oldValue) => {
   console.log(newValue, oldValue)
@@ -263,7 +268,7 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
           :id="`${formId}-mapel`"
           v-model="defaultValue.pembelajaran_id"
           placeholder="== Pilih Mata Pelajaran =="
-          :items="props.arrayData.mapel"
+          :items="mapelItems"
           clearable
           clear-icon="tabler-x"
           item-value="pembelajaran_id"

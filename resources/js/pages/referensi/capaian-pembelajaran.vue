@@ -1,4 +1,6 @@
 <script setup>
+import { unikMapel } from '@/utils/mapel'
+
 definePage({
   meta: {
     action: 'read',
@@ -174,7 +176,7 @@ const changeRombel = async val => {
       onResponse({ response }) {
         let getData = response._data
         loadingMapel.value = false
-        data_mapel.value = getData.mapel
+        data_mapel.value = unikMapel(getData.mapel)
       },
     })
   } else {
@@ -413,7 +415,8 @@ const changeFormRombel = async val => {
       body: mergedForm,
       onResponse({ response }) {
         let getData = response._data
-        dataMapel.value = getData.mapel
+        dataMapel.value = unikMapel(getData.mapel)
+
         loadingMapel.value = false
       },
     })
