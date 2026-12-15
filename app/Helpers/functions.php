@@ -562,7 +562,8 @@ function simpan_ptk($data){
         $random = Str::random(6);
         $data->email = ($data->email) ? $data->email : strtolower($random).'@erapor-smk.net';
         $data->email = strtolower($data->email);
-        $data->nuptk = ($data->nuptk) ? $data->nuptk : mt_rand();
+        // NUPTK kosong dibiarkan NULL. Dulu diisi mt_rand() sehingga guru tanpa NUPTK mendapat nomor acak.
+        $data->nuptk = ($data->nuptk) ? $data->nuptk : NULL;
         $jenis_ptk_id = 0;
         $create_guru = Ptk::withTrashed()->updateOrCreate(
             [
@@ -1055,11 +1056,13 @@ function simpan_dudi($data){
                     'deleted_at' => NULL,
                 ]
             );
+            $anggota_akt_pd_id = [];
             if($akt_pd->anggota_akt_pd){
                 foreach($akt_pd->anggota_akt_pd as $anggota_akt_pd){
                     if($anggota_akt_pd->registrasi_peserta_didik){
                         $find = PesertaDidik::find($anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id);
                         if($find){
+                            $anggota_akt_pd_id[] = $anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id;
                             $create_anggota_akt_pd = simpan_anggota_akt_pd(
                                 $akt_pd->id_akt_pd,
                                 request()->sekolah_id,
@@ -1070,10 +1073,16 @@ function simpan_dudi($data){
                     }
                 }
             }
+            // prune hanya bila payload benar-benar memuat daftar anggota; payload parsial tidak boleh menghapus data
+            if(isset($akt_pd->anggota_akt_pd) && (!count($akt_pd->anggota_akt_pd) || count($anggota_akt_pd_id))){
+                AnggotaAktPd::where('akt_pd_id', $akt_pd->id_akt_pd)->whereNotIn('peserta_didik_id', $anggota_akt_pd_id)->delete();
+            }
             if($akt_pd->bimbing_pd){
+                $bimbing_pd_id = [];
                 foreach($akt_pd->bimbing_pd as $bimbing_pd){
                     $find = Ptk::withTrashed()->find($bimbing_pd->ptk_id);
                     if($find){
+                        $bimbing_pd_id[] = $bimbing_pd->id_bimb_pd;
                         $create_bimbing_pd = BimbingPd::withTrashed()->updateOrCreate(
                             [
                                 'bimbing_pd_id' => $bimbing_pd->id_bimb_pd
@@ -1091,6 +1100,11 @@ function simpan_dudi($data){
                         );
                     }
                 }
+                // pembimbing yang dihapus di Dapodik tidak boleh tertinggal di eRapor
+                BimbingPd::where('akt_pd_id', $akt_pd->id_akt_pd)->whereNotIn('id_bimb_pd', $bimbing_pd_id)->delete();
+            }
+            if(isset($akt_pd->bimbing_pd) && !count($akt_pd->bimbing_pd)){
+                BimbingPd::where('akt_pd_id', $akt_pd->id_akt_pd)->delete();
             }
         }
     }

@@ -692,7 +692,7 @@ class Dapodik extends Command
             $data->email = ($data->email) ? $data->email : strtolower($random).'@erapor-smk.net';
             $data->email = ($data->email != $user->email) ? $data->email : strtolower($random).'@erapor-smk.net';
             $data->email = strtolower($data->email);
-            $data->nuptk = ($data->nuptk) ? $data->nuptk : mt_rand();
+            $data->nuptk = ($data->nuptk) ? $data->nuptk : NULL;
             $jenis_ptk_id = 0;
             $create_guru = Ptk::withTrashed()->updateOrCreate(
                 [
@@ -1136,11 +1136,13 @@ class Dapodik extends Command
                             'last_sync'		=> Carbon::now()->subDays(30),
                         ]
                     );
+                    $anggota_akt_pd_id = [];
                     if($akt_pd->anggota_akt_pd){
                         foreach($akt_pd->anggota_akt_pd as $anggota_akt_pd){
                             if($anggota_akt_pd->registrasi_peserta_didik){
                                 $find = PesertaDidik::find($anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id);
                                 if($find){
+                                    $anggota_akt_pd_id[] = $anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id;
                                     $create_anggota_akt_pd = simpan_anggota_akt_pd(
                                         $akt_pd->id_akt_pd,
                                         $user->sekolah_id,
@@ -1151,10 +1153,15 @@ class Dapodik extends Command
                             }
                         }
                     }
+                    if(isset($akt_pd->anggota_akt_pd) && (!count($akt_pd->anggota_akt_pd) || count($anggota_akt_pd_id))){
+                        AnggotaAktPd::where('akt_pd_id', $akt_pd->id_akt_pd)->whereNotIn('peserta_didik_id', $anggota_akt_pd_id)->delete();
+                    }
+                    $bimbing_pd_id = [];
                     if($akt_pd->bimbing_pd){
                         foreach($akt_pd->bimbing_pd as $bimbing_pd){
                             $find = Ptk::withTrashed()->find($bimbing_pd->ptk_id);
                             if($find){
+                                $bimbing_pd_id[] = $bimbing_pd->id_bimb_pd;
                                 $create_bimbing_pd = BimbingPd::withTrashed()->updateOrCreate(
                                     [
                                         'bimbing_pd_id' => $bimbing_pd->id_bimb_pd
@@ -1171,6 +1178,9 @@ class Dapodik extends Command
                                 );
                             }
                         }
+                    }
+                    if(isset($akt_pd->bimbing_pd) && (!count($akt_pd->bimbing_pd) || count($bimbing_pd_id))){
+                        BimbingPd::where('akt_pd_id', $akt_pd->id_akt_pd)->whereNotIn('id_bimb_pd', $bimbing_pd_id)->delete();
                     }
                 }
             }
