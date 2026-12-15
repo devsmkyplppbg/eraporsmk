@@ -161,21 +161,23 @@ class PenilaianController extends Controller
                     if(request()->merdeka){
                         $update = [
                             'cp_id' => $tp->cp_id,
+                            'kompeten' => $kompeten,
                             'last_sync' => now(),
                         ];
                     } else {
                         $update = [
                             'kd_id' => $tp->kd_id,
+                            'kompeten' => $kompeten,
                             'last_sync' => now(),
                         ];
                     }
                     if($kompeten > -1){
+                        // kompeten BUKAN bagian kunci: mengubah tercapai <-> tidak tercapai harus meng-update baris yang sama
                         TpNilai::updateOrCreate(
                             [
                                 'sekolah_id' => request()->sekolah_id,
                                 'anggota_rombel_id' => $anggota_rombel_id,
                                 'tp_id' => $tp_id,
-                                'kompeten' => $kompeten,
                             ],
                             $update
                         );
@@ -905,11 +907,13 @@ class PenilaianController extends Controller
         if ($merdeka) {
             $update = [
                 'cp_id' => $tp->cp_id,
+                'kompeten' => (int) $row[6],
                 'last_sync' => now()
             ];
         } else {
             $update = [
                 'kd_id' => $tp->kd_id,
+                'kompeten' => (int) $row[6],
                 'last_sync' => now()
             ];
         }
@@ -919,7 +923,6 @@ class PenilaianController extends Controller
                     'sekolah_id' => request()->sekolah_id,
                     'anggota_rombel_id' => $anggota_rombel_id,
                     'tp_id' => $tp->tp_id,
-                    'kompeten' => (int) $row[6],
                 ],
                 $update
             );

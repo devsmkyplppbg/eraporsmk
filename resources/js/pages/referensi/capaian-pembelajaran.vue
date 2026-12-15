@@ -199,6 +199,7 @@ const form = ref({
   mata_pelajaran_id: null,
   elemen: null,
   capaian_pembelajaran: null,
+  items: [{ elemen: null, capaian_pembelajaran: null }],
 })
 
 const errors = ref({
@@ -215,9 +216,36 @@ const isDialogVisible = ref(false)
 const dialogTitle = ref('Tambah Data Capaian Pembelajaran')
 const isEdit = ref(false)
 
+const resetErrors = () => {
+  errors.value = {
+    tingkat: null,
+    rombongan_belajar_id: null,
+    mata_pelajaran_id: null,
+    elemen: null,
+    capaian_pembelajaran: null,
+  }
+}
+
+const resetItems = () => {
+  form.value.items = [{ elemen: null, capaian_pembelajaran: null }]
+}
+
+const addItem = () => {
+  // baris baru mewarisi elemen baris terakhir, kasus paling sering: satu elemen banyak CP
+  const last = form.value.items[form.value.items.length - 1]
+
+  form.value.items.push({ elemen: last?.elemen ?? null, capaian_pembelajaran: null })
+}
+
+const removeItem = index => {
+  if (form.value.items.length > 1) form.value.items.splice(index, 1)
+}
+
 const addNewData = () => {
   isEdit.value = false
   dialogTitle.value = 'Tambah Data Capaian Pembelajaran'
+  resetItems()
+  resetErrors()
   isDialogVisible.value = true
 }
 
@@ -233,6 +261,7 @@ const editData = async item => {
     mata_pelajaran_id: item.mata_pelajaran_id,
     elemen: item.elemen,
     capaian_pembelajaran: item.deskripsi,
+    items: form.value.items,
   }
   getItem.value = { cp_id: item.cp_id }
   isDialogVisible.value = true
@@ -315,9 +344,12 @@ const postData = async () => {
     return
   }
 
+  // buang baris yang kosong sepenuhnya supaya baris kosong di bawah tidak menahan submit
+  const items = form.value.items.filter(x => x.elemen || x.capaian_pembelajaran)
+
   await $api('/referensi/capaian-pembelajaran/save', {
     method: 'POST',
-    body: mergedForm,
+    body: { ...mergedForm, items: items },
     onResponse({ response }) {
       let getData = response._data
       if (getData.errors) {
@@ -332,14 +364,9 @@ const postData = async () => {
           mata_pelajaran_id: null,
           elemen: null,
           capaian_pembelajaran: null,
+          items: [{ elemen: null, capaian_pembelajaran: null }],
         }
-        errors.value = {
-          tingkat: null,
-          rombongan_belajar_id: null,
-          mata_pelajaran_id: null,
-          elemen: null,
-          capaian_pembelajaran: null,
-        }
+        resetErrors()
       }
     },
   })
@@ -660,58 +687,163 @@ const changeFormRombel = async val => {
               </VCol>
             </VRow>
           </VCol>
-          <VCol cols="12">
-            <VRow no-gutters>
-              <VCol
-                cols="12"
-                md="3"
-                class="d-flex align-items-center"
+          <template v-if="isEdit">
+            <VCol cols="12">
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="elemen"
+                  >Elemen</label>
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppTextField
+                    id="elemen"
+                    v-model="form.elemen"
+                    placeholder="Elemen"
+                    persistent-placeholder
+                    :error-messages="errors.elemen"
+                  />
+                </VCol>
+              </VRow>
+            </VCol>
+            <VCol cols="12">
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label
+                    class="v-label text-body-2 text-high-emphasis"
+                    for="capaian_pembelajaran"
+                  >Deskripsi Capaian
+                    Pembelajaran</label>
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <AppTextarea
+                    v-model="form.capaian_pembelajaran"
+                    placeholder="Deskripsi Capaian Pembelajaran"
+                    auto-grow
+                    :error-messages="errors.capaian_pembelajaran"
+                  />
+                </VCol>
+              </VRow>
+            </VCol>
+          </template>
+          <template v-else>
+            <VCol
+              v-if="errors.elemen || errors.capaian_pembelajaran"
+              cols="12"
+            >
+              <VAlert
+                type="error"
+                variant="tonal"
+                density="comfortable"
               >
-                <label
-                  class="v-label text-body-2 text-high-emphasis"
-                  for="elemen"
-                >Elemen</label>
-              </VCol>
-              <VCol
-                cols="12"
-                md="9"
-              >
-                <AppTextField
-                  id="elemen"
-                  v-model="form.elemen"
-                  placeholder="Elemen"
-                  persistent-placeholder
-                  :error-messages="errors.elemen"
+                <div
+                  v-for="(pesan, i) in [].concat(errors.elemen || [], errors.capaian_pembelajaran || [])"
+                  :key="i"
+                >
+                  {{ pesan }}
+                </div>
+              </VAlert>
+            </VCol>
+            <VCol
+              v-for="(item, index) in form.items"
+              :key="index"
+              cols="12"
+            >
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
+                  class="d-flex align-items-center"
+                >
+                  <label class="v-label text-body-2 text-high-emphasis">
+                    CP {{ index + 1 }}
+                  </label>
+                </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <VRow>
+                    <VCol
+                      cols="12"
+                      sm="4"
+                    >
+                      <AppTextField
+                        v-model="item.elemen"
+                        placeholder="Elemen"
+                        persistent-placeholder
+                      />
+                    </VCol>
+                    <VCol
+                      cols="12"
+                      sm="7"
+                    >
+                      <AppTextarea
+                        v-model="item.capaian_pembelajaran"
+                        placeholder="Deskripsi Capaian Pembelajaran"
+                        auto-grow
+                        rows="1"
+                      />
+                    </VCol>
+                    <VCol
+                      cols="12"
+                      sm="1"
+                      class="d-flex align-items-center"
+                    >
+                      <VBtn
+                        icon="tabler-trash"
+                        variant="text"
+                        color="error"
+                        density="comfortable"
+                        :disabled="form.items.length === 1"
+                        aria-label="Hapus baris capaian pembelajaran"
+                        @click="removeItem(index)"
+                      />
+                    </VCol>
+                  </VRow>
+                </VCol>
+              </VRow>
+            </VCol>
+            <VCol
+              cols="12"
+              class="pt-0"
+            >
+              <VRow no-gutters>
+                <VCol
+                  cols="12"
+                  md="3"
                 />
-              </VCol>
-            </VRow>
-          </VCol>
-          <VCol cols="12">
-            <VRow no-gutters>
-              <VCol
-                cols="12"
-                md="3"
-                class="d-flex align-items-center"
-              >
-                <label
-                  class="v-label text-body-2 text-high-emphasis"
-                  for="capaian_pembelajaran"
-                >Deskripsi Capaian
-                  Pembelajaran</label>
-              </VCol>
-              <VCol
-                cols="12"
-                md="9"
-              >
-                <AppTextarea
-                  v-model="form.capaian_pembelajaran"
-                  placeholder="Deskripsi Capaian Pembelajaran"
-                  auto-grow
-                  :error-messages="errors.capaian_pembelajaran"
-                />
-              </VCol>
-            </VRow>
-          </VCol>
+                <VCol
+                  cols="12"
+                  md="9"
+                >
+                  <VBtn
+                    prepend-icon="tabler-plus"
+                    variant="tonal"
+                    size="small"
+                    @click="addItem"
+                  >
+                    Tambah CP
+                  </VBtn>
+                </VCol>
+              </VRow>
+            </VCol>
+          </template>
         </VRow>
       </template>
     </DefaultDialog>

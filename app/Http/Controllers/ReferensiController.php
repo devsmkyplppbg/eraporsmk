@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
@@ -769,22 +770,42 @@ class ReferensiController extends Controller
         return response()->json(['status' => 'success', 'data' => $data]);
     }
     public function save_cp(){
+        $items = request()->input('items');
+        if(!is_array($items)){
+            // klien lama mengirim satu CP tanpa array items
+            $items = [[
+                'elemen' => request()->elemen,
+                'capaian_pembelajaran' => request()->capaian_pembelajaran,
+            ]];
+        }
         request()->validate(
             [
                 'tingkat' => 'required',
                 'rombongan_belajar_id' => 'required',
                 'mata_pelajaran_id' => 'required',
-                'elemen' => 'required',
-                'capaian_pembelajaran' => 'required',
             ],
             [
                 'tingkat.required' => 'Tingkat Kelas tidak boleh kosong!!',
                 'rombongan_belajar_id.required' => 'Rombongan Belajar tidak boleh kosong!!',
                 'mata_pelajaran_id.required' => 'Mata Pelajaran tidak boleh kosong!!',
-                'elemen.required' => 'Elemen tidak boleh kosong!!',
-                'capaian_pembelajaran.required' => 'Capaian Pembelajaran tidak boleh kosong!!',
             ]
         );
+        // error per baris dipetakan ke nama field form agar pesannya tampil di dialog
+        $errors = [];
+        if(!count($items)){
+            $errors['capaian_pembelajaran'] = ['Capaian Pembelajaran tidak boleh kosong!!'];
+        }
+        foreach($items as $index => $item){
+            if(blank($item['elemen'] ?? null)){
+                $errors['elemen'] = ['Elemen tidak boleh kosong!!'];
+            }
+            if(blank($item['capaian_pembelajaran'] ?? null)){
+                $errors['capaian_pembelajaran'] = ['Baris '.($index + 1).': Capaian Pembelajaran tidak boleh kosong!!'];
+            }
+        }
+        if($errors){
+            throw ValidationException::withMessages($errors);
+        }
         $fase = fase(request()->tingkat);
         $last_id_ref = CapaianPembelajaran::where('is_dir', 1)->count();
         $last_id_non_ref = CapaianPembelajaran::where('is_dir', 0)->count();
@@ -792,40 +813,34 @@ class ReferensiController extends Controller
         if($last_id_non_ref){
             $cp_id = ($last_id_ref + $last_id_non_ref) + 1;
         }
-        $insert = $this->simpan_cp($cp_id, $fase);
-        if($insert){
-            $data = [
-                'color' => 'success',
-                'title' => 'Berhasil!',
-                'text' => 'Data Capaian Kompetensi berhasil disimpan',
-            ];
-        } else {
-            $data = [
-                'color' => 'error',
-                'title' => 'Gagal!',
-                'text' => 'Data Capaian Kompetensi gagal disimpan. Silahkan coba beberapa saat lagi!',
-            ];
-        }
+        // id yang sudah terpakai mulai dari kandidat, supaya banyak baris tidak saling menimpa
+        $terpakai = CapaianPembelajaran::where('cp_id', '>=', $cp_id)->pluck('cp_id')->flip();
+        $simpan = DB::transaction(function() use (&$cp_id, &$terpakai, $items, $fase){
+            $jumlah = 0;
+            foreach($items as $item){
+                while(isset($terpakai[$cp_id])){
+                    $cp_id++;
+                }
+                CapaianPembelajaran::create([
+                    'cp_id' => $cp_id,
+                    'mata_pelajaran_id' => request()->mata_pelajaran_id,
+                    'fase' => $fase,
+                    'elemen' => $item['elemen'],
+                    'deskripsi' => $item['capaian_pembelajaran'],
+                    'aktif' => 1,
+                    'last_sync' => now(),
+                ]);
+                $terpakai[$cp_id] = true;
+                $jumlah++;
+            }
+            return $jumlah;
+        });
+        $data = [
+            'color' => 'success',
+            'title' => 'Berhasil!',
+            'text' => $simpan.' Data Capaian Kompetensi berhasil disimpan',
+        ];
         return response()->json($data);
-    }
-    public function simpan_cp($cp_id, $fase){
-        $insert = NULL;
-        $find = CapaianPembelajaran::find($cp_id);
-        if($find){
-            $cp_id = $cp_id + 1;
-            $insert = $this->simpan_cp($cp_id, $fase);
-        } else {
-            $insert = CapaianPembelajaran::create([
-                'cp_id' => $cp_id,
-                'mata_pelajaran_id' => request()->mata_pelajaran_id,
-                'fase' => $fase,
-                'elemen' => request()->elemen,
-                'deskripsi' => request()->capaian_pembelajaran,
-                'aktif' => 1,
-                'last_sync' => now(),
-            ]);
-        }
-        return $insert;
     }
     public function update_cp(){
         request()->validate(
