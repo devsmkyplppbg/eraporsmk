@@ -1,8 +1,10 @@
 @extends('layouts.cetak')
 @section('content')
-{{-- layout mencetak `table td { line-height: 1 !important }`, jadi butuh selektor lebih spesifik --}}
+{{-- layout cetak memakai `table td { line-height: 1 !important }` yang membuat sel berbeda-beda
+     (identitas 18.8pt, catatan 9.7pt). Samakan semua sel dokumen ini ke 12pt. --}}
 <style>
-  .table td.teks-rapor { text-align: justify; line-height: 12pt !important; vertical-align: top; }
+  table tr td { line-height: 12pt !important; }
+  td.teks-rapor { text-align: justify; }
 </style>
 <p class="text-center">
   <strong>{{ $pd->sekolah->nama }}</strong> <br>
