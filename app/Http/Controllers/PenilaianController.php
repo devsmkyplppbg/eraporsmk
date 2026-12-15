@@ -239,9 +239,12 @@ class PenilaianController extends Controller
                 }
             }
         }
+        // Reset adalah hapus: 0 baris terhapus berarti data memang sudah kosong, bukan gagal.
+        // $dihapus dipisah dari $insert supaya tidak dilaporkan sebagai error.
+        $dihapus = null;
         if(request()->opsi == 'reset-kompetensi'){
             $text = 'Capaian Kompetensi';
-            $insert = is_array(request()->pembelajaran_ids)
+            $dihapus = is_array(request()->pembelajaran_ids)
                 ? DeskripsiMataPelajaran::whereIn('pembelajaran_id', request()->pembelajaran_ids)->delete()
                 : DeskripsiMataPelajaran::where('pembelajaran_id', request()->pembelajaran_id)->delete();
         }
@@ -258,8 +261,8 @@ class PenilaianController extends Controller
                     $kompetensi_id = 99;
                 }
             }
-            $insert = NilaiAkhir::where('pembelajaran_id', request()->pembelajaran_id)->where('kompetensi_id', $kompetensi_id)->delete();
-            $insert += TpNilai::whereHas('tp_mapel', function($query){
+            $dihapus = NilaiAkhir::where('pembelajaran_id', request()->pembelajaran_id)->where('kompetensi_id', $kompetensi_id)->delete();
+            $dihapus += TpNilai::whereHas('tp_mapel', function($query){
                 $query->where('pembelajaran_id', request()->pembelajaran_id);
             })->delete();
         }
@@ -326,11 +329,11 @@ class PenilaianController extends Controller
                 }
             }
         }
-        if($insert){
+        if($insert || $dihapus !== null){
             $data = [
                 'color' => 'success',
                 'title' => 'Berhasil!',
-                'text' => $text.' berhasil disimpan',
+                'text' => $dihapus !== null ? $text.' berhasil direset' : $text.' berhasil disimpan',
                 'request' => request()->all(),
             ];
         } else {

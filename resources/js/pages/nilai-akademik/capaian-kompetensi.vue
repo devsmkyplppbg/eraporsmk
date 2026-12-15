@@ -339,10 +339,11 @@ const resetData = () => {
 const confirmDialog = async () => {
   defaultForm.opsi = 'reset-kompetensi'
 
+  // Reset hanya yang tampil di tabel: mapel terpilih di rombel terpilih, bukan seluruh mapel rombel.
   const mergedForm = {
     ...defaultForm,
     ...form.value,
-    pembelajaran_ids: selectedRombel.value.flatMap(rombongan_belajar_id => Object.values(pembelajaranMap.value).flat().filter(item => item.rombongan_belajar_id === rombongan_belajar_id).map(item => item.pembelajaran_id)),
+    pembelajaran_ids: [...new Set(rows.value.map(item => item.pembelajaran_id))],
   }
 
   await $api('/penilaian/simpan', {
