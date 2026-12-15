@@ -200,6 +200,44 @@ const changeMapel = async val => {
   }
 }
 
+const bulk = ref({
+  kompeten: '',
+  inkompeten: '',
+  selected: {},
+})
+
+const selectedCount = computed(() => Object.values(bulk.value.selected).filter(Boolean).length)
+
+const allSelected = computed({
+  get: () => arrayData.value.siswa.length > 0 && selectedCount.value === arrayData.value.siswa.length,
+  set: val => {
+    const next = {}
+    if (val) {
+      arrayData.value.siswa.forEach(siswa => {
+        next[siswa.anggota_rombel.anggota_rombel_id] = true
+      })
+    }
+    bulk.value.selected = next
+  },
+})
+
+// Terapkan teks ke siswa terpilih di layar saja; guru tetap menekan Simpan.
+// Field yang dikosongkan tidak menimpa isi siswa, supaya tidak menghapus tanpa sengaja.
+const applyBulk = () => {
+  const kompeten = bulk.value.kompeten.trim()
+  const inkompeten = bulk.value.inkompeten.trim()
+
+  arrayData.value.siswa.forEach(siswa => {
+    const id = siswa.anggota_rombel.anggota_rombel_id
+
+    if (!bulk.value.selected[id]) return
+    if (kompeten) nilai.value.kompeten[id] = kompeten
+    if (inkompeten) nilai.value.inkompeten[id] = inkompeten
+  })
+
+  bulk.value.selected = {}
+}
+
 const confirmed = ref(false)
 const isNotifVisible = ref(false)
 const isConfirmDialogVisible = ref(false)
@@ -236,6 +274,7 @@ const resetForm = ref(false)
 
 const formReset = () => {
   resetForm.value = true
+  bulk.value = { kompeten: '', inkompeten: '', selected: {} }
   form.value = {
     tingkat: null,
     rombongan_belajar_id: null,
@@ -376,9 +415,70 @@ const confirmDialog = async () => {
           </VAlert>
         </VCardText>
         <template v-if="arrayData.siswa.length">
+          <VCardText class="pb-0">
+            <VExpansionPanels variant="accordion">
+              <VExpansionPanel>
+                <VExpansionPanelTitle>
+                  Isi Capaian Kompetensi Banyak Siswa Sekaligus
+                </VExpansionPanelTitle>
+                <VExpansionPanelText>
+                  <VRow>
+                    <VCol
+                      cols="12"
+                      md="6"
+                    >
+                      <AppTextarea
+                        v-model="bulk.kompeten"
+                        label="Kompetensi yang telah dicapai"
+                        placeholder="Diterapkan ke siswa terpilih"
+                        :rows="3"
+                      />
+                    </VCol>
+                    <VCol
+                      cols="12"
+                      md="6"
+                    >
+                      <AppTextarea
+                        v-model="bulk.inkompeten"
+                        label="Kompetensi yang perlu ditingkatkan"
+                        placeholder="Diterapkan ke siswa terpilih"
+                        :rows="3"
+                      />
+                    </VCol>
+                    <VCol
+                      cols="12"
+                      class="d-flex flex-wrap align-center gap-3"
+                    >
+                      <VBtn
+                        prepend-icon="tabler-checklist"
+                        variant="flat"
+                        :disabled="!selectedCount"
+                        @click="applyBulk"
+                      >
+                        Terapkan ke {{ selectedCount || 0 }} siswa
+                      </VBtn>
+                      <span class="text-body-2 text-medium-emphasis">
+                        Centang siswa di tabel, lalu terapkan. Simpan tetap dilakukan satu kali.
+                      </span>
+                    </VCol>
+                  </VRow>
+                </VExpansionPanelText>
+              </VExpansionPanel>
+            </VExpansionPanels>
+          </VCardText>
           <VTable class="grade-table">
             <thead>
               <tr>
+                <th
+                  class="text-center"
+                  rowspan="2"
+                  style="vertical-align: middle;"
+                >
+                  <VCheckboxBtn
+                    :model-value="allSelected"
+                    @update:model-value="allSelected = $event"
+                  />
+                </th>
                 <th
                   class="text-center"
                   rowspan="2"
@@ -421,6 +521,9 @@ const confirmDialog = async () => {
                 v-for="(siswa, index) in arrayData.siswa"
                 :key="index"
               >
+                <td class="text-center">
+                  <VCheckboxBtn v-model="bulk.selected[siswa.anggota_rombel.anggota_rombel_id]" />
+                </td>
                 <td class="text-center">
                   {{ index + 1 }}
                 </td>

@@ -90,6 +90,13 @@
     background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.1), rgba(var(--v-theme-primary), 0.035));
   }
 
+  // Vuetify membuat SEMUA .v-card-text jadi area scroll, termasuk baris tombol,
+  // sehingga tombol Simpan/Tutup terpotong saat isi dialog panjang.
+  .v-dialog--scrollable > .v-overlay__content > .v-card > .v-card-text:has(> .v-btn) {
+    flex: 0 0 auto;
+    overflow-y: visible;
+  }
+
   .layout-blank .misc-wrapper .misc-avatar { background-color: rgba(var(--v-theme-primary), 0.04); }
   .layout-blank .auth-wrapper:not(.login-page) .auth-card-v2 .v-card { border: thin solid rgba(var(--v-theme-primary), 0.16); }
 }
