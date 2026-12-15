@@ -73,7 +73,7 @@
   <table class="table table-bordered">
     <tr>
       <td>
-        Catatan: <br style="line-height: 12pt;">
+        <div style="line-height: 12pt; margin-bottom: 12pt;">Catatan:</div>
         {{$pd->pd_pkl->catatan}}
       </td>
     </tr>
