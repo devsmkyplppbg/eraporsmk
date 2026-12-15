@@ -4,7 +4,8 @@
      (identitas 18.8pt, catatan 9.7pt). Samakan semua sel dokumen ini ke 12pt. --}}
 <style>
   table tr td { line-height: 12pt !important; }
-  td.teks-rapor { text-align: justify; }
+  /* justify di kolom sempit membuat spasi antar kata melar 6-15pt (normal 2.7pt) */
+  td.teks-rapor { text-align: left; }
 </style>
 <p class="text-center">
   <strong>{{ $pd->sekolah->nama }}</strong> <br>
