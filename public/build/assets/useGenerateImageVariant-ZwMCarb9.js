@@ -1,0 +1,1 @@
+import{a7 as u,an as i,a1 as f}from"./main-CyVvOriC.js";const m=(e,t,s,o,r=!1)=>{const a=u(),{global:n}=i();return f(()=>n.name.value==="light"?a.skin==="bordered"&&r?s:e:n.name.value==="dark"?a.skin==="bordered"&&r?o:t:e)};export{m as u};

@@ -454,7 +454,7 @@ const confirmClose = async () => {
 }
 
 
-// Masuk sebagai guru: sesi admin disimpan di localStorage "adminAsal" → tombol "Kembali ke Admin" di menu profil
+// Masuk sebagai guru/siswa: sesi admin disimpan di localStorage "adminAsal" → tombol "Kembali ke Admin" di menu profil
 const loadingMasuk = ref([])
 const dialogMasuk = ref(false)
 const targetMasuk = ref(null)
@@ -614,7 +614,7 @@ const masukSebagai = async () => {
               @click="detilUser(item.user_id)"
             />
             <VBtn
-              v-if="item.guru_id"
+              v-if="item.guru_id || item.peserta_didik_id"
               :loading="loadingMasuk[item.user_id]"
               :disabled="loadingMasuk[item.user_id]"
               variant="text"
@@ -914,8 +914,8 @@ const masukSebagai = async () => {
             Masuk sebagai {{ targetMasuk?.name }}?
           </h6>
           <p class="mt-2">
-            Anda akan melihat e-Rapor sebagai guru ini. Untuk kembali, buka menu profil (pojok kanan atas)
-            lalu klik <strong>Kembali ke Admin</strong>.
+            Anda akan melihat e-Rapor sebagai {{ targetMasuk?.peserta_didik_id ? 'siswa' : 'guru' }} ini.
+            Untuk kembali, buka menu profil (pojok kanan atas) lalu klik <strong>Kembali ke Admin</strong>.
           </p>
         </VCardText>
         <VCardText class="d-flex flex-wrap align-center justify-center gap-2">

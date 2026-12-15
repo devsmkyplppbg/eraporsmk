@@ -548,20 +548,27 @@ class SettingController extends Controller
                 'text' => 'Hanya Administrator yang boleh masuk sebagai pengguna lain.',
             ], 403);
         }
+        // Guru atau siswa di sekolah admin. Peran diperiksa di semester aktif, bukan hanya kolom relasi,
+        // supaya akun tanpa peran aktif tidak bisa dipakai masuk.
         $target = User::where('user_id', request()->user_id)
             ->where('sekolah_id', $admin->sekolah_id)
-            ->whereNotNull('guru_id')
+            ->where(function($query){
+                $query->whereNotNull('guru_id');
+                $query->orWhereNotNull('peserta_didik_id');
+            })
+            ->whereHasRole(['guru', 'siswa'], $semester->nama)
             ->first();
         if(!$target){
             return response()->json([
                 'color' => 'error',
                 'title' => 'Gagal!',
-                'text' => 'Pengguna bukan guru di sekolah ini.',
+                'text' => 'Pengguna bukan guru atau siswa aktif di sekolah ini.',
             ], 422);
         }
-        Log::info('Admin masuk sebagai guru', [
+        Log::info('Admin masuk sebagai pengguna', [
             'admin' => $admin->email,
-            'guru' => $target->email,
+            'pengguna' => $target->email,
+            'jenis' => $target->peserta_didik_id ? 'siswa' : 'guru',
             'ip' => request()->ip(),
         ]);
         return response()->json(app(AuthController::class)->loggedUser($target));
