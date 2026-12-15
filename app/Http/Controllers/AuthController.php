@@ -14,6 +14,7 @@ use App\Models\MstWilayah;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Ptk;
+use App\Models\Ekstrakurikuler;
 use App\Models\PesertaDidik;
 use Carbon\Carbon;
 use Hash;
@@ -142,6 +143,11 @@ class AuthController extends Controller
         if($user->sekolah_id && !$user->peserta_didik_id && !$user->guru_id){
             if(!$user->hasRole('admin', $semester->nama)){
                 $user->addRole('admin', $team);
+            }
+        }
+        if($user->guru_id && !$user->hasRole('pembina_ekskul', $semester->nama)){
+            if(Ekstrakurikuler::where('guru_id', $user->guru_id)->where('semester_id', $semester->semester_id)->exists()){
+                $user->addRole('pembina_ekskul', $team);
             }
         }
         $general  = [
