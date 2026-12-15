@@ -1,5 +1,9 @@
 @extends('layouts.cetak')
 @section('content')
+{{-- layout mencetak `table td { line-height: 1 !important }`, jadi butuh selektor lebih spesifik --}}
+<style>
+  .table td.teks-rapor { text-align: justify; line-height: 12pt !important; vertical-align: top; }
+</style>
 <p class="text-center">
   <strong>{{ $pd->sekolah->nama }}</strong> <br>
   <strong>Tahun Ajaran {{ $pd->kelas->semester->tahun_ajaran->nama }}</strong>
@@ -55,9 +59,9 @@
     <tbody>
       @foreach ($pd->nilai_pkl as $item)
       <tr>
-        <td style="text-align: justify; line-height: 12pt;">{{$item->tp->deskripsi}}</td>
+        <td class="teks-rapor">{{$item->tp->deskripsi}}</td>
         <td class="text-center">{{$item->nilai}}</td>
-        <td style="text-align: justify; line-height: 12pt;">{{$item->deskripsi}}</td>
+        <td class="teks-rapor">{{$item->deskripsi}}</td>
       </tr>
       @endforeach
     </tbody>
