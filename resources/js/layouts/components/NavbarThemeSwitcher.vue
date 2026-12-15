@@ -1,16 +1,7 @@
 <script setup>
-const themes = [
-  {
-    name: 'light',
-    icon: 'tabler-sun-high',
-  },
-  {
-    name: 'dark',
-    icon: 'tabler-moon-stars',
-  },
-]
+import ThemeSwitcher from '@core/components/ThemeSwitcher.vue'
 </script>
 
 <template>
-  <ThemeSwitcher :themes="themes" />
+  <ThemeSwitcher />
 </template>
