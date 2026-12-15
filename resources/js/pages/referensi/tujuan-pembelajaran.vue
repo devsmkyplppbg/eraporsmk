@@ -185,7 +185,9 @@ const changeRombel = async val => {
       onResponse({ response }) {
         let getData = response._data
         loadingMapel.value = false
-        data_mapel.value = getData.mapel
+        // Satu mapel bisa punya beberapa baris pembelajaran (PKL: induk + satu per guru pembimbing).
+        // Filter hanya butuh mata_pelajaran_id, tampilkan tiap mapel sekali.
+        data_mapel.value = getData.mapel.filter((item, i, arr) => arr.findIndex(x => x.mata_pelajaran_id === item.mata_pelajaran_id) === i)
       },
     })
   } else {
