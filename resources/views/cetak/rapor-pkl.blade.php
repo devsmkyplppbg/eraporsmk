@@ -3,7 +3,8 @@
 {{-- layout cetak memakai `table td { line-height: 1 !important }` yang membuat sel berbeda-beda
      (identitas 18.8pt, catatan 9.7pt). Samakan semua sel dokumen ini ke 12pt. --}}
 <style>
-  table tr td { line-height: 12pt !important; }
+  /* samakan specificity dengan rule layout: .table tbody tr td { line-height: 1 !important } */
+  table tr td, .table tbody tr td { line-height: 12pt !important; }
   /* justify di kolom sempit membuat spasi antar kata melar 6-15pt (normal 2.7pt) */
   td.teks-rapor { text-align: left; }
 </style>
