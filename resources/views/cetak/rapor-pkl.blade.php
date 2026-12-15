@@ -36,11 +36,11 @@
       </tr>
       <tr>
         <td>Nama Instruktur</td>
-        <td>:	{{ $pd->pd_pkl->praktik_kerja_lapangan->instruktur }}</td>
+        <td>:	<strong>{{ $pd->pd_pkl->praktik_kerja_lapangan->instruktur }}</strong></td>
       </tr>
       <tr>
         <td>Nama Pembimbing</td>
-        <td>:	{{ $pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</td>
+        <td>:	<strong>{{ $pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</strong></td>
       </tr>
     </tbody>
   </table>
@@ -98,7 +98,7 @@
     <br>
     <br>
     <p>
-      <u>{{$pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</u><br />
+      <strong><u>{{$pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</u></strong><br />
       {{ label_nip_nuptk($pd->pd_pkl->praktik_kerja_lapangan->guru) }}
     </p>
     </td>
@@ -110,7 +110,7 @@
     <br>
     <br>
     <p>
-      <u>{{$pd->pd_pkl->praktik_kerja_lapangan->instruktur}}</u>
+      <strong><u>{{$pd->pd_pkl->praktik_kerja_lapangan->instruktur}}</u></strong>
       <br />
       {{ label_nip_nuptk($pd->pd_pkl->praktik_kerja_lapangan) }}
     </p>
