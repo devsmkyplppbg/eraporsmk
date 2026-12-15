@@ -36,11 +36,11 @@
       </tr>
       <tr>
         <td>Nama Instruktur</td>
-        <td>:	<strong>{{ $pd->pd_pkl->praktik_kerja_lapangan->instruktur }}</strong></td>
+        <td>:	{{ $pd->pd_pkl->praktik_kerja_lapangan->instruktur }}</td>
       </tr>
       <tr>
         <td>Nama Pembimbing</td>
-        <td>:	<strong>{{ $pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</strong></td>
+        <td>:	{{ $pd->pd_pkl->praktik_kerja_lapangan->guru->nama_lengkap }}</td>
       </tr>
     </tbody>
   </table>
