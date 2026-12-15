@@ -1,4 +1,6 @@
 <script setup>
+import { labelRombel } from '@/utils/rombel'
+
 const props = defineProps({
   resetForm: {
     type: Boolean,
@@ -113,6 +115,11 @@ const rombelValue = computed({
   set: val => { defaultValue.value.rombongan_belajar_id = val },
 })
 
+const rombelItems = computed(() => (props.arrayData.rombel ?? []).map(item => ({
+  ...item,
+  title: labelRombel(item),
+})))
+
 watch(() => props.resetForm, (newValue, oldValue) => {
   console.log(newValue, oldValue)
   if (newValue) {
@@ -218,13 +225,13 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
           :id="`${formId}-rombel`"
           v-model="rombelValue"
           :placeholder="props.multipleRombel ? '== Pilih satu atau beberapa Rombongan Belajar ==' : '== Pilih Rombongan Belajar == '"
-          :items="props.arrayData.rombel"
+          :items="rombelItems"
           :multiple="props.multipleRombel"
           :chips="props.multipleRombel"
           clearable
           clear-icon="tabler-x"
           item-value="rombongan_belajar_id"
-          item-title="nama"
+          item-title="title"
           :loading="props.loading.rombel"
           :disabled="props.loading.rombel"
           :error-messages="props.errors.rombongan_belajar_id"

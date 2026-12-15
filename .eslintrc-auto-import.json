@@ -375,6 +375,7 @@
     "avatarSource": true,
     "groupRolesByPeriod": true,
     "notifyUser": true,
-    "fileUrl": true
+    "fileUrl": true,
+    "labelRombel": true
   }
 }

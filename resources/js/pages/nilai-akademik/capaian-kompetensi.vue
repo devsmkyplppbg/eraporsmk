@@ -1,4 +1,6 @@
 <script setup>
+import { labelRombel } from '@/utils/rombel'
+
 definePage({
   meta: {
     action: 'read',
@@ -164,7 +166,7 @@ const changeRombel = async val => {
       daftar.push({
         rombongan_belajar_id,
         pembelajaran_id: mapel.pembelajaran_id,
-        nama_rombel: rombel?.nama ?? "",
+        nama_rombel: rombel ? labelRombel(rombel) : "",
       })
       pembelajaranMap.value[mapel.mata_pelajaran_id] = daftar
       if (!arrayData.value.mapel.some(m => m.mata_pelajaran_id === mapel.mata_pelajaran_id)) {
