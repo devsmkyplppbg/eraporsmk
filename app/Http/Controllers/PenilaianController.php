@@ -211,6 +211,24 @@ class PenilaianController extends Controller
             $text = 'Capaian Kompetensi';
             $insert = DeskripsiMataPelajaran::where('pembelajaran_id', request()->pembelajaran_id)->delete();
         }
+        if(request()->opsi == 'reset-nilai-akhir'){
+            $text = 'Nilai Akhir';
+            $kompetensi_id = (request()->merdeka) ? 4 : 1;
+            if(request()->mata_pelajaran_id !='800001000'){
+                $sub_mapel = Pembelajaran::where(function($query){
+                    $query->where('induk_pembelajaran_id', request()->pembelajaran_id);
+                    $query->whereNotNull('kelompok_id');
+                    $query->whereNotNull('no_urut');
+                })->get();
+                if($sub_mapel->count()){
+                    $kompetensi_id = 99;
+                }
+            }
+            $insert = NilaiAkhir::where('pembelajaran_id', request()->pembelajaran_id)->where('kompetensi_id', $kompetensi_id)->delete();
+            $insert += TpNilai::whereHas('tp_mapel', function($query){
+                $query->where('pembelajaran_id', request()->pembelajaran_id);
+            })->delete();
+        }
         if(request()->opsi == 'nilai-sikap'){
             $text = 'Nilai Sikap';
             request()->validate(

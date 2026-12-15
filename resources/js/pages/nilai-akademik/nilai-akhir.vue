@@ -281,6 +281,31 @@ const confirmClose = () => {
   formReset()
 }
 
+const resetData = () => {
+  isConfirmDialogVisible.value = true
+  confirmationText.value = 'Semua nilai akhir dan ketercapaian kompetensi mata pelajaran ini akan dihapus. Tindakan ini tidak dapat dikembalikan!'
+  notif.value = {
+    color: 'warning',
+    title: 'a',
+    text: 'b',
+  }
+}
+
+const confirmReset = async () => {
+  const mergedForm = { ...defaultForm, ...form.value, opsi: 'reset-nilai-akhir' }
+
+  await $api('/penilaian/simpan', {
+    method: 'POST',
+    body: mergedForm,
+    onResponse({ response }) {
+      let getData = response._data
+      notif.value = getData
+      isNotifVisible.value = true
+      formReset()
+    },
+  })
+}
+
 const uploading = ref(false)
 
 const onFileChange = async val => {
@@ -518,6 +543,15 @@ const onFileChange = async val => {
           class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible"
         >
           <VBtn
+            prepend-icon="tabler-restore"
+            variant="flat"
+            color="error"
+            :disabled="confirmed || isKunciWalas"
+            @click="resetData"
+          >
+            Reset Nilai
+          </VBtn>
+          <VBtn
             prepend-icon="tabler-device-floppy"
             variant="elevated"
             type="submit"
@@ -558,6 +592,7 @@ const onFileChange = async val => {
       :confirm-color="notif.color"
       :confirm-title="notif.title"
       :confirm-msg="notif.text"
+      @confirm="confirmReset"
       @close="confirmClose"
     />
     <VOverlay
