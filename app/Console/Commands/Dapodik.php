@@ -1140,9 +1140,10 @@ class Dapodik extends Command
                     if($akt_pd->anggota_akt_pd){
                         foreach($akt_pd->anggota_akt_pd as $anggota_akt_pd){
                             if($anggota_akt_pd->registrasi_peserta_didik){
+                                // dicatat dari payload, bukan dari hasil cek lokal: siswa yang belum tersinkron tetap dianggap ada di Dapodik
+                                $anggota_akt_pd_id[] = $anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id;
                                 $find = PesertaDidik::find($anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id);
                                 if($find){
-                                    $anggota_akt_pd_id[] = $anggota_akt_pd->registrasi_peserta_didik->peserta_didik_id;
                                     $create_anggota_akt_pd = simpan_anggota_akt_pd(
                                         $akt_pd->id_akt_pd,
                                         $user->sekolah_id,
@@ -1159,9 +1160,9 @@ class Dapodik extends Command
                     $bimbing_pd_id = [];
                     if($akt_pd->bimbing_pd){
                         foreach($akt_pd->bimbing_pd as $bimbing_pd){
+                            $bimbing_pd_id[] = $bimbing_pd->id_bimb_pd;
                             $find = Ptk::withTrashed()->find($bimbing_pd->ptk_id);
                             if($find){
-                                $bimbing_pd_id[] = $bimbing_pd->id_bimb_pd;
                                 $create_bimbing_pd = BimbingPd::withTrashed()->updateOrCreate(
                                     [
                                         'bimbing_pd_id' => $bimbing_pd->id_bimb_pd
