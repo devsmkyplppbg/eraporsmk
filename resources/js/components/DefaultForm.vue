@@ -32,6 +32,12 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+
+  // Rombongan belajar boleh dipilih lebih dari satu (guru mengajar beberapa kelas).
+  multipleRombel: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits([
@@ -59,8 +65,9 @@ const changeFormTingkat = val => {
 const changeFormRombel = val => {
   emit('update:form', {
     tingkat: props.form.tingkat,
-    rombongan_belajar_id: val,
-    pembelajaran_id: props.form.pembelajaran_id,
+    rombongan_belajar_id: props.multipleRombel ? null : val,
+    rombongan_belajar_ids: props.multipleRombel ? val : null,
+    pembelajaran_id: null,
     mata_pelajaran_id: props.form.mata_pelajaran_id,
     peserta_didik_id: props.form.peserta_didik_id,
     anggota_rombel_id: props.form.anggota_rombel_id,
@@ -100,6 +107,12 @@ const defaultValue = ref({
   peserta_didik_id: null,
 })
 
+// VSelect multiple butuh array; nilai null dari state awal akan membuat chip rusak.
+const rombelValue = computed({
+  get: () => defaultValue.value.rombongan_belajar_id ?? (props.multipleRombel ? [] : null),
+  set: val => { defaultValue.value.rombongan_belajar_id = val },
+})
+
 watch(() => props.resetForm, (newValue, oldValue) => {
   console.log(newValue, oldValue)
   if (newValue) {
@@ -115,6 +128,13 @@ watch(() => props.resetForm, (newValue, oldValue) => {
 watch(() => props.form.rombongan_belajar_id, (newValue, oldValue) => {
   if (!newValue && oldValue) {
     defaultValue.value.rombongan_belajar_id = null
+  }
+})
+
+// Mode multiple: induk mengosongkan daftar lewat rombongan_belajar_ids, bukan id tunggal.
+watch(() => props.form.rombongan_belajar_ids, newValue => {
+  if (Array.isArray(newValue) && !newValue.length) {
+    defaultValue.value.rombongan_belajar_id = []
   }
 })
 watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
@@ -196,9 +216,11 @@ watch(() => props.form.pembelajaran_id, (newValue, oldValue) => {
       >
         <AppSelect
           :id="`${formId}-rombel`"
-          v-model="defaultValue.rombongan_belajar_id"
-          placeholder="== Pilih Rombongan Belajar == "
+          v-model="rombelValue"
+          :placeholder="props.multipleRombel ? '== Pilih satu atau beberapa Rombongan Belajar ==' : '== Pilih Rombongan Belajar == '"
           :items="props.arrayData.rombel"
+          :multiple="props.multipleRombel"
+          :chips="props.multipleRombel"
           clearable
           clear-icon="tabler-x"
           item-value="rombongan_belajar_id"

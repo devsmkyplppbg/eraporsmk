@@ -22,14 +22,15 @@ watch(() => configStore.theme, () => {
     aria-label="Pilih tema tampilan"
     color="rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity))"
   >
-    <VIcon :icon="props.themes.find(t => t.name === configStore.theme)?.icon" />
+    <!-- cookie lama bisa berisi 'system' yang sudah tidak ada di daftar -->
+    <VIcon :icon="(props.themes.find(t => t.name === configStore.theme) ?? props.themes[0]).icon" />
 
     <VTooltip
       activator="parent"
       open-delay="1000"
       scroll-strategy="close"
     >
-      <span class="text-capitalize">{{ configStore.theme }}</span>
+      <span class="text-capitalize">{{ (props.themes.find(t => t.name === configStore.theme) ?? props.themes[0]).name }}</span>
     </VTooltip>
 
     <VMenu

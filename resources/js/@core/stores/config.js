@@ -50,7 +50,8 @@ export const initConfigStore = () => {
       : configStore.theme
   })
   onMounted(() => {
+    // 'system' sudah tidak ditawarkan di menu tema; cookie lama dimigrasikan sekali
     if (configStore.theme === 'system')
-      vuetifyTheme.global.name.value = userPreferredColorScheme.value
+      configStore.theme = userPreferredColorScheme.value === 'dark' ? 'dark' : 'light'
   })
 }

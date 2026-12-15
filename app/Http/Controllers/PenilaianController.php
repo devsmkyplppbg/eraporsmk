@@ -189,29 +189,61 @@ class PenilaianController extends Controller
         }
         if(request()->opsi == 'capaian-kompetensi'){
             $text = 'Capaian Kompetensi';
-            foreach(request()->angka as $anggota_rombel_id => $nilai_akhir){
-                if(request()->kompeten[$anggota_rombel_id] || request()->inkompeten[$anggota_rombel_id]){
-                    $insert++;
-                    DeskripsiMataPelajaran::updateOrCreate(
-                        [
-                            'sekolah_id' => request()->sekolah_id,
-                            'anggota_rombel_id' => $anggota_rombel_id,
-                            'pembelajaran_id' => request()->pembelajaran_id,
-                        ],
-                        [
-                            'deskripsi_pengetahuan' => request()->kompeten[$anggota_rombel_id],
-                            'deskripsi_keterampilan' => request()->inkompeten[$anggota_rombel_id],
-                            'last_sync' => now(),
-                        ]
-                    );
-                } else {
-                    DeskripsiMataPelajaran::where('anggota_rombel_id', $anggota_rombel_id)->where('pembelajaran_id', request()->pembelajaran_id)->delete();
+            // banyak rombel: tiap baris membawa pembelajaran_id kelasnya sendiri
+            if(is_array(request()->items)){
+                foreach(request()->items as $item){
+                    $anggota_rombel_id = $item['anggota_rombel_id'] ?? NULL;
+                    $pembelajaran_id = $item['pembelajaran_id'] ?? NULL;
+                    if(!Str::isUuid($anggota_rombel_id) || !$pembelajaran_id){
+                        continue;
+                    }
+                    $kompeten = $item['kompeten'] ?? NULL;
+                    $inkompeten = $item['inkompeten'] ?? NULL;
+                    if($kompeten || $inkompeten){
+                        $insert++;
+                        DeskripsiMataPelajaran::updateOrCreate(
+                            [
+                                'sekolah_id' => request()->sekolah_id,
+                                'anggota_rombel_id' => $anggota_rombel_id,
+                                'pembelajaran_id' => $pembelajaran_id,
+                            ],
+                            [
+                                'deskripsi_pengetahuan' => $kompeten,
+                                'deskripsi_keterampilan' => $inkompeten,
+                                'last_sync' => now(),
+                            ]
+                        );
+                    } else {
+                        DeskripsiMataPelajaran::where('anggota_rombel_id', $anggota_rombel_id)->where('pembelajaran_id', $pembelajaran_id)->delete();
+                    }
+                }
+            } else {
+                foreach(request()->angka as $anggota_rombel_id => $nilai_akhir){
+                    if(request()->kompeten[$anggota_rombel_id] || request()->inkompeten[$anggota_rombel_id]){
+                        $insert++;
+                        DeskripsiMataPelajaran::updateOrCreate(
+                            [
+                                'sekolah_id' => request()->sekolah_id,
+                                'anggota_rombel_id' => $anggota_rombel_id,
+                                'pembelajaran_id' => request()->pembelajaran_id,
+                            ],
+                            [
+                                'deskripsi_pengetahuan' => request()->kompeten[$anggota_rombel_id],
+                                'deskripsi_keterampilan' => request()->inkompeten[$anggota_rombel_id],
+                                'last_sync' => now(),
+                            ]
+                        );
+                    } else {
+                        DeskripsiMataPelajaran::where('anggota_rombel_id', $anggota_rombel_id)->where('pembelajaran_id', request()->pembelajaran_id)->delete();
+                    }
                 }
             }
         }
         if(request()->opsi == 'reset-kompetensi'){
             $text = 'Capaian Kompetensi';
-            $insert = DeskripsiMataPelajaran::where('pembelajaran_id', request()->pembelajaran_id)->delete();
+            $insert = is_array(request()->pembelajaran_ids)
+                ? DeskripsiMataPelajaran::whereIn('pembelajaran_id', request()->pembelajaran_ids)->delete()
+                : DeskripsiMataPelajaran::where('pembelajaran_id', request()->pembelajaran_id)->delete();
         }
         if(request()->opsi == 'reset-nilai-akhir'){
             $text = 'Nilai Akhir';

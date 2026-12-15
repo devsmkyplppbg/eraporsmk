@@ -34,7 +34,7 @@ onMounted(async () => {
 
 const form = ref({
   tingkat: undefined,
-  rombongan_belajar_id: undefined,
+  rombongan_belajar_ids: [],
   pembelajaran_id: undefined,
   mata_pelajaran_id: undefined,
 })
@@ -75,7 +75,25 @@ const nilai = ref({
   inkompeten: {},
 })
 
+// Baris tabel: satu siswa per rombel. Kunci unik karena satu mapel bisa diajar di beberapa rombel.
+const rows = ref([])
+
+// mata_pelajaran_id -> [{ rombongan_belajar_id, pembelajaran_id, nama_rombel }]
+const pembelajaranMap = ref({})
+
 const isKunciWalas = ref(false)
+
+const selectedRombel = computed(() => form.value.rombongan_belajar_ids ?? [])
+
+const showRombelColumn = computed(() => selectedRombel.value.length > 1)
+
+const resetNilai = () => {
+  rows.value = []
+  nilai.value = { angka: {}, kompeten: {}, inkompeten: {} }
+}
+
+// Judul kolom grup: nama rombel hanya relevan saat lebih dari satu kelas dipilih.
+const rowKey = (pembelajaran_id, anggota_rombel_id) => `${pembelajaran_id}|${anggota_rombel_id}`
 
 const getData = async postData => {
   const mergedForm = { ...postData, ...defaultForm }
@@ -91,17 +109,19 @@ const getData = async postData => {
         arrayData.value.rombel = getData
       }
       if (postData.data == "mapel") {
-        arrayData.value.mapel = getData.mapel
         defaultForm.merdeka = getData.merdeka
-        isKunciWalas.value = getData.rombel.kunci_nilai ? true : false
+        if (getData.rombel?.kunci_nilai) isKunciWalas.value = true
       }
     },
   })
 }
 
 const changeTingkat = async val => {
-  form.value.rombongan_belajar_id = null
-  form.value.pembelajaran_id = null
+  form.value.rombongan_belajar_ids = []
+  arrayData.value.mapel = []
+  isKunciWalas.value = false
+  resetNilai()
+  showBtn.value = false
   if (val) {
     loading.value.rombel = true
     await getData({
@@ -114,18 +134,46 @@ const changeTingkat = async val => {
   }
 }
 
+// Dipanggil setelah rombel dipilih. Pembelajaran diambil per rombel, lalu digabung
+// berdasarkan mata_pelajaran_id supaya guru memilih mapel sekali untuk semua kelas.
 const changeRombel = async val => {
-  form.value.pembelajaran_id = null
-  if (val) {
-    loading.value.mapel = true
-    await getData({
-      data: "mapel",
-      nilai: 1,
-      rombongan_belajar_id: val,
-    }).then(() => {
-      loading.value.mapel = false
+  arrayData.value.mapel = []
+  pembelajaranMap.value = {}
+  isKunciWalas.value = false
+  resetNilai()
+  showBtn.value = false
+
+  const rombelIds = Array.isArray(val) ? val : []
+  if (!rombelIds.length) return
+
+  loading.value.mapel = true
+
+  const perRombel = await Promise.all(rombelIds.map(rombongan_belajar_id => $api("/referensi/get-data", {
+    method: "POST",
+    body: { ...defaultForm, data: "mapel", nilai: 1, rombongan_belajar_id },
+  })))
+
+  rombelIds.forEach((rombongan_belajar_id, index) => {
+    const getData = perRombel[index]
+    const rombel = arrayData.value.rombel.find(r => r.rombongan_belajar_id === rombongan_belajar_id)
+    if (getData.merdeka) defaultForm.merdeka = getData.merdeka
+    if (getData.rombel?.kunci_nilai) isKunciWalas.value = true
+    ;(getData.mapel ?? []).forEach(mapel => {
+      const daftar = pembelajaranMap.value[mapel.mata_pelajaran_id] ?? []
+
+      daftar.push({
+        rombongan_belajar_id,
+        pembelajaran_id: mapel.pembelajaran_id,
+        nama_rombel: rombel?.nama ?? "",
+      })
+      pembelajaranMap.value[mapel.mata_pelajaran_id] = daftar
+      if (!arrayData.value.mapel.some(m => m.mata_pelajaran_id === mapel.mata_pelajaran_id)) {
+        arrayData.value.mapel.push(mapel)
+      }
     })
-  }
+  })
+
+  loading.value.mapel = false
 }
 
 const lcfirst = string => {
@@ -150,92 +198,61 @@ const convertUTF7toUTF8 = string => {
   })
 }
 
+// Mengambil siswa untuk setiap pembelajaran (satu per rombel terpilih) lalu
+// menggabungkannya menjadi satu daftar baris.
 const changeMapel = async val => {
-  arrayData.value.siswa = []
-  if (val) {
-    const mergedForm = { ...form.value, ...defaultForm }
+  resetNilai()
+  showBtn.value = false
+  if (!val) return
 
-    loading.value.body = true
-    showBtn.value = false
-    await $api("/penilaian/get-capaian-kompetensi", {
-      method: "POST",
-      body: mergedForm,
-      onResponse({ response }) {
-        let getData = response._data
-        arrayData.value.siswa = getData.data_siswa
-        showReset.value = getData.show_reset
-        showBtn.value = (getData.data_siswa?.length) ? true : false
-        loading.value.body = false
-        getData.data_siswa.forEach(siswa => {
-          nilai.value.angka[siswa.anggota_rombel.anggota_rombel_id] = (siswa.anggota_rombel.nilai_akhir_mapel) ? siswa.anggota_rombel.nilai_akhir_mapel.nilai : ''
-          if (siswa.anggota_rombel.deskripsi_mata_pelajaran) {
-            nilai.value.kompeten[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.deskripsi_mata_pelajaran.deskripsi_pengetahuan
-            nilai.value.inkompeten[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.deskripsi_mata_pelajaran.deskripsi_keterampilan
-          } else if (siswa.anggota_rombel.single_deskripsi_mata_pelajaran) {
-            nilai.value.kompeten[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.single_deskripsi_mata_pelajaran.deskripsi_pengetahuan
-            nilai.value.inkompeten[siswa.anggota_rombel.anggota_rombel_id] = siswa.anggota_rombel.single_deskripsi_mata_pelajaran.deskripsi_keterampilan
-          } else {
-            var tempTpKompeten = []
-            var tempTpInKompeten = []
-            if (siswa.anggota_rombel.tp_kompeten.length) {
-              siswa.anggota_rombel.tp_kompeten.forEach(tp_kompeten => {
-                tempTpKompeten.push(convertUTF7toUTF8(lcfirst(tp_kompeten.tp.deskripsi)))
-              })
-              nilai.value.kompeten[siswa.anggota_rombel.anggota_rombel_id] = 'Menunjukkan penguasaan yang baik dalam ' + tempTpKompeten.join(', ')
-            } else {
-              nilai.value.kompeten[siswa.anggota_rombel.anggota_rombel_id] = null
-            }
-            if (siswa.anggota_rombel.tp_inkompeten.length) {
-              siswa.anggota_rombel.tp_inkompeten.forEach(tp_inkompeten => {
-                tempTpInKompeten.push(convertUTF7toUTF8(lcfirst(tp_inkompeten.tp.deskripsi)))
-              })
-              nilai.value.inkompeten[siswa.anggota_rombel.anggota_rombel_id] = 'Perlu ditingkatkan dalam ' + tempTpInKompeten.join(', ')
-            } else {
-              nilai.value.inkompeten[siswa.anggota_rombel.anggota_rombel_id] = null
-            }
-          }
-        })
-      },
-    })
-  }
-}
+  const daftar = pembelajaranMap.value[val.mata_pelajaran_id] ?? []
+  if (!daftar.length) return
 
-const bulk = ref({
-  kompeten: '',
-  inkompeten: '',
-  selected: {},
-})
+  loading.value.body = true
 
-const selectedCount = computed(() => Object.values(bulk.value.selected).filter(Boolean).length)
+  const hasil = await Promise.all(daftar.map(item => $api("/penilaian/get-capaian-kompetensi", {
+    method: "POST",
+    body: { ...defaultForm, ...form.value, rombongan_belajar_id: item.rombongan_belajar_id, pembelajaran_id: item.pembelajaran_id },
+  })))
 
-const allSelected = computed({
-  get: () => arrayData.value.siswa.length > 0 && selectedCount.value === arrayData.value.siswa.length,
-  set: val => {
-    const next = {}
-    if (val) {
-      arrayData.value.siswa.forEach(siswa => {
-        next[siswa.anggota_rombel.anggota_rombel_id] = true
+  const baris = []
+  let adaReset = 0
+
+  hasil.forEach((getData, index) => {
+    const item = daftar[index]
+    if (getData.show_reset) adaReset = 1
+    ;(getData.data_siswa ?? []).forEach(siswa => {
+      const anggota_rombel_id = siswa.anggota_rombel.anggota_rombel_id
+      const key = rowKey(item.pembelajaran_id, anggota_rombel_id)
+
+      baris.push({
+        key,
+        siswa,
+        pembelajaran_id: item.pembelajaran_id,
+        nama_rombel: item.nama_rombel,
       })
-    }
-    bulk.value.selected = next
-  },
-})
+      nilai.value.angka[key] = siswa.anggota_rombel.nilai_akhir_mapel ? siswa.anggota_rombel.nilai_akhir_mapel.nilai : ''
 
-// Terapkan teks ke siswa terpilih di layar saja; guru tetap menekan Simpan.
-// Field yang dikosongkan tidak menimpa isi siswa, supaya tidak menghapus tanpa sengaja.
-const applyBulk = () => {
-  const kompeten = bulk.value.kompeten.trim()
-  const inkompeten = bulk.value.inkompeten.trim()
+      const deskripsi = siswa.anggota_rombel.deskripsi_mata_pelajaran ?? siswa.anggota_rombel.single_deskripsi_mata_pelajaran
+      if (deskripsi) {
+        nilai.value.kompeten[key] = deskripsi.deskripsi_pengetahuan
+        nilai.value.inkompeten[key] = deskripsi.deskripsi_keterampilan
+        
+        return
+      }
 
-  arrayData.value.siswa.forEach(siswa => {
-    const id = siswa.anggota_rombel.anggota_rombel_id
+      const tpKompeten = (siswa.anggota_rombel.tp_kompeten ?? []).map(tp => convertUTF7toUTF8(lcfirst(tp.tp.deskripsi)))
+      const tpInkompeten = (siswa.anggota_rombel.tp_inkompeten ?? []).map(tp => convertUTF7toUTF8(lcfirst(tp.tp.deskripsi)))
 
-    if (!bulk.value.selected[id]) return
-    if (kompeten) nilai.value.kompeten[id] = kompeten
-    if (inkompeten) nilai.value.inkompeten[id] = inkompeten
+      nilai.value.kompeten[key] = tpKompeten.length ? `Menunjukkan penguasaan yang baik dalam ${tpKompeten.join(', ')}` : null
+      nilai.value.inkompeten[key] = tpInkompeten.length ? `Perlu ditingkatkan dalam ${tpInkompeten.join(', ')}` : null
+    })
   })
 
-  bulk.value.selected = {}
+  rows.value = baris
+  showReset.value = adaReset
+  showBtn.value = baris.length > 0
+  loading.value.body = false
 }
 
 const confirmed = ref(false)
@@ -252,7 +269,15 @@ const notif = ref({
 const onSubmit = async () => {
   confirmed.value = true
 
-  const mergedForm = { ...defaultForm, ...form.value, ...nilai.value }
+  // Satu baris per siswa per pembelajaran, jadi satu Simpan menutup semua rombel terpilih.
+  const items = rows.value.map(item => ({
+    anggota_rombel_id: item.siswa.anggota_rombel.anggota_rombel_id,
+    pembelajaran_id: item.pembelajaran_id,
+    kompeten: nilai.value.kompeten[item.key] ?? null,
+    inkompeten: nilai.value.inkompeten[item.key] ?? null,
+  }))
+
+  const mergedForm = { ...defaultForm, ...form.value, items }
 
   await $api("/penilaian/simpan", {
     method: "POST",
@@ -274,10 +299,9 @@ const resetForm = ref(false)
 
 const formReset = () => {
   resetForm.value = true
-  bulk.value = { kompeten: '', inkompeten: '', selected: {} }
   form.value = {
     tingkat: null,
-    rombongan_belajar_id: null,
+    rombongan_belajar_ids: [],
     pembelajaran_id: null,
     mata_pelajaran_id: null,
   }
@@ -293,11 +317,7 @@ const formReset = () => {
   }
   showBtn.value = false
   showReset.value = 0
-  nilai.value = {
-    angka: {},
-    kompeten: {},
-    inkompeten: {},
-  }
+  resetNilai()
 }
 
 const confirmClose = () => {
@@ -317,7 +337,11 @@ const resetData = () => {
 const confirmDialog = async () => {
   defaultForm.opsi = 'reset-kompetensi'
 
-  const mergedForm = { ...defaultForm, ...form.value, ...nilai.value }
+  const mergedForm = {
+    ...defaultForm,
+    ...form.value,
+    pembelajaran_ids: selectedRombel.value.flatMap(rombongan_belajar_id => Object.values(pembelajaranMap.value).flat().filter(item => item.rombongan_belajar_id === rombongan_belajar_id).map(item => item.pembelajaran_id)),
+  }
 
   await $api('/penilaian/simpan', {
     method: 'POST',
@@ -360,6 +384,7 @@ const confirmDialog = async () => {
               v-model:loading="loading"
               v-model:reset-form="resetForm"
               v-model:is-kunci="isKunciWalas"
+              multiple-rombel
               @tingkat="changeTingkat"
               @rombongan_belajar_id="changeRombel"
               @pembelajaran_id="changeMapel"
@@ -414,71 +439,10 @@ const confirmDialog = async () => {
             </h2>
           </VAlert>
         </VCardText>
-        <template v-if="arrayData.siswa.length">
-          <VCardText class="pb-0">
-            <VExpansionPanels variant="accordion">
-              <VExpansionPanel>
-                <VExpansionPanelTitle>
-                  Isi Capaian Kompetensi Banyak Siswa Sekaligus
-                </VExpansionPanelTitle>
-                <VExpansionPanelText>
-                  <VRow>
-                    <VCol
-                      cols="12"
-                      md="6"
-                    >
-                      <AppTextarea
-                        v-model="bulk.kompeten"
-                        label="Kompetensi yang telah dicapai"
-                        placeholder="Diterapkan ke siswa terpilih"
-                        :rows="3"
-                      />
-                    </VCol>
-                    <VCol
-                      cols="12"
-                      md="6"
-                    >
-                      <AppTextarea
-                        v-model="bulk.inkompeten"
-                        label="Kompetensi yang perlu ditingkatkan"
-                        placeholder="Diterapkan ke siswa terpilih"
-                        :rows="3"
-                      />
-                    </VCol>
-                    <VCol
-                      cols="12"
-                      class="d-flex flex-wrap align-center gap-3"
-                    >
-                      <VBtn
-                        prepend-icon="tabler-checklist"
-                        variant="flat"
-                        :disabled="!selectedCount"
-                        @click="applyBulk"
-                      >
-                        Terapkan ke {{ selectedCount || 0 }} siswa
-                      </VBtn>
-                      <span class="text-body-2 text-medium-emphasis">
-                        Centang siswa di tabel, lalu terapkan. Simpan tetap dilakukan satu kali.
-                      </span>
-                    </VCol>
-                  </VRow>
-                </VExpansionPanelText>
-              </VExpansionPanel>
-            </VExpansionPanels>
-          </VCardText>
+        <template v-if="rows.length">
           <VTable class="grade-table">
             <thead>
               <tr>
-                <th
-                  class="text-center"
-                  rowspan="2"
-                  style="vertical-align: middle;"
-                >
-                  <VCheckboxBtn
-                    :model-value="allSelected"
-                    @update:model-value="allSelected = $event"
-                  />
-                </th>
                 <th
                   class="text-center"
                   rowspan="2"
@@ -492,6 +456,14 @@ const confirmDialog = async () => {
                   style="vertical-align: middle;"
                 >
                   Nama Peserta Didik
+                </th>
+                <th
+                  v-if="showRombelColumn"
+                  class="text-center"
+                  rowspan="2"
+                  style="vertical-align: middle;"
+                >
+                  Rombongan Belajar
                 </th>
                 <th
                   class="text-center"
@@ -518,31 +490,34 @@ const confirmDialog = async () => {
             </thead>
             <tbody>
               <tr
-                v-for="(siswa, index) in arrayData.siswa"
-                :key="index"
+                v-for="(item, index) in rows"
+                :key="item.key"
               >
-                <td class="text-center">
-                  <VCheckboxBtn v-model="bulk.selected[siswa.anggota_rombel.anggota_rombel_id]" />
-                </td>
                 <td class="text-center">
                   {{ index + 1 }}
                 </td>
                 <td>
-                  <ProfileSiswa :item="siswa" />
+                  <ProfileSiswa :item="item.siswa" />
+                </td>
+                <td
+                  v-if="showRombelColumn"
+                  class="text-center"
+                >
+                  {{ item.nama_rombel }}
                 </td>
                 <td class="text-center">
-                  {{ nilai.angka[siswa.anggota_rombel.anggota_rombel_id] }}
+                  {{ nilai.angka[item.key] }}
                 </td>
                 <td>
                   <AppTextarea
-                    v-model="nilai.kompeten[siswa.anggota_rombel.anggota_rombel_id]"
+                    v-model="nilai.kompeten[item.key]"
                     placeholder="Kompetensi yang telah dicapai"
                     class="py-2 px-2"
                   />
                 </td>
                 <td>
                   <AppTextarea
-                    v-model="nilai.inkompeten[siswa.anggota_rombel.anggota_rombel_id]"
+                    v-model="nilai.inkompeten[item.key]"
                     placeholder="Kompetensi yang perlu ditingkatkan"
                   />
                 </td>
