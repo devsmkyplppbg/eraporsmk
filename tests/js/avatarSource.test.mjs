@@ -22,3 +22,9 @@ test('akun tanpa data dan nilai tak dikenal tetap netral', () => {
   for (const sex of [undefined, null, '', ' ', '-', 'tidak diketahui'])
     assert.equal(avatarSource(null, sex), portrait('netral'))
 })
+
+test('nilai foto sesi yang bukan teks tidak menghalangi potret bawaan siswa', () => {
+  for (const photo of [null, undefined, {}, false, 0])
+    assert.equal(avatarSource(photo, 'P'), portrait('p'))
+  assert.equal(avatarSource({}, {}), portrait('netral'))
+})

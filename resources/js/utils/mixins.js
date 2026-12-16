@@ -1,12 +1,8 @@
 const userData = useCookie('userData')
 const sekolah = useCookie("sekolah")
 const semester = useCookie("semester")
-const roles = useCookie("roles")
-const profilePhotoPath = useCookie("profilePhotoPath")
 
-// Login mengisi cookie lalu pindah halaman lewat router (tanpa muat ulang), sedangkan modul ini
-// sudah dievaluasi lebih dulu. Proxy membuat pembacaan $user/$sekolah/$semester/$roles selalu
-// mengambil nilai cookie terbaru tanpa perlu mengubah seluruh pemanggil.
+// Cookie objek bisa berganti setelah modul dimuat, misalnya saat berpindah akun.
 const liveCookie = cookie => new Proxy({}, {
   get(_, key) {
     const value = cookie.value
@@ -36,8 +32,6 @@ const liveCookie = cookie => new Proxy({}, {
 export const $user = liveCookie(userData)
 export const $sekolah = liveCookie(sekolah)
 export const $semester = liveCookie(semester)
-export const $roles = liveCookie(roles)
-export const $profilePhotoPath = liveCookie(profilePhotoPath)
 export const tingkatKelas = [
   {
     title: 'Kelas 10',

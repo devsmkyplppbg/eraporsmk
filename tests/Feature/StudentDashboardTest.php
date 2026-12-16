@@ -21,8 +21,10 @@ class StudentDashboardTest extends TestCase
             CREATE TABLE ref.semester (semester_id TEXT PRIMARY KEY, nama TEXT, periode_aktif INTEGER);
             CREATE TABLE ref.agama (agama_id INTEGER PRIMARY KEY, nama TEXT);
             CREATE TABLE ref.pekerjaan (pekerjaan_id INTEGER PRIMARY KEY, nama TEXT);
-            CREATE TABLE teams (id INTEGER PRIMARY KEY, name TEXT);
-            CREATE TABLE roles (id INTEGER PRIMARY KEY, name TEXT);
+            CREATE TABLE teams (id INTEGER PRIMARY KEY, name TEXT, display_name TEXT, description TEXT, created_at TEXT, updated_at TEXT);
+            CREATE TABLE roles (id INTEGER PRIMARY KEY, name TEXT, display_name TEXT);
+            CREATE TABLE users (user_id TEXT PRIMARY KEY, name TEXT, email TEXT, nisn TEXT, nuptk TEXT, password TEXT, sekolah_id TEXT, peserta_didik_id TEXT, guru_id TEXT, profile_photo_path TEXT, last_login_at TEXT, remember_token TEXT, created_at TEXT, updated_at TEXT);
+            CREATE TABLE personal_access_tokens (id INTEGER PRIMARY KEY, tokenable_type TEXT, tokenable_id TEXT, name TEXT, token TEXT, abilities TEXT, last_used_at TEXT, expires_at TEXT, created_at TEXT, updated_at TEXT);
             CREATE TABLE role_user (user_id TEXT, role_id INTEGER, user_type TEXT, team_id INTEGER, created_at TEXT, updated_at TEXT);
             CREATE TABLE sekolah (sekolah_id TEXT PRIMARY KEY, nama TEXT, npsn TEXT);
             CREATE TABLE peserta_didik (
@@ -42,8 +44,8 @@ class StudentDashboardTest extends TestCase
                 sekolah_id TEXT, deleted_at TEXT
             );
             INSERT INTO ref.semester VALUES ('20261', '2026/2027 Ganjil', 1);
-            INSERT INTO teams VALUES (1, '2026/2027 Ganjil');
-            INSERT INTO roles VALUES (1, 'siswa');
+            INSERT INTO teams (id, name, display_name, description) VALUES (1, '2026/2027 Ganjil', '2026/2027 Ganjil', '2026/2027 Ganjil');
+            INSERT INTO roles VALUES (1, 'siswa', 'Peserta Didik');
             INSERT INTO ref.agama VALUES (1, 'Islam');
             INSERT INTO ref.pekerjaan VALUES (1, 'Petani'), (2, 'Guru');
             INSERT INTO sekolah VALUES ('school-a', 'SMK Negeri 1', '12345678');
@@ -84,6 +86,69 @@ class StudentDashboardTest extends TestCase
         $response->assertJsonPath('siswa.ayah.nama', 'Budi');
         $response->assertJsonPath('siswa.ibu.pekerjaan', 'Guru');
         $response->assertJsonPath('siswa.sekolah.npsn', '12345678');
+    }
+
+    private function loginContoh(?string $pesertaDidikId = 'pd-a'): \Illuminate\Testing\TestResponse
+    {
+        DB::table('users')->insert([
+            'user_id' => 'akun-a', 'name' => 'Siswa Contoh', 'email' => 'contoh@example.test',
+            'nisn' => '0000000123', 'password' => bcrypt('sandi-fixture'),
+            'sekolah_id' => 'school-a', 'peserta_didik_id' => $pesertaDidikId,
+        ]);
+
+        return $this->postJson('/api/auth/login', [
+            'email' => '0000000123', 'password' => 'sandi-fixture', 'semester_id' => '20261',
+        ])->assertOk();
+    }
+
+    public function test_login_nisn_membuka_profil_meski_foto_tanggal_lahir_dan_kelas_kosong(): void
+    {
+        DB::table('anggota_rombel')->delete();
+        DB::table('peserta_didik')->where('peserta_didik_id', 'pd-a')->update(['photo' => null, 'tanggal_lahir' => null]);
+
+        $session = $this->loginContoh()->assertJsonPath('roles.0', 'Peserta Didik')
+            ->assertJsonPath('userData.peserta_didik_id', 'pd-a')
+            ->assertJsonPath('userData.profile_photo_path', '/images/avatars/blank-profile.png')
+            ->assertJsonMissingPath('userData.password');
+        $this->assertContains(['action' => 'read', 'subject' => 'Siswa'], $session->json('userAbility'));
+
+        auth()->forgetGuards();
+        $this->flushSession();
+        $this->withToken($session->json('accessToken'))->postJson('/api/dashboard', [
+            'periode_aktif' => '2026/2027 Ganjil', 'semester_id' => '20261',
+        ])->assertOk()->assertJsonPath('siswa.nama', 'ANI')->assertJsonPath('siswa.kelas', null)
+            ->assertJsonPath('siswa.photo', '/images/avatars/blank-profile.png')->assertJsonPath('siswa.tanggal_lahir', null)
+            ->assertJsonPath('siswa.tempat_tanggal_lahir', 'SAMARINDA');
+    }
+
+    public function test_login_tanpa_tautan_data_tetap_memakai_peran_yang_ditetapkan(): void
+    {
+        $session = $this->loginContoh(null);
+        $this->assertSame(['Peserta Didik'], $session->json('roles'));
+        $this->assertSame(['Web', 'Siswa', 'Akses'], array_column($session->json('userAbility'), 'subject'));
+    }
+
+    public function test_login_siswa_tanpa_peran_pada_periode_ini_hanya_mendapat_beranda_umum(): void
+    {
+        DB::table('role_user')->where('user_id', 'akun-a')->delete();
+        $session = $this->loginContoh();
+        $this->assertSame([], $session->json('roles'));
+        $this->assertSame(['Web'], array_column($session->json('userAbility'), 'subject'));
+    }
+
+    public function test_tata_usaha_dengan_tugas_matpil_mendapat_kedua_menu_tanpa_menu_admin(): void
+    {
+        DB::table('roles')->insert([
+            ['id' => 2, 'name' => 'tu', 'display_name' => 'Tata Usaha'],
+            ['id' => 3, 'name' => 'pilihan', 'display_name' => 'Wali Matpil'],
+        ]);
+        DB::table('role_user')->where('user_id', 'akun-a')->update(['role_id' => 2]);
+        DB::table('role_user')->insert(['user_id' => 'akun-a', 'user_type' => User::class, 'role_id' => 3, 'team_id' => 1]);
+
+        $subjects = array_column($this->loginContoh(null)->json('userAbility'), 'subject');
+        $this->assertContains('TataUsaha', $subjects);
+        $this->assertContains('Pilihan', $subjects);
+        $this->assertNotContains('Administrator', $subjects);
     }
 
     public function test_siswa_tanpa_data_peserta_didik_mendapat_respons_kosong(): void

@@ -25,6 +25,7 @@ onMounted(async () => {
 })
 
 const loadingBody = ref(true)
+const loadFailed = ref(false)
 const isDialogVisible = ref(false)
 const titleDetilNilai = ref('')
 const rombel = ref()
@@ -42,8 +43,10 @@ const notif = ref({
 })
 
 const fetchData = async () => {
+  if (loadFailed.value) loadingBody.value = true
+  loadFailed.value = false
   try {
-    await $api(props.cardUrl, {
+    const data = await $api(props.cardUrl, {
       method: 'POST',
       body: {
         guru_id: $user.guru_id,
@@ -51,16 +54,13 @@ const fetchData = async () => {
         sekolah_id: $user.sekolah_id,
         semester_id: $semester.semester_id,
       },
-      onResponse({ response }) {
-        const data = response._data
-
-        rombel.value = props.cardSubTitle ? data?.rombel : null
-        status_penilaian.value = !rombel.value?.kunci_nilai
-        pembelajaran.value = data?.pembelajaran ?? []
-      },
     })
-  } catch (error) {
-    console.error(error)
+
+    rombel.value = props.cardSubTitle ? data?.rombel : null
+    status_penilaian.value = !rombel.value?.kunci_nilai
+    pembelajaran.value = data?.pembelajaran ?? []
+  } catch {
+    loadFailed.value = true
   } finally {
     loadingBody.value = false
   }
@@ -183,7 +183,7 @@ const refreshNilai = () => {
           :class="{ 'lesson-panel--wali': cardSubTitle }"
         >
           <header class="lesson-heading">
-            <h2 class="text-h6">
+            <h2 class="text-h5">
               <VIcon
                 :icon="cardSubTitle ? 'tabler-school' : 'tabler-book-2'"
                 size="18"
@@ -192,7 +192,7 @@ const refreshNilai = () => {
               <span>{{ cardTitle }}<template v-if="rombel?.nama?.trim()">: {{ rombel.nama.trim() }}</template></span>
             </h2>
             <div
-              v-if="rombel?.rombongan_belajar_id"
+              v-if="!loadFailed && rombel?.rombongan_belajar_id"
               class="lesson-status text-body-2"
             >
               Status penilaian:
@@ -204,7 +204,28 @@ const refreshNilai = () => {
             </div>
           </header>
           <VDivider />
-          <VTable class="lesson-table grade-table">
+          <VCardText
+            v-if="loadFailed"
+            role="alert"
+          >
+            <p>Data pembelajaran belum dapat dimuat.</p>
+            <VBtn
+              variant="text"
+              @click="fetchData"
+            >
+              Coba lagi
+            </VBtn>
+          </VCardText>
+          <VCardText
+            v-else-if="!pembelajaran.length"
+            role="status"
+          >
+            Belum ada pembelajaran untuk penugasan ini pada semester yang dipilih.
+          </VCardText>
+          <VTable
+            v-else
+            class="lesson-table grade-table"
+          >
             <thead>
               <tr>
                 <th scope="col">
@@ -300,14 +321,6 @@ const refreshNilai = () => {
                   </td>
                 </tr>
               </template>
-              <tr v-if="!pembelajaran.length">
-                <td
-                  colspan="4"
-                  class="text-center"
-                >
-                  Tidak ada data untuk ditampilkan
-                </td>
-              </tr>
             </tbody>
           </VTable>
         </VCard>

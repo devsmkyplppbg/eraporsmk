@@ -140,11 +140,6 @@ class AuthController extends Controller
             'display_name' => $semester->nama,
             'description' => $semester->nama,
         ]);
-        if($user->sekolah_id && !$user->peserta_didik_id && !$user->guru_id){
-            if(!$user->hasRole('admin', $semester->nama)){
-                $user->addRole('admin', $team);
-            }
-        }
         if($user->guru_id && !$user->hasRole('pembina_ekskul', $semester->nama)){
             if(Ekstrakurikuler::where('guru_id', $user->guru_id)->where('semester_id', $semester->semester_id)->exists()){
                 $user->addRole('pembina_ekskul', $team);
@@ -185,14 +180,6 @@ class AuthController extends Controller
                 [
                     'action' => 'read',
                     'subject' => 'Pilihan'
-                ],
-            ];
-        }
-        if($user->hasRole('tu', $semester->nama)){
-            $pilihan = [
-                [
-                    'action' => 'read',
-                    'subject' => 'TataUsaha'
                 ],
             ];
         }
@@ -241,7 +228,7 @@ class AuthController extends Controller
                 ],
             ];
         }
-        if($user->hasRole('guru-p5', $semester->nama && $semester->tahun_ajaran_id < '2025')){ 
+        if($semester->tahun_ajaran_id < '2025' && $user->hasRole('guru-p5', $semester->nama)){ 
             $projek = [
                 [
                     'action' => 'read',
@@ -305,7 +292,7 @@ class AuthController extends Controller
             $tu = [
                 [
                     'action' => 'read',
-                    'subject' => 'Ref_Guru'
+                    'subject' => 'TataUsaha'
                 ],
                 [
                     'action' => 'read',
@@ -357,12 +344,11 @@ class AuthController extends Controller
         $roles = $user->roles()->wherePivot('team_id', $team->id)->get()->pluck('display_name')->toArray();
         $user->jenis_kelamin = $this->jenisKelaminProfil($user);
         $sekolah = $user->sekolah;
-        unset($user->sekolah, $user->roles);
         $tokenResult = $user->createToken('Personal Access Token');
         $token = $tokenResult->plainTextToken;
         $data = [
             'accessToken' =>  $token,
-            'userData' => $user,
+            'userData' => $user->only(['user_id', 'name', 'email', 'sekolah_id', 'guru_id', 'peserta_didik_id', 'jenis_kelamin', 'profile_photo_path']),
             'token_type' => 'Bearer',
             'sekolah' => $sekolah,
             'semester' => $semester,

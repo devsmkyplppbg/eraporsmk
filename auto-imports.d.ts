@@ -384,8 +384,6 @@ declare module 'vue' {
   interface GlobalComponents {}
   interface ComponentCustomProperties {
     readonly $api: UnwrapRef<typeof import('./resources/js/utils/api.js')['$api']>
-    readonly $profilePhotoPath: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['$profilePhotoPath']>
-    readonly $roles: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['$roles']>
     readonly $sekolah: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['$sekolah']>
     readonly $semester: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['$semester']>
     readonly $user: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['$user']>

@@ -33,7 +33,10 @@ class PesertaDidik extends Model
     protected function tempatTanggalLahir(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => isset($attributes['tempat_lahir']) ? strtoupper($attributes['tempat_lahir']).', '.Carbon::parse($this->attributes['tanggal_lahir'])->translatedFormat('d F Y') : NULL,
+            get: fn (mixed $value, array $attributes) => implode(', ', array_filter([
+                strtoupper($attributes['tempat_lahir'] ?? ''),
+                $this->tanggal_lahir_indo,
+            ])) ?: null,
         );
     }
     protected function tanggalLahirIndo(): Attribute

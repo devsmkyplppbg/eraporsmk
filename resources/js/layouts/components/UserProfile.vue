@@ -1,17 +1,8 @@
 <script setup>
-const router = useRouter()
 const ability = useAbility()
-
-// TODO: Get type from backend
 const userData = useCookie('userData')
-const bus = useEventBus('erapor')
-const profilePhotoPath = ref($profilePhotoPath)
-
-const listener = event => {
-  profilePhotoPath.value = event
-}
-
-bus.on(listener)
+const profilePhotoPath = useCookie('profilePhotoPath')
+const roles = useCookie('roles')
 
 const logout = async () => {
   await $api('/auth/logout', {
@@ -135,7 +126,7 @@ const userProfileList = [
           </VListItem>
           <VListItem>
             <VListItemSubtitle
-              v-for="role in $roles"
+              v-for="role in roles"
               :key="role"
             >
               {{ role }}

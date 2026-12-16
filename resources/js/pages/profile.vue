@@ -90,7 +90,6 @@ const errors = ref({
   photo: undefined,
 })
 
-const bus = useEventBus('erapor')
 
 const submitForm = async () => {
   errors.value = {
@@ -124,10 +123,6 @@ const submitForm = async () => {
         form.value.password_confirmation = null
         profilePhotoPath.value = getData.user.profile_photo_path
         useCookie("profilePhotoPath").value = profilePhotoPath.value
-        try {
-          bus.emit(profilePhotoPath.value)
-        } catch (error) {
-        }
         setTimeout(() => {
           showNotif.value = false
         }, 5000)

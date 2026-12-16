@@ -14,7 +14,7 @@ const src = computed(() => avatarSource(props.photo, props.sex, failedPhoto.valu
 
 const onPhotoError = event => {
   const failed = event.currentTarget.getAttribute('src')
-  if (failed === props.photo?.trim()) failedPhoto.value = failed
+  if (typeof props.photo === 'string' && failed === props.photo.trim()) failedPhoto.value = failed
 }
 </script>
 
