@@ -68,9 +68,8 @@ $header: ".layout-navbar";
     $ele-layout-footer: &;
 
     .footer-content-container {
-      @extend %blurry-bg;
-
       border-radius: variables.$default-layout-with-vertical-nav-navbar-footer-roundness variables.$default-layout-with-vertical-nav-navbar-footer-roundness 0 0;
+      background-color: rgb(var(--v-theme-surface));
 
       // Sticky footer
       @at-root {
