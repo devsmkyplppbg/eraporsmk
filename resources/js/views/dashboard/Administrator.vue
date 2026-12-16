@@ -1,4 +1,5 @@
 <script setup>
+import DashboardHeading from './DashboardHeading.vue'
 import OnlineUsersCard from './OnlineUsersCard.vue'
 
 const dashboard = shallowRef(null)
@@ -56,30 +57,11 @@ onMounted(fetchData)
       aria-label="Ringkasan sekolah"
       :aria-busy="!dashboard && !failed"
     >
-      <header class="dashboard-heading">
-        <div>
-          <h2 class="overview-title">
-            Rekap semester
-          </h2>
-          <p
-            v-if="school?.nama"
-            class="overview-school"
-          >
-            {{ school.nama }}
-          </p>
-        </div>
-        <p
-          v-if="$semester.nama"
-          class="overview-period"
-        >
-          <VIcon
-            icon="tabler-calendar"
-            size="20"
-            aria-hidden="true"
-          />
-          <span><small>Semester aktif</small>{{ $semester.nama }}</span>
-        </p>
-      </header>
+      <DashboardHeading
+        title="Rekap semester"
+        :subtitle="school?.nama"
+        :semester="$semester.nama"
+      />
       <div
         v-if="failed"
         class="dashboard-notice"
@@ -189,14 +171,10 @@ onMounted(fetchData)
 
 <style scoped>
 .school-dashboard {
-  --home-inset: clamp(1rem, 2vw, 1.75rem);
-  --home-line: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
-
   display: grid;
   align-items: start;
-  gap: 1rem;
+  gap: var(--home-gap);
   grid-template-columns: minmax(0, 1fr);
-  margin-block-end: 1.5rem;
 }
 
 .dashboard-overview,
@@ -207,32 +185,9 @@ onMounted(fetchData)
 }
 
 .dashboard-overview { grid-column: 1 / -1; }
-.dashboard-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--home-inset);
-  border-block-end: var(--home-line);
-  background-color: rgba(var(--v-theme-primary), 0.055);
-  gap: 1rem 2rem;
-  overflow-wrap: anywhere;
-}
-.overview-title {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.overview-school { margin: 0.375rem 0 0; }
-.overview-period { display: flex; align-items: center; margin: 0; font-weight: 600; gap: 0.625rem; }
-.overview-period .v-icon { color: rgb(var(--v-action-primary)); }
-.overview-period small { display: block; font-weight: 400; }
 .dashboard-notice { display: flex; flex-wrap: wrap; align-items: center; padding: var(--home-inset); gap: 0.5rem; }
 
 .school-dashboard dt,
-.overview-period small,
 .school-address span {
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
   font-size: 0.8125rem;
@@ -282,6 +237,6 @@ onMounted(fetchData)
   .school-summary { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 }
 @media (min-width: 960px) {
-  .school-dashboard { gap: 1.25rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .school-dashboard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 }
 </style>

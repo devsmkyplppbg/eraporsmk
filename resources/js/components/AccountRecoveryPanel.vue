@@ -27,7 +27,10 @@ const illustration = useGenerateImageVariant(recoveryLight, recoveryDark)
         >{{ themeConfig.app.title }}
       </div>
       <header>
-        <h1 id="recovery-title">
+        <h1
+          id="recovery-title"
+          class="public-page-title"
+        >
           {{ title }}
         </h1>
         <p v-if="description">
@@ -58,7 +61,7 @@ const illustration = useGenerateImageVariant(recoveryLight, recoveryDark)
 .recovery-brand,
  .recovery-back { display: inline-flex; align-items: center; gap: 0.625rem; }
 .recovery-brand { font-size: 1rem; font-weight: 650; margin-block-end: 2rem; }
-.recovery-panel h1 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.3; text-wrap: balance; }
+.recovery-panel h1 { margin: 0; text-wrap: balance; }
 .recovery-panel header p { color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); font-size: 0.9375rem; line-height: 1.6; margin-block: 0.625rem 0; margin-inline: 0; max-inline-size: 38ch; overflow-wrap: anywhere; }
 .recovery-body { margin-block-start: clamp(1.5rem, 4dvh, 2rem); }
 .recovery-body :deep(form) { display: grid; gap: 1.25rem; }

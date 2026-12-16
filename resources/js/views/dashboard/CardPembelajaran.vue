@@ -364,7 +364,8 @@ const refreshNilai = () => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem;
+  padding-block: 1rem;
+  padding-inline: var(--home-inset);
   background-color: rgba(var(--lesson-tone), 0.09);
   gap: 0.5rem 1rem;
 }

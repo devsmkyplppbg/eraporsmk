@@ -71,9 +71,9 @@ onMounted(selesai)
           size="48"
           class="mb-4"
         />
-        <h2 class="text-h5 mb-1">
+        <h1 class="public-page-title mb-1">
           Menghubungkan akun SSO
-        </h2>
+        </h1>
         <p class="text-body-2 mb-0">
           Mohon tunggu, sesi login sedang disiapkan.
         </p>
@@ -85,9 +85,9 @@ onMounted(selesai)
           size="52"
           class="mb-4"
         />
-        <h2 class="text-h5 mb-2">
+        <h1 class="public-page-title mb-2">
           Login SSO gagal
-        </h2>
+        </h1>
         <p class="text-body-2 mb-6">
           {{ pesan }}
         </p>

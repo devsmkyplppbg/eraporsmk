@@ -83,8 +83,15 @@
     }
   }
 
-  .v-dialog .v-card-actions {
-    flex-wrap: wrap;
+  .v-dialog .v-card-actions { flex-wrap: wrap; }
+
+  :is(.table-filter-bar, .v-card-item__append, .v-card-actions, .home-links) > .v-btn:not(.v-btn--icon) {
+    block-size: auto;
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-block: 0.375rem;
+
+    .v-btn__content { min-inline-size: 0; overflow-wrap: anywhere; white-space: normal; }
   }
 }
 
@@ -95,7 +102,7 @@
 }
 
 @media (pointer: coarse), (max-width: 959.98px) {
-  :is(.layout-page-content, .auth-wrapper:not(.login-page), .v-dialog .v-table) .v-btn,
+  :is(.layout-page-content, .layout-blank, .v-dialog) .v-btn:not(.v-tab),
   .layout-navbar :is(.v-btn--icon, .profile-menu-trigger) {
     min-block-size: 44px;
     min-inline-size: 44px;
@@ -106,7 +113,7 @@
   }
 }
 
-:is(.layout-page-content, .v-dialog, .auth-wrapper:not(.login-page)) :is(a, button):focus-visible,
+:is(.layout-page-content, .v-dialog, .layout-blank) :is(a, button):focus-visible,
 :is(.layout-navbar button, .layout-vertical-nav button, .shortcut-icon, .v-dialog-close-btn):focus-visible {
   outline: 2px solid rgb(var(--v-action-primary));
   outline-offset: 2px;

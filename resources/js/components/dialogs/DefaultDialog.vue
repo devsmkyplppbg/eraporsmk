@@ -94,7 +94,6 @@ watch(() => props.isDialogVisible, () => { gagal.value = false })
           prepend-icon="tabler-x"
           color="secondary"
           variant="flat"
-          :loading="confirmed"
           :disabled="confirmed"
           @click="onCancel"
         >

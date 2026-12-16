@@ -179,7 +179,7 @@ const fetchData = async () => {
         class="w-100 pa-1 pa-sm-6"
       >
         <VCardText class="text-center">
-          <h1 class="text-h4 text-sm-h2 mb-1">
+          <h1 class="public-page-title mb-1">
             <img
               :src="themeConfig.app.logo"
               alt=""
@@ -307,6 +307,5 @@ const fetchData = async () => {
   }
   .v-checkbox .v-selection-control { margin-inline-start: -6px; }
   a.text-primary { --v-theme-primary: var(--v-action-primary); }
-  :is(a, button):focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }
 }
 </style>

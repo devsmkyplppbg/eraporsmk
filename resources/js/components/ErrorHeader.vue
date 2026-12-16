@@ -20,18 +20,18 @@ const props = defineProps({
 
 <template>
   <div class="text-center">
-    <h1
+    <p
       v-if="props.statusCode"
       class="header-title font-weight-medium mb-2"
     >
       {{ props.statusCode }}
-    </h1>
-    <h4
+    </p>
+    <h1
       v-if="props.title"
-      class="text-h4 font-weight-medium mb-2"
+      class="public-page-title mb-2"
     >
       {{ props.title }}
-    </h4>
+    </h1>
     <p
       v-if="props.description"
       class="text-body-1 mb-6"

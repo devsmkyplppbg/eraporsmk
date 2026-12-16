@@ -1,22 +1,17 @@
 <script setup>
 import CardPembelajaran from './CardPembelajaran.vue'
+import DashboardHeading from './DashboardHeading.vue'
 
 defineProps({ showSubjects: { type: Boolean, default: true } })
 </script>
 
 <template>
   <section aria-label="Pembelajaran semester ini">
-    <header class="teacher-heading">
-      <h2 class="text-h5 mb-0">
-        Pembelajaran semester ini
-      </h2>
-      <p
-        v-if="$semester.nama"
-        class="text-body-2 ma-0"
-      >
-        {{ $semester.nama }}
-      </p>
-    </header>
+    <DashboardHeading
+      title="Pembelajaran semester ini"
+      :semester="showSubjects ? $semester.nama : ''"
+      class="teacher-heading"
+    />
     <VRow>
       <VCol
         v-if="showSubjects"
@@ -52,6 +47,5 @@ defineProps({ showSubjects: { type: Boolean, default: true } })
 </template>
 
 <style scoped>
-.teacher-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.375rem 1rem; margin-block-end: 1rem; }
-.teacher-heading p { color: rgb(var(--v-action-primary)); }
+.teacher-heading { border: var(--home-line); border-radius: var(--v-border-radius, 6px); margin-block-end: var(--home-gap); }
 </style>

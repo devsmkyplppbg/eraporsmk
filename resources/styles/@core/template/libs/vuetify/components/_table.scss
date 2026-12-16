@@ -1,5 +1,5 @@
 .v-table {
-  th {
+  thead th {
     color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity)) !important;
     font-size: 0.8125rem;
     letter-spacing: 0.2px;
@@ -25,11 +25,11 @@
           }
 
           &:first-child {
-            padding-inline-start: 24px !important;
+            padding-inline-start: var(--page-inset) !important;
           }
 
           &:last-child {
-            padding-inline-end: 24px !important;
+            padding-inline-end: var(--page-inset) !important;
           }
         }
       }

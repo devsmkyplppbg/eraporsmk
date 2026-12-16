@@ -1,9 +1,20 @@
 <script setup>
+import DashboardHeading from './DashboardHeading.vue'
+
 const dashboard = shallowRef(null)
 const loading = shallowRef(true)
 const failed = shallowRef(false)
 
 const siswa = computed(() => dashboard.value?.siswa ?? null)
+
+const classAndSchool = computed(() => {
+  const pd = siswa.value
+  if (!pd) return ''
+  const kelas = pd.kelas || 'Kelas belum ditetapkan'
+
+  return pd.sekolah?.nama ? `${kelas} · ${pd.sekolah.nama}` : kelas
+})
+
 const tampil = value => value || '-'
 
 async function fetchData() {
@@ -39,7 +50,11 @@ onMounted(fetchData)
     aria-label="Profil peserta didik"
     :aria-busy="loading"
   >
-    <header class="profile-header">
+    <DashboardHeading
+      :title="siswa?.nama || 'Profil peserta didik'"
+      :subtitle="classAndSchool"
+      :semester="$semester.nama"
+    >
       <AppAvatar
         v-if="siswa"
         :photo="siswa.photo"
@@ -47,24 +62,10 @@ onMounted(fetchData)
         :sex="siswa.jenis_kelamin"
         :size="64"
       />
-      <div class="profile-heading">
-        <h2 class="text-h5 mb-0">
-          {{ siswa?.nama || 'Profil peserta didik' }}
-        </h2>
-        <p v-if="siswa">
-          {{ siswa.kelas || 'Kelas belum ditetapkan' }}<template v-if="siswa.sekolah?.nama">
-            · {{ siswa.sekolah.nama }}
-          </template>
-        </p>
-      </div>
-      <span
-        v-if="$semester.nama"
-        class="profile-period"
-      >{{ $semester.nama }}</span>
-    </header>
+    </DashboardHeading>
     <div
       v-if="loading"
-      class="pa-5"
+      class="profile-body"
       role="status"
     >
       <span class="d-sr-only">Memuat data peserta didik</span>
@@ -73,7 +74,7 @@ onMounted(fetchData)
 
     <VCardText
       v-else-if="failed"
-      class="pa-5"
+      class="profile-body"
       role="alert"
     >
       <p class="ma-0">
@@ -90,7 +91,7 @@ onMounted(fetchData)
 
     <VCardText
       v-else-if="!siswa"
-      class="pa-5"
+      class="profile-body"
       role="status"
     >
       <p class="ma-0">
@@ -100,7 +101,7 @@ onMounted(fetchData)
 
     <VCardText
       v-else
-      class="pa-5"
+      class="profile-body"
     >
       <section class="profile-section">
         <h3 class="text-subtitle-1">
@@ -322,34 +323,16 @@ onMounted(fetchData)
 </template>
 
 <style scoped>
-.student-profile { border: thin solid rgba(var(--v-border-color), var(--v-border-opacity)); }
-.profile-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: clamp(1rem, 2vw, 1.75rem);
-  border-block-end: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
-  background-color: rgba(var(--v-theme-primary), 0.055);
-  gap: 0.75rem 1rem;
-}
-.profile-period { color: rgb(var(--v-action-primary)); font-size: 0.875rem; font-weight: 600; overflow-wrap: anywhere; }
+.student-profile { border: var(--home-line); }
+.student-profile > .profile-body { padding: var(--home-inset); }
 .family-details summary { cursor: pointer; line-height: 2.75rem; }
 .family-details summary:focus-visible { outline: 2px solid rgb(var(--v-action-primary)); outline-offset: 2px; }
 .family-details[open] .profile-grid { margin-block-start: 0.75rem; }
 
-.profile-heading { flex: 1 1 12rem; min-inline-size: 0; overflow-wrap: anywhere; }
-
-.profile-heading h2 {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.profile-heading p {
-  margin: 0.15rem 0 0;
-}
-
 .profile-section + .profile-section {
-  margin-block-start: 1.75rem;
+  border-block-start: var(--home-line);
+  margin-block-start: var(--home-inset);
+  padding-block-start: var(--home-inset);
 }
 
 .profile-section h3 {
@@ -378,12 +361,5 @@ onMounted(fetchData)
 
 .profile-wide {
   grid-column: 1 / -1;
-}
-
-@media (max-width: 600px) {
-  .profile-header {
-    align-items: flex-start;
-    padding: 1rem;
-  }
 }
 </style>

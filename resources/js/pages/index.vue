@@ -1,5 +1,6 @@
 <script setup>
 import Administrator from '@/views/dashboard/Administrator.vue'
+import DashboardHeading from '@/views/dashboard/DashboardHeading.vue'
 import Guru from '@/views/dashboard/Guru.vue'
 import Siswa from '@/views/dashboard/Siswa.vue'
 
@@ -66,50 +67,66 @@ definePage({
       border
       class="home-access"
     >
-      <h2 class="text-h5 mb-2">
-        {{ panel ? 'Menu tugas' : 'Beranda akun' }}
-      </h2>
-      <template v-if="!panel">
-        <p class="text-body-2 mb-3">
-          {{ [Array.isArray(roles) ? roles.join(', ') : '', $semester.nama].filter(Boolean).join(' · ') }}
-        </p>
-        <p
-          v-if="$user.peserta_didik_id"
-          role="status"
+      <DashboardHeading
+        v-if="!panel"
+        title="Beranda akun"
+        :subtitle="Array.isArray(roles) ? roles.join(', ') : ''"
+        :semester="$semester.nama"
+      />
+      <div class="home-access__body">
+        <h2
+          v-if="panel"
+          class="text-h5 mb-2"
         >
-          Akses beranda siswa belum aktif untuk semester ini. Hubungi administrator sekolah untuk memeriksa peran akun.
-        </p>
-        <p v-else-if="!pintasan.length">
-          Belum ada tugas khusus untuk akun ini pada semester yang dipilih. Profil Anda tetap dapat dibuka.
-        </p>
-      </template>
-      <nav
-        class="home-links"
-        aria-label="Menu beranda"
-      >
-        <VBtn
-          v-for="[name, label] in pintasan"
-          :key="name"
-          :to="{ name }"
-          variant="tonal"
+          Menu tugas
+        </h2>
+        <template v-else>
+          <p
+            v-if="$user.peserta_didik_id"
+            role="status"
+          >
+            Akses beranda siswa belum aktif untuk semester ini. Hubungi administrator sekolah untuk memeriksa peran akun.
+          </p>
+          <p v-else-if="!pintasan.length">
+            Belum ada tugas khusus untuk akun ini pada semester yang dipilih. Profil Anda tetap dapat dibuka.
+          </p>
+        </template>
+        <nav
+          class="home-links"
+          aria-label="Menu beranda"
         >
-          {{ label }}
-        </VBtn>
-        <VBtn
-          v-if="!panel"
-          :to="{ name: 'profile' }"
-          variant="outlined"
-          prepend-icon="tabler-user"
-        >
-          Profil pengguna
-        </VBtn>
-      </nav>
+          <VBtn
+            v-for="[name, label] in pintasan"
+            :key="name"
+            :to="{ name }"
+            variant="tonal"
+          >
+            {{ label }}
+          </VBtn>
+          <VBtn
+            v-if="!panel"
+            :to="{ name: 'profile' }"
+            variant="outlined"
+            prepend-icon="tabler-user"
+          >
+            Profil pengguna
+          </VBtn>
+        </nav>
+      </div>
     </VCard>
   </div>
 </template>
 
 <style scoped>
-.home-page { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
-.home-access { padding: clamp(1rem, 2vw, 1.75rem); overflow-wrap: anywhere; }
+.home-page {
+  --home-gap: var(--page-gap);
+  --home-inset: var(--page-inset);
+  --home-line: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+
+  display: grid;
+  gap: var(--home-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-access__body { padding: var(--home-inset); overflow-wrap: anywhere; }
 .home-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 </style>

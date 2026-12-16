@@ -24,25 +24,20 @@ onBeforeMount(async () => {
 })
 
 const loadingBody = ref(true)
+const availabilityFailed = ref(false)
 const loadingButton = ref(false)
 
 const fetchData = async () => {
+  loadingBody.value = true
+  availabilityFailed.value = false
   try {
-    const response = await useApi(createUrl('/auth/allow-register'))
-    let getData = response.data.value
-    if (getData.sekolah) {
-      if (!getData.allowRegister) {
-        await nextTick(() => {
-          router.replace({ to: '$404' })
-        })
-      } else {
-        loadingBody.value = false
-      }
-    } else {
-      loadingBody.value = false
-    }
-  } catch (error) {
-    console.error(error)
+    const { sekolah, allowRegister } = await $api('/auth/allow-register')
+    if (sekolah && !allowRegister)
+      await router.replace('/pages/misc/not-found/register')
+  } catch {
+    availabilityFailed.value = true
+  } finally {
+    loadingBody.value = false
   }
 }
 
@@ -118,16 +113,31 @@ const onSubmit = () => {
     <span class="auth-title">{{ themeConfig.app.title }}</span>
   </RouterLink>
   <VRow
-    v-if="loadingBody"
+    v-if="loadingBody || availabilityFailed"
     no-gutters
-    class="auth-wrapper bg-surface text-center"
+    class="auth-wrapper bg-surface align-center text-center"
   >
-    <VCol cols="12">
+    <VCol
+      cols="12"
+      class="pa-4"
+    >
+      <template v-if="availabilityFailed">
+        <p role="alert">
+          Status pendaftaran belum dapat dimuat.
+        </p>
+        <VBtn
+          variant="outlined"
+          @click="fetchData"
+        >
+          Coba lagi
+        </VBtn>
+      </template>
       <VProgressCircular
-        :size="60"
+        v-else
+        :size="36"
         indeterminate
-        color="error"
-        class="mt-16"
+        color="primary"
+        aria-label="Memeriksa status pendaftaran"
       />
     </VCol>
   </VRow>
@@ -176,7 +186,7 @@ const onSubmit = () => {
         class="w-100 pa-1 pa-sm-4"
       >
         <VCardText class="text-center">
-          <h1 class="text-h2 mb-1">
+          <h1 class="public-page-title mb-1">
             <img
               :src="themeConfig.app.logo"
               alt=""
@@ -185,7 +195,7 @@ const onSubmit = () => {
           </h1>
           <p>Versi {{ themeConfig.app.version }}</p>
           <p class="mb-0">
-            Silahkan register untuk dapat mengakses Aplikasi
+            Pendaftaran akun e-Rapor
           </p>
         </VCardText>
 
@@ -196,25 +206,27 @@ const onSubmit = () => {
           >
             <VRow>
               <VCol cols="12">
-                <VAlert type="warning">
-                  Form Registrasi ditutup. Proses Registrasi hanya melalui aplikasi
-                  Synchronizer v.2. Silahkan unduh <a
+                <VAlert
+                  type="warning"
+                  variant="tonal"
+                >
+                  Pendaftaran di halaman ini ditutup. Untuk mendaftar, unduh <a
                     href="https://s.id/eRaporSMK8154"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >disini</a>
+                  >Synchronizer v.2</a>.
                 </VAlert>
               </VCol>
               <VCol
                 cols="12"
                 class="text-center text-base"
               >
-                <span class="d-inline-block">Telah terdaftar?</span>
+                <span class="d-inline-block">Sudah punya akun?</span>
                 <RouterLink
                   class="text-primary ms-1 d-inline-block"
                   :to="{ name: 'login' }"
                 >
-                  Login Disini
+                  Login
                 </RouterLink>
               </VCol>
             </VRow>

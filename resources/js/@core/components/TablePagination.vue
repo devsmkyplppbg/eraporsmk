@@ -47,11 +47,11 @@ const updatePage = value => {
 </template>
 
 <style scoped>
-.table-page-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 1rem; padding-block: 0.75rem; padding-inline: 1.5rem; }
+.table-page-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 1rem; padding-block: 0.75rem; padding-inline: var(--page-inset); }
 .table-page-bar p { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 599.98px) {
-  .table-page-bar { justify-content: center; padding-inline: 0.75rem; text-align: center; }
+  .table-page-bar { justify-content: center; text-align: center; }
   .table-page-bar p { flex-basis: 100%; }
 }
 </style>
