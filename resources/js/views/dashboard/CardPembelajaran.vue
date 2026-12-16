@@ -366,10 +366,10 @@ const refreshNilai = () => {
   justify-content: space-between;
   padding-block: 1rem;
   padding-inline: var(--home-inset);
-  background-color: rgba(var(--lesson-tone), 0.09);
+  background-color: rgba(var(--lesson-tone), 0.16);
   gap: 0.5rem 1rem;
 }
-.lesson-heading h2 { display: flex; align-items: center; margin: 0; gap: 0.5rem; overflow-wrap: anywhere; }
+.lesson-heading h2 { display: flex; align-items: center; margin: 0; color: rgb(var(--lesson-ink)); gap: 0.5rem; overflow-wrap: anywhere; }
 .lesson-heading h2 .v-icon { flex: none; color: rgb(var(--lesson-ink)); }
 
 .lesson-class span,

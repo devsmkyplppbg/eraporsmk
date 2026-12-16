@@ -6,6 +6,7 @@
 
 @media screen {
   .public-page-title {
+    color: rgb(var(--v-action-primary));
     font-size: clamp(1.375rem, 1.125rem + 1.1vw, 2rem);
     font-weight: 650;
     letter-spacing: -0.015em;
@@ -30,8 +31,11 @@
   [data-area] {
     --area-tone: var(--v-theme-primary);
     --area-ink: var(--v-action-primary);
-    --area-line: rgba(var(--area-tone), 0.22);
-    --area-wash: rgba(var(--area-tone), 0.055);
+    --area-line: rgba(var(--area-tone), 0.3);
+    --area-wash: rgba(var(--area-tone), 0.085);
+    --area-table-wash: rgba(var(--area-tone), 0.14);
+
+    background-image: linear-gradient(to bottom, var(--area-wash), transparent 28rem);
   }
 
   :is([data-area="referensi"], [data-area="profile"], [data-area="walas"], [data-area="sinkronisasi"]) {
@@ -56,7 +60,7 @@
 
       > .v-card-item:first-child,
       > .v-card-title:first-child {
-        background: linear-gradient(105deg, rgba(var(--area-tone), 0.1), var(--area-wash) 75%);
+        background: linear-gradient(105deg, rgba(var(--area-tone), 0.27), var(--area-wash) 85%);
         padding-inline: var(--page-inset);
       }
 
@@ -70,7 +74,7 @@
     .table-filter-bar,
     .table-page-bar { background-color: var(--area-wash); }
     .table-filter-bar .v-field__prepend-inner .v-icon { color: rgb(var(--area-ink)); }
-    .v-tabs .v-tab--selected { background-color: rgba(var(--area-tone), 0.09); }
+    .v-tabs .v-tab--selected { background-color: rgba(var(--area-tone), 0.15); }
     .table-filter-bar .v-field { background-color: rgb(var(--v-theme-surface)); }
 
     :is(.v-form, .table-filter-bar) .v-label:not(.v-field-label) {
@@ -82,7 +86,7 @@
 
     .v-table__wrapper > table > thead > tr > th:not([class*="bg-"]) {
       background-color: rgb(var(--v-theme-surface));
-      background-image: linear-gradient(rgba(var(--area-tone), 0.085), rgba(var(--area-tone), 0.085));
+      background-image: linear-gradient(var(--area-table-wash), var(--area-table-wash));
       font-weight: 650;
       letter-spacing: 0.025em;
     }
@@ -116,7 +120,7 @@
   .scrollable-dialog > .v-card > .v-card-item:first-child,
   .scrollable-dialog > form > .v-card > .v-card-item:first-child,
   .v-dialog--fullscreen .sticky-header .v-toolbar__content {
-    background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.1), rgba(var(--v-theme-primary), 0.035));
+    background-image: linear-gradient(105deg, rgba(var(--v-theme-primary), 0.2), rgba(var(--v-theme-info), 0.09));
   }
 
   .scrollable-dialog .v-card-actions {
@@ -128,6 +132,20 @@
 
   .scrollable-dialog > .v-card > .v-table { min-block-size: 0; }
 
-  .layout-blank .misc-wrapper .misc-avatar { background-color: rgba(var(--v-theme-primary), 0.04); }
-  .layout-blank .auth-wrapper:not(.login-page) .auth-card-v2 .v-card { border: thin solid rgba(var(--v-theme-primary), 0.16); }
+  .layout-blank {
+    .auth-screen__scene,
+    .login-scene,
+    .auth-wrapper .position-relative.bg-background,
+    .misc-wrapper {
+      background-image: linear-gradient(135deg, rgba(var(--v-theme-primary), 0.19), rgba(var(--v-theme-info), 0.08) 72%);
+    }
+
+    .auth-card-v2 > .v-card > .v-card-text:first-child,
+    .auth-wrapper > .v-card,
+    .misc-avatar {
+      background-image: linear-gradient(110deg, rgba(var(--v-theme-primary), 0.12), rgba(var(--v-theme-info), 0.06));
+    }
+
+    .auth-wrapper:not(.login-page) .auth-card-v2 .v-card { border: thin solid rgba(var(--v-theme-primary), 0.22); }
+  }
 }

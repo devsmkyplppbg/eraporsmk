@@ -194,15 +194,24 @@ onMounted(fetchData)
   line-height: 1.45;
 }
 .school-summary { display: grid; padding: var(--home-inset); gap: 1.25rem var(--home-inset); }
-.summary-group { min-inline-size: 0; }
-.summary-group.people { --metric-ink: var(--v-action-info); }
-.summary-group.assessment { --metric-ink: var(--v-action-warning); }
+.summary-group {
+  --metric-tone: var(--v-theme-primary);
+  --metric-ink: var(--v-action-primary);
+
+  padding: 0.875rem;
+  border-radius: var(--v-border-radius, 6px);
+  background-color: rgba(var(--metric-tone), 0.14);
+  min-inline-size: 0;
+}
+.summary-group.people { --metric-tone: var(--v-theme-info); --metric-ink: var(--v-action-info); }
+.summary-group.assessment { --metric-tone: var(--v-theme-warning); --metric-ink: var(--v-action-warning); }
+.summary-metric dt { color: rgb(var(--v-theme-on-surface)); }
 .summary-label {
   display: flex;
   align-items: center;
   padding-block-end: 0.625rem;
-  border-block-end: var(--home-line);
-  color: rgb(var(--metric-ink, var(--v-action-primary)));
+  border-block-end: thin solid rgba(var(--metric-tone), 0.32);
+  color: rgb(var(--metric-ink));
   font-size: 0.9375rem;
   font-weight: 600;
   gap: 0.5rem;
@@ -212,6 +221,7 @@ onMounted(fetchData)
 .summary-metric { min-inline-size: 0; overflow-wrap: anywhere; }
 .summary-metric dd {
   margin: 0.125rem 0 0;
+  color: rgb(var(--metric-ink));
   font-size: clamp(1.375rem, 1.05rem + 1vw, 1.875rem);
   font-variant-numeric: tabular-nums;
   font-weight: 650;
@@ -219,7 +229,7 @@ onMounted(fetchData)
   line-height: 1.2;
 }
 
-.school-identity { display: flex; align-items: center; padding: var(--home-inset); border-block-end: var(--home-line); gap: 0.75rem; }
+.school-identity { display: flex; align-items: center; padding: var(--home-inset); border-block-end: var(--home-line); background-color: rgba(var(--v-theme-primary), 0.12); gap: 0.75rem; }
 .school-emblem { color: rgb(var(--v-action-primary)); }
 .school-details { display: grid; padding: var(--home-inset); margin: 0; gap: 1rem 1.5rem; }
 .school-details dd { margin: 0.25rem 0 0; font-weight: 500; overflow-wrap: anywhere; }

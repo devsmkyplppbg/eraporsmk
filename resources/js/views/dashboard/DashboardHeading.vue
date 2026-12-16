@@ -38,8 +38,9 @@ defineProps({
   align-items: center;
   padding: var(--home-inset);
   border-block-end: var(--home-line);
-  background-color: rgba(var(--v-theme-primary), 0.055);
-  color: rgb(var(--v-theme-on-surface));
+  background-color: rgb(var(--v-action-primary));
+  background-image: linear-gradient(110deg, rgb(var(--v-action-primary)) 20%, rgb(var(--v-action-info)));
+  color: rgb(var(--v-action-on-fill));
   gap: 0.875rem 1.5rem;
   overflow-wrap: anywhere;
 }
@@ -47,6 +48,7 @@ defineProps({
 .home-heading__copy { min-inline-size: 0; }
 .home-heading h2 {
   margin: 0;
+  color: inherit;
   font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem);
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -54,8 +56,8 @@ defineProps({
 }
 .home-heading__copy p { margin: 0.375rem 0 0; line-height: 1.45; }
 .home-heading__term { display: flex; align-items: center; margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; gap: 0.625rem; min-inline-size: 0; }
-.home-heading__term .v-icon { flex: none; color: rgb(var(--v-action-primary)); }
-.home-heading__term small { display: block; color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity)); font-size: 0.8125rem; font-weight: 400; }
+.home-heading__term .v-icon { flex: none; color: inherit; }
+.home-heading__term small { display: block; font-size: 0.8125rem; font-weight: 400; }
 
 @media (max-width: 599.98px) {
   .home-heading__term { flex-basis: 100%; }

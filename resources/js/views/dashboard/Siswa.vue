@@ -159,7 +159,7 @@ onMounted(fetchData)
         </dl>
       </section>
 
-      <section class="profile-section">
+      <section class="profile-section profile-contact">
         <h3 class="text-subtitle-1">
           Kontak dan alamat
         </h3>
@@ -199,7 +199,7 @@ onMounted(fetchData)
         </dl>
       </section>
 
-      <section class="profile-section">
+      <section class="profile-section profile-class">
         <h3 class="text-subtitle-1">
           Kelas dan sekolah
         </h3>
@@ -335,9 +335,16 @@ onMounted(fetchData)
   padding-block-start: var(--home-inset);
 }
 
-.profile-section h3 {
-  margin-block: 0 0.75rem;
+.profile-contact { --section-tone: var(--v-theme-info); --section-ink: var(--v-action-info); }
+.profile-class { --section-tone: var(--v-theme-success); --section-ink: var(--v-action-success); }
+.family-details { --section-tone: var(--v-theme-warning); --section-ink: var(--v-action-warning); }
+.profile-section :is(h3, summary) {
+  padding-inline: 0.75rem;
+  border-radius: var(--v-border-radius, 6px);
+  background-color: rgba(var(--section-tone, var(--v-theme-primary)), 0.13);
+  color: rgb(var(--section-ink, var(--v-action-primary)));
 }
+.profile-section h3 { margin-block: 0 0.75rem; padding-block: 0.375rem; }
 
 .profile-grid {
   display: grid;

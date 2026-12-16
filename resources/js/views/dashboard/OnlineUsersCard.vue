@@ -149,10 +149,11 @@ onBeforeUnmount(() => {
   container-type: inline-size;
 
   --presence-inset: var(--home-inset, 1.25rem);
+  --status-tone: var(--v-theme-secondary);
   --status-ink: var(--v-action-secondary);
 }
-.has-activity { --status-ink: var(--v-action-success); }
-.is-stale { --status-ink: var(--v-action-warning); }
+.has-activity { --status-tone: var(--v-theme-success); --status-ink: var(--v-action-success); }
+.is-stale { --status-tone: var(--v-theme-warning); --status-ink: var(--v-action-warning); }
 
 .presence-head {
   display: flex;
@@ -160,6 +161,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding: var(--presence-inset);
+  background-color: rgba(var(--status-tone), 0.13);
   gap: 0.5rem 1rem;
 }
 
