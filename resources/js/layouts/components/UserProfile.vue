@@ -127,9 +127,9 @@ const userProfileList = [
                 <h6 class="text-h6 font-weight-medium">
                   {{ userData.name }}
                 </h6>
-                <VListItemSubtitle class="text-disabled">
+                <span class="text-body-2 text-medium-emphasis">
                   {{ userData.email }}
-                </VListItemSubtitle>
+                </span>
               </div>
             </div>
           </VListItem>

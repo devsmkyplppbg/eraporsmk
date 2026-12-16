@@ -1246,7 +1246,7 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat']
             </VRow>
           </VCardText>
           <VDivider />
-          <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+          <VCardActions>
             <VBtn
               prepend-icon="tabler-x"
               color="secondary"
@@ -1257,11 +1257,12 @@ const dataStatus = ['Anak Kandung', 'Anak Tiri', 'Anak Angkat']
             </VBtn>
             <VBtn
               prepend-icon="tabler-refresh"
+              variant="elevated"
               type="submit"
             >
-              Perbaharui
+              Perbarui
             </VBtn>
-          </VCardText>
+          </VCardActions>
         </VCard>
       </VForm>
     </VDialog>

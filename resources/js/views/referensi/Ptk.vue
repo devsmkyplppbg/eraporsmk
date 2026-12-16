@@ -802,11 +802,12 @@ const confirmDelete = async () => {
             </VRow>
           </VCardText>
           <VDivider />
-          <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+          <VCardActions>
             <VBtn
               v-if="detilData?.jenis_ptk_id === 97 || detilData?.jenis_ptk_id === 98"
               prepend-icon="tabler-trash"
               color="error"
+              variant="elevated"
               @click="hapus(detilData?.guru_id)"
             >
               Hapus
@@ -822,11 +823,12 @@ const confirmDelete = async () => {
             </VBtn>
             <VBtn
               prepend-icon="tabler-refresh"
+              variant="elevated"
               type="submit"
             >
-              Perbaharui
+              Perbarui
             </VBtn>
-          </VCardText>
+          </VCardActions>
         </VCard>
       </VForm>
     </VDialog>

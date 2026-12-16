@@ -225,11 +225,12 @@ const confirmAlert = () => {
         </tbody>
       </VTable>
       <VDivider />
-      <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+      <VCardActions>
         <VBtn
           prepend-icon="tabler-x"
           size="small"
           color="secondary"
+          variant="flat"
           :loading="loadingBtn"
           :disabled="loadingBtn"
           @click="$emit('update:isDialogVisible', false)"
@@ -239,6 +240,7 @@ const confirmAlert = () => {
         <VBtn
           v-if="subMapel"
           prepend-icon="tabler-file-export"
+          variant="elevated"
           size="small"
           :loading="loadingBtn"
           :disabled="loadingBtn"
@@ -246,7 +248,7 @@ const confirmAlert = () => {
         >
           Generate Nilai
         </VBtn>
-      </VCardText>
+      </VCardActions>
     </VCard>
     <AlertDialog
       v-model:is-dialog-visible="isAlertDialogVisible"

@@ -6,7 +6,7 @@ import {
 const shortcuts = [
   {
     icon: 'tabler-device-mobile',
-    title: 'Vertical',
+    title: 'Vertikal',
     value: Layout.Vertical,
   },
   {

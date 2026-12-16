@@ -115,7 +115,7 @@ watch(props, () => {
           Mapping Rombel ({{ props.tpMapel }}) akan ikut terhapus.
         </template>
       </VCardText>
-      <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+      <VCardActions>
         <VBtn
           prepend-icon="tabler-x"
           color="secondary"
@@ -126,12 +126,14 @@ watch(props, () => {
         </VBtn>
         <VBtn
           prepend-icon="tabler-trash"
+          color="error"
+          variant="elevated"
           :disabled="ada"
           @click="deleteData"
         >
           Hapus
         </VBtn>
-      </VCardText>
+      </VCardActions>
     </VCard>
   </VDialog>
 </template>

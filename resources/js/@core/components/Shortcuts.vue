@@ -34,7 +34,7 @@ const configStore = useConfigStore()
       >
         <VCardItem class="py-3">
           <h6 class="text-base font-weight-medium">
-            Layout
+            Tata letak navigasi
           </h6>
         </VCardItem>
 
@@ -65,8 +65,15 @@ const configStore = useConfigStore()
                     :icon="shortcut.icon"
                   />
                 </VAvatar>
-                <span class="d-block text-base font-weight-medium mt-3">{{ shortcut.title }}</span>
-                <span class="d-block text-sm">{{ shortcut.subtitle }}</span>
+                <span class="d-flex align-center justify-center gap-1 text-base font-weight-medium mt-3">
+                  {{ shortcut.title }}
+                  <VIcon
+                    v-if="configStore.appContentLayoutNav === shortcut.value"
+                    icon="tabler-check"
+                    size="18"
+                    aria-hidden="true"
+                  />
+                </span>
               </button>
             </VCol>
           </VRow>
@@ -81,5 +88,10 @@ const configStore = useConfigStore()
 
 .shortcut-icon:hover {
   background-color: rgba(var(--v-theme-on-surface), var(--v-hover-opacity));
+}
+
+.shortcut-icon[aria-pressed="true"] {
+  background-color: rgba(var(--v-theme-primary), var(--v-selected-opacity));
+  color: rgb(var(--v-action-primary));
 }
 </style>

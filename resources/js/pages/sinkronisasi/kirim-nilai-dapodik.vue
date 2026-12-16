@@ -148,13 +148,12 @@ const confirmDialog = () => {
       <template v-if="!lengkap">
         <VCardText class="mt-4">
           <VAlert
-            color="info"
+            type="info"
+            title="Pengaturan Web Services Dapodik"
+            variant="tonal"
             class="mb-4"
           >
-            <h2 class="mt-4 mb-4 text-white">
-              Pengaturan Web Services Dapodik
-            </h2>
-            <p>Untuk melakukan pengiriman nilai e-Rapor ke Dapodik, silahkan isi form dibawah ini:</p>
+            Untuk mengirim nilai e-Rapor ke Dapodik, isi formulir di bawah ini.
           </VAlert>
           <VForm
             ref="refVForm"
@@ -243,15 +242,13 @@ const confirmDialog = () => {
       </template>
       <template v-else>
         <VCardText class="mt-4">
-          <VAlert color="warning">
-            <h2 class="mt-4 mb-4 text-white">
-              Informasi Penting
-            </h2>
-            <p>
-              Prioritaskan pengiriman nilai semester pada tingkat akhir, nilai rapor 5 semester untuk siswa kelas 12
-              dan
-              7 semester untuk siswa kelas 13 ke Dapodik
-            </p>
+          <VAlert
+            type="warning"
+            title="Informasi Penting"
+            variant="tonal"
+          >
+            Prioritaskan pengiriman nilai tingkat akhir ke Dapodik: nilai rapor 5 semester untuk siswa kelas 12
+            dan 7 semester untuk siswa kelas 13.
           </VAlert>
         </VCardText>
         <VTabs

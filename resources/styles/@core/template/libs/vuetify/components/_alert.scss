@@ -6,6 +6,11 @@ $alert-prepend-icon-font-size: 1.375rem !important;
 .v-alert {
   .v-alert__content {
     line-height: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  &.v-alert--variant-tonal .v-alert__content {
+    color: rgb(var(--v-theme-on-surface));
   }
 
   &:not(.v-alert--prominent) .v-alert__prepend {

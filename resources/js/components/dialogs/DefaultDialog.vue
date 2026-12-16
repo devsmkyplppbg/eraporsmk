@@ -81,16 +81,15 @@ watch(() => props.isDialogVisible, () => { gagal.value = false })
           Permintaan tidak selesai. Periksa isian dan koneksi, lalu coba lagi.
         </VAlert>
         <slot name="content" />
-      </VCardText>
-      <VCardText
-        v-if="$slots.table"
-        class="pt-0"
-        style="max-height: 55vh; overflow-y: auto;"
-      >
-        <slot name="table" />
+        <div
+          v-if="$slots.table"
+          class="mt-4"
+        >
+          <slot name="table" />
+        </div>
       </VCardText>
       <VDivider />
-      <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5">
+      <VCardActions>
         <VBtn
           prepend-icon="tabler-x"
           color="secondary"
@@ -111,7 +110,7 @@ watch(() => props.isDialogVisible, () => { gagal.value = false })
         >
           Simpan
         </VBtn>
-      </VCardText>
+      </VCardActions>
       <VOverlay
         v-model="confirmed"
         contained

@@ -366,7 +366,7 @@ const reFectDetil = async () => [
           </VTable>
         </VCardText>
         <VDivider />
-        <VCardText class="d-flex justify-end flex-wrap gap-3 pt-5 overflow-visible">
+        <VCardActions>
           <VBtn
             prepend-icon="tabler-x"
             color="secondary"
@@ -375,7 +375,7 @@ const reFectDetil = async () => [
           >
             Tutup
           </VBtn>
-        </VCardText>
+        </VCardActions>
       </VCard>
     </VDialog>
     <AnggotaRombelDialog
