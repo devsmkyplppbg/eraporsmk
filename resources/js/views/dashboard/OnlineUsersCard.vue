@@ -161,8 +161,10 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding: var(--presence-inset);
+  border-block-end: var(--home-line);
   background-color: rgba(var(--status-tone), 0.13);
   gap: 0.5rem 1rem;
+  min-block-size: var(--panel-header-min);
 }
 
 .presence-caption,
@@ -205,10 +207,7 @@ onBeforeUnmount(() => {
 }
 .presence-count small { font-size: 0.8125rem; font-weight: 400; }
 
-.presence-body {
-  border-block-start: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
-  padding-inline: var(--presence-inset);
-}
+.presence-body { padding-inline: var(--presence-inset); }
 .presence-list { padding: 0; margin: 0; list-style: none; }
 
 .presence-person {
@@ -249,6 +248,15 @@ onBeforeUnmount(() => {
 }
 
 @container (max-width: 26rem) {
+  .presence-head {
+    display: grid;
+    align-content: center;
+    gap: 0.25rem 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .presence-head > div { display: contents; }
+  .presence-caption { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .presence-count { font-size: 1.25rem; grid-column: 2; grid-row: 1; line-height: 1.2; }
   .presence-person { grid-template-columns: auto minmax(0, 1fr); }
   .presence-initials { grid-row: span 2; }
   .presence-role { max-inline-size: none; }

@@ -43,6 +43,7 @@ const emit = defineEmits([
 ])
 
 const confirmed = ref(false)
+const titleId = useId()
 
 const updateModelValue = val => {
   emit('update:isDialogVisible', val)
@@ -79,29 +80,32 @@ watch(props, () => {
 <template>
   <VDialog
     max-width="500"
+    :aria-labelledby="titleId"
     :model-value="props.isDialogVisible"
     @update:model-value="updateModelValue"
   >
     <DialogCloseBtn @click="onCancel" />
-    <VCard class="text-center px-2 px-sm-10 py-6">
-      <VCardText>
-        <VAvatar
-          color="warning"
-          variant="outlined"
-          size="88"
-          class="my-4"
+    <VCard
+      class="dialog-notice"
+      data-tone="warning"
+    >
+      <header class="dialog-notice__head">
+        <span
+          class="dialog-notice__symbol"
           aria-hidden="true"
+        ><VIcon
+          icon="tabler-alert-triangle"
+          size="26"
+        /></span>
+        <h2
+          :id="titleId"
+          class="dialog-notice__title"
         >
-          <span class="text-5xl">!</span>
-        </VAvatar>
-
-        <h6 class="text-lg font-weight-medium">
           {{ props.confirmationQuestion }}
-        </h6>
-        <p>{{ props.confirmationText }}</p>
-      </VCardText>
-
-      <VCardText class="d-flex flex-wrap align-center justify-center gap-2">
+        </h2>
+      </header>
+      <VCardText>{{ props.confirmationText }}</VCardText>
+      <VCardActions>
         <VBtn
           prepend-icon="tabler-x"
           color="secondary"
@@ -118,7 +122,7 @@ watch(props, () => {
         >
           Yakin!
         </VBtn>
-      </VCardText>
+      </VCardActions>
     </VCard>
   </VDialog>
 
@@ -142,38 +146,11 @@ watch(props, () => {
       </VCardText>
     </VCard>
   </VDialog>
-  <VDialog
-    :model-value="props.isNotifVisible"
-    max-width="500"
-    @update:model-value="closeConfirm"
-  >
-    <DialogCloseBtn @click="closeConfirm" />
-    <VCard>
-      <VCardText class="text-center px-5 px-sm-10 py-6">
-        <VAvatar
-          :color="props.confirmColor"
-          variant="outlined"
-          size="88"
-          class="my-4"
-          aria-hidden="true"
-        >
-          <VIcon
-            :icon="props.confirmColor == 'success' ? 'tabler-checks' : 'tabler-alert-circle'"
-            size="38"
-          />
-        </VAvatar>
-        <h1 class="text-h4 mb-4">
-          {{ props.confirmTitle }}
-        </h1>
-        <p>{{ props.confirmMsg }}</p>
-        <VBtn
-          prepend-icon="tabler-check"
-          color="success"
-          @click="closeConfirm"
-        >
-          Ok
-        </VBtn>
-      </VCardText>
-    </VCard>
-  </VDialog>
+  <AlertDialog
+    :is-dialog-visible="props.isNotifVisible"
+    :confirm-color="props.confirmColor"
+    :confirm-title="props.confirmTitle"
+    :confirm-msg="props.confirmMsg"
+    @confirm="closeConfirm"
+  />
 </template>

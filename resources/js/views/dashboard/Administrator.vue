@@ -171,6 +171,9 @@ onMounted(fetchData)
 
 <style scoped>
 .school-dashboard {
+  /* Ruang untuk judul dan satu baris status, termasuk padding kedua panel. */
+  --panel-header-min: calc(2 * var(--home-inset) + 3.5rem);
+
   display: grid;
   align-items: start;
   gap: var(--home-gap);
@@ -229,7 +232,7 @@ onMounted(fetchData)
   line-height: 1.2;
 }
 
-.school-identity { display: flex; align-items: center; padding: var(--home-inset); border-block-end: var(--home-line); background-color: rgba(var(--v-theme-primary), 0.12); gap: 0.75rem; }
+.school-identity { display: flex; align-items: center; padding: var(--home-inset); border-block-end: var(--home-line); background-color: rgba(var(--v-theme-primary), 0.12); gap: 0.75rem; min-block-size: var(--panel-header-min); }
 .school-emblem { color: rgb(var(--v-action-primary)); }
 .school-details { display: grid; padding: var(--home-inset); margin: 0; gap: 1rem 1.5rem; }
 .school-details dd { margin: 0.25rem 0 0; font-weight: 500; overflow-wrap: anywhere; }

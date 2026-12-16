@@ -23,6 +23,16 @@ const emit = defineEmits([
   'confirm',
 ])
 
+const titleId = useId()
+
+const tone = computed(() => {
+  if (props.confirmColor === 'danger') return 'error'
+
+  return ['success', 'error', 'warning'].includes(props.confirmColor) ? props.confirmColor : 'info'
+})
+
+const icons = { success: 'tabler-circle-check', error: 'tabler-alert-circle', warning: 'tabler-alert-triangle', info: 'tabler-info-circle' }
+
 const updateModelValue = val => {
   emit('update:isDialogVisible', val)
 }
@@ -37,35 +47,40 @@ const onConfirmation = () => {
   <VDialog
     :model-value="props.isDialogVisible"
     max-width="500"
+    :aria-labelledby="titleId"
     @update:model-value="onConfirmation"
   >
     <DialogCloseBtn @click="onConfirmation" />
-    <VCard>
-      <VCardText class="text-center px-5 px-sm-10 py-6">
-        <VAvatar
-          variant="outlined"
-          :color="props.confirmColor"
-          size="88"
-          class="my-4"
+    <VCard
+      class="dialog-notice"
+      :data-tone="tone"
+    >
+      <header class="dialog-notice__head">
+        <span
+          class="dialog-notice__symbol"
           aria-hidden="true"
+        ><VIcon
+          :icon="icons[tone]"
+          size="26"
+        /></span>
+        <h2
+          :id="titleId"
+          class="dialog-notice__title"
         >
-          <VIcon
-            :icon="(props.confirmColor == 'success') ? 'tabler-checks' : 'tabler-alert-circle'"
-            size="38"
-          />
-        </VAvatar>
-        <h1 class="text-h4 mb-4">
           {{ props.confirmTitle }}
-        </h1>
-        <p>{{ props.confirmMsg }}</p>
+        </h2>
+      </header>
+      <VCardText>{{ props.confirmMsg }}</VCardText>
+      <VCardActions>
         <VBtn
+          color="primary"
+          variant="flat"
           prepend-icon="tabler-check"
-          color="success"
           @click="onConfirmation"
         >
-          Ok
+          OK
         </VBtn>
-      </VCardText>
+      </VCardActions>
     </VCard>
   </VDialog>
 </template>
