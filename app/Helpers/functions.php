@@ -1124,16 +1124,7 @@ function simpan_cek_sekolah($data){
     return $sekolah;
 }
 function label_nip_nuptk($person = NULL){
-    if(!$person){
-        return 'NIP. -';
-    }
+    // Kebijakan cetak rapor: nomor PTK selalu ditulis sebagai NUPTK, NIP tidak dicetak.
     $nuptk = $person->nuptk ?? NULL;
-    $nip = $person->nip ?? NULL;
-    if(!empty($nuptk)){
-        return 'NUPTK. '.$nuptk;
-    }
-    if(!empty($nip)){
-        return 'NIP. '.$nip;
-    }
-    return 'NIP. -';
+    return 'NUPTK. '.(!empty($nuptk) ? $nuptk : '-');
 }

@@ -416,6 +416,7 @@ class CetakController extends Controller
 			'nilai_pkl' => function($query){
 				$query->with(['tp']);
 				$query->where('pkl_id', request()->route('pkl_id'));
+				$query->terencana();
 			},
 			'absensi_pkl' => function($query){
 				$query->where('pkl_id', request()->route('pkl_id'));

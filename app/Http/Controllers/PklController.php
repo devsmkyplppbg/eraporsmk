@@ -204,10 +204,14 @@ class PklController extends Controller
         $text = 'Rencana Penilaian PKL';
         if(request()->aksi == 'nilai'){
             $text = 'Nilai PKL';
+            $rencana = TpPkl::where('pkl_id', request()->pkl_id)->pluck('tp_id')->all();
             foreach(request()->nilai as $uuid => $nilai){
                 $segments = Str::of($uuid)->split('/[\s#]+/');
                 $peserta_didik_id = $segments->last();
                 $tp_id = $segments->first();
+                if(!in_array($tp_id, $rencana, true)){
+                    continue;
+                }
                 NilaiPkl::updateOrCreate(
                     [
                         'peserta_didik_id' => $peserta_didik_id,
@@ -339,6 +343,10 @@ class PklController extends Controller
                 $insert++;
             }
             TpPkl::where('pkl_id', request()->pkl_id)->whereNotIn('tp_id', request()->tp_id)->delete();
+            if(request()->tp_id){
+                // Nilai milik TP yang sudah keluar dari rencana ikut dibersihkan.
+                NilaiPkl::where('pkl_id', request()->pkl_id)->whereNotIn('tp_id', TpPkl::where('pkl_id', request()->pkl_id)->select('tp_id'))->delete();
+            }
             $anggota_akt_pd = AnggotaAktPd::whereHas('anggota_rombel', function($query){
                 $query->where('rombongan_belajar_id', request()->rombongan_belajar_id);
             })->where('akt_pd_id', request()->akt_pd_id)->get();
@@ -383,6 +391,7 @@ class PklController extends Controller
             })->with([
                 'nilai_pkl' => function($query){
                     $query->where('pkl_id', request()->pkl_id);
+                    $query->terencana();
                 },
                 'absensi_pkl' => function($query){
                     $query->where('pkl_id', request()->pkl_id);
@@ -400,7 +409,8 @@ class PklController extends Controller
                 $query->whereHas('praktik_kerja_lapangan', function($query){
                     $query->where('guru_id', request()->guru_id);
                     $query->where('semester_id', request()->semester_id);
-                });    
+                });
+                $query->terencana();
             }]);
             $query->withWhereHas('praktik_kerja_lapangan', function($query){
                 $query->where('guru_id', request()->guru_id);

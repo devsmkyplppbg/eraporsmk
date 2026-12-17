@@ -258,7 +258,7 @@ class DashboardController extends Controller
             $relasi = 'all_pd_pkl';
             $anggota = fn ($q) => $q->whereHas('praktik_kerja_lapangan', $kelas);
             $dinilai = fn ($q) => $anggota($q)->whereHas('nilai_pkl', fn ($n) => $n
-                ->whereColumn('nilai_pkl.pkl_id', 'pd_pkl.pkl_id')->whereNotNull('nilai'));
+                ->whereColumn('nilai_pkl.pkl_id', 'pd_pkl.pkl_id')->whereNotNull('nilai')->terencana());
         } else {
             $relasi = 'anggota_rombel';
             $anggota = $kelas;
@@ -431,7 +431,7 @@ class DashboardController extends Controller
          ])->withCount([
             'pd_pkl',
             'pd_pkl as pd_pkl_dinilai' => function($query){
-               $query->has('nilai_pkl');
+               $query->whereHas('nilai_pkl', fn ($n) => $n->terencana());
             }
           ])->orderBy('mata_pelajaran_id')->get();
          $no = 1;
@@ -490,7 +490,7 @@ class DashboardController extends Controller
          ])->withCount([
             'pd_pkl',
             'pd_pkl as pd_pkl_dinilai' => function($query){
-               $query->has('nilai_pkl');
+               $query->whereHas('nilai_pkl', fn ($n) => $n->terencana());
             }
           ])->orderBy('mata_pelajaran_id')->get();
          $no = 1;
@@ -672,7 +672,7 @@ class DashboardController extends Controller
                   });
                });
             });
-            $query->withWhereHas('nilai_pkl');
+            $query->withWhereHas('nilai_pkl', fn ($n) => $n->terencana());
             $query->withSum('absensi_pkl as sakit', 'sakit');
             $query->withSum('absensi_pkl as izin', 'izin');
             $query->withSum('absensi_pkl as alpa', 'alpa');

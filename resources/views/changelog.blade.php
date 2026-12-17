@@ -1,4 +1,10 @@
 <div class="changelog">
+    <h3>Versi 8.0.7</h3>
+    <ol>
+        <li><b class="text-error">[Perbaikan]</b> Rapor PKL hanya mencetak Tujuan Pembelajaran yang masih ada di rencana penilaian; nilai dari TP yang sudah dihapus tidak ikut tercetak.</li>
+        <li><b class="text-error">[Perbaikan]</b> Semua cetak rapor menuliskan NUPTK, tidak lagi NIP. Bila NUPTK belum terisi, tercetak &quot;NUPTK. -&quot;.</li>
+        <li><b class="text-error">[Perbaikan]</b> Menghapus TP dari rencana penilaian PKL sekaligus membersihkan nilai TP tersebut, sehingga status sudah dinilai tidak menghitung nilai yang tidak terpakai.</li>
+    </ol>
     <h3>Versi 8.0.6</h3>
     <ol>
         <li><b class="text-success">[Pembaruan]</b> Foto profil kini mengikuti foto dari SSO: setiap login lewat SSO mengambil foto terbaru dari server SSO, sehingga perubahan foto di sana langsung terlihat di sini.</li>

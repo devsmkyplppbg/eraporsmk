@@ -33,7 +33,8 @@ class PendingStudentsTest extends TestCase
             CREATE TABLE nilai_akhir (anggota_rombel_id TEXT, pembelajaran_id TEXT, nilai INTEGER, deleted_at TEXT);
             CREATE TABLE praktik_kerja_lapangan (pkl_id TEXT PRIMARY KEY, rombongan_belajar_id TEXT, semester_id TEXT, sekolah_id TEXT);
             CREATE TABLE pd_pkl (peserta_didik_id TEXT, pkl_id TEXT);
-            CREATE TABLE nilai_pkl (peserta_didik_id TEXT, pkl_id TEXT, nilai INTEGER);
+            CREATE TABLE tp_pkl (tp_pkl_id TEXT PRIMARY KEY, tp_id TEXT, pkl_id TEXT);
+            CREATE TABLE nilai_pkl (peserta_didik_id TEXT, pkl_id TEXT, tp_id TEXT, nilai INTEGER);
             INSERT INTO ref.semester VALUES ('20261','2026/2027 Ganjil'),('20252','2025/2026 Genap');
             INSERT INTO teams VALUES (1,'2026/2027 Ganjil'),(2,'2025/2026 Genap');
             INSERT INTO roles VALUES (1,'guru');
@@ -94,7 +95,8 @@ class PendingStudentsTest extends TestCase
         foreach ([['a','aktif'], ['a','kedua'], ['b','aktif'], ['b','lama'], ['d','lama']] as [$pd, $pkl]) {
             DB::table('pd_pkl')->insert(['peserta_didik_id' => $pd, 'pkl_id' => $pkl]);
         }
-        DB::table('nilai_pkl')->insert([['peserta_didik_id' => 'a', 'pkl_id' => 'kedua', 'nilai' => 0], ['peserta_didik_id' => 'b', 'pkl_id' => 'lama', 'nilai' => 92]]);
+        DB::table('tp_pkl')->insert([['tp_pkl_id' => 'tp-1', 'tp_id' => 'tp-a', 'pkl_id' => 'kedua'], ['tp_pkl_id' => 'tp-2', 'tp_id' => 'tp-b', 'pkl_id' => 'lama']]);
+        DB::table('nilai_pkl')->insert([['peserta_didik_id' => 'a', 'pkl_id' => 'kedua', 'tp_id' => 'tp-a', 'nilai' => 0], ['peserta_didik_id' => 'b', 'pkl_id' => 'lama', 'tp_id' => 'tp-b', 'nilai' => 92]]);
         $rekap = $this->rekap(self::PKL);
         $this->assertSame([1, 2], [$rekap['pd_pkl_dinilai'], $rekap['pd_pkl_count']]);
         $this->daftar(self::PKL)->assertOk()->assertExactJson(['siswa' => [['peserta_didik_id' => 'b', 'nama' => 'BUDI']]]);
