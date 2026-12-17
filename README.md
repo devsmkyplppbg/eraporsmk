@@ -1,4 +1,4 @@
-<p align="center"><img src="http://app.erapor-smk.net/logo.png" width="600"></p>
+<p align="center"><img src="resources/images/logos/logo.png" width="300" alt="e-Rapor SMK"></p>
 
 ## Server Requirements
 
