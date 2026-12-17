@@ -56,7 +56,7 @@ class AuthController extends Controller
                 'email' => $request->email,
                 'password' => $request->password,
             ];
-            $response = Http::post('http://sync.erapor-smk.net/api/v8/register', $data_sync);
+            $response = Http::post(erapor_url('register_url'), $data_sync);
             $data = $response->object();
             if($response->successful()){
                 return $this->create_user($data, $request->email, $request->password);

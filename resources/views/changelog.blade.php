@@ -8,6 +8,8 @@
         <li><b class="text-error">[Perbaikan]</b> Nama Ayah/Ibu/Wali yang kosong tidak lagi tercetak &quot;0&quot; pada rapor bagian Identitas Peserta Didik, melainkan &quot;-&quot;.</li>
         <li><b class="text-error">[Perbaikan]</b> Pekerjaan Ayah/Ibu/Wali ikut tercetak &quot;-&quot; bila nama orang tua/wali kosong, tidak lagi menampilkan &quot;Tidak bekerja&quot;.</li>
         <li><b class="text-error">[Perbaikan]</b> Sinkronisasi Dapodik menyimpan nama orang tua/wali yang kosong sebagai kosong, bukan angka 0.</li>
+        <li><b class="text-error">[Perbaikan]</b> Alamat server pusat e-Rapor (sinkronisasi, kirim data, registrasi, cek versi) kini diatur lewat .env karena domain lama erapor-smk.net sudah tidak aktif. Bila belum diisi, aplikasi menampilkan pesan jelas alih-alih menunggu koneksi ke alamat yang mati.</li>
+        <li><b class="text-error">[Perbaikan]</b> Logo pada README memakai berkas di dalam repositori, tidak lagi alamat gambar di domain yang mati.</li>
     </ol>
     <h3>Versi 8.0.7</h3>
     <ol>

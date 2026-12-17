@@ -679,12 +679,6 @@ class Dapodik extends Command
             Ptk::onlyTrashed()->where('sekolah_id', $user->sekolah_id)->where('is_dapodik', 1)->whereIn('guru_id_dapodik', $dapodik)->restore();
         }
     }
-    private function ambil_referensi($data_sync){
-        return NULL;
-        $server = 'http://api.erapor-smk.net/api';
-        $response = Http::withBasicAuth('masadi', '@Bismill4h#')->post($server.'/dapodik', $data_sync);
-        return $response->object();
-    }
     private function simpan_guru($data, $user, $semester){
         if($data){
             $this->proses_wilayah($data->wilayah, TRUE);

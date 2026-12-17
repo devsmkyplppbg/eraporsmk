@@ -50,19 +50,27 @@ function jam_sinkron(){
     $jam_sinkron = Carbon::now()->timezone($timezone)->isBetween($start, $end, false);
     return $jam_sinkron;
 }
+function erapor_url($key){
+    // Domain erapor-smk.net sudah mati; tanpa ERAPOR_*_URL jangan tembak host yang tidak ada.
+    $url = config('erapor.'.$key);
+    if(!$url){
+        throw new \RuntimeException('Alamat server e-Rapor belum diatur (ERAPOR_'.strtoupper(str_replace('_url', '', $key)).'_URL).');
+    }
+    return $url;
+}
 function http_client($satuan, $data_sync){
     $response = Http::withOptions([
         'verify' => false,
     ])->withHeaders([
         'x-api-key'  => $data_sync['sekolah_id'],
         'x-api-npsn' => $data_sync['npsn'] ?? NULL,
-    ])->retry(3, 100)->post(config('erapor.api_url').$satuan, $data_sync);
+    ])->retry(3, 100)->post(erapor_url('api_url').$satuan, $data_sync);
     return $response->object();
 }
 function http_dashboard($satuan, $data_sync){
     $response = Http::withOptions([
         'verify' => false,
-    ])->retry(3, 100)->post(config('erapor.dashboard_url').$satuan, $data_sync);
+    ])->retry(3, 100)->post(erapor_url('dashboard_url').$satuan, $data_sync);
     return $response->object();
 }
 function getMatev($sekolah_id, $npsn, $semester_id){
@@ -440,7 +448,10 @@ function cekDiff($last, $head){
 function cekUpdate(){
     $tersedia = FALSE;
     try {
-        $response = Http::post('sync.erapor-smk.net/api/v8/version');
+        if(!config('erapor.version_url')){
+            return $tersedia;
+        }
+        $response = Http::post(config('erapor.version_url'));
         if($response->successful()){
             $version = $response->object();
             if (version_compare($version->version, get_setting('app_version')) > 0) {
