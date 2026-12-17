@@ -900,11 +900,11 @@ function simpan_pd($data, $deleted_at){
             'diterima_kelas'    => ($data->diterima_dikelas ?? false) ? (($data->diterima_dikelas->rombongan_belajar ?? false) ? $data->diterima_dikelas->rombongan_belajar->nama : NULL) : NULL,
             'kode_wilayah' 		=> $data->kode_wilayah,
             'email' 			=> $data->email,
-            'nama_ayah' 		=> ($data->nama_ayah) ?? 0,
-            'nama_ibu' 			=> ($data->nama_ibu_kandung) ?? 0,
+            'nama_ayah' 		=> ($data->nama_ayah ?? '') ?: NULL,
+            'nama_ibu' 			=> ($data->nama_ibu_kandung ?? '') ?: NULL,
             'kerja_ayah' 		=> (isset($data->pekerjaan_id_ayah) && in_array($data->pekerjaan_id_ayah, $pekerjaan_ids)) ? $data->pekerjaan_id_ayah : 1,
             'kerja_ibu' 		=> (isset($data->pekerjaan_id_ibu) && in_array($data->pekerjaan_id_ibu, $pekerjaan_ids)) ? $data->pekerjaan_id_ibu : 1,
-            'nama_wali' 		=> ($data->nama_wali) ?? 0,
+            'nama_wali' 		=> ($data->nama_wali ?? '') ?: NULL,
             'alamat_wali' 		=> ($data->alamat_jalan) ?? 0,
             'telp_wali' 		=> ($data->nomor_telepon_seluler) ?? 0,
             'kerja_wali' 		=> (isset($data->pekerjaan_id_wali) && in_array($data->pekerjaan_id_wali, $pekerjaan_ids)) ? $data->pekerjaan_id_wali : 1,
@@ -1127,6 +1127,11 @@ function label_nip_nuptk($person = NULL){
     // Kebijakan cetak rapor: nomor PTK selalu ditulis sebagai NUPTK, NIP tidak dicetak.
     $nuptk = $person->nuptk ?? NULL;
     return 'NUPTK. '.(!empty($nuptk) ? $nuptk : '-');
+}
+function nama_keluarga($nama){
+    // Dapodik lama menyimpan "0"/"" untuk nama yang tidak diisi; cetak "-" agar tidak muncul angka.
+    $nama = trim((string) $nama);
+    return in_array($nama, ['', '0', '-'], true) ? '-' : strtoupper($nama);
 }
 function label_nip($nip){
     // Pembimbing dunia kerja (instruktur DUDI) memakai NIP, bukan NUPTK.

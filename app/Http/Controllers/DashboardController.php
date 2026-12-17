@@ -381,15 +381,15 @@ class DashboardController extends Controller
                     'npsn' => $sekolah->npsn,
                 ] : null,
                 'ayah' => [
-                    'nama' => $pd->nama_ayah,
+                    'nama' => ($pd->nama_ayah ?? '') ?: null,
                     'pekerjaan' => $pd->pekerjaan_ayah?->nama,
                 ],
                 'ibu' => [
-                    'nama' => $pd->nama_ibu,
+                    'nama' => ($pd->nama_ibu ?? '') ?: null,
                     'pekerjaan' => $pd->pekerjaan_ibu?->nama,
                 ],
                 'wali' => [
-                    'nama' => $pd->nama_wali,
+                    'nama' => ($pd->nama_wali ?? '') ?: null,
                     'pekerjaan' => $pd->pekerjaan_wali?->nama,
                     'telepon' => $pd->telp_wali,
                 ],

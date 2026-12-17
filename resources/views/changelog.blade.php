@@ -1,4 +1,9 @@
 <div class="changelog">
+    <h3>Versi 8.0.10</h3>
+    <ol>
+        <li><b class="text-error">[Perbaikan]</b> Nama Ayah/Ibu/Wali yang kosong tidak lagi tercetak &quot;0&quot; pada rapor bagian Identitas Peserta Didik, melainkan &quot;-&quot;.</li>
+        <li><b class="text-error">[Perbaikan]</b> Sinkronisasi Dapodik menyimpan nama orang tua/wali yang kosong sebagai kosong, bukan angka 0.</li>
+    </ol>
     <h3>Versi 8.0.9</h3>
     <ol>
         <li><b class="text-error">[Perbaikan]</b> Rapor PKL mencetak NIP Pembimbing Dunia Kerja (instruktur DUDI) dari data perencanaan PKL; bila belum diisi tercetak &quot;NIP. -&quot;. Guru Pembimbing tetap NUPTK.</li>

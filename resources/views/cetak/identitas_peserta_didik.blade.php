@@ -104,13 +104,13 @@
             <td style="width: 5%;">&nbsp;</td>
             <td style="width: 35%;padding:5px;">a. Ayah</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ strtoupper($pd->nama_ayah) }}</td>
+            <td style="width: 58%">{{ nama_keluarga($pd->nama_ayah) }}</td>
         </tr>
         <tr>
             <td style="width: 5%;">&nbsp;</td>
             <td style="width: 35%;padding:5px;">b. Ibu</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ strtoupper($pd->nama_ibu) }}</td>
+            <td style="width: 58%">{{ nama_keluarga($pd->nama_ibu) }}</td>
         </tr>
         <tr>
             <td style="width: 5%;">12.</td>
