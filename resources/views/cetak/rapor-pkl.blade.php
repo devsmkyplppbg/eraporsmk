@@ -56,7 +56,7 @@
       @foreach ($pd->nilai_pkl as $item)
       <tr>
         <td>{{$item->tp->deskripsi}}</td>
-        <td class="text-center">{{$item->nilai}}</td>
+        <td class="text-center">{{ format_nilai($item->nilai) }}</td>
         <td>{{$item->deskripsi}}</td>
       </tr>
       @endforeach

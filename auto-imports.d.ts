@@ -51,6 +51,7 @@ declare global {
   const data_kompetensi: typeof import('./resources/js/utils/mixins.js')['data_kompetensi']
   const debouncedRef: typeof import('@vueuse/core')['debouncedRef']
   const debouncedWatch: typeof import('@vueuse/core')['debouncedWatch']
+  const decimalValidator: typeof import('./resources/js/@core/utils/validators.js')['decimalValidator']
   const defineAsyncComponent: typeof import('vue')['defineAsyncComponent']
   const defineComponent: typeof import('vue')['defineComponent']
   const definePage: typeof import('unplugin-vue-router/runtime')['definePage']
@@ -425,6 +426,7 @@ declare module 'vue' {
     readonly dataKompetensi: UnwrapRef<typeof import('./resources/js/utils/mixins.js')['dataKompetensi']>
     readonly debouncedRef: UnwrapRef<typeof import('@vueuse/core')['debouncedRef']>
     readonly debouncedWatch: UnwrapRef<typeof import('@vueuse/core')['debouncedWatch']>
+    readonly decimalValidator: UnwrapRef<typeof import('./resources/js/@core/utils/validators.js')['decimalValidator']>
     readonly defineAsyncComponent: UnwrapRef<typeof import('vue')['defineAsyncComponent']>
     readonly defineComponent: UnwrapRef<typeof import('vue')['defineComponent']>
     readonly definePage: UnwrapRef<typeof import('unplugin-vue-router/runtime')['definePage']>

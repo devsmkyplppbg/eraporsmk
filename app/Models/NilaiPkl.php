@@ -11,6 +11,21 @@ class NilaiPkl extends Model
     protected $table = 'nilai_pkl';
 	protected $primaryKey = 'nilai_pkl_id';
 	protected $guarded = [];
+    /**
+     * Masukan nilai (koma atau titik) menjadi angka 0..100 maksimal 2 desimal.
+     * Null berarti kosong atau tidak sah, sehingga nilai lama dihapus.
+     */
+    public static function angka($nilai)
+	{
+		if(is_string($nilai)){
+			$nilai = str_replace(',', '.', trim($nilai));
+		}
+		if($nilai === NULL || $nilai === '' || !is_numeric($nilai)){
+			return NULL;
+		}
+		$nilai = round((float) $nilai, 2);
+		return ($nilai >= 0 && $nilai <= 100) ? $nilai : NULL;
+	}
     public function scopeTerencana($query)
 	{
 		// Nilai hanya berlaku selama TP-nya masih ada di rencana penilaian PKL.

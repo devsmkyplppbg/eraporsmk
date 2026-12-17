@@ -1,4 +1,10 @@
 <div class="changelog">
+    <h3>Versi 8.0.8</h3>
+    <ol>
+        <li><b class="text-success">[Pembaruan]</b> Nilai PKL per Tujuan Pembelajaran kini menerima desimal (mis. 85,5), baik ditulis dengan koma maupun titik, maksimal 2 angka di belakang koma.</li>
+        <li><b class="text-success">[Pembaruan]</b> Rapor PKL mencetak nilai desimal apa adanya tanpa nol berlebih (85,5 tetap 85,5; 90 tampil 90).</li>
+        <li><b class="text-error">[Perbaikan]</b> Mengosongkan nilai PKL menghapus nilai tersimpan, tidak lagi menyimpan nilai kosong atau tidak sah di luar rentang 0-100.</li>
+    </ol>
     <h3>Versi 8.0.7</h3>
     <ol>
         <li><b class="text-error">[Perbaikan]</b> Rapor PKL hanya mencetak Tujuan Pembelajaran yang masih ada di rencana penilaian; nilai dari TP yang sudah dihapus tidak ikut tercetak.</li>

@@ -69,7 +69,7 @@ const getData = async postData => {
         arrayData.value.tp = getData.tp
         getData.siswa.forEach(siswa => {
           siswa.nilai_pkl.forEach(nilai => {
-            form.value.nilai[`${nilai.tp_id}#${siswa.peserta_didik_id}`] = nilai.nilai
+            form.value.nilai[`${nilai.tp_id}#${siswa.peserta_didik_id}`] = nilai.nilai === null ? null : String(Number(nilai.nilai)).replace('.', ',')
             form.value.deskripsi[`${nilai.tp_id}#${siswa.peserta_didik_id}`] = nilai.deskripsi
           })
           form.value.catatan[siswa.peserta_didik_id] = siswa.pd_pkl.catatan
@@ -299,7 +299,8 @@ const formReset = async () => {
                   <td class="align-top">
                     <AppTextField
                       v-model="form.nilai[`${tp.tp_id}#${siswa.peserta_didik_id}`]"
-                      :rules="[integerValidator, betweenValidator(form.nilai[`${tp.tp_id}#${siswa.peserta_didik_id}`], 0, 100)]"
+                      :rules="[decimalValidator, betweenValidator(form.nilai[`${tp.tp_id}#${siswa.peserta_didik_id}`], 0, 100)]"
+                      inputmode="decimal"
                       placeholder="0-100"
                     />
                   </td>

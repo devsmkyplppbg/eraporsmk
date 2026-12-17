@@ -212,14 +212,21 @@ class PklController extends Controller
                 if(!in_array($tp_id, $rencana, true)){
                     continue;
                 }
+                $kunci = [
+                    'peserta_didik_id' => $peserta_didik_id,
+                    'pkl_id' => request()->pkl_id,
+                    'tp_id' => $tp_id,
+                ];
+                $angka = NilaiPkl::angka($nilai);
+                if($angka === NULL){
+                    NilaiPkl::where($kunci)->delete();
+                    $insert++;
+                    continue;
+                }
                 NilaiPkl::updateOrCreate(
+                    $kunci,
                     [
-                        'peserta_didik_id' => $peserta_didik_id,
-                        'pkl_id' => request()->pkl_id,
-                        'tp_id' => $tp_id,
-                    ],
-                    [
-                        'nilai' => $nilai,
+                        'nilai' => $angka,
                         'deskripsi' => isset(request()->deskripsi[$uuid]) ? request()->deskripsi[$uuid] : NULL,
                     ]
                 );

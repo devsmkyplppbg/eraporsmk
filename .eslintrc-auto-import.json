@@ -377,6 +377,7 @@
     "notifyUser": true,
     "fileUrl": true,
     "labelRombel": true,
-    "unikMapel": true
+    "unikMapel": true,
+    "decimalValidator": true
   }
 }

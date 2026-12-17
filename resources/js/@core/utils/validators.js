@@ -1,4 +1,4 @@
-import { isEmpty, isEmptyArray, isNullOrUndefined } from './helpers'
+import { isEmpty, isEmptyArray, isNullOrUndefined } from './helpers.js'
 
 export const requiredValidator = value => {
   if (isNullOrUndefined(value) || isEmptyArray(value) || value === false)
@@ -27,7 +27,7 @@ export const passwordValidator = password => {
 export const confirmedValidator = (value, target) => value === target || 'Kombinasi password dan konfirmasi tidak sesuai'
 
 export const betweenValidator = (value, min, max) => {
-  const valueAsNumber = Number(value)
+  const valueAsNumber = Number(String(value ?? '').replace(',', '.'))
 
   return (value) ? (Number(min) <= valueAsNumber && Number(max) >= valueAsNumber) || `Masukkan angka antara ${min} dan ${max}` : null
 }
@@ -39,6 +39,16 @@ export const integerValidator = value => {
     return value.every(val => /^-?\d+$/.test(String(val))) || 'Harus berupa angka'
 
   return /^-?\d+$/.test(String(value)) || 'Harus berupa angka'
+}
+
+// Menerima desimal dengan koma atau titik, maksimal 2 angka di belakang.
+export const decimalValidator = value => {
+  if (isEmpty(value))
+    return true
+  if (Array.isArray(value))
+    return value.every(val => decimalValidator(val) === true) || 'Harus berupa angka'
+
+  return /^\d+(?:[.,]\d{1,2})?$/.test(String(value).trim()) || 'Harus berupa angka (maks. 2 desimal)'
 }
 
 export const regexValidator = (value, regex) => {

@@ -33,6 +33,26 @@ class PklNilaiTerencanaTest extends TestCase
         $this->assertSame(2, NilaiPkl::where('pkl_id', 'pkl-a')->count());
     }
 
+    public function test_nilai_desimal_diterima_dan_dicetak_ringkas(): void
+    {
+        $this->assertSame(85.5, NilaiPkl::angka('85,5'));
+        $this->assertSame(85.5, NilaiPkl::angka('85.5'));
+        $this->assertSame(85.56, NilaiPkl::angka(85.555));
+        $this->assertSame(90.0, NilaiPkl::angka('90'));
+        $this->assertSame('85,5', format_nilai(85.5));
+        $this->assertSame('90', format_nilai(90));
+    }
+
+    public function test_nilai_kosong_atau_di_luar_rentang_tidak_disimpan(): void
+    {
+        foreach (['', null, 'abc', '-1', '100,01', '101', 120] as $nilai) {
+            $this->assertNull(NilaiPkl::angka($nilai));
+        }
+
+        $request = ['nilai' => ['tp-rencana#pd-a' => '85,5']];
+        $this->assertSame(85.5, NilaiPkl::angka($request['nilai']['tp-rencana#pd-a']));
+    }
+
     public function test_label_cetak_selalu_nuptk_bukan_nip(): void
     {
         $this->assertSame('NUPTK. 123456', label_nip_nuptk((object) ['nuptk' => '123456', 'nip' => '999']));

@@ -1128,3 +1128,7 @@ function label_nip_nuptk($person = NULL){
     $nuptk = $person->nuptk ?? NULL;
     return 'NUPTK. '.(!empty($nuptk) ? $nuptk : '-');
 }
+function format_nilai($nilai){
+    // Desimal hanya tampil bila ada, pemisah koma: 90,00 -> 90 dan 85,50 -> 85,5.
+    return rtrim(rtrim(number_format((float) $nilai, 2, ',', ''), '0'), ',');
+}
