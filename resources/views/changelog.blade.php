@@ -1,22 +1,13 @@
 <div class="changelog">
-    <h3>Versi 8.0.11</h3>
-    <ol>
-        <li><b class="text-error">[Perbaikan]</b> Pekerjaan Ayah/Ibu/Wali ikut tercetak &quot;-&quot; bila nama orang tua/wali kosong, tidak lagi menampilkan &quot;Tidak bekerja&quot;.</li>
-    </ol>
-    <h3>Versi 8.0.10</h3>
-    <ol>
-        <li><b class="text-error">[Perbaikan]</b> Nama Ayah/Ibu/Wali yang kosong tidak lagi tercetak &quot;0&quot; pada rapor bagian Identitas Peserta Didik, melainkan &quot;-&quot;.</li>
-        <li><b class="text-error">[Perbaikan]</b> Sinkronisasi Dapodik menyimpan nama orang tua/wali yang kosong sebagai kosong, bukan angka 0.</li>
-    </ol>
-    <h3>Versi 8.0.9</h3>
-    <ol>
-        <li><b class="text-error">[Perbaikan]</b> Rapor PKL mencetak NIP Pembimbing Dunia Kerja (instruktur DUDI) dari data perencanaan PKL; bila belum diisi tercetak &quot;NIP. -&quot;. Guru Pembimbing tetap NUPTK.</li>
-    </ol>
     <h3>Versi 8.0.8</h3>
     <ol>
         <li><b class="text-success">[Pembaruan]</b> Nilai PKL per Tujuan Pembelajaran kini menerima desimal (mis. 85,5), baik ditulis dengan koma maupun titik, maksimal 2 angka di belakang koma.</li>
         <li><b class="text-success">[Pembaruan]</b> Rapor PKL mencetak nilai desimal apa adanya tanpa nol berlebih (85,5 tetap 85,5; 90 tampil 90).</li>
         <li><b class="text-error">[Perbaikan]</b> Mengosongkan nilai PKL menghapus nilai tersimpan, tidak lagi menyimpan nilai kosong atau tidak sah di luar rentang 0-100.</li>
+        <li><b class="text-error">[Perbaikan]</b> Rapor PKL mencetak NIP Pembimbing Dunia Kerja (instruktur DUDI) dari data perencanaan PKL; bila belum diisi tercetak &quot;NIP. -&quot;. Guru Pembimbing tetap NUPTK.</li>
+        <li><b class="text-error">[Perbaikan]</b> Nama Ayah/Ibu/Wali yang kosong tidak lagi tercetak &quot;0&quot; pada rapor bagian Identitas Peserta Didik, melainkan &quot;-&quot;.</li>
+        <li><b class="text-error">[Perbaikan]</b> Pekerjaan Ayah/Ibu/Wali ikut tercetak &quot;-&quot; bila nama orang tua/wali kosong, tidak lagi menampilkan &quot;Tidak bekerja&quot;.</li>
+        <li><b class="text-error">[Perbaikan]</b> Sinkronisasi Dapodik menyimpan nama orang tua/wali yang kosong sebagai kosong, bukan angka 0.</li>
     </ol>
     <h3>Versi 8.0.7</h3>
     <ol>
