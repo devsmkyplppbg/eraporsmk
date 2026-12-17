@@ -53,6 +53,8 @@
     --area-ink: var(--v-action-success);
   }
 
+  .layout-wrapper.window-scrolled { --nav-glass-opacity: 0.94; }
+
   [data-area]:not([data-area="beranda"]) .layout-page-content {
     .v-card:not([class*="bg-"]) {
       border: thin solid var(--area-line);

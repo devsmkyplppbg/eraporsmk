@@ -1,6 +1,8 @@
 <div class="changelog">
     <h3>Versi 8.0.5</h3>
     <ol>
+        <li><b class="text-error">[Perbaikan]</b> Tombol Login dan Masuk dengan SSO kembali selebar kolom isian, termasuk pada layar sentuh.</li>
+        <li><b class="text-success">[Pembaruan]</b> Bilah navigasi lebih pekat saat halaman digulir. Halaman berganti tanpa zoom, dan panah daftar Pengguna Online mengikuti keadaan buka atau tutup. Transisi ini mengikuti pengaturan Kurangi Gerakan.</li>
         <li><b class="text-error">[Perbaikan]</b> Pada beranda admin, bagian judul Pengguna Online dan Data Sekolah kini sama tinggi di HP maupun desktop.</li>
         <li><b class="text-success">[Pembaruan]</b> Dialog formulir memakai aksen ungu dan toska. Dialog konfirmasi dan hasil memakai warna serta ikon yang membedakan peringatan, keberhasilan, kegagalan, dan informasi.</li>
         <li><b class="text-success">[Pembaruan]</b> Data rujukan pekerjaan diperbarui mengikuti data Dapodik terbaru saat pembaruan aplikasi dijalankan.</li>

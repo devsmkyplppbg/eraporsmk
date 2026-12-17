@@ -66,7 +66,7 @@ watch([
     <PemilihRombelWalas />
 
     <RouterView v-slot="{ Component }">
-      <Transition name="zoom-fade">
+      <Transition name="app-transition-fade">
         <Suspense
           :timeout="0"
           @fallback="isFallbackStateActive = true"
@@ -82,19 +82,4 @@ watch([
 <style lang="scss">
 // As we are using `layouts` plugin we need its styles to be imported
 @use "@layouts/styles/default-layout";
-
-.zoom-fade-enter-active,
-.zoom-fade-leave-active {
-  transition: transform 0.35s, opacity 0.28s ease-in-out;
-}
-
-.zoom-fade-enter {
-  opacity: 0;
-  transform: scale(0.97);
-}
-
-.zoom-fade-leave-to {
-  opacity: 0;
-  transform: scale(1.03);
-}
 </style>

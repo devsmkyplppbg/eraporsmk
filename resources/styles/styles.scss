@@ -105,7 +105,8 @@
   :is(.layout-page-content, .layout-blank, .v-dialog) .v-btn:not(.v-tab),
   .layout-navbar :is(.v-btn--icon, .profile-menu-trigger) {
     min-block-size: 44px;
-    min-inline-size: 44px;
+
+    &:not(.v-btn--block) { min-inline-size: 44px; }
   }
 
   :is(.v-table, .student-documents__links) .v-btn :is(.tabler-eye, .tabler-file-type-pdf) {

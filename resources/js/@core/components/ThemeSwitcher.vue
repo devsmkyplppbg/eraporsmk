@@ -19,7 +19,10 @@ const toggleTheme = () => {
   timer = setTimeout(() => root.classList.remove('theme-transition'), 350)
 }
 
-onBeforeUnmount(() => clearTimeout(timer))
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  document.documentElement.classList.remove('theme-transition')
+})
 </script>
 
 <template>
@@ -43,25 +46,17 @@ onBeforeUnmount(() => clearTimeout(timer))
 </template>
 
 <style scoped>
-.theme-toggle :deep(.v-icon) {
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.theme-toggle.is-dark :deep(.v-icon) {
-  transform: rotate(180deg);
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle :deep(.v-icon) { transition: transform 180ms ease-out; }
+  .theme-toggle.is-dark :deep(.v-icon) { transform: rotate(180deg); }
 }
 </style>
 
 <style>
-/* Hanya aktif ~350ms selama pergantian tema, supaya tidak mengganggu animasi lain. */
-html.theme-transition,
-html.theme-transition body,
-html.theme-transition .v-application,
-html.theme-transition .v-card,
-html.theme-transition .v-sheet,
-html.theme-transition .v-list,
-html.theme-transition .v-field,
-html.theme-transition .v-table {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition :is(body, .v-application, .v-card, .v-sheet, .v-list, .v-field, .v-table) {
+    transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+  }
 }
 </style>

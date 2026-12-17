@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
         size="small"
         :aria-expanded="expanded"
         :aria-controls="listId"
-        :append-icon="expanded ? 'tabler-chevron-up' : 'tabler-chevron-down'"
+        append-icon="tabler-chevron-down"
         @click="expanded = !expanded"
       >
         {{ expanded ? 'Tampilkan lebih sedikit' : `Tampilkan ${users.length - previewSize} lainnya` }}
@@ -192,7 +192,10 @@ onBeforeUnmount(() => {
   inline-size: 0.5rem;
 }
 
+.presence-footer [aria-expanded="true"] :deep(.v-btn__append .v-icon) { transform: rotate(180deg); }
+
 @media (prefers-reduced-motion: no-preference) {
+  .presence-footer [aria-expanded] :deep(.v-btn__append .v-icon) { transition: transform 160ms ease-out; }
   .has-activity .presence-dot { animation: presence-pulse 1.4s ease-out 2; }
 
   @keyframes presence-pulse { 50% { box-shadow: 0 0 0 0.1875rem rgba(var(--v-theme-success), 0.14); } }
