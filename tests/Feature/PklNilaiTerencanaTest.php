@@ -80,5 +80,8 @@ class PklNilaiTerencanaTest extends TestCase
         $this->assertSame('NUPTK. 123456', label_nip_nuptk((object) ['nuptk' => '123456', 'nip' => '999']));
         $this->assertSame('NUPTK. -', label_nip_nuptk((object) ['nuptk' => null, 'nip' => '999']));
         $this->assertSame('NUPTK. -', label_nip_nuptk(null));
+        $this->assertSame('NIP. 197008221989031001', label_nip('197008221989031001'));
+        $this->assertSame('NIP. -', label_nip('-'));
+        $this->assertSame('NIP. -', label_nip(null));
     }
 }

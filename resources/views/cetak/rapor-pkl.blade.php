@@ -112,7 +112,7 @@
     <p>
       <strong><u>{{$pd->pd_pkl->praktik_kerja_lapangan->instruktur}}</u></strong>
       <br />
-      NUPTK. -
+      {{ label_nip($pd->pd_pkl->praktik_kerja_lapangan->nip) }}
     </p>
     </td>
     </tr>

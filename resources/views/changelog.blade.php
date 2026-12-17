@@ -1,4 +1,8 @@
 <div class="changelog">
+    <h3>Versi 8.0.9</h3>
+    <ol>
+        <li><b class="text-error">[Perbaikan]</b> Rapor PKL mencetak NIP Pembimbing Dunia Kerja (instruktur DUDI) dari data perencanaan PKL; bila belum diisi tercetak &quot;NIP. -&quot;. Guru Pembimbing tetap NUPTK.</li>
+    </ol>
     <h3>Versi 8.0.8</h3>
     <ol>
         <li><b class="text-success">[Pembaruan]</b> Nilai PKL per Tujuan Pembelajaran kini menerima desimal (mis. 85,5), baik ditulis dengan koma maupun titik, maksimal 2 angka di belakang koma.</li>
