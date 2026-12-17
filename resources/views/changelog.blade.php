@@ -1,5 +1,15 @@
 <div class="changelog">
-    <h3>Versi 8.0.5</h3>
+    <h3>Versi 8.0.6</h3>
+    <ol>
+        <li><b class="text-success">[Pembaruan]</b> Foto profil kini mengikuti foto dari SSO: setiap login lewat SSO mengambil foto terbaru dari server SSO, sehingga perubahan foto di sana langsung terlihat di sini.</li>
+        <li><b class="text-success">[Pembaruan]</b> Foto dari SSO disimpan sebagai alamat lengkap, bukan disalin ke penyimpanan lokal, jadi foto selalu sama dengan yang dipakai di aplikasi lain.</li>
+        <li><b class="text-error">[Perbaikan]</b> Akun yang belum punya foto di SSO tetap memakai foto terakhirnya; balasan SSO tanpa foto tidak menghapus foto yang sudah ada.</li>
+        <li><b class="text-error">[Perbaikan]</b> Foto profil yang berasal dari SSO sekarang tampil benar di bilah pengguna, halaman profil, dan potret PTK maupun peserta didik, tidak lagi dianggap path penyimpanan lokal.</li>
+        <li><b class="text-success">[Pembaruan]</b> Foto hasil unggahan manual di halaman profil tetap tersimpan seperti biasa dan akan tergantikan foto SSO pada login SSO berikutnya.</li>
+    </ol>
+    <legend>
+        <h3>Versi 8.0.5</h3>
+    </legend>
     <ol>
         <li><b class="text-error">[Perbaikan]</b> Tombol Login dan Masuk dengan SSO kembali selebar kolom isian, termasuk pada layar sentuh.</li>
         <li><b class="text-success">[Pembaruan]</b> Bilah navigasi lebih pekat saat halaman digulir. Halaman berganti tanpa zoom, dan panah daftar Pengguna Online mengikuti keadaan buka atau tutup. Transisi ini mengikuti pengaturan Kurangi Gerakan.</li>

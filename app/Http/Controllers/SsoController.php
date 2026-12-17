@@ -163,8 +163,29 @@ class SsoController extends Controller
         if (!$user || (isset($user->active) && !$user->active))
             return $this->gagal('sso_user');
 
+        /* Foto di SSO adalah sumber kebenaran: URL absolutnya disimpan apa
+           adanya ke profile_photo_path (kolom ini juga dipakai cookie
+           `profilePhotoPath` di frontend). Balasan tanpa foto tidak
+           menghapus foto yang sudah ada. */
+        $foto = trim((string) ($info['picture'] ?? $info['avatar'] ?? ''));
+
+        if ($foto !== '' && !str_starts_with($foto, 'http')) {
+            $foto = rtrim($sso['issuer'], '/').'/'.ltrim($foto, '/');
+        }
+
+        $berubah = false;
+
         if (empty($user->sso_email)) {
             $user->sso_email = $email;
+            $berubah = true;
+        }
+
+        if ($foto !== '' && $user->getRawOriginal('profile_photo_path') !== $foto) {
+            $user->profile_photo_path = $foto;
+            $berubah = true;
+        }
+
+        if ($berubah) {
             $user->save();
         }
         $semester = Semester::where('periode_aktif', 1)->first()

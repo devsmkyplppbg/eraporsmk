@@ -67,10 +67,17 @@ class User extends Authenticatable
         }
         return $last_login_at;
 	}
+    /* Foto bisa berupa URL absolut dari SSO (sumber kebenaran) atau path
+       relatif disk `public` dari unggahan lokal. Nilai absolut dipakai apa
+       adanya supaya perubahan foto di SSO langsung terlihat di sini. */
     protected function profilePhotoPath(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ($value) ? "/storage/$value" : '/images/avatars/blank-profile.png',
+            get: fn ($value) => !$value
+                ? '/images/avatars/blank-profile.png'
+                : ((str_starts_with($value, 'http') || str_starts_with($value, '/'))
+                    ? $value
+                    : "/storage/$value"),
         );
     }
 }

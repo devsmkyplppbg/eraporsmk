@@ -139,7 +139,11 @@ class PesertaDidik extends Model
     protected function photo(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ($value) ? "/storage/$value" : '/images/avatars/blank-profile.png',
+            get: fn ($value) => !$value
+                ? '/images/avatars/blank-profile.png'
+                : ((str_starts_with($value, 'http') || str_starts_with($value, '/'))
+                    ? $value
+                    : "/storage/$value"),
         );
     }
     public function anggota_akt_pd()
