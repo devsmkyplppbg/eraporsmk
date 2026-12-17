@@ -382,15 +382,15 @@ class DashboardController extends Controller
                 ] : null,
                 'ayah' => [
                     'nama' => ($pd->nama_ayah ?? '') ?: null,
-                    'pekerjaan' => $pd->pekerjaan_ayah?->nama,
+                    'pekerjaan' => ($pd->nama_ayah ?? '') ? $pd->pekerjaan_ayah?->nama : null,
                 ],
                 'ibu' => [
                     'nama' => ($pd->nama_ibu ?? '') ?: null,
-                    'pekerjaan' => $pd->pekerjaan_ibu?->nama,
+                    'pekerjaan' => ($pd->nama_ibu ?? '') ? $pd->pekerjaan_ibu?->nama : null,
                 ],
                 'wali' => [
                     'nama' => ($pd->nama_wali ?? '') ?: null,
-                    'pekerjaan' => $pd->pekerjaan_wali?->nama,
+                    'pekerjaan' => ($pd->nama_wali ?? '') ? $pd->pekerjaan_wali?->nama : null,
                     'telepon' => $pd->telp_wali,
                 ],
                 'diterima' => $pd->diterima,

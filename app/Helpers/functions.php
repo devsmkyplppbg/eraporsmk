@@ -1133,6 +1133,14 @@ function nama_keluarga($nama){
     $nama = trim((string) $nama);
     return in_array($nama, ['', '0', '-'], true) ? '-' : strtoupper($nama);
 }
+function pekerjaan_keluarga($nama, $pekerjaan){
+    // Tanpa nama orang tua/wali, pekerjaan tidak bermakna: cetak "-", bukan "Tidak bekerja".
+    if(nama_keluarga($nama) === '-'){
+        return '-';
+    }
+    $pekerjaan = trim((string) $pekerjaan);
+    return ($pekerjaan !== '' && $pekerjaan !== '-') ? $pekerjaan : '-';
+}
 function label_nip($nip){
     // Pembimbing dunia kerja (instruktur DUDI) memakai NIP, bukan NUPTK.
     $nip = trim((string) $nip);

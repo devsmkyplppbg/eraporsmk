@@ -1,4 +1,8 @@
 <div class="changelog">
+    <h3>Versi 8.0.11</h3>
+    <ol>
+        <li><b class="text-error">[Perbaikan]</b> Pekerjaan Ayah/Ibu/Wali ikut tercetak &quot;-&quot; bila nama orang tua/wali kosong, tidak lagi menampilkan &quot;Tidak bekerja&quot;.</li>
+    </ol>
     <h3>Versi 8.0.10</h3>
     <ol>
         <li><b class="text-error">[Perbaikan]</b> Nama Ayah/Ibu/Wali yang kosong tidak lagi tercetak &quot;0&quot; pada rapor bagian Identitas Peserta Didik, melainkan &quot;-&quot;.</li>

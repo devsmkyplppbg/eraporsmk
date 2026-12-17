@@ -139,13 +139,13 @@
             <td style="width: 5%;">&nbsp;</td>
             <td style="width: 35%;padding:5px;">a. Ayah</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ $pd->pekerjaan_ayah->nama }}</td>
+            <td style="width: 58%">{{ pekerjaan_keluarga($pd->nama_ayah, $pd->pekerjaan_ayah->nama ?? '-') }}</td>
         </tr>
         <tr>
             <td style="width: 5%;">&nbsp;</td>
             <td style="width: 35%;padding:5px;">b. Ibu</td>
             <td style="width: 1%;">:</td>
-            <td style="width: 58%">{{ $pd->pekerjaan_ibu->nama }}</td>
+            <td style="width: 58%">{{ pekerjaan_keluarga($pd->nama_ibu, $pd->pekerjaan_ibu->nama ?? '-') }}</td>
         </tr>
         <tr>
             <td style="width: 5%;">14.</td>
@@ -173,7 +173,7 @@
             <td style="width: 35%;padding:5px;">Pekerjaan Wali Peserta Didik</td>
             <td style="width: 1%;">:</td>
             <td style="width: 58%">
-                {{ $pd->nama_wali ? $pd->pekerjaan_wali->nama : '-' }}</td>
+                {{ pekerjaan_keluarga($pd->nama_wali, $pd->pekerjaan_wali->nama ?? '-') }}</td>
         </tr>
     </table>
     <?php

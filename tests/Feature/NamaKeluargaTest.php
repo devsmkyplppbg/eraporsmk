@@ -14,4 +14,14 @@ class NamaKeluargaTest extends TestCase
         $this->assertSame('-', nama_keluarga(' - '));
         $this->assertSame('SUSYANTI', nama_keluarga('susyanti'));
     }
+
+    public function test_pekerjaan_orang_tua_tanpa_nama_dicetak_strip(): void
+    {
+        $this->assertSame('-', pekerjaan_keluarga(null, 'Tidak bekerja'));
+        $this->assertSame('-', pekerjaan_keluarga('0', 'Petani'));
+        $this->assertSame('-', pekerjaan_keluarga('', 'Petani'));
+        $this->assertSame('-', pekerjaan_keluarga('SUSYANTI', null));
+        $this->assertSame('-', pekerjaan_keluarga('SUSYANTI', ' - '));
+        $this->assertSame('Petani', pekerjaan_keluarga('BUDI', 'Petani'));
+    }
 }
